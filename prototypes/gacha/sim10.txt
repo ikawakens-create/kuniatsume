@@ -1,0 +1,12 @@
+good 61.2% quiet 25.8% gase 2.7%
+chance    18.4% 69%
+pre       29.7% 75%
+slowspin  14.2% 90%
+blackout  15.5% 100%
+twin      7.2% 100%
+morelight 22.1% 100%
+late      13.8% 98%
+dai       7.6% 90%
+shake     25.9% 99%
+geki      3.9% 98%
+hug       7.2% 100%
