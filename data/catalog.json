@@ -5996,7 +5996,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.78,
 "shape": "chair"
 },
 {
@@ -6096,7 +6096,7 @@
 "rug": false,
 "noflip": true,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.7,
 "shape": "box"
 },
 {
