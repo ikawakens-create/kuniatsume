@@ -5,6 +5,7 @@ import crypto from 'crypto';
 import sharp from 'sharp';
 import { hasPattern } from './room/pattern.js';
 import { hasHouse } from './room/house.js';
+import { THEMES } from './room/themes.js';
 
 // 種類の しるし（id の 頭文字では なく catalog の kind で 決める。item_us_2 は ソファなので furn）
 const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
@@ -51,6 +52,7 @@ export async function makePrizes() {
   }
   const ids = new Set(out.map(r => r[0]));
   for (const f of fs.readdirSync('items')) if (!ids.has(f.replace('.webp', ''))) console.warn('一覧に ない 絵:', f);
+  for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
   console.log(`景品 ${out.length}（絵あり ${art}）`);
