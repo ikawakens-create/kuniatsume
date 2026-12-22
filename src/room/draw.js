@@ -110,11 +110,12 @@ export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
   if (it.art) {
-    const k = artScale(m, it.art), [x, y, aw, ah, v] = it.art, W = aw * k, h = ah * k;
+    const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k;
     const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1);
     const cord = m[0] === 'c' ? '<path d="M0 0V-130" stroke="#8a6f5c" stroke-width="1.6"/>' : '';
     const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
-    s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"/>`;
+    const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
+    s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
     bx = [-W / 2, down - h, W / 2, down];
   } else if (m[0] === 'w') { // がくぶち（右の かべの 向き）
     const a = m[1] === 2 ? 30 : 16, h = 17, c = palOf(it.id), q = (e, col) => pg([[-a + e, -a / 2 - h + e * 1.5], [a - e, a / 2 - h + e * .5], [a - e, a / 2 + h - e * 1.5], [-a + e, -a / 2 + h - e * .5]], col);

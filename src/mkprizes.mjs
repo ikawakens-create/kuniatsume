@@ -43,7 +43,9 @@ export async function makePrizes() {
       if (W !== 512 || H !== 512) throw new Error('絵は 512x512 に してね: ' + f);
       let x0 = W, y0 = H, x1 = 0, y1 = 0;
       for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) if (data[(y * W + i) * 4 + 3] > 10) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-      row.push([x0, y0, x1 - x0 + 1, y1 - y0 + 1, crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 6)]); art++;
+      const ver = p => crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 6), night = `items/${x.id}_yoru.webp`;
+      // 6つめは、よるに 上に かさねる 絵（まどの 夜空。data/add_night.py）が ある ときだけ
+      row.push([x0, y0, x1 - x0 + 1, y1 - y0 + 1, ver(f), ...(fs.existsSync(night) ? [ver(night)] : [])]); art++;
     }
     out.push(row);
     if ((kind === 'wall' || kind === 'floor') && !hasPattern(x.id)) throw new Error('src/room/pattern.js に 仮の もようを 足してね: ' + x.id);
@@ -51,7 +53,7 @@ export async function makePrizes() {
     const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
   const ids = new Set(out.map(r => r[0]));
-  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace('.webp', ''))) console.warn('一覧に ない 絵:', f);
+  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_yoru)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
