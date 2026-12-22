@@ -535,4 +535,6 @@ SHAPES = {
     'shelf': 'furn_05 furn_33 furn_de_1 furn_nl_1 furn_my_1',
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
+    # 庭の家具
+    'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }

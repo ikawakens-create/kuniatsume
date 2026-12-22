@@ -1,5 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
-import { N, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has } from './geo.js';
+import { N, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -29,6 +29,19 @@ export function shell() {
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], '#ddd6cf') + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], '#cbc3bb');
   s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, '#ffffff');
   s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, '#d9a679');
+  return s;
+}
+
+// にわ（空・しばふ・みち・さく）。おうちは house.js
+export function garden() {
+  const { N: n, P: G } = GARDEN_G, a = G(0, n), b = G(n, n), c = G(n, 0), dn = (p, z) => [p[0], p[1] + z];
+  let s = '<rect x="-400" y="-400" width="1160" height="1400" fill="#cfeaff"/><circle cx="318" cy="52" r="20" fill="#ffe27a"/><g fill="#fff"><ellipse cx="52" cy="62" rx="26" ry="10"/><ellipse cx="66" cy="55" rx="15" ry="11"/><ellipse cx="258" cy="96" rx="20" ry="8"/><ellipse cx="248" cy="91" rx="11" ry="8"/></g><path d="M-400 210Q-160 150 20 204Q180 150 360 200Q520 150 760 210V1000H-400z" fill="#bfe3b0"/>';
+  s += pg([a, b, dn(b, 18), dn(a, 18)], '#b9875c') + pg([c, b, dn(b, 18), dn(c, 18)], '#9e6e47') + pg([G(0, 0), c, b, a], '#a5d77f') + pg([a, b, dn(b, 4), dn(a, 4)], '#6fb556') + pg([c, b, dn(b, 4), dn(c, 4)], '#5ea548');
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i + j) % 2) s += pg([G(i, j), G(i + 1, j), G(i + 1, j + 1), G(i, j + 1)], '#9ccf76');
+  for (let j = 3; j < n; j++) for (const e of [.08, .56]) { const k = 1.12 + (e > .5 ? .08 : 0); s += pg([G(k, j + e), G(k + .7, j + e), G(k + .7, j + e + .36), G(k, j + e + .36)], '#efe6d8', 'stroke="#d8cab2" stroke-width="1.2" stroke-linejoin="round"'); }
+  const post = (i, j) => { const p = G(i, j); return `<rect x="${f1(p[0] - 1.8)}" y="${f1(p[1] - 14)}" width="3.6" height="15" rx="1.4" fill="#fff" stroke="#dccdb8" stroke-width=".7"/>`; };
+  const rail = (p, q) => [5, 10].map(z => `<path d="M${f1(p[0])} ${f1(p[1] - z)}L${f1(q[0])} ${f1(q[1] - z)}" stroke="#fff" stroke-width="2.2"/>`).join('');
+  s += rail(G(0, 0), a) + rail(G(0, 0), c); for (let k = 0; k <= n * 2; k++) s += post(0, k / 2) + post(k / 2, 0);
   return s;
 }
 
@@ -63,6 +76,14 @@ function shape(id, m, flag, flip) {
       for (const z of [5, 28, 51]) { s += pg([at(.14, .86, z), at(w - .14, .86, z), at(w - .14, .86, z + 18), at(.14, .86, z + 18)], '#a8764a'); for (let u = .18; u < w - .26; u += .11) { const h = 12 + (q * 5) % 5; s += pg([at(u, .86, z), at(u + .095, .86, z), at(u + .095, .86, z + h), at(u, .86, z + h)], bk[q++ % 5]); } }
       return s + flagF(w / 2, .86, 60, 13); }
     case 'lamp': return shadow(0, 2, 15) + `<ellipse cy="0" rx="11" ry="5" fill="#7b5a45"/><rect x="-1.6" y="-62" width="3.2" height="62" fill="#7b5a45"/><path d="M-11-82H11L18-56Q0-48-18-56z" fill="${c}"/><ellipse cy="-82" rx="11" ry="3" fill="${shade(c, 1.12)}"/>` + badge(flag, 'translate(-6,-72)', 12, flip);
+    case 'gift': return giftBox(30, 36, flag, flip); // にわの 名所
+    case 'doghouse': return sh + b(.2, .2, .6, .6, 0, 20, c) + pg([at(.3, .8), at(.7, .8), at(.7, .8, 13), at(.5, .8, 17), at(.3, .8, 13)], '#6b4a35') + pg([at(.8, .2, 20), at(.8, .8, 20), at(.8, .5, 36)], shade(c, .8)) + pg([at(.1, .9, 16), at(.9, .9, 16), at(.9, .5, 37), at(.1, .5, 37)], '#ee6a5c') + pg([at(.9, .1, 16), at(.9, .5, 37), at(.9, .5, 33), at(.9, .16, 14)], '#b84a40');
+    case 'fountain': { const e = (y, rx, col) => `<ellipse cy="${y}" rx="${rx}" ry="${f1(rx / 2)}" fill="${col}"/>`; return shadow(0, 2, 40) + e(4, 46, '#a9a39a') + '<path d="M-46-6V4H46V-6z" fill="#c4beb4"/>' + e(-6, 46, '#ddd8cf') + e(-6, 39, '#5ab4ec') + '<path d="M-5-8L-4-34H4L5-8z" fill="#c4beb4"/>' + e(-34, 19, '#c4beb4') + e(-37, 19, '#ddd8cf') + e(-37, 15, '#7cc8f2') + '<path d="M0-38V-54M0-54Q-12-58-15-39M0-54Q12-58 15-39M-18-35Q-28-34-30-9M18-35Q28-34 30-9" fill="none" stroke="#d8f1ff" stroke-width="3" stroke-linecap="round"/>'; }
+    case 'flowers': { let s = sh + b(.08, .12, w - .16, d - .24, 0, 8, '#c98d52') + pg([at(.16, .2, 8), at(w - .16, .2, 8), at(w - .16, d - .2, 8), at(.16, d - .2, 8)], '#7a5236'); const q = ['#ff6f91', '#ffd34d', '#ff5a5f', '#c79bf0']; let n = 0; for (const v of [.32, .52, .72]) for (let u = .28 + (n % 2) * .1; u < w - .2; u += .28) { const p = at(u, v * d, 8); s += `<path d="M${f1(p[0])} ${f1(p[1])}v-9" stroke="#4f9a45" stroke-width="1.6"/><path d="M${f1(p[0] - 4)} ${f1(p[1] - 15)}q2 2 4-1q2 3 4 1q1 8-4 8t-4-8z" fill="${q[n++ % 4]}"/>`; } return s; }
+    case 'gbench': return sh + legs(12) + b(.08, .2, w - .16, .1, 12, 24, '#ffffff') + [18, 26].map(z => pg([at(.12, .3, z), at(w - .12, .3, z), at(w - .12, .3, z + 2), at(.12, .3, z + 2)], '#d9d2c8')).join('') + b(.08, .3, w - .16, .5, 12, 4, '#ffffff');
+    case 'slide': return sh + [[.25, .6], [.25, 1.3], [.8, .6], [.8, 1.3]].map(([i, j]) => b(i, j, .08, .08, 0, 44, '#4aa8e0')).join('') + b(.22, .56, .7, .86, 40, 5, '#ffd34d') + pg([at(.92, .66, 45), at(1.9, .66, 5), at(1.9, 1.32, 5), at(.92, 1.32, 45)], '#ff7a6b') + pg([at(.92, 1.32, 45), at(1.9, 1.32, 5), at(1.9, 1.32, 12), at(.92, 1.32, 53)], '#e0574a') + pg([at(.92, .66, 45), at(1.9, .66, 5), at(1.9, .66, 12), at(.92, .66, 53)], '#ff9b8d') + [8, 18, 28, 38].map(z => { const p = at(.25, .64, z), q = at(.25, 1.34, z); return `<path d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}" stroke="#2f86bd" stroke-width="2.4"/>`; }).join('');
+    case 'swing': { const p = (i, j, z) => at(i, j, z).map(f1).join(' '), wd = '#b9814f'; let s = sh + `<g fill="none" stroke-linecap="round"><path d="M${p(.1, .1, 0)}L${p(.18, .5, 62)}L${p(.1, .9, 0)}M${p(w - .1, .1, 0)}L${p(w - .18, .5, 62)}L${p(w - .1, .9, 0)}M${p(.1, .5, 62)}L${p(w - .1, .5, 62)}" stroke="${wd}" stroke-width="4.5"/>`; for (const u of [.5, 1.2]) s += `<path d="M${p(u, .5, 62)}L${p(u, .5, 16)}M${p(u + .34, .5, 62)}L${p(u + .34, .5, 16)}" stroke="#8a7a6a" stroke-width="1.4"/>`; return s + '</g>' + b(.48, .38, .4, .24, 14, 3, '#ff7a6b') + b(1.18, .38, .4, .24, 14, 3, '#4aa8e0'); }
+    case 'tree': return shadow(0, 2, 20) + '<path d="M-5 4L-4-26H4L5 4z" fill="#9a6a44"/><circle cx="0" cy="-48" r="25" fill="#58b55c"/><circle cx="-14" cy="-38" r="15" fill="#4fa553"/><circle cx="13" cy="-57" r="13" fill="#6cc76a"/>';
     case 'plant': return shadow(0, 2, 18) + '<path d="M-12-20H12L9 3Q0 7-9 3z" fill="#fff"/><g fill="#62b077"><ellipse cx="-14" cy="-44" rx="13" ry="8" transform="rotate(35 -14 -44)"/><ellipse cx="14" cy="-48" rx="13" ry="8" transform="rotate(-35 14 -48)"/><ellipse cy="-58" rx="9" ry="15"/><ellipse cx="-13" cy="-28" rx="11" ry="6"/><ellipse cx="13" cy="-30" rx="11" ry="6"/></g><path d="M0-20V-50" stroke="#3f8a55" stroke-width="2"/>' + badge(flag, 'translate(-6,-13)', 12, flip);
   }
   if (has(m, 'r')) { // しくもの
@@ -80,7 +101,7 @@ export function artScale(m, art) {
   if (m[0] === 'c') return Math.min(52 / w, 74 / h);
   if (isSmall(m)) return Math.min(36 / w, 62 / h);
   if (m[1] * m[2] === 1) return .19;
-  return Math.min((m[1] + m[2]) * HW * 1.02 / w, 130 / h);
+  return Math.min((m[1] + m[2]) * HW * 1.02 / w, (m[4] === 'gift' ? 170 : 130) / h); // gift = にわの 名所（背の 高い ものは 高く）
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 export function figure(it, m, flag, opt = {}) {
@@ -99,7 +120,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = `<path d="M0 6V-130" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>` + badge(flag, 'translate(-7,13)', 14, flip); bx = [-22, 0, 22, 36];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, lamp: 84, plant: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }
@@ -116,7 +137,7 @@ export function icon(it, m, flag) {
   return `<svg viewBox="${f1(bx[0] - p)} ${f1(y0 - p)} ${f1(bx[2] - bx[0] + p * 2)} ${f1(bx[3] - y0 + p * 2)}">${s}</svg>`;
 }
 // 置ける 場所の しるし
-export function glow(p, a, m, foot) {
+export function glow(p, a, m, foot, { P } = ROOM_G) {
   const st = 'fill="#22c07a" stroke="#0f8a53" stroke-width="1.4" stroke-dasharray="4 3"';
   if (p.at === 'f') { const [w, d] = foot, e = .07; const q = [P(p.i + e, p.j + e), P(p.i + w - e, p.j + e), P(p.i + w - e, p.j + d - e), P(p.i + e, p.j + d - e)]; return pg(q, '#fff', 'fill-opacity=".45" stroke="#fff" stroke-width="2.4"') + pg(q, '#22c07a', 'fill-opacity=".25" stroke="#0f8a53" stroke-width="1.3" stroke-dasharray="4 3"'); }
   if (p.at === 'w') { const x = m[1] === 2 ? 34 : 17, k = p.s === 'L' ? -.5 : .5; return pg([[a[0] - x, a[1] - 19 - x * k], [a[0] + x, a[1] - 19 + x * k], [a[0] + x, a[1] + 19 + x * k], [a[0] - x, a[1] + 19 - x * k]], '#22c07a', 'fill-opacity=".28" stroke="#0f8a53" stroke-width="1.4" stroke-dasharray="4 3"'); }

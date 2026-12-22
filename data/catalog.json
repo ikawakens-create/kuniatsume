@@ -5595,7 +5595,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "doghouse"
 },
 {
 "id": "furn_15",
@@ -5793,7 +5793,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "fountain"
 },
 {
 "id": "furn_26",
@@ -5811,7 +5811,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "flowers"
 },
 {
 "id": "furn_27",
@@ -5829,7 +5829,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "gbench"
 },
 {
 "id": "furn_28",
@@ -5847,7 +5847,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "slide"
 },
 {
 "id": "furn_29",
@@ -5865,7 +5865,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "swing"
 },
 {
 "id": "furn_30",
@@ -5883,7 +5883,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"shape": "box"
+"shape": "tree"
 },
 {
 "id": "furn_31",

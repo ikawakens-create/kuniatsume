@@ -3,14 +3,20 @@ import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
 import { initBook } from './book.js';
-import { VIEW, foot, isSmall, has, anchor, surfacePoint, spots, order, clean, canPut } from './geo.js';
+import { VIEW, foot, has, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
+import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
-import { DEFS, shell, figure, artScale, icon, glow } from './draw.js';
+import { DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
-const CATS = [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ'], ['paper', 'かべがみ'], ['floor', 'ゆか'], ['later', 'あとで']];
-const VIEWS = [['room', 'へや'], ['book', 'ずかん']]; // 「にわ」は できたら 足す
-const SKIN = { paper: 'wall', floor: 'floor' }; // はりかえる もの：タブ → S.room の なまえ（景品の kind と 同じ）
+const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
+const CATS = {
+  room: [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ'], ['paper', 'かべがみ'], ['floor', 'ゆか']],
+  garden: [['item', 'めいしょ・き'], ['furn', 'にわの もの'], ['house', 'おうち']],
+};
+const SKIN = { paper: 'wall', floor: 'floor', house: 'house' }; // かえる もの：タブ → 保存の なまえ（景品の kind と 同じ）
+const FIRST = { ...HOME, house: HOME_HOUSE };
+const FIRST_NAME = { wall: 'はじめの かべがみ', floor: 'はじめの ゆか', house: 'はじめの おうち' };
 const LIFT = 34; // ひっぱっている あいだ、足もとを 指より どれだけ 上に するか（画面の px）
 
 export function initRoom(D) {
@@ -19,27 +25,41 @@ export function initRoom(D) {
   const ITEMS = new Map(PRIZES.map(([id, name, a2, r, kind, art]) => [id, { id, name, a2, r, kind, art }]));
   const broken = new Set(); // 読みこめなかった 絵（仮の絵に する）
   const item = id => { const i = ITEMS.get(id); return broken.has(id) ? { ...i, art: null } : i; };
-  const meta = id => (Object.prototype.hasOwnProperty.call(ROOM, id) && ITEMS.has(id) ? ROOM[id] : null);
+  const roomMeta = id => (Object.prototype.hasOwnProperty.call(ROOM, id) && ITEMS.has(id) ? ROOM[id] : null);
+  // にわでは、名所が 本当の 大きさ（2x2）に なる。にわに 置けない ものは null
+  const GM = new Map();
+  for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && m[0] === 'g') GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4]]); }
+  const gardenMeta = id => GM.get(id) || null;
+  const inGarden = () => view === 'garden';
+  const meta = id => inGarden() ? gardenMeta(id) : roomMeta(id);
+  const G = () => inGarden() ? GARDEN_G : ROOM_G;
   const flagOf = i => i.a2 ? D.FLAGS[i.a2] : null;
   const owned = () => (D.S().gacha && D.S().gacha.items) || {};
   const count = id => owned()[id] || 0;
   let book = null, view = 'room', edit = false, cat = 'item', cur = null, drag = null; // cur = { p: 置く もの, placed: もう へやに あるか }
 
-  // ---- 保存データ（S.room.list） ----
-  function L() { return D.S().room.list; }
+  // ---- 保存データ（へや S.room、にわ S.garden。どちらも list に 置いた もの） ----
+  const store = () => inGarden() ? D.S().garden : D.S().room;
+  const L = () => store().list;
   function load() {
-    const S = D.S(), r = S.room && typeof S.room === 'object' ? S.room : (S.room = {});
-    r.v = 1; r.list = clean(r.list, meta, count);
-    for (const k of Object.values(SKIN)) if (r[k] && !(ITEMS.has(r[k]) && ITEMS.get(r[k]).kind === k && count(r[k]) > 0)) delete r[k];
+    const S = D.S(), get = k => S[k] && typeof S[k] === 'object' ? S[k] : (S[k] = {}), r = get('room'), g = get('garden');
+    r.v = g.v = 1; r.list = clean(r.list, roomMeta, count);
+    // 同じ ものを へやと にわの 両方には 置けない（持っている 数まで）
+    g.list = clean(g.list, gardenMeta, id => count(id) - r.list.filter(p => p.id === id).length, GARDEN_G);
+    for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0)) delete o[k];
   }
   const nextN = () => L().reduce((a, p) => Math.max(a, p.n), 0) + 1;
-  const left = id => count(id) - L().filter(p => p.id === id).length;
+  const used = (o, id) => o.list.filter(p => p.id === id).length;
+  const left = id => count(id) - used(D.S().room, id) - used(D.S().garden, id);
   const surf = (b, k) => { const m = meta(b.id), a = item(b.id).art; return surfacePoint(m, a, a ? artScale(m, a) : 1, k, b.f && !has(m, 'n')); };
-  const at = p => anchor(p, meta, L(), surf);
+  const at = p => anchor(p, meta, L(), surf, G());
 
   // ---- 絵 ----
   // かべの ものは 右の かべの 向きの 絵。左の かべでは 反対に する
-  const fig = p => figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f });
+  function fig(p) {
+    const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k;
+    return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
+  }
   function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}" transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
@@ -50,36 +70,47 @@ export function initRoom(D) {
   function pic(id, pid) {
     const i = item(id), fl = flagOf(i);
     if (i.kind === 'wall' || i.kind === 'floor') return `<svg viewBox="0 0 76 52"><defs>${pat(pid + id, id)}</defs><rect x="4" y="1" width="68" height="50" rx="6" fill="url(#${pid}${id})"/>${flagOn(fl, 50, 35)}</svg>`;
-    return i.kind === 'house' && !i.art ? D.placeholder(i, fl) : icon(i, meta(id), fl);
+    return i.kind === 'house' ? houseIcon(id, i.art) : icon(i, roomMeta(id), fl);
   }
   const flagOn = (fl, x, y) => fl ? `<rect x="${x}" y="${y}" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="${x + 1}" y="${y + 1}" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : '';
   // 壁紙と 床（なければ はじめの もの）
-  const skin = k => D.S().room[k] || HOME[k];
+  const skin = k => store()[k] || FIRST[k];
   const pat = (pid, id) => pattern(pid, id, ITEMS.has(id) ? item(id).art : null);
-  function paper() { $('#rPat').innerHTML = pat('rWp', skin('wall')) + pat('rFl', skin('floor')); }
+  function paper() {
+    if (inGarden()) {
+      const id = skin('house'), h = houseFigure(id, ITEMS.has(id) ? item(id).art : null), p = GARDEN_G.P(1.5, 1.5);
+      $('#rHouse').innerHTML = `<g transform="translate(${p}) scale(${GARDEN_G.k.toFixed(4)})">${h.s}</g>`; return;
+    }
+    $('#rHouse').innerHTML = ''; $('#rPat').innerHTML = pat('rWp', skin('wall')) + pat('rFl', skin('floor'));
+  }
   function paint() {
     const sel = cur && cur.placed ? cur.p.n : 0, kids = p => p.n === sel || (p.at === 't' && p.on === sel);
     $('#rObjs').innerHTML = drawList().map(p => sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
     paintSpots();
   }
   function paintSpots() {
-    const sp = cur ? cur.spots : [], g = p => glow(p, at(p), meta(p.id), foot(meta(p.id), p.f));
+    const sp = cur ? cur.spots : [], g = p => glow(p, at(p), meta(p.id), foot(meta(p.id), p.f), G());
     // 大きい ものは 重なりが 多いので、置ける マスだけ 光らせる
     const cells = new Map();
     for (const p of sp) if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) cells.set((p.i + i) + ',' + (p.j + j), { ...p, i: p.i + i, j: p.j + j }); }
-    $('#rFloor').innerHTML = [...cells.values()].map(p => glow(p, null, null, [1, 1])).join('');
+    $('#rFloor').innerHTML = [...cells.values()].map(p => glow(p, null, null, [1, 1], G())).join('');
     $('#rTop').innerHTML = sp.filter(p => p.at !== 'f').map(g).join('');
   }
   function card(i, n) {
     const rb = RC[i.r] === 'rainbow';
-    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${i.kind === 'house' ? D.placeholder(i, flagOf(i)) : icon(i, meta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
+    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${icon(i, roomMeta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
   }
   function swatch(id) {
     const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
-    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri"><svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg></span><span class="rn">${i ? i.name : cat === 'floor' ? 'はじめの ゆか' : 'はじめの かべがみ'}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
+    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri">${cat === 'house' ? houseIcon(id, i ? item(id).art : null) : `<svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg>`}</span><span class="rn">${i ? i.name : FIRST_NAME[SKIN[cat]]}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
   }
-  function reskin(id) { const k = SKIN[cat], r = D.S().room; if (id === HOME[k]) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); tray(true); }
-  const catOf = i => { if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor'; const m = meta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? 'later' : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind; };
+  function reskin(id) { const k = SKIN[cat], r = store(); if (id === FIRST[k]) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); tray(true); }
+  // いま 見ている ところの、どの タブに 入るか（置けない ものは null）
+  function catOf(i) {
+    if (inGarden()) return i.kind === 'house' ? 'house' : gardenMeta(i.id) ? i.kind : null;
+    if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor';
+    const m = roomMeta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? null : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind;
+  }
   function tray(keep) {
     const box = $('#rTray');
     if (cur && cur.placed) {
@@ -89,28 +120,30 @@ export function initRoom(D) {
     }
     const old = box.querySelector('.rcards'), x = keep && old ? old.scrollLeft : 0;
     const have = Object.keys(owned()).filter(id => ITEMS.has(id) && count(id) > 0).map(item);
-    const list = have.filter(i => catOf(i) === cat).map(i => [i, cat === 'later' ? count(i.id) : left(i.id)]).sort((a, b) => (b[1] > 0) - (a[1] > 0) || b[0].r - a[0].r);
-    const sk = SKIN[cat], note = cat === 'later' ? 'おうちと にわの ものは、もうすこし まってね' : sk ? 'タップすると かわるよ' : cur ? 'みどりの ばしょに おけるよ' : 'えらんで、へやに ひっぱってね';
-    box.innerHTML = `<div class="rcats">${CATS.filter(([k]) => k !== 'later' || have.some(i => catOf(i) === 'later')).map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
-      (sk ? `<div class="rcards">${[HOME[sk], ...list.map(([i]) => i.id)].map(swatch).join('')}</div>` : list.length ? `<div class="rcards${cat === 'later' ? ' later' : ''}">${list.map(([i, n]) => card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
+    const list = have.filter(i => catOf(i) === cat).map(i => [i, left(i.id)]).sort((a, b) => (b[1] > 0) - (a[1] > 0) || b[0].r - a[0].r);
+    const sk = SKIN[cat], note = sk ? 'タップすると かわるよ' : cur ? 'みどりの ばしょに おけるよ' : `えらんで、${inGarden() ? 'にわ' : 'へや'}に ひっぱってね`;
+    box.innerHTML = `<div class="rcats">${CATS[view].map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
+      (sk ? `<div class="rcards">${[FIRST[sk], ...list.map(([i]) => i.id)].map(swatch).join('')}</div>` : list.length ? `<div class="rcards">${list.map(([i, n]) => card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
     box.querySelector('.rcards') && (box.querySelector('.rcards').scrollLeft = x);
   }
   function update() {
-    const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)) !== 'later');
+    const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)));
     el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book');
     $('#rSeg').innerHTML = VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('');
     $('#rHead').innerHTML = edit ? '<div class="rtitle2">もようがえ</div><button type="button" class="rdone" data-do="done">できた</button>' : D.tabs('house') + `<div class="pill">${D.coin(D.S().coins)}</div>`;
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
+    if (view === 'book') return;
     if (edit) tray();
     paper(); paint();
   }
 
-  function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else book.clear(); update(); }
+  function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else { book.clear(); scene(); } update(); }
+  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); $('#rShell').innerHTML = inGarden() ? garden() : shell(); }
 
   // ---- えらぶ・置く ----
   function choose(p, placed) {
     // うごかす ときは、自分の 上に のせない（spots が 自分の 番号を のぞく）
-    cur = p ? { p, placed, spots: spots(p.id, p.n, p.f, meta, L()) } : null;
+    cur = p ? { p, placed, spots: spots(p.id, p.n, p.f, meta, L(), G()) } : null;
     paint(); tray(true);
   }
   function put(spot) {
@@ -124,14 +157,14 @@ export function initRoom(D) {
   function pop(p) { const i = drawList().findIndex(q => q.n === p.n), g = $('#rObjs').children[i]; if (g) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'g'); c.setAttribute('class', 'rpop'); c.append(...g.childNodes); g.append(c); } }
   function putAway() {
     const l = L(), n = cur.p.n, kids = l.filter(p => p.at === 't' && p.on === n).length;
-    D.S().room.list = l.filter(p => p.n !== n && !(p.at === 't' && p.on === n));
+    store().list = l.filter(p => p.n !== n && !(p.at === 't' && p.on === n));
     D.save(); D.sfx('tap'); choose(null); if (kids) D.toast('うえの ものも しまったよ');
   }
   function turn() {
     const p = cur.p, m = meta(p.id), q = { ...p, f: p.f ? 0 : 1 };
-    if (canPut(q, meta, L())) return put(q);
+    if (canPut(q, meta, L(), G())) return put(q);
     // その場で まわせない ときは、いちばん 近い 置ける 場所へ
-    const a = at(p), s = near(spots(p.id, p.n, q.f, meta, L()).filter(s => s.at === p.at), a, 60);
+    const a = at(p), s = near(spots(p.id, p.n, q.f, meta, L(), G()).filter(s => s.at === p.at), a, 60);
     if (s) put(s); else { D.sfx('ng'); D.toast('ここでは まわせないよ'); }
   }
 
@@ -153,7 +186,7 @@ export function initRoom(D) {
     const a = pt(e, -LIFT), box = $('#rFoot').getBoundingClientRect(), out = e.clientY > box.top + 24;
     const s = out ? null : near(cur.spots, a, 62), key = s ? JSON.stringify(s) : '';
     const p = s || { ...cur.p, at: 'x' }, c = s ? at(s) : a;
-    if (key !== drag.key || !drag.drawn) { $('#rGhost').innerHTML = `${s ? `<g>${glow(s, c, meta(s.id), foot(meta(s.id), s.f))}</g>` : ''}<g id="rGm">${fig(p).s}</g>`; drag.key = key; drag.drawn = true; if (s) D.sfx('tap'); }
+    if (key !== drag.key || !drag.drawn) { $('#rGhost').innerHTML = `${s ? `<g>${glow(s, c, meta(s.id), foot(meta(s.id), s.f), G())}</g>` : ''}<g id="rGm">${fig(p).s}</g>`; drag.key = key; drag.drawn = true; if (s) D.sfx('tap'); }
     $('#rGm').setAttribute('transform', `translate(${c[0].toFixed(1)},${c[1].toFixed(1)})`);
     $('#rGhost').setAttribute('opacity', s ? 1 : .6);
     drag.spot = s; drag.out = out;
@@ -168,7 +201,7 @@ export function initRoom(D) {
   function down(e) {
     if (!edit || drag || (e.button != null && e.button > 0)) return;
     const c = e.target.closest('.rc'), room = e.target.closest('#rSvg');
-    if (c && c.dataset.id && !c.disabled && cat !== 'later') drag = { id: c.dataset.id };
+    if (c && c.dataset.id && !c.disabled) drag = { id: c.dataset.id };
     else if (room) drag = { p: find(pt(e)), room: true };
     else return;
     Object.assign(drag, { pid: e.pointerId, x: e.clientX, y: e.clientY });
@@ -226,7 +259,7 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
     book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);
@@ -237,7 +270,7 @@ export function initRoom(D) {
   }
   function show() {
     if (!el.firstChild) build();
-    load(); view = 'room'; book.clear(); edit = false; cur = null; cat = 'item'; broken.clear();
+    load(); view = 'room'; book.clear(); edit = false; broken.clear(); scene();
     el.classList.add('on'); update();
   }
   function close() { if (drag) endDrag(); el.classList.remove('on'); }
