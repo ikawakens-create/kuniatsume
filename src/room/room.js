@@ -2,12 +2,14 @@
 import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
+import { initBook } from './book.js';
 import { VIEW, foot, isSmall, has, anchor, surfacePoint, spots, order, clean, canPut } from './geo.js';
 import { HOME, pattern } from './pattern.js';
 import { DEFS, shell, figure, artScale, icon, glow } from './draw.js';
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const CATS = [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ'], ['paper', 'かべがみ'], ['floor', 'ゆか'], ['later', 'あとで']];
+const VIEWS = [['room', 'へや'], ['book', 'ずかん']]; // 「にわ」は できたら 足す
 const SKIN = { paper: 'wall', floor: 'floor' }; // はりかえる もの：タブ → S.room の なまえ（景品の kind と 同じ）
 const LIFT = 34; // ひっぱっている あいだ、足もとを 指より どれだけ 上に するか（画面の px）
 
@@ -21,7 +23,7 @@ export function initRoom(D) {
   const flagOf = i => i.a2 ? D.FLAGS[i.a2] : null;
   const owned = () => (D.S().gacha && D.S().gacha.items) || {};
   const count = id => owned()[id] || 0;
-  let edit = false, cat = 'item', cur = null, drag = null; // cur = { p: 置く もの, placed: もう へやに あるか }
+  let book = null, view = 'room', edit = false, cat = 'item', cur = null, drag = null; // cur = { p: 置く もの, placed: もう へやに あるか }
 
   // ---- 保存データ（S.room.list） ----
   function L() { return D.S().room.list; }
@@ -44,6 +46,13 @@ export function initRoom(D) {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
     return [...l.filter(p => p.at === 'w'), ...l.filter(p => p.at === 's' || p.at === 'm').sort((a, b) => at(a)[1] - at(b)[1]), ...order(l, meta).flatMap(p => [p, ...on(p)]), ...l.filter(p => p.at === 'c')];
   }
+  // ずかんの 絵。pid は もようの 名前が 重ならない ように する しるし
+  function pic(id, pid) {
+    const i = item(id), fl = flagOf(i);
+    if (i.kind === 'wall' || i.kind === 'floor') return `<svg viewBox="0 0 76 52"><defs>${pat(pid + id, id)}</defs><rect x="4" y="1" width="68" height="50" rx="6" fill="url(#${pid}${id})"/>${flagOn(fl, 50, 35)}</svg>`;
+    return i.kind === 'house' && !i.art ? D.placeholder(i, fl) : icon(i, meta(id), fl);
+  }
+  const flagOn = (fl, x, y) => fl ? `<rect x="${x}" y="${y}" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="${x + 1}" y="${y + 1}" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : '';
   // 壁紙と 床（なければ はじめの もの）
   const skin = k => D.S().room[k] || HOME[k];
   const pat = (pid, id) => pattern(pid, id, ITEMS.has(id) ? item(id).art : null);
@@ -67,7 +76,7 @@ export function initRoom(D) {
   }
   function swatch(id) {
     const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
-    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri"><svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${fl ? `<rect x="53" y="30" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="54" y="31" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : ''}</svg></span><span class="rn">${i ? i.name : cat === 'floor' ? 'はじめの ゆか' : 'はじめの かべがみ'}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
+    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri"><svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg></span><span class="rn">${i ? i.name : cat === 'floor' ? 'はじめの ゆか' : 'はじめの かべがみ'}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
   }
   function reskin(id) { const k = SKIN[cat], r = D.S().room; if (id === HOME[k]) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); tray(true); }
   const catOf = i => { if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor'; const m = meta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? 'later' : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind; };
@@ -88,12 +97,15 @@ export function initRoom(D) {
   }
   function update() {
     const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)) !== 'later');
-    el.classList.toggle('edit', edit);
+    el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book');
+    $('#rSeg').innerHTML = VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('');
     $('#rHead').innerHTML = edit ? '<div class="rtitle2">もようがえ</div><button type="button" class="rdone" data-do="done">できた</button>' : D.tabs('house') + `<div class="pill">${D.coin(D.S().coins)}</div>`;
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
     if (edit) tray();
     paper(); paint();
   }
+
+  function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else book.clear(); update(); }
 
   // ---- えらぶ・置く ----
   function choose(p, placed) {
@@ -190,16 +202,18 @@ export function initRoom(D) {
     choose(null);
   }
   // ボタン。ひっぱった すぐ あとの タップでは click が 来ない ことが あるので、指を はなした ときに うごかす
-  const BTN = '[data-do],[data-cat],[data-skin]';
-  let press = null, pressedAt = 0;
+  const BTN = '[data-do],[data-cat],[data-skin],[data-view],[data-chip]';
+  let press = null, pressedAt = null; // pressedAt = さいごに 指で おした ときと 場所。あとから 来る 同じ 場所の click は むしする
   function btnDown(e) { const b = e.target.closest(BTN); press = b && e.pointerType !== 'mouse' && !drag ? { b, id: e.pointerId, x: e.clientX, y: e.clientY } : null; }
   function btnUp(e) {
     const p = press; press = null;
     if (!p || p.id !== e.pointerId || e.type !== 'pointerup' || !p.b.isConnected || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14) return;
-    pressedAt = Date.now(); act(p.b);
+    pressedAt = { t: Date.now(), x: e.clientX, y: e.clientY }; act(p.b);
   }
-  function click(e) { const b = e.target.closest(BTN); if (b && Date.now() - pressedAt > 600) act(b); }
+  function click(e) { const b = e.target.closest(BTN); if (pressedAt && Date.now() - pressedAt.t < 600 && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 24) return; const z = e.target.closest('[data-zk]'); if (z) { D.sfx('tap'); book.open(z.dataset.zk); } else if (b) act(b); }
   function act(b) {
+    if (b.dataset.view) return setView(b.dataset.view);
+    if (b.dataset.chip) { D.sfx('tap'); return book.setChip(b.dataset.chip); }
     if (b.dataset.skin) return reskin(b.dataset.skin);
     if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }
     switch (b.dataset.do) {
@@ -208,20 +222,22 @@ export function initRoom(D) {
       case 'ok': D.sfx('tap'); choose(null); break;
       case 'put': putAway(); break;
       case 'turn': turn(); break;
+      case 'bclose': D.sfx('tap'); book.shut(); break;
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
+    book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);
     el.addEventListener('pointerdown', btnDown); addEventListener('pointerup', btnUp); addEventListener('pointercancel', btnUp);
     el.addEventListener('contextmenu', e => e.preventDefault());
     // 絵が 読みこめない ときは 仮の絵に かえる
-    el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); if (!drag) { paper(); paint(); if (edit) tray(true); } } }, true);
+    el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); book.redraw(id); if (!drag) { paper(); paint(); if (edit) tray(true); } } }, true);
   }
   function show() {
     if (!el.firstChild) build();
-    load(); edit = false; cur = null; cat = 'item'; broken.clear();
+    load(); view = 'room'; book.clear(); edit = false; cur = null; cat = 'item'; broken.clear();
     el.classList.add('on'); update();
   }
   function close() { if (drag) endDrag(); el.classList.remove('on'); }
