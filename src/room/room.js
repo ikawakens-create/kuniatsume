@@ -3,10 +3,12 @@ import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
 import { VIEW, foot, isSmall, has, anchor, surfacePoint, spots, order, clean, canPut } from './geo.js';
+import { HOME, pattern } from './pattern.js';
 import { DEFS, shell, figure, artScale, icon, glow } from './draw.js';
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
-const CATS = [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ・てんじょう'], ['later', 'あとで']];
+const CATS = [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ'], ['paper', 'かべがみ'], ['floor', 'ゆか'], ['later', 'あとで']];
+const SKIN = { paper: 'wall', floor: 'floor' }; // はりかえる もの：タブ → S.room の なまえ（景品の kind と 同じ）
 const LIFT = 34; // ひっぱっている あいだ、足もとを 指より どれだけ 上に するか（画面の px）
 
 export function initRoom(D) {
@@ -26,6 +28,7 @@ export function initRoom(D) {
   function load() {
     const S = D.S(), r = S.room && typeof S.room === 'object' ? S.room : (S.room = {});
     r.v = 1; r.list = clean(r.list, meta, count);
+    for (const k of Object.values(SKIN)) if (r[k] && !(ITEMS.has(r[k]) && ITEMS.get(r[k]).kind === k && count(r[k]) > 0)) delete r[k];
   }
   const nextN = () => L().reduce((a, p) => Math.max(a, p.n), 0) + 1;
   const left = id => count(id) - L().filter(p => p.id === id).length;
@@ -41,6 +44,10 @@ export function initRoom(D) {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
     return [...l.filter(p => p.at === 'w'), ...l.filter(p => p.at === 's' || p.at === 'm').sort((a, b) => at(a)[1] - at(b)[1]), ...order(l, meta).flatMap(p => [p, ...on(p)]), ...l.filter(p => p.at === 'c')];
   }
+  // 壁紙と 床（なければ はじめの もの）
+  const skin = k => D.S().room[k] || HOME[k];
+  const pat = (pid, id) => pattern(pid, id, ITEMS.has(id) ? item(id).art : null);
+  function paper() { $('#rPat').innerHTML = pat('rWp', skin('wall')) + pat('rFl', skin('floor')); }
   function paint() {
     const sel = cur && cur.placed ? cur.p.n : 0, kids = p => p.n === sel || (p.at === 't' && p.on === sel);
     $('#rObjs').innerHTML = drawList().map(p => sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
@@ -56,9 +63,14 @@ export function initRoom(D) {
   }
   function card(i, n) {
     const rb = RC[i.r] === 'rainbow';
-    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${i.kind === 'wall' || i.kind === 'floor' || i.kind === 'house' ? D.placeholder(i, flagOf(i)) : icon(i, meta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
+    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${i.kind === 'house' ? D.placeholder(i, flagOf(i)) : icon(i, meta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
   }
-  const catOf = i => { const m = meta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? 'later' : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind; };
+  function swatch(id) {
+    const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
+    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri"><svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${fl ? `<rect x="53" y="30" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="54" y="31" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : ''}</svg></span><span class="rn">${i ? i.name : cat === 'floor' ? 'はじめの ゆか' : 'はじめの かべがみ'}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
+  }
+  function reskin(id) { const k = SKIN[cat], r = D.S().room; if (id === HOME[k]) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); tray(true); }
+  const catOf = i => { if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor'; const m = meta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? 'later' : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind; };
   function tray(keep) {
     const box = $('#rTray');
     if (cur && cur.placed) {
@@ -69,9 +81,9 @@ export function initRoom(D) {
     const old = box.querySelector('.rcards'), x = keep && old ? old.scrollLeft : 0;
     const have = Object.keys(owned()).filter(id => ITEMS.has(id) && count(id) > 0).map(item);
     const list = have.filter(i => catOf(i) === cat).map(i => [i, cat === 'later' ? count(i.id) : left(i.id)]).sort((a, b) => (b[1] > 0) - (a[1] > 0) || b[0].r - a[0].r);
-    const note = cat === 'later' ? 'かべがみ・ゆか・にわの ものは、もうすこし まってね' : cur ? 'みどりの ばしょに おけるよ' : 'えらんで、へやに ひっぱってね';
-    box.innerHTML = `<div class="rcats">${CATS.map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
-      (list.length ? `<div class="rcards${cat === 'later' ? ' later' : ''}">${list.map(([i, n]) => card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
+    const sk = SKIN[cat], note = cat === 'later' ? 'おうちと にわの ものは、もうすこし まってね' : sk ? 'タップすると かわるよ' : cur ? 'みどりの ばしょに おけるよ' : 'えらんで、へやに ひっぱってね';
+    box.innerHTML = `<div class="rcats">${CATS.filter(([k]) => k !== 'later' || have.some(i => catOf(i) === 'later')).map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
+      (sk ? `<div class="rcards">${[HOME[sk], ...list.map(([i]) => i.id)].map(swatch).join('')}</div>` : list.length ? `<div class="rcards${cat === 'later' ? ' later' : ''}">${list.map(([i, n]) => card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
     box.querySelector('.rcards') && (box.querySelector('.rcards').scrollLeft = x);
   }
   function update() {
@@ -80,7 +92,7 @@ export function initRoom(D) {
     $('#rHead').innerHTML = edit ? '<div class="rtitle2">もようがえ</div><button type="button" class="rdone" data-do="done">できた</button>' : D.tabs('house') + `<div class="pill">${D.coin(D.S().coins)}</div>`;
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
     if (edit) tray();
-    paint();
+    paper(); paint();
   }
 
   // ---- えらぶ・置く ----
@@ -144,7 +156,7 @@ export function initRoom(D) {
   function down(e) {
     if (!edit || drag || (e.button != null && e.button > 0)) return;
     const c = e.target.closest('.rc'), room = e.target.closest('#rSvg');
-    if (c && !c.disabled && cat !== 'later') drag = { id: c.dataset.id };
+    if (c && c.dataset.id && !c.disabled && cat !== 'later') drag = { id: c.dataset.id };
     else if (room) drag = { p: find(pt(e)), room: true };
     else return;
     Object.assign(drag, { pid: e.pointerId, x: e.clientX, y: e.clientY });
@@ -178,7 +190,7 @@ export function initRoom(D) {
     choose(null);
   }
   // ボタン。ひっぱった すぐ あとの タップでは click が 来ない ことが あるので、指を はなした ときに うごかす
-  const BTN = '[data-do],[data-cat]';
+  const BTN = '[data-do],[data-cat],[data-skin]';
   let press = null, pressedAt = 0;
   function btnDown(e) { const b = e.target.closest(BTN); press = b && e.pointerType !== 'mouse' && !drag ? { b, id: e.pointerId, x: e.clientX, y: e.clientY } : null; }
   function btnUp(e) {
@@ -188,6 +200,7 @@ export function initRoom(D) {
   }
   function click(e) { const b = e.target.closest(BTN); if (b && Date.now() - pressedAt > 600) act(b); }
   function act(b) {
+    if (b.dataset.skin) return reskin(b.dataset.skin);
     if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }
     switch (b.dataset.do) {
       case 'edit': edit = true; cur = null; D.sfx('tap'); update(); break;
@@ -198,13 +211,13 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div>`;
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);
     el.addEventListener('pointerdown', btnDown); addEventListener('pointerup', btnUp); addEventListener('pointercancel', btnUp);
     el.addEventListener('contextmenu', e => e.preventDefault());
     // 絵が 読みこめない ときは 仮の絵に かえる
-    el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); if (!drag) { paint(); if (edit) tray(true); } } }, true);
+    el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); if (!drag) { paper(); paint(); if (edit) tray(true); } } }, true);
   }
   function show() {
     if (!el.firstChild) build();

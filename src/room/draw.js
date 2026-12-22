@@ -11,12 +11,11 @@ function box(at, i, j, w, d, z, h, c) {
 }
 export const DEFS = '<defs><radialGradient id="rSh"><stop offset="0" stop-color="#2a1438" stop-opacity=".34"/><stop offset=".55" stop-color="#2a1438" stop-opacity=".22"/><stop offset="1" stop-color="#2a1438" stop-opacity="0"/></radialGradient>' +
   '<linearGradient id="rWl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a1438" stop-opacity=".15"/><stop offset="1" stop-color="#2a1438" stop-opacity=".04"/></linearGradient>' +
-  '<pattern id="rWp" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fdf0dc"/><rect width="20" height="40" fill="#fbe7cb"/><circle cx="10" cy="10" r="2" fill="#f3c9a2"/><circle cx="30" cy="30" r="2" fill="#f3c9a2"/></pattern>' +
-  '<pattern id="rFl" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#eec592"/><rect y="20" width="80" height="20" fill="#e8bb84"/><path d="M0 20H80M0 40H80M30 0V20M70 20V40" stroke="#cf9a5c" stroke-width="1.4"/></pattern></defs>';
+  '</defs>';
 const shadow = (x, y, rx) => `<ellipse cx="${f1(x + 3)}" cy="${f1(y)}" rx="${f1(rx * 1.25)}" ry="${f1(rx * .56)}" fill="url(#rSh)"/>`;
 const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e4) / 1e4).join(',')})`;
 
-// 何も ない へや（まどと たなは はじめから ある）
+// 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
 export function shell() {
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
   let s = pg([a, b, dn(b), dn(a)], '#e8c497') + pg([c, b, dn(b), dn(c)], '#d2a46d');
@@ -119,7 +118,7 @@ export function icon(it, m, flag) {
 // 置ける 場所の しるし
 export function glow(p, a, m, foot) {
   const st = 'fill="#22c07a" stroke="#0f8a53" stroke-width="1.4" stroke-dasharray="4 3"';
-  if (p.at === 'f') { const [w, d] = foot, e = .07; return pg([P(p.i + e, p.j + e), P(p.i + w - e, p.j + e), P(p.i + w - e, p.j + d - e), P(p.i + e, p.j + d - e)], '#22c07a', 'fill-opacity=".2" stroke="#0f8a53" stroke-width="1.2" stroke-dasharray="4 3"'); }
+  if (p.at === 'f') { const [w, d] = foot, e = .07; const q = [P(p.i + e, p.j + e), P(p.i + w - e, p.j + e), P(p.i + w - e, p.j + d - e), P(p.i + e, p.j + d - e)]; return pg(q, '#fff', 'fill-opacity=".45" stroke="#fff" stroke-width="2.4"') + pg(q, '#22c07a', 'fill-opacity=".25" stroke="#0f8a53" stroke-width="1.3" stroke-dasharray="4 3"'); }
   if (p.at === 'w') { const x = m[1] === 2 ? 34 : 17, k = p.s === 'L' ? -.5 : .5; return pg([[a[0] - x, a[1] - 19 - x * k], [a[0] + x, a[1] - 19 + x * k], [a[0] + x, a[1] + 19 + x * k], [a[0] - x, a[1] + 19 - x * k]], '#22c07a', 'fill-opacity=".28" stroke="#0f8a53" stroke-width="1.4" stroke-dasharray="4 3"'); }
   if (p.at === 'c') return `<circle cx="${f1(a[0])}" cy="${f1(a[1] + 16)}" r="17" ${st} fill-opacity=".3"/>`;
   return `<ellipse cx="${f1(a[0])}" cy="${f1(a[1])}" rx="13" ry="7" ${st} fill-opacity=".4"/>`;
