@@ -17,7 +17,8 @@ export const SILL = { u0: 2.95, u1: 5.05, z: 76, d: .46, at: [3.47, 4.53] };    
 const COL = { L: [.75, 2.25, 3.75, 5.25], R: [.75, 2.25, 5.5] };
 const ROW = [128, 74];
 const wallOk = (s, r, c) => c >= 0 && c < COL[s].length && !(s === 'L' && r === 1 && (c === 1 || c === 2));
-const HANG = [[1.2, 3.6], [2.3, 2.3], [3.6, 1.2]];
+const HANG = [[1.2, 3.6], [2.4, 2.4], [3.6, 1.2]]; // i+j は どれも BEAM。だから 画面では 横 1れつに ならぶ
+export const BEAM = 4.8; // 木の はりの 場所（左の かべの j、右の かべの i）
 // 仮の絵の 家具で、上が 何pxの 高さか
 export const TOPZ = { table: 27, chest: 38, shelf: 74 };
 
