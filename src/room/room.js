@@ -1,0 +1,206 @@
+// おうち：へやに 景品を かざる（決まりは geo.js、絵は draw.js、置く場所の 一覧は room.json ← npm run build が作る）
+import PRIZES from '../gacha/prizes.json';
+import ROOM from './room.json';
+import CSS from './style.css';
+import { VIEW, foot, isSmall, has, anchor, surfacePoint, spots, order, clean, canPut } from './geo.js';
+import { DEFS, shell, figure, artScale, icon, glow } from './draw.js';
+
+const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
+const CATS = [['item', 'おきもの'], ['furn', 'かぐ'], ['wall', 'かべ・てんじょう'], ['later', 'あとで']];
+const LIFT = 34; // ひっぱっている あいだ、足もとを 指より どれだけ 上に するか（画面の px）
+
+export function initRoom(D) {
+  const el = document.getElementById('room'), $ = s => el.querySelector(s);
+  document.head.appendChild(document.createElement('style')).textContent = CSS;
+  const ITEMS = new Map(PRIZES.map(([id, name, a2, r, kind, art]) => [id, { id, name, a2, r, kind, art }]));
+  const broken = new Set(); // 読みこめなかった 絵（仮の絵に する）
+  const item = id => { const i = ITEMS.get(id); return broken.has(id) ? { ...i, art: null } : i; };
+  const meta = id => (Object.prototype.hasOwnProperty.call(ROOM, id) && ITEMS.has(id) ? ROOM[id] : null);
+  const flagOf = i => i.a2 ? D.FLAGS[i.a2] : null;
+  const owned = () => (D.S().gacha && D.S().gacha.items) || {};
+  const count = id => owned()[id] || 0;
+  let edit = false, cat = 'item', cur = null, drag = null; // cur = { p: 置く もの, placed: もう へやに あるか }
+
+  // ---- 保存データ（S.room.list） ----
+  function L() { return D.S().room.list; }
+  function load() {
+    const S = D.S(), r = S.room && typeof S.room === 'object' ? S.room : (S.room = {});
+    r.v = 1; r.list = clean(r.list, meta, count);
+  }
+  const nextN = () => L().reduce((a, p) => Math.max(a, p.n), 0) + 1;
+  const left = id => count(id) - L().filter(p => p.id === id).length;
+  const surf = (b, k) => { const m = meta(b.id), a = item(b.id).art; return surfacePoint(m, a, a ? artScale(m, a) : 1, k, b.f && !has(m, 'n')); };
+  const at = p => anchor(p, meta, L(), surf);
+
+  // ---- 絵 ----
+  // かべの ものは 右の かべの 向きの 絵。左の かべでは 反対に する
+  const fig = p => figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f });
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}" transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
+  // 上に のっている ものは 家具の すぐ あとに 描く
+  function drawList() {
+    const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
+    return [...l.filter(p => p.at === 'w'), ...l.filter(p => p.at === 's' || p.at === 'm').sort((a, b) => at(a)[1] - at(b)[1]), ...order(l, meta).flatMap(p => [p, ...on(p)]), ...l.filter(p => p.at === 'c')];
+  }
+  function paint() {
+    const sel = cur && cur.placed ? cur.p.n : 0, kids = p => p.n === sel || (p.at === 't' && p.on === sel);
+    $('#rObjs').innerHTML = drawList().map(p => sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
+    paintSpots();
+  }
+  function paintSpots() {
+    const sp = cur ? cur.spots : [], g = p => glow(p, at(p), meta(p.id), foot(meta(p.id), p.f));
+    // 大きい ものは 重なりが 多いので、置ける マスだけ 光らせる
+    const cells = new Map();
+    for (const p of sp) if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) cells.set((p.i + i) + ',' + (p.j + j), { ...p, i: p.i + i, j: p.j + j }); }
+    $('#rFloor').innerHTML = [...cells.values()].map(p => glow(p, null, null, [1, 1])).join('');
+    $('#rTop').innerHTML = sp.filter(p => p.at !== 'f').map(g).join('');
+  }
+  function card(i, n) {
+    const rb = RC[i.r] === 'rainbow';
+    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${i.kind === 'wall' || i.kind === 'floor' || i.kind === 'house' ? D.placeholder(i, flagOf(i)) : icon(i, meta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
+  }
+  const catOf = i => { const m = meta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? 'later' : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind; };
+  function tray(keep) {
+    const box = $('#rTray');
+    if (cur && cur.placed) {
+      const m = meta(cur.p.id), turn = m[0] === 'f' || has(m, 'l') ? !has(m, 'n') : false;
+      box.innerHTML = `<div class="rname">${item(cur.p.id).name}</div><div class="racts">${turn ? '<button type="button" data-do="turn"><i>🔄</i>むき</button>' : ''}<button type="button" data-do="put"><i>📦</i>しまう</button><button type="button" class="ok" data-do="ok"><i>✔</i>これで いい</button></div><div class="rhint">ゆびで うごかせるよ</div>`;
+      return;
+    }
+    const old = box.querySelector('.rcards'), x = keep && old ? old.scrollLeft : 0;
+    const have = Object.keys(owned()).filter(id => ITEMS.has(id) && count(id) > 0).map(item);
+    const list = have.filter(i => catOf(i) === cat).map(i => [i, cat === 'later' ? count(i.id) : left(i.id)]).sort((a, b) => (b[1] > 0) - (a[1] > 0) || b[0].r - a[0].r);
+    const note = cat === 'later' ? 'かべがみ・ゆか・にわの ものは、もうすこし まってね' : cur ? 'みどりの ばしょに おけるよ' : 'えらんで、へやに ひっぱってね';
+    box.innerHTML = `<div class="rcats">${CATS.map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
+      (list.length ? `<div class="rcards${cat === 'later' ? ' later' : ''}">${list.map(([i, n]) => card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
+    box.querySelector('.rcards') && (box.querySelector('.rcards').scrollLeft = x);
+  }
+  function update() {
+    const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)) !== 'later');
+    el.classList.toggle('edit', edit);
+    $('#rHead').innerHTML = edit ? '<div class="rtitle2">もようがえ</div><button type="button" class="rdone" data-do="done">できた</button>' : D.tabs('house') + `<div class="pill">${D.coin(D.S().coins)}</div>`;
+    $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
+    if (edit) tray();
+    paint();
+  }
+
+  // ---- えらぶ・置く ----
+  function choose(p, placed) {
+    // うごかす ときは、自分の 上に のせない（spots が 自分の 番号を のぞく）
+    cur = p ? { p, placed, spots: spots(p.id, p.n, p.f, meta, L()) } : null;
+    paint(); tray(true);
+  }
+  function put(spot) {
+    const l = L(), k = l.findIndex(p => p.n === spot.n), q = { ...spot };
+    if (!q.f) delete q.f;
+    if (k >= 0) l[k] = q; else l.push(q);
+    D.save(); D.sfx('ok');
+    const again = k < 0; choose(again ? null : q, !again);
+    pop(q);
+  }
+  function pop(p) { const i = drawList().findIndex(q => q.n === p.n), g = $('#rObjs').children[i]; if (g) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'g'); c.setAttribute('class', 'rpop'); c.append(...g.childNodes); g.append(c); } }
+  function putAway() {
+    const l = L(), n = cur.p.n, kids = l.filter(p => p.at === 't' && p.on === n).length;
+    D.S().room.list = l.filter(p => p.n !== n && !(p.at === 't' && p.on === n));
+    D.save(); D.sfx('tap'); choose(null); if (kids) D.toast('うえの ものも しまったよ');
+  }
+  function turn() {
+    const p = cur.p, m = meta(p.id), q = { ...p, f: p.f ? 0 : 1 };
+    if (canPut(q, meta, L())) return put(q);
+    // その場で まわせない ときは、いちばん 近い 置ける 場所へ
+    const a = at(p), s = near(spots(p.id, p.n, q.f, meta, L()).filter(s => s.at === p.at), a, 60);
+    if (s) put(s); else { D.sfx('ng'); D.toast('ここでは まわせないよ'); }
+  }
+
+  // ---- 指 ----
+  function pt(e, dy = 0) { const m = $('#rSvg').getScreenCTM().inverse(); return [m.a * e.clientX + m.e, m.d * (e.clientY + dy) + m.f]; }
+  // いちばん 近い 場所。机や たなの 上は、うしろの マスと まちがえやすいので えらばれやすく する
+  function near(list, a, max) { let b = null, bd = max; for (const s of list) { const q = at(s), d0 = Math.hypot(q[0] - a[0], (q[1] - a[1]) * 1.25), d = s.at === 'f' ? d0 : d0 * .6 - 6; if (d < bd) { bd = d; b = s; } } return b; }
+  // そこに ある もの（重なって いたら、まん中に 近い もの。もう えらんで いる ものは あとまわし）
+  function find(a) {
+    let best = null, bs = 1.15;
+    for (const p of drawList()) {
+      const c = at(p), { bx } = fig(p), hw = Math.max((bx[2] - bx[0]) / 2, 14), hh = Math.max((bx[3] - bx[1]) / 2, 14), rug = has(meta(p.id), 'r');
+      const d = Math.max(Math.abs(a[0] - c[0] - (bx[0] + bx[2]) / 2) / hw, Math.abs(a[1] - c[1] - (bx[1] + bx[3]) / 2) / hh) + (rug ? .5 : 0) + (cur && cur.placed && cur.p.n === p.n ? .3 : 0);
+      if (d <= bs) { bs = d; best = p; }
+    }
+    return best;
+  }
+  function ghost(e) {
+    const a = pt(e, -LIFT), box = $('#rFoot').getBoundingClientRect(), out = e.clientY > box.top + 24;
+    const s = out ? null : near(cur.spots, a, 62), key = s ? JSON.stringify(s) : '';
+    const p = s || { ...cur.p, at: 'x' }, c = s ? at(s) : a;
+    if (key !== drag.key || !drag.drawn) { $('#rGhost').innerHTML = `${s ? `<g>${glow(s, c, meta(s.id), foot(meta(s.id), s.f))}</g>` : ''}<g id="rGm">${fig(p).s}</g>`; drag.key = key; drag.drawn = true; if (s) D.sfx('tap'); }
+    $('#rGm').setAttribute('transform', `translate(${c[0].toFixed(1)},${c[1].toFixed(1)})`);
+    $('#rGhost').setAttribute('opacity', s ? 1 : .6);
+    drag.spot = s; drag.out = out;
+    $('#rFoot').classList.toggle('drop', !!(out && cur.placed));
+  }
+  function lift(e) {
+    drag.on = true;
+    if (drag.id) choose({ n: nextN(), id: drag.id, f: 0 }, false); else if (!cur || !cur.placed || cur.p.n !== drag.p.n) choose(drag.p, true);
+    el.classList.add('drag'); ghost(e);
+  }
+  function endDrag() { drag = null; el.classList.remove('drag'); $('#rGhost').innerHTML = ''; $('#rFoot').classList.remove('drop'); }
+  function down(e) {
+    if (!edit || drag || (e.button != null && e.button > 0)) return;
+    const c = e.target.closest('.rc'), room = e.target.closest('#rSvg');
+    if (c && !c.disabled && cat !== 'later') drag = { id: c.dataset.id };
+    else if (room) drag = { p: find(pt(e)), room: true };
+    else return;
+    Object.assign(drag, { pid: e.pointerId, x: e.clientX, y: e.clientY });
+    // もちものは よこに うごかすと 一覧が うごく（touch-action: pan-x）。へやの ほうへ ひっぱると 持ちあがる
+  }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (!drag.on) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) < 9 || (drag.room && !drag.p)) return;
+      if (drag.id && e.pointerType === 'mouse' ? false : drag.id && Math.abs(dx) > Math.abs(dy) * 1.5) return;
+      lift(e);
+    } else ghost(e);
+    e.preventDefault();
+  }
+  function up(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag; endDrag();
+    if (e.type === 'pointercancel') { if (d.on) choose(cur.placed ? cur.p : null, cur.placed); return; }
+    if (d.on) {
+      if (d.spot) return put(d.spot);
+      if (d.out && cur.placed) return putAway();
+      return choose(cur.placed ? cur.p : null, cur.placed);
+    }
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
+    // タップ
+    if (d.id) { D.sfx('tap'); return cur && !cur.placed && cur.p.id === d.id ? choose(null) : choose({ n: nextN(), id: d.id, f: 0 }, false); }
+    const a = pt(e), s = cur && near(cur.spots, a, cur.placed ? 26 : 60);
+    if (s && !(cur.placed && d.p && d.p.n !== cur.p.n)) return put(s);
+    if (d.p) { D.sfx('tap'); return choose(d.p, true); }
+    choose(null);
+  }
+  function click(e) {
+    const b = e.target.closest('[data-do],[data-cat]'); if (!b) return;
+    if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }
+    switch (b.dataset.do) {
+      case 'edit': edit = true; cur = null; D.sfx('tap'); update(); break;
+      case 'done': edit = false; cur = null; D.sfx('win'); update(); break;
+      case 'ok': D.sfx('tap'); choose(null); break;
+      case 'put': putAway(); break;
+      case 'turn': turn(); break;
+    }
+  }
+  function build() {
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div>`;
+    el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    el.addEventListener('click', click);
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    // 絵が 読みこめない ときは 仮の絵に かえる
+    el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); if (!drag) { paint(); if (edit) tray(true); } } }, true);
+  }
+  function show() {
+    if (!el.firstChild) build();
+    load(); edit = false; cur = null; cat = 'item'; broken.clear();
+    el.classList.add('on'); update();
+  }
+  function close() { if (drag) endDrag(); el.classList.remove('on'); }
+  return { show, close, isOpen: () => el.classList.contains('on') };
+}

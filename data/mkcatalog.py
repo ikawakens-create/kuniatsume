@@ -41,15 +41,22 @@ for i,(n,r,sub) in enumerate(EXTERIORS,1):
     rows.append(dict(id=f'house_{i:02d}',file=f'house_{i:02d}.png',kind='外装',country='',name=n,place='家',size='',rarity=RAR[r],note='',prompt=f"{sub}. {EXTSTYLE}."))
 # 国（a2。共通は空）・家具として あつかう置物・のせられる印
 can={f'furn_{a}_1' for a,v in COUNTRY_FURN.items() if v[4]}|set(CAN_PUT)
+SHAPE_OF={i:k for k,v in SHAPES.items() for i in v.split()}
 for r in rows:
     m=re.match(r'(?:item|furn)_([a-z]{2})_\d+$',r['id'])
     r['a2']=m.group(1) if m else COUNTRY_OF.get(r['id'],'')
     if r['a2'] and not r['country']: r['country']=names[r['a2']]
     if r['id'] in FURN_ITEMS: r['kind']='家具'
     r['can']=r['id'] in can
+    # 箱庭の印
+    r['small']=r['kind']=='置物' and r['place']=='床' and r['size']=='1x1' and r['id'] not in FLOOR_ONLY
+    r['rug']=r['id'] in RUGS
+    r['noflip']=r['id'] in NO_FLIP
+    r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' else ''
 # checks
 assert len({r['id'] for r in rows})==len(rows)
-assert (set(COUNTRY_OF)|can|set(FURN_ITEMS))<={r['id'] for r in rows}
+assert all(SHAPE_OF.get(i) in ('table','chest','shelf') for i in can)  # 物をのせられる家具は、上が平らな形
+assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(RUGS)|set(NO_FLIP)|set(SHAPE_OF))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}
 missing=[n for a,n in names.items() if a not in covered and a not in ('kp','ps','eh','gl','gf','pr','nc','fk')]
 print('rows',len(rows),'missing countries',missing)
@@ -60,7 +67,7 @@ print(Counter(r['kind'] for r in rows))
 json.dump(rows,open('catalog.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 with open('kunihako_assets.csv','w',encoding='utf-8',newline='') as f:
     w=csv.writer(f)
-    w.writerow(['生成済み','ファイル名','名前','国','種類','レア度','置き場所','大きさ','期間・条件','のせられる','Nano Banana へのプロンプト'])
+    w.writerow(['生成済み','ファイル名','名前','国','種類','レア度','置き場所','大きさ','期間・条件','のせられる','小さい置物','Nano Banana へのプロンプト'])
     for r in rows:
         done='TRUE' if os.path.exists(f"../items/{r['id']}.webp") else 'FALSE'
-        w.writerow([done]+[r[k] for k in ('file','name','country','kind','rarity','place','size','note')]+['○' if r['can'] else '',r['prompt']])
+        w.writerow([done]+[r[k] for k in ('file','name','country','kind','rarity','place','size','note')]+['○' if r['can'] else '','○' if r['small'] else '',r['prompt']])

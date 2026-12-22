@@ -510,3 +510,29 @@ COUNTRY_OF = {
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
 CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'item_cl_2']
+
+# ---- 箱庭（部屋）の印 ----
+# 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
+FLOOR_ONLY = ['item_' + x for x in (
+    'us_3 id_3 ma_3 ng_2 th_2 gh_1 sc_1 '                       # クッション
+    'cn_2 gb_2 it_3 kr_3 za_2 dk_2 mt_1 hn_1 fm_1 co_1 gw_1 '   # 大きいもの・背の高いもの
+    'kr_2 tt_1 cg_1 '                                           # 服のマネキン
+    'mx_3 gr_3 my_3 lb_1 so_1 st_1 '                            # 木と鉢
+    'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
+    'mw_1 pw_1').split()]                                       # 水そう
+# しくもの（上に ほかの物を置ける）
+RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
+# 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
+NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
+# 家具の「仮の絵」の形（書いていない家具は 箱の形）
+SHAPES = {
+    'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
+    'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',
+    'bench': 'item_ag_1 item_cu_3 furn_br_1 furn_au_1 furn_es_1 furn_vn_1',
+    'bed': 'furn_04 furn_32 furn_35 furn_ca_1 furn_id_1 furn_ch_1 furn_fi_1 furn_sg_1',
+    'table': 'item_fr_2 item_cl_2 furn_02 furn_09 furn_jp_1 furn_gb_1 furn_pt_1 furn_be_1 furn_gr_1 furn_se_1 furn_ke_1 furn_ma_1 furn_et_1 furn_np_1 furn_co_1',
+    'chest': 'furn_21 furn_11 furn_12 furn_fr_1 furn_kr_1 furn_pl_1 furn_mn_1',
+    'shelf': 'furn_05 furn_33 furn_de_1 furn_nl_1 furn_my_1',
+    'lamp': 'furn_07 furn_cl_1',
+    'plant': 'furn_06',
+}
