@@ -2,7 +2,8 @@
 
 つかいかた:
   1. data/art_list.csv に「絵のファイル名, 景品のid, 大きさ, 中心」を1行たす
-     中心は ふつう 空らん（足もとの中央で合わせる）。人形がならぶ絵など、ずれるときは「全体」と書く
+     中心は ふつう 空らん（足もとの中央で合わせる）。人形がならぶ絵など、ずれるときは「全体」と書く。
+     大きさL（横長の家具など）は、いつも絵の全体の中央で合わせる（足もとだと はしが切れるため）
   2. python3 data/add_art.py 絵のフォルダ
   3. npm run build
 
@@ -32,7 +33,7 @@ def main(src):
             im = im.convert('RGB').resize((512, 512), Image.LANCZOS)
         else:
             c, foot = F.trim(F.remove_bg(im))
-            if center == '全体':
+            if center == '全体' or size == 'L':
                 foot = (c.width / 2, foot[1])
             im = F.place(F.normalize_color(c, TARGET), foot, size)
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
