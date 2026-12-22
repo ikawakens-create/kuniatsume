@@ -5,10 +5,10 @@
 export const N = 6, HW = 28, HH = 14, H = 165, CX = 180, TOP = 212;
 export const VIEW = [0, 14, 360, 392];
 export const P = (i, j, z = 0) => [CX + (i - j) * HW, TOP + (i + j) * HH - z];
-// へやと にわの ちがい。k = もの 1つの 絵の 大きさ、block = 置けない ところ [i, j, w, d]（おうち）
-export const ROOM_G = { N, P, k: 1, block: null };
+// へやと にわの ちがい。view = 見える はんい（にわは 角の 木が 切れない ように 少し 広い）、k = もの 1つの 絵の 大きさ、block = 置けない ところ [i, j, w, d]（おうち）
+export const ROOM_G = { view: VIEW, N, P, k: 1, block: null };
 const GW = 22, GT = 172;
-export const GARDEN_G = { N: 8, P: (i, j, z = 0) => [CX + (i - j) * GW, GT + (i + j) * GW / 2 - z], k: GW / HW, block: [0, 0, 3, 3] };
+export const GARDEN_G = { view: [-8, 14, 376, 392], N: 8, P: (i, j, z = 0) => [CX + (i - j) * GW, GT + (i + j) * GW / 2 - z], k: GW / HW, block: [0, 0, 3, 3] };
 
 // はじめから ついている もの
 export const SHELF = { u0: 1.65, u1: 4.35, z: 56, d: .46, at: [2.15, 3, 3.85] };  // 左の かべ

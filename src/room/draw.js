@@ -95,7 +95,8 @@ function shape(id, m, flag, flip) {
 }
 
 // 本物の絵の 大きさ（へやの 中での 倍率）
-export function artScale(m, art) {
+export const artScale = (m, art) => fitScale(m, art) * (m[6] || 1);
+function fitScale(m, art) {
   const [, , w, h] = art;
   if (m[0] === 'w') return Math.min((m[1] === 2 ? 74 : 38) / w, 52 / h);
   if (m[0] === 'c') return Math.min(52 / w, 74 / h);
@@ -109,7 +110,7 @@ export function figure(it, m, flag, opt = {}) {
   let s, bx;
   if (it.art) {
     const k = artScale(m, it.art), [x, y, aw, ah, v] = it.art, W = aw * k, h = ah * k;
-    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h : small ? 3 : w * d === 1 ? 9 : (w + d) / 2 * HH - 2;
+    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1);
     const cord = m[0] === 'c' ? '<path d="M0 0V-130" stroke="#8a6f5c" stroke-width="1.6"/>' : '';
     const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"/>`;

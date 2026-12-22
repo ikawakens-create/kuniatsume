@@ -525,6 +525,8 @@ RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
+# 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
+ART_SIZE = {'furn_27': .75, 'furn_30': 1.5}  # ベンチ（家のドアより高く見えた）、にわの木
 SHAPES = {
     'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
     'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',

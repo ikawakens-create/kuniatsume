@@ -3,7 +3,7 @@ import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
 import { initBook } from './book.js';
-import { VIEW, foot, has, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
+import { foot, has, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
 import { DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
@@ -28,7 +28,7 @@ export function initRoom(D) {
   const roomMeta = id => (Object.prototype.hasOwnProperty.call(ROOM, id) && ITEMS.has(id) ? ROOM[id] : null);
   // にわでは、名所が 本当の 大きさ（2x2）に なる。にわに 置けない ものは null
   const GM = new Map();
-  for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && m[0] === 'g') GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4]]); }
+  for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && m[0] === 'g') GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4], null, m[6]]); }
   const gardenMeta = id => GM.get(id) || null;
   const inGarden = () => view === 'garden';
   const meta = id => inGarden() ? gardenMeta(id) : roomMeta(id);
@@ -98,7 +98,7 @@ export function initRoom(D) {
   }
   function card(i, n) {
     const rb = RC[i.r] === 'rainbow';
-    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${icon(i, roomMeta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : 'かざってる'}</em></button>`;
+    return `<button type="button" class="rc${rb ? ' rb' : ''}${cur && !cur.placed && cur.p.id === i.id ? ' sel' : ''}" data-id="${i.id}"${rb ? '' : ` style="border-color:${RC[i.r]}"`}${n ? '' : ' disabled'}><span class="ri">${icon(i, roomMeta(i.id), flagOf(i))}</span><span class="rn">${i.name}</span><em>${n ? '×' + n : used(store(), i.id) ? 'かざってる' : inGarden() ? 'へやに ある' : 'にわに ある'}</em></button>`;
   }
   function swatch(id) {
     const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
@@ -138,7 +138,7 @@ export function initRoom(D) {
   }
 
   function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else { book.clear(); scene(); } update(); }
-  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); $('#rShell').innerHTML = inGarden() ? garden() : shell(); }
+  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); $('#rSvg').setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(); }
 
   // ---- えらぶ・置く ----
   function choose(p, placed) {
@@ -259,7 +259,7 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
     book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);

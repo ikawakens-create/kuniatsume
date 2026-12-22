@@ -10,7 +10,7 @@ import { hasHouse } from './room/house.js';
 const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
 const R = { ノーマル: 0, レア: 1, スーパーレア: 2, げきレア: 3, にじいろ: 4, 超超超レア: 5, ダイヤモンド: 6 };
 const PLACE = { 床: 'f', かべ: 'w', 天井: 'c', 庭: 'g' };
-// 箱庭用：景品の id → [置く場所, よこ, おく, しるし, 仮の絵の形, 物をのせる位置（本物の絵が あるとき）]
+// 箱庭用：景品の id → [置く場所, よこ, おく, しるし, 仮の絵の形, 物をのせる位置（本物の絵が あるとき）, 本物の絵の倍率（ふつうは なし）]
 //   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない
 function roomRow(x, art, surf) {
   if (!PLACE[x.place]) return null; // 壁紙・床・外装
@@ -21,6 +21,7 @@ function roomRow(x, art, surf) {
     if (surf[x.id]) row.push(surf[x.id]);
     else console.warn('data/surface.csv に のせる場所を 足してね（今は だいたいの 位置）:', x.id, x.name);
   }
+  if (x.artsize !== 1) { row[5] = row[5] || null; row[6] = x.artsize; }
   return row;
 }
 export async function makePrizes() {
