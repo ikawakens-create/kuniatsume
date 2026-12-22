@@ -683,7 +683,7 @@ document.addEventListener('click', e => {
 
 const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
 const GC = initGacha({ C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
-const RM = initRoom({ FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs, placeholder });
+const RM = initRoom({ C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs, placeholder });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
 if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();
