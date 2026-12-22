@@ -33,7 +33,7 @@
 
 ビルド: `npm install` → `npm run build`（ゲーム）、`npm run gacha`（ガチャの試作）、`npm run sim`（ガチャの出現率と演出の割合を20万回でたしかめる）。
 
-**景品の絵の足し方**: ① `data/art_list.csv` に1行たす（絵のファイル名, 景品のid, 大きさ, 中心）→ ② `python3 data/add_art.py 絵のフォルダ` → ③ `npm run build`。
+**景品の絵の足し方**: ① `data/art_list.csv` に1行たす（絵のファイル名, 景品のid, 大きさ, 中心）→ ② `python3 data/add_art.py 絵のフォルダ` → ③ `python3 data/mkcatalog.py` → ④ `npm run build`。大きさLは、いつも絵の全体の中央で合わせる（足もとで合わせると はしが切れる）。
 
 **景品の足し方・直し方**: ① `data/assets_catalog.py` を直す（id は順番で決まるので、足すときは最後に）→ ② `python3 data/mkcatalog.py`（`catalog.json` と `kunihako_assets.csv` ができる）→ ③ `data/prize_names.tsv` に ひらがなの名前 → ④ `npm run build` → ⑤ `npm run sim`。
 
@@ -55,7 +55,7 @@
 
 ## これから本体に足すもの（決まっていること）
 
-順番: ガチャ（公開ずみ）→ **景品をふやす・おうちの景品を出す** → くにのクイズ → 箱庭・図鑑。1つずつ足して、スマホで試してもらってから次へ。
+順番: ガチャ（公開ずみ）→ 景品をふやす・おうちの景品を出す（2026-12-22 公開ずみ、PR 3）→ **くにのクイズ** → 箱庭・図鑑。1つずつ足して、スマホで試してもらってから次へ。
 
 ### 景品（ガチャ・箱庭・図鑑で同じものを使う）
 
