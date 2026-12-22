@@ -177,8 +177,17 @@ export function initRoom(D) {
     if (d.p) { D.sfx('tap'); return choose(d.p, true); }
     choose(null);
   }
-  function click(e) {
-    const b = e.target.closest('[data-do],[data-cat]'); if (!b) return;
+  // ボタン。ひっぱった すぐ あとの タップでは click が 来ない ことが あるので、指を はなした ときに うごかす
+  const BTN = '[data-do],[data-cat]';
+  let press = null, pressedAt = 0;
+  function btnDown(e) { const b = e.target.closest(BTN); press = b && e.pointerType !== 'mouse' && !drag ? { b, id: e.pointerId, x: e.clientX, y: e.clientY } : null; }
+  function btnUp(e) {
+    const p = press; press = null;
+    if (!p || p.id !== e.pointerId || e.type !== 'pointerup' || !p.b.isConnected || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14) return;
+    pressedAt = Date.now(); act(p.b);
+  }
+  function click(e) { const b = e.target.closest(BTN); if (b && Date.now() - pressedAt > 600) act(b); }
+  function act(b) {
     if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }
     switch (b.dataset.do) {
       case 'edit': edit = true; cur = null; D.sfx('tap'); update(); break;
@@ -192,6 +201,7 @@ export function initRoom(D) {
     el.innerHTML = `<div class="phead" id="rHead"></div><div id="rStage"><svg id="rSvg" viewBox="${VIEW.join(' ')}">${DEFS}<g>${shell()}</g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div>`;
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);
+    el.addEventListener('pointerdown', btnDown); addEventListener('pointerup', btnUp); addEventListener('pointercancel', btnUp);
     el.addEventListener('contextmenu', e => e.preventDefault());
     // 絵が 読みこめない ときは 仮の絵に かえる
     el.addEventListener('error', e => { const id = e.target.dataset && e.target.dataset.art; if (id && !broken.has(id)) { broken.add(id); if (!drag) { paint(); if (edit) tray(true); } } }, true);
