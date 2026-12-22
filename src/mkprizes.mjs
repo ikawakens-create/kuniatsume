@@ -1,19 +1,21 @@
-// 景品の一覧を つくる：data/catalog.json（レア度）＋ data/prize_names.tsv（ひらがなの名前）＋ items/（絵）→ src/gacha/prizes.json
+// 景品の一覧を つくる：data/catalog.json（レア度・国・種類）＋ data/prize_names.tsv（ひらがなの名前）＋ items/（絵）→ src/gacha/prizes.json
 // npm run build の はじめに いつも うごく。絵を足すには data/add_art.py を 見てね
 import fs from 'fs';
 import crypto from 'crypto';
 import sharp from 'sharp';
 
+// 種類の しるし（id の 頭文字では なく catalog の kind で 決める。item_us_2 は ソファなので furn）
+const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
 const R = { ノーマル: 0, レア: 1, スーパーレア: 2, げきレア: 3, にじいろ: 4, 超超超レア: 5, ダイヤモンド: 6 };
 export async function makePrizes() {
   const names = Object.fromEntries(fs.readFileSync('data/prize_names.tsv', 'utf8').trim().split('\n').map(l => l.split('\t')));
   const cat = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8'));
   const out = []; let art = 0;
   for (const x of cat) {
-    const [kind, a2] = x.id.split('_');
-    if (kind === 'event') continue; // 季節・特別は ガチャに 出さない（プレゼント用）
+    const kind = KIND[x.kind];
+    if (!kind) continue; // 季節・特別は ガチャに 出さない（プレゼント用）
     if (!names[x.id] || R[x.rarity] == null) throw new Error('景品の なまえ か レア度が ない: ' + x.id);
-    const row = [x.id, names[x.id], kind === 'item' ? a2 : '', R[x.rarity]];
+    const row = [x.id, names[x.id], x.a2, R[x.rarity], kind];
     const f = `items/${x.id}.webp`;
     if (fs.existsSync(f)) {
       // 絵の まわりの すきまを はかる（ガチャでは 大きく 見せる）

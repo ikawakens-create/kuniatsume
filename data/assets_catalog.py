@@ -1,7 +1,9 @@
 # 箱庭の景品カタログ（Nano Banana で画像を作るための元データ）
 # 項目: 国旗コード, 名前, 置き場所, 大きさ, レア度, 英語の題材
-# 置き場所: floor=床に置く / wall=壁に掛ける / garden=庭に置く大きな模型
+# 置き場所: floor=床に置く / wall=壁に掛ける / hang=天井から下げる / garden=庭に置く（大きな名所は 小さくして部屋にも置ける）
+# 直したら python3 data/mkcatalog.py で catalog.json と kunihako_assets.csv を作り直す。id は順番で決まるので、足すときは最後に
 # 大きさ: 1x1 / 2x1 / 2x2（マス数）
+# のせられる: True の家具には 小さい置物を のせられる（箱庭で つかう）
 # レア度: N=ノーマル R=レア SR=スーパーレア UR=げきレア RB=にじいろ LG=超超超レア DM=ダイヤモンド
 
 MAJOR = {
@@ -309,6 +311,63 @@ OTHER = {
  'tw':('タピオカドリンク','floor','1x1','N','a cup of bubble tea with tapioca pearls'),
 }
 
+# 国の家具（主要50か国に1つずつ。id は furn_国_1）: 名前, 置き場所, 大きさ, レア度, のせられる, 英語の題材
+COUNTRY_FURN = {
+ 'jp': ('こたつ','floor','2x2','SR',True,'a Japanese kotatsu low table with a cozy patterned quilt and mandarins on top'),
+ 'us': ('ジュークボックス','floor','1x1','UR',False,'a retro American 1950s jukebox with glowing neon arches'),
+ 'fr': ('王宮のドレッサー','floor','2x1','DM',True,'an elegant French palace dressing table with an oval mirror and a small stool'),
+ 'cn': ('金のびょうぶ','floor','2x1','LG',False,'a Chinese folding screen with golden panels, painted mountains and cranes'),
+ 'gb': ('アフタヌーンティーのテーブル','floor','1x1','R',True,'a small round British tea table with a lace tablecloth and an empty flat top'),
+ 'de': ('木組みの本だな','floor','2x1','N',True,'a wide German half-timbered style wooden bookshelf with an empty flat top'),
+ 'it': ('ベネチアの鏡','wall','1x1','LG',False,'an ornate Venetian glass mirror'),
+ 'ca': ('丸太のベッド','floor','2x2','SR',False,'a Canadian log bed with a red plaid blanket and pillows'),
+ 'ru': ('ペチカ（ロシアのだんろ）','floor','2x1','UR',False,'a traditional Russian pechka stove with white walls and painted folk flowers'),
+ 'in': ('くじゃくの王座','floor','1x1','DM',False,'an Indian peacock throne with a fanned peacock tail backrest'),
+ 'br': ('しましまのハンモック','floor','2x1','N',False,'a Brazilian striped cloth hammock on a wooden stand'),
+ 'au': ('サーフボードのベンチ','floor','2x1','R',False,'an Australian bench made from a colorful surfboard'),
+ 'kr': ('貝がらもようのたんす','floor','2x1','RB',True,'a Korean lacquered cabinet with mother-of-pearl inlay and an empty flat top'),
+ 'mx': ('カラフルな木のいす','floor','1x1','N',False,'a colorful hand-painted Mexican wooden chair with a woven seat'),
+ 'id': ('バリのカーテン付きベッド','floor','2x2','UR',False,'a Balinese canopy bed with carved wooden posts and white curtains'),
+ 'tr': ('クッションいっぱいのソファ','floor','2x1','SR',False,'a Turkish ottoman sofa full of patterned cushions'),
+ 'sa': ('ゆかにすわるソファ','floor','2x1','R',False,'an Arabian majlis floor sofa with red woven patterns and armrest cushions'),
+ 'ar': ('革のひじかけいす','floor','1x1','N',False,'an Argentine brown leather armchair in gaucho style'),
+ 'za': ('ビーズもようのスツール','floor','1x1','R',False,'a South African round stool decorated with colorful bead patterns'),
+ 'es': ('モザイクタイルのベンチ','floor','2x1','LG',False,'a curvy Spanish bench covered in colorful broken-tile mosaic'),
+ 'pt': ('青いタイルのテーブル','floor','1x1','SR',True,'a small Portuguese table with a blue and white azulejo tile top, empty'),
+ 'nl': ('チューリップの飾りだな','floor','2x1','R',True,'a wide Dutch painted display shelf with tulip patterns and an empty flat top'),
+ 'be': ('チョコレートのテーブル','floor','1x1','SR',True,'a small round table that looks like a glossy Belgian chocolate, with an empty top'),
+ 'ch': ('山小屋の二段ベッド','floor','2x1','N',False,'a Swiss chalet wooden bunk bed with red checkered blankets'),
+ 'at': ('宮殿の長いす','floor','2x1','RB',False,'an elegant Austrian palace chaise longue with curved legs'),
+ 'gr': ('神殿の柱のテーブル','floor','1x1','UR',True,'a small table with a round marble top on a Greek temple column, empty top'),
+ 'se': ('白い木のテーブル','floor','1x1','N',True,'a simple small white wooden Swedish table with an empty top'),
+ 'no': ('バイキングのいす','floor','1x1','SR',False,'a Norwegian viking wooden chair with carved dragon heads'),
+ 'fi': ('オーロラが見えるベッド','floor','2x2','RB',False,'a Finnish bed under a clear glass igloo dome with aurora light on the glass'),
+ 'dk': ('つみ木のいす','floor','1x1','R',False,'a cute Danish chair built from big colorful wooden blocks'),
+ 'pl': ('花もようのたんす','floor','2x1','N',True,'a wide Polish wooden chest with painted folk flowers and an empty flat top'),
+ 'ie': ('ハープもようのロッキングチェア','floor','1x1','R',False,'an Irish wooden rocking chair with a harp-shaped back and a green cushion'),
+ 'eg': ('ファラオの王座','floor','1x1','DM',False,'an ancient Egyptian pharaoh throne with lion feet and a sun disc backrest'),
+ 'ke': ('サバンナの低いテーブル','floor','1x1','N',True,'a low round Kenyan wooden table with carved giraffe legs, empty top'),
+ 'ma': ('モザイクのローテーブル','floor','1x1','SR',True,'a low round Moroccan table with a zellige mosaic top, empty top'),
+ 'ng': ('太鼓のスツール','floor','1x1','R',False,'a Nigerian stool shaped like a drum with colorful patterned fabric'),
+ 'et': ('編みかごのテーブル','floor','1x1','R',True,'an Ethiopian mesob woven basket table with a flat colorful top'),
+ 'th': ('ゾウのソファ','floor','2x1','UR',False,'a two seat sofa shaped like a friendly Thai elephant with golden decorations'),
+ 'vn': ('竹のベンチ','floor','2x1','N',False,'a simple Vietnamese bamboo bench'),
+ 'ph': ('貝がらのシャンデリア','hang','1x1','UR',False,'a Philippine chandelier made of capiz shells, hanging'),
+ 'my': ('彫り物の木のたな','floor','2x1','SR',True,'a wide Malaysian wooden shelf with floral carvings and an empty flat top'),
+ 'sg': ('未来のカプセルベッド','floor','2x1','RB',False,'a futuristic capsule bed from Singapore with soft glowing lights and little plants'),
+ 'mn': ('ゲルのいろどりたんす','floor','2x1','SR',True,'a wide Mongolian orange chest painted with colorful ger patterns and an empty flat top'),
+ 'np': ('ヒマラヤの木のつくえ','floor','2x1','R',True,'a wide Nepalese wooden desk with small mountain carvings and an empty top'),
+ 'ae': ('金のソファ','floor','2x1','LG',False,'a luxurious golden two seat sofa from Dubai'),
+ 'pe': ('インカの黄金のいす','floor','1x1','LG',False,'a golden Inca chair with a sun face backrest'),
+ 'cl': ('星空を映すランプ','floor','1x1','RB',False,'a round planetarium lamp from Chile projecting tiny stars'),
+ 'co': ('コーヒー屋さんのカウンター','floor','2x1','UR',True,'a wide Colombian coffee stand counter with an empty flat top'),
+ 'cu': ('クラシックカーのソファ','floor','2x1','UR',False,'a two seat sofa made from the back of a turquoise 1950s Cuban classic car'),
+ 'nz': ('ひつじのソファ','floor','2x1','RB',False,'a fluffy two seat sofa shaped like a New Zealand sheep'),
+}
+
+# 国の置物のうち、家具として あつかうもの（id は変えない）
+FURN_ITEMS = ['item_us_2', 'item_fr_2', 'item_se_2', 'item_fi_1', 'item_cl_2', 'item_cm_1', 'item_at_1', 'item_ag_1', 'item_cu_3', 'item_ca_2', 'item_tr_3', 'item_ir_1', 'item_nz_3']
+
 FURNITURE = [
  ('ふかふかソファ','floor','2x1','N','a cozy pastel pink two seat sofa'),
  ('丸いローテーブル','floor','1x1','N','a round wooden coffee table'),
@@ -340,6 +399,12 @@ FURNITURE = [
  ('すべり台','garden','2x2','R','a small colorful playground slide'),
  ('ブランコ','garden','2x1','R','a wooden swing'),
  ('木','garden','1x1','N','a round green tree'),
+ ('にじいろのソファ','floor','2x1','RB','a cozy two seat sofa with a soft rainbow shimmer'),
+ ('星空のベッド','floor','2x2','RB','a bed with a starry night sky blanket and star shaped pillows'),
+ ('金の本だな','floor','2x1','LG','a wide golden bookshelf with small gems and an empty flat top'),
+ ('ふわふわ雲のソファ','floor','2x1','LG','a fluffy cloud shaped two seat sofa with golden trim'),
+ ('王様のベッド','floor','2x2','DM','a royal canopy bed'),
+ ('クリスタルのピアノ','floor','2x2','DM','a grand piano made of crystal'),
 ]
 
 SEASONAL = [
@@ -371,11 +436,31 @@ WALLS = [
  ('木の板張り','N','light natural wood planks'),('レンガ','R','red brick'),
  ('和室のしょうじ','SR','Japanese shoji paper screen pattern with wooden grid (Japan)'),('北欧の花柄','SR','Scandinavian folk flower pattern (Sweden)'),
  ('アズレージョ','UR','blue and white Portuguese azulejo tiles (Portugal)'),('モロッコのタイル','UR','colorful Moroccan zellige mosaic tiles (Morocco)'),
- ('パリのアパルトマン','SR','elegant French cream paneling with gold molding (France)'),('中国の雲もよう','SR','red with golden Chinese cloud patterns (China)'),
+ ('パリのストライプ','SR','Paris cafe wallpaper with soft blue vertical stripes and thin gold lines (France)'),('中国の雲もよう','SR','red with golden Chinese cloud patterns (China)'),
  ('アフリカの布','R','bold African wax print pattern'),('ジャングル','UR','tropical jungle leaves pattern'),
  ('海の中','RB','underwater scene with fish and bubbles'),('宇宙','LG','night sky with stars and planets'),
  ('世界地図','RB','vintage world map pattern'),('おかしの国','UR','candy and sweets pattern'),
  ('城の石かべ','SR','castle stone wall with banners'),('オーロラ','DM','night sky with glowing green and purple aurora'),
+ ('チェックもよう','N','British tartan check pattern (United Kingdom)'),
+ ('メープルの葉','N','red and orange maple leaves pattern (Canada)'),
+ ('つぎはぎの布','N','Korean jogakbo patchwork cloth in soft colors (South Korea)'),
+ ('アメリカンダイナー','R','1950s American diner pattern with stars and checkers in red and mint (United States)'),
+ ('黒い森','R','Black Forest fir trees pattern (Germany)'),
+ ('雪の結晶','R','snowflakes in Russian folk style on deep blue (Russia)'),
+ ('切り紙の旗','R','colorful papel picado paper cut flags (Mexico)'),
+ ('丸い花もよう','SR','round Indian mandala flowers (India)'),
+ ('カーニバル','SR','colorful carnival feathers and confetti (Brazil)'),
+ ('バティックもよう','SR','Indonesian batik pattern in brown and gold (Indonesia)'),
+ ('赤いバラと扇','SR','red roses and flamenco fans (Spain)'),
+ ('天使と雲の絵','UR','Renaissance style painted sky with clouds and little angels (Italy)'),
+ ('チューリップのタイル','UR','Iznik tiles with tulips in blue and red (Turkey)'),
+ ('デルフトの青い絵','UR','Delft blue painted tiles with windmills (Netherlands)'),
+ ('エーゲ海の海','RB','sparkling Aegean sea with white houses, soft rainbow shimmer (Greece)'),
+ ('ナスカの地上絵','RB','Nazca line animals glowing in soft rainbow colors (Peru)'),
+ ('フィヨルドの星空','RB','fjord mountains under a starry sky with soft rainbow shimmer (Norway)'),
+ ('金の桜','LG','cherry blossoms on gold leaf (Japan)'),
+ ('ヒエログリフ','LG','golden wall with simple Egyptian animal and eye symbols (Egypt)'),
+ ('ダイヤの星もよう','DM','Arabian star geometry made of sparkling light-blue diamonds and gold (United Arab Emirates)'),
 ]
 FLOORS = [
  ('フローリング','N','natural oak wood flooring'),('たたみ','SR','Japanese tatami mats (Japan)'),
@@ -383,6 +468,16 @@ FLOORS = [
  ('大理石','RB','white and grey marble'),('芝生','R','green grass lawn'),
  ('ふかふかカーペット','N','soft pastel blue carpet'),('テラコッタ','R','terracotta tiles from the Mediterranean'),
  ('砂浜','SR','sandy beach with tiny shells'),('雲の上','LG','fluffy white clouds'),
+ ('波もようの石だたみ','N','black and white wave pattern stone paving (Brazil)'),
+ ('絵タイルの中庭','N','terracotta tiles mixed with small painted tiles (Spain)'),
+ ('モザイクの石','R','Roman stone mosaic pattern (Italy)'),
+ ('赤い王宮のじゅうたん','R','red palace carpet with gold borders (China)'),
+ ('星もようのタイル','SR','star shaped zellige tiles (Morocco)'),
+ ('赤と青のトルコタイル','SR','Turkish tiles with red and blue flowers (Turkey)'),
+ ('カフェのチェック','UR','Paris cafe checkered floor in soft blue and cream with thin gold lines (France)'),
+ ('花と大理石','RB','white marble with colorful gemstone flower inlay and soft rainbow sheen (India)'),
+ ('金の砂','LG','shiny golden sand with gentle ripples (Egypt)'),
+ ('光る未来の床','DM','futuristic glowing crystal hexagon floor (Singapore)'),
 ]
 EXTERIORS = [
  ('ふつうのおうち','N','a cute small house with a red roof and white walls'),
@@ -406,3 +501,12 @@ EXTERIORS = [
  ('ツリーハウス','RB','a magical treehouse in a big tree'),
  ('おかしの家','LG','a gingerbread candy house'),
 ]
+
+# 国の壁紙・床・外装（ここに ないものは 共通）
+COUNTRY_OF = {
+ 'wall_07':'jp', 'wall_08':'se', 'wall_09':'pt', 'wall_10':'ma', 'wall_11':'fr', 'wall_12':'cn', 'wall_21':'gb', 'wall_22':'ca', 'wall_23':'kr', 'wall_24':'us', 'wall_25':'de', 'wall_26':'ru', 'wall_27':'mx', 'wall_28':'in', 'wall_29':'br', 'wall_30':'id', 'wall_31':'es', 'wall_32':'it', 'wall_33':'tr', 'wall_34':'nl', 'wall_35':'gr', 'wall_36':'pe', 'wall_37':'no', 'wall_38':'jp', 'wall_39':'eg', 'wall_40':'ae',
+ 'floor_02':'jp', 'floor_04':'ir', 'floor_11':'br', 'floor_12':'es', 'floor_13':'it', 'floor_14':'cn', 'floor_15':'ma', 'floor_16':'tr', 'floor_17':'fr', 'floor_18':'in', 'floor_19':'eg', 'floor_20':'sg',
+ 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de',
+}
+# 共通の家具と 国の置物のうち、小さい置物を のせられるもの
+CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'item_cl_2']

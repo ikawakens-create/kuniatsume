@@ -1,8 +1,12 @@
-import json, re, csv
-exec(open('assets_catalog.py').read())
-import subprocess
+"""景品リストを作り直す: assets_catalog.py → catalog.json と kunihako_assets.csv
+
+つかいかた: python3 data/mkcatalog.py（ひらがなの名前は prize_names.tsv に自分で足す）
+"""
+import json, os, re, csv
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+exec(open('assets_catalog.py', encoding='utf-8').read())
 # country names from countries.js
-src=open('countries.js').read()
+src=open('../src/countries.js', encoding='utf-8').read()
 names={}
 for m in re.finditer(r"\[(-?\d+),'(\w\w)','([^']+)'",src): names[m.group(2)]=m.group(3)
 RAR={'N':'ノーマル','R':'レア','SR':'スーパーレア','UR':'げきレア','RB':'にじいろ','LG':'超超超レア','DM':'ダイヤモンド'}
@@ -27,6 +31,7 @@ for a2,it in OTHER.items():
     if it is None: continue
     n,pl,sz,r,sub=it; add('置物',f'item_{a2}_1',names[a2],n,pl,sz,r,sub)
 for i,(n,pl,sz,r,sub) in enumerate(FURNITURE,1): add('家具',f'furn_{i:02d}','（共通）',n,pl,sz,r,sub)
+for a2,(n,pl,sz,r,can,sub) in COUNTRY_FURN.items(): add('家具',f'furn_{a2}_1',names[a2],n,pl,sz,r,sub)
 for i,(n,pl,sz,r,when,sub) in enumerate(SEASONAL,1): add('季節・特別',f'event_{i:02d}','（共通）',n,pl,sz,r,sub,note=when)
 for i,(n,r,sub) in enumerate(WALLS,1):
     rows.append(dict(id=f'wall_{i:02d}',file=f'wall_{i:02d}.png',kind='壁紙',country='',name=n,place='かべ全体',size='',rarity=RAR[r],note='',prompt=f"{sub}. {WALLSTYLE}."))
@@ -34,7 +39,17 @@ for i,(n,r,sub) in enumerate(FLOORS,1):
     rows.append(dict(id=f'floor_{i:02d}',file=f'floor_{i:02d}.png',kind='床',country='',name=n,place='床全体',size='',rarity=RAR[r],note='',prompt=f"{sub}. {FLOORSTYLE}."))
 for i,(n,r,sub) in enumerate(EXTERIORS,1):
     rows.append(dict(id=f'house_{i:02d}',file=f'house_{i:02d}.png',kind='外装',country='',name=n,place='家',size='',rarity=RAR[r],note='',prompt=f"{sub}. {EXTSTYLE}."))
+# 国（a2。共通は空）・家具として あつかう置物・のせられる印
+can={f'furn_{a}_1' for a,v in COUNTRY_FURN.items() if v[4]}|set(CAN_PUT)
+for r in rows:
+    m=re.match(r'(?:item|furn)_([a-z]{2})_\d+$',r['id'])
+    r['a2']=m.group(1) if m else COUNTRY_OF.get(r['id'],'')
+    if r['a2'] and not r['country']: r['country']=names[r['a2']]
+    if r['id'] in FURN_ITEMS: r['kind']='家具'
+    r['can']=r['id'] in can
 # checks
+assert len({r['id'] for r in rows})==len(rows)
+assert (set(COUNTRY_OF)|can|set(FURN_ITEMS))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}
 missing=[n for a,n in names.items() if a not in covered and a not in ('kp','ps','eh','gl','gf','pr','nc','fk')]
 print('rows',len(rows),'missing countries',missing)
@@ -42,4 +57,10 @@ print('major',len(MAJOR))
 from collections import Counter
 print(Counter(r['rarity'] for r in rows))
 print(Counter(r['kind'] for r in rows))
-json.dump(rows,open('catalog.json','w'),ensure_ascii=False,indent=0)
+json.dump(rows,open('catalog.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+with open('kunihako_assets.csv','w',encoding='utf-8',newline='') as f:
+    w=csv.writer(f)
+    w.writerow(['生成済み','ファイル名','名前','国','種類','レア度','置き場所','大きさ','期間・条件','のせられる','Nano Banana へのプロンプト'])
+    for r in rows:
+        done='TRUE' if os.path.exists(f"../items/{r['id']}.webp") else 'FALSE'
+        w.writerow([done]+[r[k] for k in ('file','name','country','kind','rarity','place','size','note')]+['○' if r['can'] else '',r['prompt']])

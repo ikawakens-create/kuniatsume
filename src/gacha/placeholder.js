@@ -7,7 +7,6 @@ const MARK = {
   house: '<path d="M20 44h60v42a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z" fill="#fff0cf"/><path d="M50 10l42 36H8z" fill="#ff8a7a"/><rect x="42" y="60" width="17" height="30" rx="3" fill="#b98455"/><rect x="26" y="54" width="11" height="11" rx="2" fill="#8fd0f5"/><rect x="64" y="54" width="11" height="11" rx="2" fill="#8fd0f5"/>',
 };
 export function placeholder(item, flag) {
-  const kind = item.id.split('_')[0];
-  return `<svg viewBox="0 0 100 100"><g stroke="#6b4a35" stroke-width="2.4" stroke-linejoin="round">${MARK[kind] || MARK.item}</g>` +
+  return `<svg viewBox="0 0 100 100"><g stroke="#6b4a35" stroke-width="2.4" stroke-linejoin="round">${MARK[item.kind]}</g>` +
     (flag ? `<rect x="28" y="51" width="44" height="33" rx="3" fill="#fff" stroke="#6b4a35" stroke-width="2"/><image href="${flag}" x="30" y="53" width="40" height="29" preserveAspectRatio="xMidYMid slice"/>` : '') + '</svg>';
 }

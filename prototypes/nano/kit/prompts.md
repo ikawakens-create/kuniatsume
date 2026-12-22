@@ -34,10 +34,12 @@ Remove all guide elements: no diamond, no arrow, no dotted line, no sun.
 No ground shadow, no text, no extra objects.
 ```
 
-大きさの下絵：
-- guide_S_komono.png … 手にのる小物（まねきねこ・ボール・カップ など）
-- guide_M_1masu.png … 1マス（いす・植木ばち・エッフェルとうの模型 など）
-- guide_L_2masu.png … 2マス（ソファ・ベッド・本だな など）
+大きさの下絵（景品リスト `data/` の「大きさ」と「置き場所」で決める）：
+- guide_S_komono.png … 机にのる小物（まねきねこ・ボール・カップ など）
+- guide_M_1masu.png … 1x1（いす・テーブル・植木ばち など）、庭の大きな名所（2x2）、天井から下げるもの
+- guide_L_2masu.png … 2x1（ソファ・つくえ など）、2x2の家具（ベッド・こたつ など）
+
+小物をのせられる家具（リストの「のせられる」が○）は、上を平らに、何ものせずに描いてもらう。
 
 ---
 
@@ -82,16 +84,10 @@ Square image, no text, no objects in front.
 
 ---
 
-## 試しに作る5まい（ここまでで絵柄を判断します）
+## ファイル名と、できたあと
 
-1. エッフェルとう（にじいろ）… 下絵 M ／ "an Eiffel Tower model", "France"
-2. まねきねこ（ダイヤモンド）… 下絵 S ／ "a maneki-neko lucky cat", "Japan"
-3. サッカーボール（ノーマル）… 下絵 S ／ "a soccer ball", "Brazil"
-4. ピラミッド（げきレア）… 下絵 M ／ "an Egyptian pyramid model", "Egypt"
-5. かべがみ「パリのストライプ」… 下絵 T
-
-ファイル名は「S_」「M_」「L_」「W_」で始めてください（例：M_eiffel.png）。
-できたら そのまま送ってください。こちらで仕上げスクリプトにかけて、第2版の部屋に入れて見せます。
+ファイル名は「S_」「M_」「L_」「W_」で始めてください（例：M_eiffel.png）。できたら そのまま送ってください。
+題材の英語は、景品リスト（`data/assets_catalog.py`）にあります。ゲームへの入れ方は HANDOFF.md の「景品の絵の足し方」です。
 
 ---
 
