@@ -1,5 +1,6 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
 import { N, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
+import { LIGHT_DEFS } from './light.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -11,7 +12,7 @@ function box(at, i, j, w, d, z, h, c) {
 }
 export const DEFS = '<defs><radialGradient id="rSh"><stop offset="0" stop-color="#2a1438" stop-opacity=".34"/><stop offset=".55" stop-color="#2a1438" stop-opacity=".22"/><stop offset="1" stop-color="#2a1438" stop-opacity="0"/></radialGradient>' +
   '<linearGradient id="rWl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a1438" stop-opacity=".15"/><stop offset="1" stop-color="#2a1438" stop-opacity=".04"/></linearGradient>' +
-  '</defs>';
+  LIGHT_DEFS + '</defs>';
 const shadow = (x, y, rx) => `<ellipse cx="${f1(x + 3)}" cy="${f1(y)}" rx="${f1(rx * 1.25)}" ry="${f1(rx * .56)}" fill="url(#rSh)"/>`;
 const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e4) / 1e4).join(',')})`;
 
@@ -23,7 +24,7 @@ export function shell() {
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="#f1ece6"/></g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="#fff"/>`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
-  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="#fff"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" fill="#bfe3ff"/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" fill="#bfe3ff"/><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g></g>`;
+  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="#fff"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" class="rSky"/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" class="rSky"/><g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g><g class="rNight"><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g></g></g>`;
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], '#fff') + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], '#f5f5f5') +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], '#ddd6cf') + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], '#cbc3bb');
@@ -35,7 +36,7 @@ export function shell() {
 // にわ（空・しばふ・みち・さく）。おうちは house.js
 export function garden() {
   const { N: n, P: G } = GARDEN_G, a = G(0, n), b = G(n, n), c = G(n, 0), dn = (p, z) => [p[0], p[1] + z];
-  let s = '<rect x="-400" y="-400" width="1160" height="1400" fill="#cfeaff"/><circle cx="318" cy="52" r="20" fill="#ffe27a"/><g fill="#fff"><ellipse cx="52" cy="62" rx="26" ry="10"/><ellipse cx="66" cy="55" rx="15" ry="11"/><ellipse cx="258" cy="96" rx="20" ry="8"/><ellipse cx="248" cy="91" rx="11" ry="8"/></g><path d="M-400 210Q-160 150 20 204Q180 150 360 200Q520 150 760 210V1000H-400z" fill="#bfe3b0"/>';
+  let s = '<rect x="-400" y="-400" width="1160" height="1400" class="rSky2"/><circle cx="318" cy="52" r="20" class="rSun"/><g class="rNight"><path d="M40 90v6M37 93h6M96 40v5M93.5 42.5h5M150 66v4M148 68h4M210 34v6M207 37h6M262 78v4M260 80h4M18 130v4M16 132h4M330 110v5M327.5 112.5h5" stroke="#fff" stroke-width="1.5"/></g><g fill="#fff" class="rDay"><ellipse cx="52" cy="62" rx="26" ry="10"/><ellipse cx="66" cy="55" rx="15" ry="11"/><ellipse cx="258" cy="96" rx="20" ry="8"/><ellipse cx="248" cy="91" rx="11" ry="8"/></g><path d="M-400 210Q-160 150 20 204Q180 150 360 200Q520 150 760 210V1000H-400z" class="rHill"/>';
   s += pg([a, b, dn(b, 18), dn(a, 18)], '#b9875c') + pg([c, b, dn(b, 18), dn(c, 18)], '#9e6e47') + pg([G(0, 0), c, b, a], '#a5d77f') + pg([a, b, dn(b, 4), dn(a, 4)], '#6fb556') + pg([c, b, dn(b, 4), dn(c, 4)], '#5ea548');
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i + j) % 2) s += pg([G(i, j), G(i + 1, j), G(i + 1, j + 1), G(i, j + 1)], '#9ccf76');
   for (let j = 3; j < n; j++) for (const e of [.08, .56]) { const k = 1.12 + (e > .5 ? .08 : 0); s += pg([G(k, j + e), G(k + .7, j + e), G(k + .7, j + e + .36), G(k, j + e + .36)], '#efe6d8', 'stroke="#d8cab2" stroke-width="1.2" stroke-linejoin="round"'); }

@@ -66,9 +66,11 @@ const H = {
 export const HOME_HOUSE = 'house_00'; // はじめの おうち（景品では ない）
 export const hasHouse = id => !!H[id];
 // もどり値は 絵と だいたいの はんい
-export function houseFigure(id, art) {
+// night = まどに あかりが つく（仮の絵だけ）
+export function houseFigure(id, art, night) {
   const g = pg([at(.05, .1), at(3.1, .1), at(3.1, 3), at(.05, 3)], '#1f4a20', 'opacity=".16"');
   if (art) { const [x, y, w, h, v] = art, k = Math.min(6 * HW * 1.02 / w, 190 / h), dn = 3 * HH; return { s: g + `<image data-art="${id}" href="items/${id}.webp?v=${v}" x="${f(-(x + w / 2) * k)}" y="${f(dn - (y + h) * k)}" width="${f(512 * k)}" height="${f(512 * k)}"/>`, bx: [-w * k / 2, dn - h * k, w * k / 2, dn] }; }
-  return { s: g + (H[id] || H[HOME_HOUSE])(), bx: [-86, { house_02: -132, house_03: -160, house_06: -96, house_07: -84, house_08: -92, house_13: -130, house_15: -148, house_16: -132, house_17: -142, house_18: -80, house_19: -162 }[id] || -122, 86, 44] };
+  const h = (H[id] || H[HOME_HOUSE])();
+  return { s: g + (night ? h.replaceAll(W, '#ffe08a').replaceAll(sh(W, .94), '#ffd46a') : h), bx: [-86, { house_02: -132, house_03: -160, house_06: -96, house_07: -84, house_08: -92, house_13: -130, house_15: -148, house_16: -132, house_17: -142, house_18: -80, house_19: -162 }[id] || -122, 86, 44] };
 }
 export function houseIcon(id, art) { const { s, bx } = houseFigure(id, art); return `<svg viewBox="${bx[0]} ${bx[1]} ${bx[2] - bx[0]} ${bx[3] - bx[1]}">${s}</svg>`; }

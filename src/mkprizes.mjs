@@ -11,11 +11,11 @@ const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外
 const R = { ノーマル: 0, レア: 1, スーパーレア: 2, げきレア: 3, にじいろ: 4, 超超超レア: 5, ダイヤモンド: 6 };
 const PLACE = { 床: 'f', かべ: 'w', 天井: 'c', 庭: 'g' };
 // 箱庭用：景品の id → [置く場所, よこ, おく, しるし, 仮の絵の形, 物をのせる位置（本物の絵が あるとき）, 本物の絵の倍率（ふつうは なし）]
-//   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない
+//   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない b=あかり
 function roomRow(x, art, surf) {
   if (!PLACE[x.place]) return null; // 壁紙・床・外装
   const [w, d] = x.size.split('x').map(Number), land = x.kind === '置物' && x.place === '庭';
-  const mark = (x.small ? 's' : '') + (land ? 'l' : '') + (x.rug ? 'r' : '') + (x.can ? 't' : '') + (x.noflip ? 'n' : '');
+  const mark = (x.small ? 's' : '') + (land ? 'l' : '') + (x.rug ? 'r' : '') + (x.can ? 't' : '') + (x.noflip ? 'n' : '') + (x.lamp ? 'b' : '');
   const row = [PLACE[x.place], w, d, mark, x.shape];
   if (x.can && art) {
     if (surf[x.id]) row.push(surf[x.id]);

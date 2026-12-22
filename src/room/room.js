@@ -6,6 +6,7 @@ import { initBook } from './book.js';
 import { foot, has, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
+import { LIGHTS, byClock, isLight, isNight, lightLayer, beam, pageColors } from './light.js';
 import { DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
@@ -73,12 +74,33 @@ export function initRoom(D) {
     return i.kind === 'house' ? houseIcon(id, i.art) : icon(i, roomMeta(id), fl);
   }
   const flagOn = (fl, x, y) => fl ? `<rect x="${x}" y="${y}" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="${x + 1}" y="${y + 1}" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : '';
+  // ---- じかんの ひかり ----
+  // もようがえの あいだは、いつも ひる（置く 場所が 見やすい ように）
+  let lit = '', pickLight = false;
+  const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
+  function lamps() {
+    if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
+    return drawList().filter(p => has(meta(p.id), 'b')).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+  }
+  function shine() {
+    const k = light(), was = lit; lit = k; el.dataset.light = k;
+    for (const [n, c] of Object.entries(pageColors(k))) el.style.setProperty('--' + n, c);
+    $('#rBeam').innerHTML = inGarden() ? '' : beam(k);
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : []);
+    if (inGarden() && isNight(was) !== isNight(k)) paper();
+  }
+  function lightButton() {
+    const now = isLight(D.S().light) ? D.S().light : 'auto', l = LIGHTS.find(x => x[0] === light());
+    $('#rLamp').innerHTML = edit || view === 'book' ? '' : `<button type="button" data-do="light" class="rlb" aria-label="じかんの ひかり">${l[1]}</button>` + (pickLight ? `<div class="rlist">${LIGHTS.map(([k, i, n]) => `<button type="button" data-light-set="${k}" class="${k === now ? 'on' : ''}"><i>${i}</i>${n}</button>`).join('')}</div>` : '');
+  }
+  function setLight(k) { const S = D.S(); if (k === 'auto') delete S.light; else S.light = k; pickLight = false; D.save(); D.sfx('ok'); shine(); lightButton(); }
+
   // 壁紙と 床（なければ はじめの もの）
   const skin = k => store()[k] || FIRST[k];
   const pat = (pid, id) => pattern(pid, id, ITEMS.has(id) ? item(id).art : null);
   function paper() {
     if (inGarden()) {
-      const id = skin('house'), h = houseFigure(id, ITEMS.has(id) ? item(id).art : null), p = GARDEN_G.P(1.5, 1.5);
+      const id = skin('house'), h = houseFigure(id, ITEMS.has(id) ? item(id).art : null, light() === 'yoru'), p = GARDEN_G.P(1.5, 1.5);
       $('#rHouse').innerHTML = `<g transform="translate(${p}) scale(${GARDEN_G.k.toFixed(4)})">${h.s}</g>`; return;
     }
     $('#rHouse').innerHTML = ''; $('#rPat').innerHTML = pat('rWp', skin('wall')) + pat('rFl', skin('floor'));
@@ -86,7 +108,7 @@ export function initRoom(D) {
   function paint() {
     const sel = cur && cur.placed ? cur.p.n : 0, kids = p => p.n === sel || (p.at === 't' && p.on === sel);
     $('#rObjs').innerHTML = drawList().map(p => sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
-    paintSpots();
+    shine(); paintSpots();
   }
   function paintSpots() {
     const sp = cur ? cur.spots : [], g = p => glow(p, at(p), meta(p.id), foot(meta(p.id), p.f), G());
@@ -132,6 +154,8 @@ export function initRoom(D) {
     $('#rSeg').innerHTML = VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('');
     $('#rHead').innerHTML = edit ? '<div class="rtitle2">もようがえ</div><button type="button" class="rdone" data-do="done">できた</button>' : D.tabs('house') + `<div class="pill">${D.coin(D.S().coins)}</div>`;
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
+    if (edit) pickLight = false;
+    lightButton();
     if (view === 'book') return;
     if (edit) tray();
     paper(); paint();
@@ -235,7 +259,7 @@ export function initRoom(D) {
     choose(null);
   }
   // ボタン。ひっぱった すぐ あとの タップでは click が 来ない ことが あるので、指を はなした ときに うごかす
-  const BTN = '[data-do],[data-cat],[data-skin],[data-view],[data-chip]';
+  const BTN = '[data-do],[data-cat],[data-skin],[data-view],[data-chip],[data-light-set]';
   let press = null, pressedAt = null; // pressedAt = さいごに 指で おした ときと 場所。あとから 来る 同じ 場所の click は むしする
   function btnDown(e) { const b = e.target.closest(BTN); press = b && e.pointerType !== 'mouse' && !drag ? { b, id: e.pointerId, x: e.clientX, y: e.clientY } : null; }
   function btnUp(e) {
@@ -245,11 +269,13 @@ export function initRoom(D) {
   }
   function click(e) { const b = e.target.closest(BTN); if (pressedAt && Date.now() - pressedAt.t < 600 && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 24) return; const z = e.target.closest('[data-zk]'); if (z) { D.sfx('tap'); book.open(z.dataset.zk); } else if (b) act(b); }
   function act(b) {
+    if (b.dataset.lightSet) return setLight(b.dataset.lightSet);
     if (b.dataset.view) return setView(b.dataset.view);
     if (b.dataset.chip) { D.sfx('tap'); return book.setChip(b.dataset.chip); }
     if (b.dataset.skin) return reskin(b.dataset.skin);
     if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }
     switch (b.dataset.do) {
+      case 'light': pickLight = !pickLight; D.sfx('tap'); lightButton(); break;
       case 'edit': edit = true; cur = null; D.sfx('tap'); update(); break;
       case 'done': edit = false; cur = null; D.sfx('win'); update(); break;
       case 'ok': D.sfx('tap'); choose(null); break;
@@ -259,7 +285,7 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rTop"></g><g id="rGhost"></g></svg></div><div id="rFoot"></div><div id="rBook"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rBeam"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rLight" pointer-events="none"></g><g id="rTop"></g><g id="rGhost"></g></svg><div id="rLamp"></div></div><div id="rFoot"></div><div id="rBook"></div>`;
     book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);
@@ -270,9 +296,11 @@ export function initRoom(D) {
   }
   function show() {
     if (!el.firstChild) build();
-    load(); view = 'room'; book.clear(); edit = false; broken.clear(); scene();
+    load(); view = 'room'; book.clear(); edit = false; pickLight = false; broken.clear(); scene();
     el.classList.add('on'); update();
   }
   function close() { if (drag) endDrag(); el.classList.remove('on'); }
+  // 時計が すすんだら 光も かわる
+  setInterval(() => { if (el.classList.contains('on') && view !== 'book' && !edit && light() !== lit) { shine(); lightButton(); } }, 30000);
   return { show, close, isOpen: () => el.classList.contains('on') };
 }
