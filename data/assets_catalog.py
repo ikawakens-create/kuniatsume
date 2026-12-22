@@ -373,7 +373,7 @@ FURNITURE = [
  ('丸いローテーブル','floor','1x1','N','a round wooden coffee table'),
  ('木のいす','floor','1x1','N','a simple wooden chair'),
  ('ベッド','floor','2x2','R','a cozy single bed with a striped blanket and pillows'),
- ('本だな','floor','1x1','N','a wooden bookshelf full of colorful books'),
+ ('本だな','floor','2x1','N','a wooden bookshelf full of colorful books'),
  ('観葉植物','floor','1x1','N','a big leafy monstera plant in a white pot'),
  ('スタンドライト','floor','1x1','N','a floor lamp with a warm glowing shade'),
  ('地球儀','floor','1x1','R','an antique desk globe on a wooden stand'),
