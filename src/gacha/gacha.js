@@ -1,5 +1,6 @@
-// くにあつめ ガチャ：画面と 演出（なにが でるかは engine.js が 決める。景品の一覧は prizes.json ← npm run build が作る）
+// くにあつめ ガチャ：画面と 演出（レア度と 演出は engine.js、景品の えらび方は pick.js。景品の一覧は prizes.json ← npm run build が作る）
 import { CFG, KAKUTEI_TYPES, newState, newDay, decide, decideTen10 } from './engine.js';
+import { pick } from './pick.js';
 import { catSVG } from './cat.js';
 import PRIZES from './prizes.json';
 import MACHINE from './machine.svg';
@@ -21,7 +22,7 @@ export function initGacha(D) {
   document.head.appendChild(document.createElement('style')).textContent = CSS;
   const BYA2 = {}; for (const c of C.values()) BYA2[c.a2] = c.id;
   // c = 国の id（共通の景品は null）
-  const ITEMS = PRIZES.map(([id, name, a2, r, art]) => ({ id, name, c: a2 ? BYA2[a2] : null, a2, r, art }));
+  const ITEMS = PRIZES.map(([id, name, a2, r, kind, art]) => ({ id, name, c: a2 ? BYA2[a2] : null, a2, r, kind, art }));
   let fast = false, busy = false;
 
   // ---- 保存データ（S.gacha）。古い データや 読みこんだ バックアップに なければ ここで 足す ----
@@ -35,13 +36,8 @@ export function initGacha(D) {
   // 国名・首都・国旗の どれか1つで 買った国は ぜんぶ 対象
   function ownedSet() { const s = new Set(); for (const m of Object.values(D.S().modes)) for (const id in m.owned) s.add(+id); return s; }
   const anyCountry = () => { const a = [...ownedSet()]; return a[Math.floor(Math.random() * a.length)]; };
-  // レア度 r の 景品を 買った国から えらぶ。なければ 共通の景品
-  function pickPrize(r) {
-    const own = ownedSet();
-    let c = ITEMS.filter(i => i.r === r && i.c != null && own.has(i.c));
-    if (!c.length) c = ITEMS.filter(i => i.r === r && i.c == null);
-    return c[Math.floor(Math.random() * c.length)];
-  }
+  // レア度 r の 景品を えらぶ（置物は 買った国だけ。えらび方は pick.js）
+  const pickPrize = r => pick(ITEMS, r, ownedSet());
   // もらった 景品を かぞえる。はじめて なら true
   function gain(item) { const it = G().items; it[item.id] = (it[item.id] || 0) + 1; return it[item.id] === 1; }
   const countNote = (item, isNew) => isNew ? '<b class="gnew">はじめて！</b>' : `<b class="gcnt">×${G().items[item.id]}</b>`;
@@ -281,7 +277,7 @@ export function initGacha(D) {
     $('#gSkip').textContent = 'スキップ ▶▶';
     $('#gCard').classList.remove('on');
     $('#gFx').innerHTML = '';
-    t.innerHTML = plan.items.map((r, i) => '<div class="c last" style="background:' + (r === 4 ? 'linear-gradient(#fff,#fff) padding-box,' + RAINBOW + ' border-box;border:3px solid transparent' : '#fff;border:3px solid ' + (r === 0 ? '#c9cfd6' : RC[r])) + '">' + prizeSVG(items[i]) + (news[i] ? '<span class="new">はじめて</span>' : '') + '<span class="lab">' + RN[r] + '</span></div>').join('');
+    t.innerHTML = plan.items.map((r, i) => '<div class="c last" style="background:' + (r === 4 ? 'linear-gradient(#fff,#fff) padding-box,' + RAINBOW + ' border-box;border:3px solid transparent' : '#fff;border:3px solid ' + (r === 0 ? '#c9cfd6' : RC[r])) + '">' + prizeSVG(items[i]) + (news[i] ? '<span class="new">はじめて</span>' : '') + '<span class="lab' + (RN[r].length > 6 ? ' long' : '') + '">' + RN[r] + '</span></div>').join('');
     t.classList.add('on'); rays(best);
     lastStep(); await waitTap();
   }
@@ -317,7 +313,7 @@ export function initGacha(D) {
     $('#gTenjoTxt').innerHTML = `あと <b>${left}</b>かいで げきレア いじょう かくてい`;
     $('#gTenjoBar').style.width = 100 * g.st.sinceUltra / CFG.tenjo + '%';
     $('#gKakera').textContent = 'かけら ' + g.kakera;
-    $('#gInfo').innerHTML = n ? `ちきゅうぎで かった <b>${n}</b>かこくの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
+    $('#gInfo').innerHTML = n ? `かった <b>${n}</b>かこくと、おうちの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
     for (const [id, cost] of [['#gB1', COST1], ['#gB10', COST10]]) {
       const b = $(id), short = cost - S.coins;
       b.disabled = busy || !n || short > 0;
