@@ -1,5 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
-import { N, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
+import { N, BEAM, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 
 const f1 = v => Math.round(v * 10) / 10;
@@ -105,14 +105,22 @@ function fitScale(m, art) {
   if (m[1] * m[2] === 1) return .19;
   return Math.min((m[1] + m[2]) * HW * 1.02 / w, (m[4] === 'gift' ? 170 : 130) / h); // gift = にわの 名所（背の 高い ものは 高く）
 }
+// はりから つるす 金具と 短い ひも（はりの 下が 0,0）。CORD = ひもの 長さ
+const CORD = 20;
+const hook = y => `<path d="M0 0V${y}" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-3.4-1h6.8v3a3.4 3 0 0 1-6.8 0z" fill="#8a6f5c"/>`;
+// つるす ものが ある ときだけ 出す、かべから かべへ わたした 木の はり
+export function beamBar() {
+  const [x0, y0] = P(0, BEAM, H), [x1] = P(BEAM, 0, H), w = x1 - x0;
+  return `<g transform="translate(${f1(x0)},${f1(y0)})"><rect y="-7" width="${f1(w)}" height="7" fill="#c08f61"/><path d="M0-7L4-10H${f1(w - 4)}L${f1(w)}-7z" fill="#e0b98d"/><path d="M0 0H${f1(w)}" stroke="#9a6f48" stroke-width="1"/></g>`;
+}
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
   if (it.art) {
     const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k;
-    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1);
-    const cord = m[0] === 'c' ? '<path d="M0 0V-130" stroke="#8a6f5c" stroke-width="1.6"/>' : '';
+    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + CORD : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1);
+    const cord = m[0] === 'c' ? hook(CORD + 1) : '';
     const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
@@ -121,7 +129,7 @@ export function figure(it, m, flag, opt = {}) {
     const a = m[1] === 2 ? 30 : 16, h = 17, c = palOf(it.id), q = (e, col) => pg([[-a + e, -a / 2 - h + e * 1.5], [a - e, a / 2 - h + e * .5], [a - e, a / 2 + h - e * 1.5], [-a + e, -a / 2 + h - e * .5]], col);
     s = q(0, '#b9814f') + q(3, '#fffaf0') + q(5, c) + badge(flag, front([0, 1], 18), 18, flip); bx = [-a, -h - a / 2, a, h + a / 2];
   } else if (m[0] === 'c') { // つりさげる あかり
-    const c = palOf(it.id); s = `<path d="M0 6V-130" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>` + badge(flag, 'translate(-7,13)', 14, flip); bx = [-22, 0, 22, 36];
+    const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
     const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];

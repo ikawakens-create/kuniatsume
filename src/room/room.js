@@ -8,7 +8,7 @@ import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
 import { THEMES, PRIZE, gotOf, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, lightLayer, beam, pageColors } from './light.js';
-import { DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
+import { beamBar, DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
@@ -109,7 +109,8 @@ export function initRoom(D) {
   }
   function paint() {
     const sel = cur && cur.placed ? cur.p.n : 0, kids = p => p.n === sel || (p.at === 't' && p.on === sel);
-    $('#rObjs').innerHTML = drawList().map(p => sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
+    const l = drawList(), c1 = l.findIndex(p => p.at === 'c');
+    $('#rObjs').innerHTML = l.map((p, i) => (i === c1 ? beamBar() : '') + sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
     shine(); paintSpots();
   }
   function paintSpots() {
@@ -118,7 +119,9 @@ export function initRoom(D) {
     const cells = new Map();
     for (const p of sp) if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) cells.set((p.i + i) + ',' + (p.j + j), { ...p, i: p.i + i, j: p.j + j }); }
     $('#rFloor').innerHTML = [...cells.values()].map(p => glow(p, null, null, [1, 1], G())).join('');
-    $('#rTop').innerHTML = sp.filter(p => p.at !== 'f').map(g).join('');
+    // まだ 何も つるして いない ときも、つるす 場所を えらぶ あいだは はりを 見せる
+    const bar = sp.some(p => p.at === 'c') && !L().some(p => p.at === 'c') ? beamBar() : '';
+    $('#rTop').innerHTML = bar + sp.filter(p => p.at !== 'f').map(g).join('');
   }
   function card(i, n) {
     const rb = RC[i.r] === 'rainbow';
