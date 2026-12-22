@@ -5,6 +5,10 @@
 export const N = 6, HW = 28, HH = 14, H = 165, CX = 180, TOP = 212;
 export const VIEW = [0, 14, 360, 392];
 export const P = (i, j, z = 0) => [CX + (i - j) * HW, TOP + (i + j) * HH - z];
+// へやと にわの ちがい。view = 見える はんい（にわは 角の 木が 切れない ように 少し 広い）、k = もの 1つの 絵の 大きさ、block = 置けない ところ [i, j, w, d]（おうち）
+export const ROOM_G = { view: VIEW, N, P, k: 1, block: null };
+const GW = 22, GT = 172;
+export const GARDEN_G = { view: [-8, 14, 376, 392], N: 8, P: (i, j, z = 0) => [CX + (i - j) * GW, GT + (i + j) * GW / 2 - z], k: GW / HW, block: [0, 0, 3, 3] };
 
 // はじめから ついている もの
 export const SHELF = { u0: 1.65, u1: 4.35, z: 56, d: .46, at: [2.15, 3, 3.85] };  // 左の かべ
@@ -39,8 +43,8 @@ export function surfacePoint(m, art, scale, k, f) {
 }
 
 // 足もとの 画面の 場所。surf(p, k) = 家具 p の 上の k番目（家具の 足もとから）
-export function anchor(p, meta, list, surf) {
-  if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); return P(p.i + w / 2, p.j + d / 2); }
+export function anchor(p, meta, list, surf, G = ROOM_G) {
+  if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); return G.P(p.i + w / 2, p.j + d / 2); }
   if (p.at === 's') return P(SHELF.d / 2, SHELF.at[p.k], SHELF.z);
   if (p.at === 'm') return P(SILL.at[p.k], SILL.d / 2, SILL.z);
   if (p.at === 'c') return P(...HANG[p.k], H);
@@ -57,14 +61,15 @@ const rect = (p, m) => { const [w, d] = foot(m, p.f); return { i: p.i, j: p.j, w
 const cellsW = (p, m) => m[1] === 2 ? [p.c, p.c + 1] : [p.c];
 
 // p を そこに 置いて いいか（p 自身は 数えない）
-export function canPut(p, meta, list) {
+export function canPut(p, meta, list, G = ROOM_G) {
   const m = meta(p.id); if (!m) return false;
   const others = list.filter(q => q.n !== p.n);
   const int = v => Number.isInteger(v) && v >= 0;
   switch (p.at) {
     case 'f': {
       if (!(m[0] === 'f' || has(m, 'l')) || !int(p.i) || !int(p.j)) return false;
-      const r = rect(p, m); if (r.i + r.w > N || r.j + r.d > N) return false;
+      const r = rect(p, m); if (r.i + r.w > G.N || r.j + r.d > G.N) return false;
+      if (G.block && hit(r, { i: G.block[0], j: G.block[1], w: G.block[2], d: G.block[3] })) return false;
       // しくものは しくものどうし だけ 重ならなければ いい
       return !others.some(q => q.at === 'f' && has(meta(q.id), 'r') === has(m, 'r') && hit(r, rect(q, meta(q.id))));
     }
@@ -85,9 +90,9 @@ export function canPut(p, meta, list) {
 }
 
 // 置ける 場所を ぜんぶ
-export function spots(id, n, f, meta, list) {
-  const out = [], m = meta(id), add = o => { const p = { n, id, ...o }; if (canPut(p, meta, list)) out.push(p); };
-  if (m[0] === 'f' || has(m, 'l')) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) add({ at: 'f', i, j, f });
+export function spots(id, n, f, meta, list, G = ROOM_G) {
+  const out = [], m = meta(id), add = o => { const p = { n, id, ...o }; if (canPut(p, meta, list, G)) out.push(p); };
+  if (m[0] === 'f' || has(m, 'l')) for (let i = 0; i < G.N; i++) for (let j = 0; j < G.N; j++) add({ at: 'f', i, j, f });
   if (m[0] === 'w') for (const s of ['L', 'R']) for (const r of [0, 1]) for (let c = 0; c < 4; c++) add({ at: 'w', s, r, c });
   if (m[0] === 'c') for (let k = 0; k < HANG.length; k++) add({ at: 'c', k });
   if (isSmall(m)) {
@@ -113,10 +118,10 @@ export function order(list, meta) {
 }
 
 // 保存データを たしかめる：もっている かずより 多い もの、置けない ものを とりのぞく
-export function clean(list, meta, count) {
+export function clean(list, meta, count, G = ROOM_G) {
   const src = (Array.isArray(list) ? list : []).filter(p => p && typeof p === 'object' && Number.isInteger(p.n) && meta(p.id)), out = [], used = {}, seen = new Set();
   for (const p of [...src.filter(p => p.at !== 't'), ...src.filter(p => p.at === 't')]) {
-    if (seen.has(p.n) || (used[p.id] || 0) >= count(p.id) || !canPut(p, meta, out)) continue;
+    if (seen.has(p.n) || (used[p.id] || 0) >= count(p.id) || !canPut(p, meta, out, G)) continue;
     seen.add(p.n); used[p.id] = (used[p.id] || 0) + 1; out.push(p);
   }
   return out;
