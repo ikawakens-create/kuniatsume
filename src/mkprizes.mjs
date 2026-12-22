@@ -1,4 +1,4 @@
-// 景品の一覧を つくる：data/catalog.json（レア度・国・種類）＋ data/prize_names.tsv（ひらがなの名前）＋ items/（絵）→ src/gacha/prizes.json
+// 景品の一覧を つくる：data/catalog.json（レア度・国・種類）＋ data/prize_names.tsv（ひらがなの名前）＋ items/（絵）→ src/gacha/prizes.json と src/room/room.json（箱庭の 置く場所）
 // npm run build の はじめに いつも うごく。絵を足すには data/add_art.py を 見てね
 import fs from 'fs';
 import crypto from 'crypto';
@@ -7,7 +7,23 @@ import sharp from 'sharp';
 // 種類の しるし（id の 頭文字では なく catalog の kind で 決める。item_us_2 は ソファなので furn）
 const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
 const R = { ノーマル: 0, レア: 1, スーパーレア: 2, げきレア: 3, にじいろ: 4, 超超超レア: 5, ダイヤモンド: 6 };
+const PLACE = { 床: 'f', かべ: 'w', 天井: 'c', 庭: 'g' };
+// 箱庭用：景品の id → [置く場所, よこ, おく, しるし, 仮の絵の形, 物をのせる位置（本物の絵が あるとき）]
+//   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない
+function roomRow(x, art, surf) {
+  if (!PLACE[x.place]) return null; // 壁紙・床・外装
+  const [w, d] = x.size.split('x').map(Number), land = x.kind === '置物' && x.place === '庭';
+  const mark = (x.small ? 's' : '') + (land ? 'l' : '') + (x.rug ? 'r' : '') + (x.can ? 't' : '') + (x.noflip ? 'n' : '');
+  const row = [PLACE[x.place], w, d, mark, x.shape];
+  if (x.can && art) {
+    if (surf[x.id]) row.push(surf[x.id]);
+    else console.warn('data/surface.csv に のせる場所を 足してね（今は だいたいの 位置）:', x.id, x.name);
+  }
+  return row;
+}
 export async function makePrizes() {
+  const surf = Object.fromEntries(fs.readFileSync('data/surface.csv', 'utf8').trim().split('\n').slice(1).map(l => { const [id, p] = l.split(','); return [id, p.split('/').map(q => q.trim().split(/\s+/).map(Number))]; }));
+  const room = {};
   const names = Object.fromEntries(fs.readFileSync('data/prize_names.tsv', 'utf8').trim().split('\n').map(l => l.split('\t')));
   const cat = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8'));
   const out = []; let art = 0;
@@ -26,9 +42,11 @@ export async function makePrizes() {
       row.push([x0, y0, x1 - x0 + 1, y1 - y0 + 1, crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 6)]); art++;
     }
     out.push(row);
+    const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
   const ids = new Set(out.map(r => r[0]));
   for (const f of fs.readdirSync('items')) if (!ids.has(f.replace('.webp', ''))) console.warn('一覧に ない 絵:', f);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
+  fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
   console.log(`景品 ${out.length}（絵あり ${art}）`);
 }

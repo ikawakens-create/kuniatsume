@@ -9,6 +9,8 @@ import ISL from './islands.json';
 import { polygonHull } from 'd3-polygon';
 import { initPuzzle } from './puzzle.js';
 import { initGacha } from './gacha/gacha.js';
+import { placeholder } from './gacha/placeholder.js';
+import { initRoom } from './room/room.js';
 
 // ---------- 国データ ----------
 const C = new Map(); // id -> {id,a2,name,cap,reg}
@@ -162,7 +164,7 @@ function redraw() { dirty = true; }
 function frame(t) {
   if (anim) stepAnim(t);
   if (spin) stepSpin(t);
-  if (dirty && !(PZ && PZ.isOpen()) && !(GC && GC.isOpen())) { dirty = false; draw(); }
+  if (dirty && !(PZ && PZ.isOpen()) && !(GC && GC.isOpen()) && !(RM && RM.isOpen())) { dirty = false; draw(); }
   requestAnimationFrame(frame);
 }
 function blobPts(id) { return ISL[id] ? ISL[id].cl.concat([[CENTER.get(id)]]) : [[CENTER.get(id)]]; }
@@ -493,12 +495,12 @@ function celebrate(level) {
 }
 
 // ---------- UI ----------
-const APPS = { globe: ['🌏', 'ちきゅうぎ'], puzzle: ['🧩', 'パズル'], gacha: ['🎁', 'ガチャ'] };
+const APPS = { globe: ['🌏', 'ちきゅうぎ'], puzzle: ['🧩', 'パズル'], gacha: ['🎁', 'ガチャ'], house: ['🏠', 'おうち'] };
 const appTabs = on => `<div class="tabs app">${Object.entries(APPS).map(([k, [i, n]]) => `<button class="tab ${k === on ? 'on' : ''}" data-act="app" data-v="${k}"><i>${i}</i>${n}</button>`).join('')}</div>`;
 function openApp(v) {
   if (GC.isBusy() || v === (S.app || 'globe')) return;
-  S.app = v; pick = null; save(); PZ.close(); GC.close();
-  if (v === 'puzzle') PZ.showList(); else if (v === 'gacha') GC.show(); else { render(); redraw(); }
+  S.app = v; pick = null; save(); PZ.close(); GC.close(); RM.close();
+  if (v === 'puzzle') PZ.showList(); else if (v === 'gacha') GC.show(); else if (v === 'house') RM.show(); else { render(); redraw(); }
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const flag = (id, cls = '') => `<img class="flag ${cls}" src="${FLAGS[C.get(id).a2]}" alt="">`;
@@ -681,7 +683,8 @@ document.addEventListener('click', e => {
 
 const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
 const GC = initGacha({ C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
+const RM = initRoom({ FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs, placeholder });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
-if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show();
-window.__dbg = { GC, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };
+if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();
+window.__dbg = { GC, RM, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };
