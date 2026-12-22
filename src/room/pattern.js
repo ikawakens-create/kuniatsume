@@ -1,0 +1,87 @@
+// 壁紙と 床の もよう。本物の絵（items/）が あれば それを、なければ ここの 仮の もようを くりかえす
+// 1まい = 40x40。[もよう, 地の色, 色1, 色2, 色3]
+const T = {
+  wall_00: ['dotstripe', '#fdf0dc', '#fbe7cb', '#f3c9a2'],
+  wall_01: ['plaster', '#fbf5ea', '#efe5d3'], wall_02: ['dots', '#fbd3dc', '#ffffff'], wall_03: ['stripe', '#ffffff', '#bfe8d6', '#8fd3b8'],
+  wall_04: ['cloud', '#bfe2fb', '#ffffff'], wall_05: ['plank', '#ecd0a3', '#d9b27c'], wall_06: ['brick', '#e9d3c4', '#c9705c', '#b95f4d'],
+  wall_07: ['shoji', '#fffaf0', '#c39a6b'], wall_08: ['flower', '#fff8ef', '#e0605a', '#4f86b8', '#f0b94a'], wall_09: ['tile', '#f7fbff', '#3f78bd', '#8fb5e0'],
+  wall_10: ['star8', '#f3ead6', '#2f8f8a', '#d9823b', '#2f5f9e'], wall_11: ['stripe', '#f8f4ea', '#a9c9dc', '#d9b968'], wall_12: ['swirl', '#c8423c', '#f2c55c'],
+  wall_13: ['zigzag', '#f0a03c', '#2f6f6a', '#c8423c', '#fff1cf'], wall_14: ['leaf', '#cfe9c4', '#4f9d62', '#2f7f56'], wall_15: ['fish', '#8fd0ea', '#ffd05e', '#ff8f73'],
+  wall_16: ['star', '#2f3568', '#ffe28a', '#ffffff', '#e79a7a'], wall_17: ['map', '#f1dfba', '#c9a56e'], wall_18: ['candy', '#fff0f5', '#ff8fb0', '#7fcfe0', '#ffd05e'],
+  wall_19: ['brick', '#b9b6b0', '#d3d0c9', '#c6c2ba'], wall_20: ['aurora', '#26335f', '#6fe0b0', '#a88bea'], wall_21: ['tartan', '#c94a4a', '#2f5a4a', '#f3d27a'],
+  wall_22: ['maple', '#fff3e0', '#e0572e', '#f0a03c'], wall_23: ['patch', '#f7eee2', '#f0b8c0', '#b8d3e8', '#cfe0b5'], wall_24: ['check', '#fff6ee', '#e4574f', '#a5e0cf'],
+  wall_25: ['fir', '#d7e6da', '#3f7a5c', '#2f5f4a'], wall_26: ['snow', '#34569a', '#ffffff', '#c7dcf6'], wall_27: ['flags', '#fff8ea', '#ef5a8f', '#2fa8a0', '#f5a623'],
+  wall_28: ['mandala', '#fff0dc', '#e06a3c', '#c23b72', '#f2b33c'], wall_29: ['confetti', '#fff6d8', '#2faa62', '#3f86d9', '#f0573f'], wall_30: ['batik', '#7a4a2f', '#e2b25c', '#c98a45'],
+  wall_31: ['rose', '#fff1ec', '#d8394a', '#4f8f57'], wall_32: ['cloud', '#a9cdf0', '#fff4dc'], wall_33: ['tulip', '#fbfdff', '#d6413f', '#2f63a8'],
+  wall_34: ['tile', '#ffffff', '#2f5fae', '#a9c3e6'], wall_35: ['wave', '#8fd3ee', '#ffffff', '#5fb3de'], wall_36: ['nazca', '#e8c79c', '#fff4df', '#b98ad0'],
+  wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
+  wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
+  floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
+  floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
+  floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
+  floor_07: ['plaster', '#bfd9f0', '#a9c8e6'], floor_08: ['tiles', '#d98a5f', '#e8d5c0'], floor_09: ['sand', '#f3deb0', '#e0c287', '#ffffff'],
+  floor_10: ['puff', '#d9ecfb', '#ffffff'], floor_11: ['wave', '#fbfaf7', '#5a5660', '#8a8690'], floor_12: ['tile', '#d98f66', '#fff3df', '#3f78bd'],
+  floor_13: ['mosaic', '#efe4d2', '#c9a88a', '#9fb0b8', '#b9705c'], floor_14: ['carpet', '#c22f34', '#f2c55c', '#a3242b'], floor_15: ['star8', '#eef5ee', '#3f9d94', '#d9a53b', '#3b6fb0'],
+  floor_16: ['tulip', '#eef8fa', '#d6413f', '#2f7fae'], floor_17: ['checker', '#fbf5e6', '#a9c9dc', '#d9b968'], floor_18: ['flower', '#fbfaf9', '#e07f8f', '#5fa8b8', '#e2b85a'],
+  floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
+};
+const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
+const TWO = [[10, 10], [30, 30]];
+const petals = (n, r, w, l, c) => Array.from({ length: n }, (_, k) => `<ellipse cx="0" cy="${-r}" rx="${w}" ry="${l}" fill="${c}" transform="rotate(${k * 360 / n})"/>`).join('');
+const star = (r, q, n = 5) => 'M' + Array.from({ length: n * 2 }, (_, k) => { const a = k * Math.PI / n - Math.PI / 2, d = k % 2 ? q : r; return (Math.cos(a) * d).toFixed(1) + ' ' + (Math.sin(a) * d).toFixed(1); }).join('L') + 'z';
+const M = {
+  dotstripe: (a, b) => `<rect width="20" height="40" fill="${a}"/>` + at(TWO, `<circle r="2" fill="${b}"/>`),
+  plaster: a => `<path d="M4 8q5-3 10 0M24 5q4 3 9 0M12 22q6 3 11 0M30 26q4-3 8 0M3 34q5 3 10 0M22 36q5-3 9 0" stroke="${a}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  dots: a => at([[7, 7], [27, 7], [17, 17], [37, 17], [7, 27], [27, 27], [17, 37], [37, 37]], `<circle r="2" fill="${a}"/>`),
+  stripe: (a, b) => `<path d="M5 0V40M25 0V40" stroke="${a}" stroke-width="9"/><path d="M15 0V40M35 0V40" stroke="${b}" stroke-width="1.2"/>`,
+  cloud: a => at([[11, 11], [31, 31]], `<path d="M-8 4a4 4 0 0 1 1-8a6 6 0 0 1 11-1a4.5 4.5 0 0 1 3 9z" fill="${a}"/>`),
+  plank: a => `<path d="M0 0V40M10 0V40M20 0V40M30 0V40" stroke="${a}" stroke-width="1.3"/><path d="M0 14H10M20 30H30M10 34H20M30 8H40" stroke="${a}"/>`,
+  brick: (a, b) => `<path d="M1 1H19V9H1zM21 21H39V29H21zM11 11H29V19H11z" fill="${a}"/><path d="M21 1H39V9H21zM1 21H19V29H1zM0 11H9V19H0zM31 11H40V19H31zM11 31H29V39H11z" fill="${b}"/><path d="M0 31H9V39H0zM31 31H40V39H31z" fill="${a}"/>`,
+  shoji: a => `<path d="M0 0H40V40H0z" fill="none" stroke="${a}" stroke-width="3"/><path d="M20 0V40M0 13H40M0 27H40" stroke="${a}"/>`,
+  flower: (a, b, c) => at([[10, 10]], petals(5, 4.5, 2.6, 3.4, a) + `<circle r="2.2" fill="${c}"/>`) + at([[30, 30]], petals(5, 4.5, 2.6, 3.4, b) + `<circle r="2.2" fill="${c}"/>`),
+  tile: (a, b) => `<path d="M0 0H40V40H0z" fill="none" stroke="${b}" stroke-width="1.5"/><g fill="none" stroke="${a}" stroke-width="2"><path d="M20 5L35 20L20 35L5 20z"/><path d="M0 9A9 9 0 0 0 9 0M31 0A9 9 0 0 0 40 9M40 31A9 9 0 0 0 31 40M9 40A9 9 0 0 0 0 31"/></g>` + at([[20, 20]], petals(4, 4, 2, 4, b) + `<circle r="2" fill="${a}"/>`),
+  star8: (a, b, c) => at([[20, 20]], `<path d="${star(13, 9, 8)}" fill="${a}"/><path d="${star(7, 4.5, 8)}" fill="${b}"/>`) + at([[0, 0], [40, 0], [0, 40], [40, 40]], `<path d="${star(9, 6, 8)}" fill="${c}"/>`),
+  swirl: a => at(TWO, `<path d="M-8 3a4 4 0 1 1 5-4a4 4 0 0 1 7-2a4 4 0 1 1-2 7H-8" fill="none" stroke="${a}" stroke-width="1.8" stroke-linecap="round"/>`),
+  zigzag: (a, b, c) => `<g fill="none" stroke-width="4"><path d="M0 8L10 2L20 8L30 2L40 8" stroke="${a}"/><path d="M0 18L10 12L20 18L30 12L40 18" stroke="${c}"/><path d="M0 28L10 22L20 28L30 22L40 28" stroke="${b}"/></g>` + at([[10, 35], [30, 35]], `<circle r="2.5" fill="${a}"/>`),
+  leaf: (a, b) => at([[10, 11]], `<path d="M0 9Q-11 0 0-10Q11 0 0 9M0 9V-7" fill="${a}" stroke="${b}"/>`) + at([[30, 30]], `<path transform="rotate(50)" d="M0 9Q-11 0 0-10Q11 0 0 9M0 9V-7" fill="${b}" stroke="${a}"/>`),
+  fish: (a, b) => at([[11, 11]], `<path d="M-7 0Q0-7 6 0Q0 7-7 0M5 0L10-4V4z" fill="${a}"/><circle cx="-3.5" cy="-1" r="1" fill="#345"/>`) + at([[29, 30]], `<path transform="scale(-1,1)" d="M-7 0Q0-7 6 0Q0 7-7 0M5 0L10-4V4z" fill="${b}"/>`) + '<g fill="none" stroke="#fff" opacity=".8"><circle cx="31" cy="9" r="2.5"/><circle cx="35" cy="15" r="1.5"/><circle cx="8" cy="30" r="2"/></g>',
+  star: (a, b, c) => at([[9, 9]], `<path d="${star(5, 2)}" fill="${a}"/>`) + at([[29, 27]], `<circle r="5" fill="${c}"/><ellipse rx="9" ry="2.5" fill="none" stroke="${a}" stroke-width="1.3" transform="rotate(-20)"/>`) + at([[24, 6], [35, 13], [6, 24], [14, 35], [18, 19]], `<circle r="1" fill="${b}"/>`),
+  map: a => `<path d="M3 9q5-6 11-3q3 4-2 7q-1 5-4 3q-1-4-5-7zM22 5q8-4 15 1q1 6-5 6q-4 5-7 0q-4-3-3-7zM12 24q5-1 6 4q-2 7-4 6q-3-5-2-10zM28 25q5-2 8 3q-3 4-7 2z" fill="${a}" opacity=".7"/><path d="M0 20H40M20 0V40" stroke="${a}" stroke-width=".6" stroke-dasharray="2 2"/>`,
+  candy: (a, b, c) => at([[10, 10]], `<circle r="5" fill="${a}"/><path d="M-5 0L-9-3V3zM5 0L9-3V3z" fill="${a}"/><path d="M-3-3Q1 0-2 4" stroke="#fff" stroke-width="1.5" fill="none"/>`) + at([[30, 29]], `<path d="M0 3V11" stroke="#caa" stroke-width="1.5"/><circle r="5.5" fill="${b}"/><circle r="2.5" fill="none" stroke="#fff" stroke-width="1.3"/>`) + at([[30, 7], [8, 30]], `<circle r="2" fill="${c}"/>`),
+  aurora: (a, b) => `<path d="M0 14Q10 4 20 14T40 14V24Q30 34 20 24T0 24z" fill="${a}" opacity=".45"/><path d="M0 24Q10 16 20 26T40 24V31Q30 38 20 32T0 31z" fill="${b}" opacity=".45"/>` + at([[6, 5], [26, 6], [35, 36], [13, 37]], '<circle r=".9" fill="#fff"/>'),
+  tartan: (a, b) => `<path d="M10 0V40" stroke="${a}" stroke-width="10" opacity=".6"/><path d="M0 10H40" stroke="${a}" stroke-width="10" opacity=".6"/><path d="M28 0V40M0 28H40" stroke="${b}" stroke-width="1.5"/>`,
+  maple: (a, b) => { const l = c => `<path d="M0 8V4L-6 5L-5 2L-9-2L-5-3L-5-6L-2-4L0-9L2-4L5-6L5-3L9-2L5 2L6 5L0 4" fill="${c}" stroke="${c}"/>`; return at([[10, 11]], l(a)) + `<g transform="translate(30,30) rotate(25)">${l(b)}</g>`; },
+  patch: (a, b, c) => `<path d="M0 0H16V14H0zM26 22H40V40H26z" fill="${a}"/><path d="M16 0H40V10H16zM0 26H14V40H0z" fill="${b}"/><path d="M16 10H28V26H16zM14 30H26V40H14z" fill="${c}"/><path d="M16 0V26M0 14H16M16 10H40M28 10V22M14 26V40M0 26H28M26 22V40M26 22H40" stroke="#fff" stroke-width="1.2"/>`,
+  check: (a, b) => `<path d="M0 30H5V35H0zM10 30H15V35H10zM20 30H25V35H20zM30 30H35V35H30zM5 35H10V40H5zM15 35H20V40H15zM25 35H30V40H25zM35 35H40V40H35z" fill="${a}"/><path d="M0 26H40" stroke="${b}" stroke-width="3"/>` + at([[10, 12]], `<path d="${star(6, 2.5)}" fill="${a}"/>`) + at([[30, 12]], `<path d="${star(6, 2.5)}" fill="${b}"/>`),
+  fir: (a, b) => { const t = c => `<path d="M0-9L5-2H2L7 5H-7L-2-2H-5zM-1 5H1V9H-1z" fill="${c}"/>`; return at([[10, 10]], t(a)) + at([[30, 30]], t(b)); },
+  snow: (a, b) => { const f = c => `<g stroke="${c}" stroke-width="1.3" stroke-linecap="round">${[0, 60, 120].map(r => `<path d="M0-7V7M-2-5L0-3L2-5M-2 5L0 3L2 5" fill="none" transform="rotate(${r})"/>`).join('')}</g>`; return at([[10, 10]], f(a)) + at([[30, 30]], f(b)) + at([[30, 9], [9, 30]], `<circle r="1.3" fill="${a}"/>`); },
+  flags: (a, b, c) => { const f = k => `<path d="M-5 0H5V9L2.5 7L0 9L-2.5 7L-5 9z" fill="${k}"/><circle cy="4" r="1.5" fill="#fff"/>`; return `<path d="M0 5H40M0 25H40" stroke="#b99" stroke-width=".8"/>` + at([[7, 5], [27, 25]], f(a)) + at([[20, 5], [40, 25], [0, 25]], f(b)) + at([[33, 5], [13, 25]], f(c)); },
+  mandala: (a, b, c) => at(TWO, `<circle r="8.5" fill="none" stroke="${c}" stroke-width="1.3"/>` + petals(8, 5, 1.6, 2.8, a) + petals(8, 2.5, 1, 1.5, b)) + at([[30, 10], [10, 30]], `<circle r="1.8" fill="${b}"/>`),
+  confetti: (a, b, c) => `<path d="M5 6l4 3M22 3l3 4M34 14l4-2M12 20l3-4M28 25l4 3M6 32l4-2M20 35l3 3" stroke="${a}" stroke-width="3"/><path d="M14 5l3-2M30 6l3 3M4 17l3 3M22 16l4 1M36 31l2-4M14 29l3 3" stroke="${b}" stroke-width="3"/><path d="M8 25h4M27 34l3-3M18 10l3 3M36 21l3 2" stroke="${c}" stroke-width="3"/>`,
+  batik: (a, b) => `<path d="M0 0L40 40M40 0L0 40" stroke="${b}" stroke-width="1.5"/>` + at([[20, 0], [0, 20], [40, 20], [20, 40]], petals(4, 5, 2.4, 5, a) + `<circle r="1.8" fill="${b}"/>`),
+  rose: (a, b) => at([[11, 11]], `<path d="M-7 6Q-10 3-7 1Q-3 2-4 6zM7 6Q10 3 7 1Q3 2 4 6z" fill="${b}"/><circle r="5.5" fill="${a}"/><path d="M-2-1a2 2 0 1 1 3 2a4 4 0 0 1-5-1" stroke="#fff" fill="none" opacity=".8"/>`) + at([[30, 33]], `<path d="M0 0L-9-6A11 11 0 0 1 9-6z" fill="${a}"/><path d="M0 0L-4-10M0 0V-11M0 0L4-10" stroke="#fff" stroke-width=".9"/>`),
+  tulip: (a, b) => { const t = `<path d="M0 9V0" stroke="${b}" stroke-width="1.5"/><path d="M0 8Q-6 6-7 0Q-2 2 0 8Q2 2 7 0Q6 6 0 8" fill="${b}"/><path d="M-4.5-9L-1.5-5L0-10L1.5-5L4.5-9Q6 0 0 1Q-6 0-4.5-9" fill="${a}"/>`; return `<path d="M0 0H40V40H0z" fill="none" stroke="${b}" stroke-width=".8" opacity=".5"/>` + at([[10, 11], [30, 31]], t) + at([[30, 10], [10, 30]], petals(6, 3, 1.4, 2.4, b)); },
+  wave: (a, b) => `<path d="M0 6Q10-4 20 6T40 6V11Q30 21 20 11T0 11z" fill="${a}"/><path d="M0 26Q10 16 20 26T40 26V31Q30 41 20 31T0 31z" fill="${b}"/>`,
+  nazca: (a, b) => `<g fill="none" stroke="${a}" stroke-width="1.5" stroke-linejoin="round"><path d="M3 12L10 9L6 3L13 8L18 5L16 11L22 13L15 14L12 18L10 14z"/></g><path d="M25 34v-6l3-3h7l3-3v6l-2 1v5M29 34v-4h4v4" fill="none" stroke="${b}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  peak: (a, b) => `<path d="M0 40V30L10 18L18 28L29 14L40 30V40z" fill="${a}"/><path d="M6.5 22L10 18L13 22L10 24zM25 19L29 14L33 20L29 22z" fill="${b}"/>` + at([[5, 6], [18, 9], [33, 5], [38, 12]], `<circle r="1.1" fill="${b}"/>`),
+  eye: (a, b) => `<path d="M0 20H40" stroke="${a}" stroke-width=".8"/><path d="M3 11Q10 3 18 11Q10 16 3 11zM10 14l-2 5M14 13q1 4 4 3" fill="#fff4d4" stroke="${a}" stroke-width="1.3"/><circle cx="10.5" cy="10.5" r="2.3" fill="${b}"/><path d="M25 16v-6q0-5 4-5q3 0 3 3l3 1l-3 1v6z" fill="${b}" stroke="${a}"/><path d="M6 36L12 25L18 36zM25 28q3-3 6 0t6 0M25 33q3-3 6 0t6 0" fill="none" stroke="${a}" stroke-width="1.5"/>`,
+  wood: (a, b) => `<rect y="20" width="40" height="20" fill="${a}"/><path d="M0 20H40M0 40H40M14 0V20M34 20V40" stroke="${b}" stroke-width="1.3"/><path d="M20 8q7-2 14 0M4 30q8 2 16 0" stroke="${b}" stroke-width=".7" fill="none" opacity=".7"/>`,
+  tatami: (a, b) => `<path d="${Array.from({ length: 10 }, (_, k) => `M${k * 4 + 2} 0V40`).join('')}" stroke="${a}"/><path d="M0 1.500H40M0 38.500H40" stroke="${b}" stroke-width="3"/>`,
+  checker: (a, b) => `<path d="M0 0H20V20H0zM20 20H40V40H20z" fill="${a}"/>${b ? `<path d="M0 0H40V40H0zM20 0V40M0 20H40" fill="none" stroke="${b}" stroke-width=".9"/>` : ''}`,
+  carpet: (a, b) => `<path d="M0 0H40V40H0z" fill="none" stroke="${a}" stroke-width="2.5"/><path d="M20 5L35 20L20 35L5 20z" fill="${b}" stroke="${a}" stroke-width="1.5"/>` + at([[20, 20]], petals(4, 4, 2, 4, a)),
+  marble: a => `<path d="M0 0H40V40H0z" fill="none" stroke="${a}"/><path d="M3 30Q12 22 16 12T30 3M22 38Q26 28 37 24" stroke="${a}" stroke-width="1.5" fill="none"/>`,
+  grass: a => at([[6, 9], [19, 5], [32, 11], [11, 22], [26, 24], [37, 30], [5, 35], [20, 37]], `<path d="M-3 0L-2-5M0 0V-6M3 0L2-5" stroke="${a}" stroke-width="1.3"/>`),
+  tiles: a => `<path d="M0 0H40V40H0zM20 0V40M0 20H40" fill="none" stroke="${a}" stroke-width="1.6"/>`,
+  sand: (a, b) => `<path d="M0 9Q10 4 20 9T40 9M0 29Q10 24 20 29T40 29" stroke="${a}" fill="none" stroke-width="1.3"/>` + at([[9, 18], [31, 20], [21, 36]], `<circle r="1.4" fill="${b}"/>`),
+  puff: a => at([[8, 9], [28, 5], [18, 21], [38, 23], [-2, 23], [8, 36], [29, 36]], `<circle r="8.5" fill="${a}" opacity=".75"/>`),
+  mosaic: (a, b, c) => { let s = ''; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const k = (i * 3 + j * 5 + i * j) % 7; if (k < 3) s += `<rect x="${i * 5 + .5}" y="${j * 5 + .5}" width="4" height="4" fill="${[a, b, c][k]}"/>`; } return s; },
+  hex: (a, b) => `<path d="M10 0L20 7V20L10 27L0 20V7zM30 0L40 7V20L30 27L20 20V7z" fill="none" stroke="${a}" stroke-width="1.8"/><path d="M20 20V7M10 27V40M30 27V40" stroke="${a}" stroke-width="1.8"/><circle cx="10" cy="13" r="3" fill="${b}"/><circle cx="30" cy="13" r="3" fill="${b}"/><circle cx="20" cy="33" r="3" fill="${b}"/>`,
+};
+export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
+export const hasPattern = id => !!(T[id] && M[T[id][0]]);
+// <pattern>。pid は 画面の 中で ほかと 重ならない 名前
+export function pattern(pid, id, art) {
+  if (art) { const s = id.startsWith('floor') ? 80 : 64; return `<pattern id="${pid}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${s}" preserveAspectRatio="none"/></pattern>`; }
+  const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
+  return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;
+}

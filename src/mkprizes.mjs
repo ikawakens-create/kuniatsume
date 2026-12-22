@@ -3,6 +3,7 @@
 import fs from 'fs';
 import crypto from 'crypto';
 import sharp from 'sharp';
+import { hasPattern } from './room/pattern.js';
 
 // 種類の しるし（id の 頭文字では なく catalog の kind で 決める。item_us_2 は ソファなので furn）
 const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
@@ -42,6 +43,7 @@ export async function makePrizes() {
       row.push([x0, y0, x1 - x0 + 1, y1 - y0 + 1, crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 6)]); art++;
     }
     out.push(row);
+    if ((kind === 'wall' || kind === 'floor') && !hasPattern(x.id)) throw new Error('src/room/pattern.js に 仮の もようを 足してね: ' + x.id);
     const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
   const ids = new Set(out.map(r => r[0]));
