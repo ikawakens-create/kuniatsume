@@ -5,17 +5,18 @@ import crypto from 'crypto';
 import sharp from 'sharp';
 import { hasPattern } from './room/pattern.js';
 import { hasHouse } from './room/house.js';
+import { THEMES } from './room/themes.js';
 
 // 種類の しるし（id の 頭文字では なく catalog の kind で 決める。item_us_2 は ソファなので furn）
 const KIND = { 置物: 'item', 家具: 'furn', 壁紙: 'wall', 床: 'floor', 外装: 'house' };
 const R = { ノーマル: 0, レア: 1, スーパーレア: 2, げきレア: 3, にじいろ: 4, 超超超レア: 5, ダイヤモンド: 6 };
 const PLACE = { 床: 'f', かべ: 'w', 天井: 'c', 庭: 'g' };
 // 箱庭用：景品の id → [置く場所, よこ, おく, しるし, 仮の絵の形, 物をのせる位置（本物の絵が あるとき）, 本物の絵の倍率（ふつうは なし）]
-//   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない
+//   場所 f=床 w=かべ c=天井 g=庭。しるし s=小さい置物 l=名所（部屋では小さくなる） r=しくもの t=上に のせられる n=左右を 反対に しない b=あかり
 function roomRow(x, art, surf) {
   if (!PLACE[x.place]) return null; // 壁紙・床・外装
   const [w, d] = x.size.split('x').map(Number), land = x.kind === '置物' && x.place === '庭';
-  const mark = (x.small ? 's' : '') + (land ? 'l' : '') + (x.rug ? 'r' : '') + (x.can ? 't' : '') + (x.noflip ? 'n' : '');
+  const mark = (x.small ? 's' : '') + (land ? 'l' : '') + (x.rug ? 'r' : '') + (x.can ? 't' : '') + (x.noflip ? 'n' : '') + (x.lamp ? 'b' : '');
   const row = [PLACE[x.place], w, d, mark, x.shape];
   if (x.can && art) {
     if (surf[x.id]) row.push(surf[x.id]);
@@ -51,6 +52,7 @@ export async function makePrizes() {
   }
   const ids = new Set(out.map(r => r[0]));
   for (const f of fs.readdirSync('items')) if (!ids.has(f.replace('.webp', ''))) console.warn('一覧に ない 絵:', f);
+  for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
   console.log(`景品 ${out.length}（絵あり ${art}）`);
