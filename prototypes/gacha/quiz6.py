@@ -1,4 +1,4 @@
-# 試作の6か国のクイズ（国の問題10問ずつ＋景品の問題）。ここが元データ：シート用CSVと試作用JSを作る
+# 試作の6か国のクイズ（国の問題10問ずつ＋景品の問題）。試作の見本だけに使う。正しい問題は data/quiz.tsv（2026-12-22 に うつした）
 import json, csv, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 
