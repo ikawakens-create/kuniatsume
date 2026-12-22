@@ -2,8 +2,11 @@
 import * as esbuild from 'esbuild';
 import fs from 'fs';
 import crypto from 'crypto';
+import { makePrizes } from './src/mkprizes.mjs';
 
-const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', loader: { '.json': 'json' } });
+await makePrizes();
+
+const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', loader: { '.json': 'json', '.svg': 'text', '.css': 'text' } });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync('src/template.html', 'utf8').replace('/*BUNDLE*/', () => js);
 fs.writeFileSync('index.html', html);

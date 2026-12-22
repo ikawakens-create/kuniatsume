@@ -1,0 +1,114 @@
+#gacha .tenjo{background:#fff;border-radius:16px;box-shadow:0 2px 0 #eadbcb;padding:8px 12px;font-size:13px;font-weight:900}
+#gacha .bar{height:10px;border-radius:5px;background:#f1dfcd;margin-top:5px;overflow:hidden}#gacha .bar>i{display:block;height:100%;background:#f0434f;border-radius:5px;transition:width .4s}
+#gStage{position:relative;width:100%;aspect-ratio:390/470;border-radius:24px;overflow:hidden;background:#fde9d6;box-shadow:inset 0 -60px 0 #f3c992;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#gStage .win{position:absolute;left:8%;top:6%;width:26%;height:22%;border-radius:10px;background:#bfe3ff;border:5px solid #fff;overflow:hidden}
+#gStage .win .rain{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+#gStage .win .rain.on{opacity:1}
+#gMachine{position:absolute;left:17%;top:8%;width:66%;height:62%;transition:filter .5s,transform .3s}
+#gMachine.gold{filter:sepia(1) saturate(4) hue-rotate(-12deg) brightness(1.08)}
+#gMachine.shake{animation:g_shake .12s linear 6}
+#gMachine .face{position:absolute;left:39%;top:76%;width:22%;height:8%;display:none;justify-content:space-between}
+#gMachine.winking .face{display:flex}
+#gMachine .face i{width:10px;height:10px;border-radius:50%;background:#3b2f4a}
+#gMachine .face i.w{height:3px;margin-top:4px;border-radius:2px;animation:g_wk .5s 2}
+#gGlobe{position:absolute;left:24%;top:10%;width:52%;aspect-ratio:1;border-radius:50%;display:none;background:radial-gradient(circle at 35% 30%,#bfe3ff,#3b86e0 60%,#2560a8);box-shadow:0 0 0 8px #fff,0 0 40px #ffe08a;overflow:hidden}
+#gGlobe .land{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(108,211,139,.9) 22px 40px,transparent 40px 70px);animation:g_spinx 1s linear infinite}
+#gacha .cat{position:absolute;width:74px;height:74px;transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+#gCat{left:4%;bottom:3%}
+#gCats{position:absolute;inset:0;pointer-events:none}
+#gCap{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.3,1.5,.6,1);cursor:pointer}
+#gCap.on{transform:translate(-50%,-50%) scale(1)}
+#gCap.tapme{animation:g_bob 1s ease-in-out infinite}
+#gCap.hit{animation:g_hit .18s}
+#gCap svg{width:100%;height:100%;overflow:visible}
+#gTapme{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 #a8331c,0 0 10px #a8331c;display:none;pointer-events:none}
+#gDark{position:absolute;inset:0;background:#141033;opacity:0;pointer-events:none;transition:opacity .25s}
+#gRays{position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .3s}
+#gRays.on{opacity:1;animation:g_rot 8s linear infinite}
+#gCutin{position:absolute;left:-10%;right:-10%;top:40%;height:86px;transform:rotate(-8deg) translateX(-120%);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff;-webkit-text-stroke:2px rgba(0,0,0,.35);pointer-events:none;box-shadow:0 0 0 6px #fff}
+#gCutin.go{animation:g_cut 1s cubic-bezier(.2,.8,.2,1) forwards}
+#gBig{position:absolute;left:4%;right:4%;top:12%;padding:6px 0;border-radius:18px;text-align:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(60,20,80,.55),0 0 18px rgba(60,20,80,.6);-webkit-text-stroke:1px rgba(60,20,80,.35);opacity:0;pointer-events:none;transform:scale(.6);transition:all .25s cubic-bezier(.3,1.6,.6,1)}
+#gBig.on{opacity:1;transform:scale(1)}
+#gCrack{position:absolute;inset:0;pointer-events:none;opacity:0}
+#gFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#gacha .boom{position:absolute;border-radius:50%;animation:g_boom 1s ease-out forwards}
+#gacha .conf{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:g_fall 1.6s linear forwards}
+#gacha .star{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px #fff4b0;animation:g_shoot 0.9s ease-in forwards}
+#gCard{position:absolute;left:9%;right:9%;top:7%;bottom:7%;border-radius:24px;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;border:5px solid var(--r0);box-shadow:0 6px 0 rgba(0,0,0,.18);text-align:center}
+#gCard.on{display:flex;animation:g_pop .35s cubic-bezier(.3,1.6,.6,1)}
+#gCard .rk{padding:3px 12px;border-radius:12px;color:#fff;font-weight:900;font-size:14px}
+#gCard .nm{font-size:24px;font-weight:900}
+#gCard .ct{font-size:13px;font-weight:900;color:var(--sub);display:flex;align-items:center;gap:6px}
+#gCard .note{margin-top:4px;padding:4px 10px;border-radius:10px;font-weight:900;font-size:13px}
+#gCard .it{width:150px;height:150px}
+#gTen{position:absolute;inset:3%;z-index:3;display:none;grid-template-columns:repeat(5,1fr);gap:6px;align-content:center}
+#gTen.on{display:grid}
+#gTen .c{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .2s}
+#gTen .c.lit{transform:scale(1.12);box-shadow:0 0 0 4px #ffe14d,0 0 20px #ffe14d}
+#gTen .c svg{width:78%;height:78%;overflow:visible}
+#gTen .c .lab{position:absolute;bottom:2px;left:0;right:0;font-size:9px;font-weight:900;text-align:center}
+#gacha .row{display:flex;gap:8px}
+#gacha .btn{flex:1;height:62px;border:0;border-radius:20px;font:inherit;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #e8d4bf;background:#fff;color:var(--ink)}
+#gacha .btn.main{background:var(--coral);color:#fff;box-shadow:0 4px 0 #a8331c}
+#gacha .btn:disabled{opacity:.45}
+#gacha .btn small{display:block;font-size:11px;white-space:nowrap}
+#gSkip{position:absolute;right:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:17px;background:rgba(255,255,255,.9);font:inherit;font-weight:900;font-size:12px;display:none;cursor:pointer;z-index:5}
+#gMachine.spin{animation:g_shake .07s linear 18}
+#gMachine.twinL{transform:translateX(-24%) scale(.78)}
+#gMachine2{position:absolute;left:41%;top:12%;width:52%;height:50%;animation:g_pop .4s}
+#gTen .c.in{animation:g_pop .25s}
+#gTen .c.shk{animation:g_shk .35s linear infinite}
+#gTen .c.glow{box-shadow:0 0 0 4px #ffe14d,0 0 22px 8px #ffe14d;z-index:2}
+#gTen.lightsout .c:not(.glow){opacity:.08}
+#gTen .paw{position:absolute;top:-6px;right:-4px;padding:1px 5px;border-radius:8px;background:#ff9fb0;color:#fff;font-size:10px;font-weight:900}
+#gacha .hugcat{position:absolute;left:50%;top:52%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);transition:transform .4s cubic-bezier(.3,1.6,.6,1);z-index:6}
+#gacha .hugcat.on{transform:translate(-50%,-50%) scale(1)}
+@keyframes g_shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes g_shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+@keyframes g_bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-53%) scale(1.04)}}
+@keyframes g_hit{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-46%,-50%) scale(.92) rotate(6deg)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes g_cut{0%{transform:rotate(-8deg) translateX(-120%)}25%,75%{transform:rotate(-8deg) translateX(0)}100%{transform:rotate(-8deg) translateX(120%)}}
+@keyframes g_rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes g_pop{from{transform:scale(.6)}to{transform:scale(1)}}
+@keyframes g_boom{from{transform:scale(.1);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes g_fall{to{transform:translateY(560px) rotate(540deg)}}
+@keyframes g_shoot{from{transform:translate(0,0)}to{transform:translate(-220px,240px)}}
+@keyframes g_wk{50%{transform:scaleY(.2)}}
+@keyframes g_spinx{to{background-position:70px 0}}
+@keyframes g_flick{0%,100%{opacity:0}10%,30%,55%{opacity:.75}20%,45%{opacity:.1}}
+/* ---- 本体に あわせた ところ ---- */
+#gacha{--ink:#3b2f4a;--sub:#6b5d7b;--coral:#d4452a;position:fixed;inset:0;z-index:8;display:none;flex-direction:column;background:#fff3e2;color:var(--ink);overflow:hidden}
+#gacha.on{display:flex}
+#gacha .gbody{flex:1;min-height:0;overflow:auto;width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 14px calc(env(safe-area-inset-bottom) + 12px)}
+#gacha .gbody>*{flex:none}
+#gacha .tenjo,#gacha .row,#gInfo{width:100%}
+#gacha .tl{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+#gacha .tl b{font-size:18px;color:#d4452a}
+#gStage{width:min(100%,calc((100dvh - 262px) * .83))}
+#gacha .row{margin-top:10px}
+#gacha .btn{position:relative;padding:0 4px;line-height:1.25}
+#gacha .btn .sr{font-size:10px;letter-spacing:-.02em}
+#gacha .otoku{position:absolute;top:-15px;right:8px;padding:2px 9px;border-radius:10px;background:#ffd34d;color:#3b2f4a;font-size:12px;box-shadow:0 0 0 2px #fff;white-space:nowrap}
+#gInfo{text-align:center;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--sub)}
+#gacha .gflag{border-radius:3px;box-shadow:0 0 0 1px #0002;object-fit:cover}
+#gCard{z-index:4}
+#gCard .it{position:relative;flex:none;width:min(52%,170px);height:auto;aspect-ratio:1}
+#gCard .it svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gCard .nm{font-size:21px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+#gCard .notes{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+#gCard .note{margin:0}
+#gacha .gnew,#gacha .gcnt{padding:4px 10px;border-radius:10px;font-size:13px;background:#ffe14d;color:#7a4a00}
+#gacha .gcnt{background:#eef1f4;color:#55606c}
+#gTen .c.last{align-items:flex-start;padding-top:3px;aspect-ratio:.86}
+#gTen .c.last svg{width:74%;height:74%}
+#gTen .c .lab{letter-spacing:-.06em;white-space:nowrap}
+#gTen .new{position:absolute;top:-6px;left:-3px;padding:1px 5px;border-radius:7px;background:#ffe14d;color:#7a4a00;font-size:9px;font-weight:900}
+#gTapme,#gBig,#gCutin{z-index:5}
+#gFx{z-index:4}
+#gacha.busy #gHead .tabs{opacity:.45}
+@media (prefers-reduced-motion:reduce){#gRays.on,#gCap.tapme,#gacha .conf,#gacha .boom{animation:none}#gacha .conf,#gacha .boom{display:none}}
+#gacha .bar{width:100%}
+#gacha .tenjo{padding:7px 12px;font-size:12px}
+#gBig,#gCutin{paint-order:stroke fill;-webkit-text-stroke-width:4px;-webkit-text-stroke-color:#4a2360;white-space:nowrap}
+#gBig{text-shadow:0 3px 8px #0005}
+@media (max-width:385px){#gacha .tenjo{padding:7px 10px;font-size:11.5px;letter-spacing:-.02em}#gacha .tl b{font-size:16px}}

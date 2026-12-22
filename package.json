@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "sim": "node src/gacha/sim.mjs",
     "gacha": "python3 prototypes/gacha/build.py"
   },
   "devDependencies": {

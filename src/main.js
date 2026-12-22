@@ -8,6 +8,7 @@ import FLAGS from './flags.json';
 import ISL from './islands.json';
 import { polygonHull } from 'd3-polygon';
 import { initPuzzle } from './puzzle.js';
+import { initGacha } from './gacha/gacha.js';
 
 // ---------- 国データ ----------
 const C = new Map(); // id -> {id,a2,name,cap,reg}
@@ -161,7 +162,7 @@ function redraw() { dirty = true; }
 function frame(t) {
   if (anim) stepAnim(t);
   if (spin) stepSpin(t);
-  if (dirty && !(PZ && PZ.isOpen())) { dirty = false; draw(); }
+  if (dirty && !(PZ && PZ.isOpen()) && !(GC && GC.isOpen())) { dirty = false; draw(); }
   requestAnimationFrame(frame);
 }
 function blobPts(id) { return ISL[id] ? ISL[id].cl.concat([[CENTER.get(id)]]) : [[CENTER.get(id)]]; }
@@ -492,6 +493,13 @@ function celebrate(level) {
 }
 
 // ---------- UI ----------
+const APPS = { globe: ['🌏', 'ちきゅうぎ'], puzzle: ['🧩', 'パズル'], gacha: ['🎁', 'ガチャ'] };
+const appTabs = on => `<div class="tabs app">${Object.entries(APPS).map(([k, [i, n]]) => `<button class="tab ${k === on ? 'on' : ''}" data-act="app" data-v="${k}"><i>${i}</i>${n}</button>`).join('')}</div>`;
+function openApp(v) {
+  if (GC.isBusy() || v === (S.app || 'globe')) return;
+  S.app = v; pick = null; save(); PZ.close(); GC.close();
+  if (v === 'puzzle') PZ.showList(); else if (v === 'gacha') GC.show(); else { render(); redraw(); }
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const flag = (id, cls = '') => `<img class="flag ${cls}" src="${FLAGS[C.get(id).a2]}" alt="">`;
 const coin = n => `<span class="coin"><i>¢</i>${n.toLocaleString()}</span>`;
@@ -516,7 +524,7 @@ function render() {
     top.innerHTML = `
       <div class="row">
         <button class="pill icon" data-act="settings">⚙</button>
-        <div class="tabs app"><button class="tab on">🌏 地球儀</button><button class="tab" data-act="app">🧩 パズル</button></div>
+        ${appTabs('globe')}
         <div class="pill">${streakNow() ? `<span class="fire">🔥${streakNow()}</span>` : ''}${coin(S.coins)}</div>
       </div>`;
     qb.innerHTML = `<div class="qrow"><div class="tabs sm">${Object.entries(MODES).map(([k, v]) => `<button class="tab ${S.mode === k ? 'on' : ''}" data-act="mode" data-v="${k}">${v}</button>`).join('')}</div>` +
@@ -634,7 +642,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, v = b.dataset.v;
   switch (a) {
-    case 'app': S.app = 'puzzle'; pick = null; save(); PZ.showList(); break;
+    case 'app': openApp(v); break;
     case 'mode': S.mode = v; pick = null; save(); render(); redraw(); break;
     case 'buy': buy(pick); break;
     case 'close': pick = null; render(); redraw(); break;
@@ -660,7 +668,7 @@ document.addEventListener('click', e => {
     case 'sound': S.sound = !S.sound; save(); showSettings(); break;
     case 'export': { const t = $('#io'); t.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); t.select(); try { navigator.clipboard.writeText(t.value); toast('コピーしたよ'); } catch (e) {} break; }
     case 'import': {
-      try { const d = JSON.parse(decodeURIComponent(escape(atob($('#io').value.trim())))); if (!d.modes) throw 0; S = d; save(); closeSheet(); pick = null; render(); redraw(); toast('読み込んだよ'); }
+      try { const d = JSON.parse(decodeURIComponent(escape(atob($('#io').value.trim())))); if (!d.modes) throw 0; S = d; S.app = 'globe'; save(); closeSheet(); pick = null; render(); redraw(); toast('読み込んだよ'); }
       catch (e) { toast('読み込めなかったよ'); } break;
     }
     case 'reset': if (confirm('ぜんぶ消して さいしょからにする？')) { S = fresh(); save(); closeSheet(); pick = null; screen = 'shop'; render(); redraw(); } break;
@@ -669,8 +677,9 @@ document.addEventListener('click', e => {
   }
 });
 
-const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, toGlobe: () => { S.app = 'globe'; save(); render(); redraw(); } });
+const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
+const GC = initGacha({ C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
-if (S.app === 'puzzle') PZ.showList();
-window.__dbg = { FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };
+if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show();
+window.__dbg = { GC, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };

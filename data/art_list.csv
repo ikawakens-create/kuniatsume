@@ -1,0 +1,10 @@
+もとの絵のファイル名（拡張子なし）,景品のid,大きさ（S/M/L/W、かべがみ・ゆかは T）,中心（ふつうは空らん／全体）
+M_eiffel,item_fr_1,M,
+S_maneki,item_jp_2,S,
+S_soccer,item_br_2,S,
+M_pyramid,item_eg_1,M,
+kabegami_paris,wall_11,T,
+S_matryoshka,item_ru_2,S,全体
+S_macaron,item_fr_3,S,
+S_bastet,item_eg_3,S,全体
+M_saboten,item_mx_3,M,

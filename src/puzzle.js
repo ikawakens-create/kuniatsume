@@ -55,9 +55,6 @@ export function initPuzzle(D) {
   function header(inner) {
     return `<div class="phead">${inner}<div class="pill">${coin(S().coins)}</div></div>`;
   }
-  function appTabs() {
-    return `<div class="tabs"><button class="tab" data-pz="globe">🌏 ちきゅうぎ</button><button class="tab on">🧩 パズル</button></div>`;
-  }
 
   const countTxt = r => { const t = r.ids.filter(i => C.get(i).terr).length; return `${r.ids.length - t}か国${t ? `＋${t}地域` : ''}`; };
   // ---------- 地域えらび ----------
@@ -76,7 +73,7 @@ export function initPuzzle(D) {
     const conts = [...new Set(REGIONS.map(r => r.cont))];
     const byCont = conts.map(ct => `<h3 class="ctitle">${ct}</h3><div class="rgrid">${REGIONS.map((r, i) => r.cont === ct ? cards[i] : '').join('')}</div>`).join('');
     const done = REGIONS.filter(r => rec(r.id).clear).length, perf = REGIONS.filter(r => rec(r.id).perfect).length;
-    el.innerHTML = header(appTabs()) + `<div class="plist">
+    el.innerHTML = header(D.tabs('puzzle')) + `<div class="plist">
       <p class="pnote">地図の空欄に、国名の札を入れて「答えあわせ」。<br>わからない国は、空のまま答えあわせすると答えが見えるよ</p>
       <p class="pprog">⭐ ${done} / ${REGIONS.length}　👑 ${perf} / ${REGIONS.length}</p>
       ${byCont}</div>`;
@@ -542,8 +539,7 @@ export function initPuzzle(D) {
     const b = e.target.closest('[data-pz]');
     if (b) {
       const a = b.dataset.pz;
-      if (a === 'globe') { close(); D.toGlobe(); }
-      else if (a === 'open') { const pl = el.querySelector('.plist'); if (pl) listScroll = pl.scrollTop; open(b.dataset.v); }
+      if (a === 'open') { const pl = el.querySelector('.plist'); if (pl) listScroll = pl.scrollTop; open(b.dataset.v); }
       else if (a === 'back' || a === 'list') showList();
       else if (a === 'check') check();
       else if ((a === 'zin' || a === 'zout') && P) { setZoom(P.z.k * (a === 'zin' ? 1.6 : 1 / 1.6), P.W / 2, P.mapH / 2); ov(); }
