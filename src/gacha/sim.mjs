@@ -1,7 +1,8 @@
 // ガチャの たしかめ：npm run sim … 20万回 まわして、出現率と 演出の 割合を 書き出す
 import fs from 'fs';
-import { CFG, simulate, simulate10, mulberry, newState, newDay, decide } from './engine.js';
+import { CFG, simulate, simulate10, mulberry, newState, newDay, decide, decideTen10 } from './engine.js';
 import { pick } from './pick.js';
+import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
 const N = 200000, pc = x => (100 * x / N).toFixed(1) + '%';
 const eff = S => Object.entries(S.eff).map(([k, e]) => `  ${k.padEnd(10)}出る ${pc(e.c).padStart(6)}  あたり ${(100 * e.ok / e.c).toFixed(0)}%`).join('\n');
 const flashy = S => { let c = 0, ok = 0; for (const k of ['hibi3', 'dai', 'geki', 'cat2']) { const e = S.eff[k]; if (e) { c += e.c; ok += e.ok; } } return (100 * ok / c).toFixed(0) + '%'; };
@@ -26,4 +27,28 @@ for (const n of [1, 10, 50]) {
     for (let i = 0; i < 100; i++) { newDay(st, Math.floor(i / 3)); const r = decide(st, rnd).rarity, p = pick(ITEMS, r, own, rnd); if (p.r !== r || (p.c && !own.has(p.c))) throw new Error('えらび方が おかしい'); c[p.kind]++; rar[r]++; if (p.c) mine++; }
   }
   console.log(`${n}か国 100回で 置物${pc(c.item)} 家具${pc(c.furn)} 壁紙${pc(c.wall)} 床${pc(c.floor)} 外装${pc(c.house)} ／ 買った国の景品 ${pc(mine)} ／ レア度 ${rar.map(pc).join(' ')}`);
+}
+
+// くにの クイズ：何回に 1回 出るか、10連で 何問か、近い 10問の 中で 同じ問題が 出る 割合（正解 80% として）
+const Z = loadQuiz(JSON.parse(fs.readFileSync(new URL('./quiz.json', import.meta.url)))), QC = Object.keys(Z.byC);
+const P2 = ITEMS.map(i => ({ ...i, a2: i.c || '' }));
+for (const [a, b] of [[0, 5], [1, 0], [2, 4], [6, 4], [6, 44]]) {
+  const rnd = mulberry(9), src = { 景品: 0, おさらい: 0, 国: 0 }, near = []; let asked = 0, ten = 0, max = 0, same = 0;
+  for (let t = 0; t < 200; t++) {
+    const own = new Set(QC.slice().sort(() => rnd() - .5).slice(0, a).concat(ALL.filter(c => !Z.byC[c]).sort(() => rnd() - .5).slice(0, b)));
+    const st = newQuizState(), gs = newState(); near.length = 0;
+    for (let i = 0; i < 100; i++) {
+      newDay(gs, Math.floor(i / 3));
+      const it = pick(P2, decide(gs, rnd).rarity, own, rnd), q = pickQuiz(Z, st, it, own, rnd);
+      if (!q) { if (a) throw new Error('クイズが 出ない'); continue; }
+      if (!own.has(q.a2)) throw new Error('買っていない国の クイズ: ' + q.id);
+      asked++; src[q.t === 'item' ? '景品' : q.a2 === it.a2 ? '国' : 'おさらい']++;
+      if (near.includes(q.id)) same++;
+      near.push(q.id); if (near.length > 10) near.shift();
+      markQuiz(st, q, rnd() < .8);
+      const n = tenQuiz(decideTen10(newState(), rnd).items).size; ten += n; max = Math.max(max, n);
+    }
+  }
+  if (max > QUIZ.tenMax) throw new Error('10連の クイズが 多い');
+  console.log(`クイズ 6か国のうち${a}＋ほか${b}: 1回で 出る ${asked / 200}% ／ 10連 平均${asked ? (ten / asked).toFixed(1) : 0}問 最大${max}問 ／ 10問の中で 同じ ${asked ? (100 * same / asked).toFixed(0) : 0}% ／ ${Object.entries(src).map(([k, v]) => k + (asked ? (100 * v / asked).toFixed(0) : 0) + '%').join(' ')}`);
 }

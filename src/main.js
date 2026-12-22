@@ -626,6 +626,7 @@ function showSettings() {
   openSheet('settings', `<div class="shead"><b>せってい</b><button class="x" data-act="sclose">×</button></div>
     <div class="sset">
       <button class="big" data-act="sound">音：${S.sound ? 'オン' : 'オフ'}</button>
+      <button class="big" data-act="kuniquiz">ガチャの くにの クイズ：${S.kuniQuiz === false ? 'オフ' : 'オン'}</button>
       <button class="big" data-act="help">あそびかた</button>
       <button class="big" data-act="export">データを書き出す（バックアップ）</button>
       <button class="big" data-act="import">データを読み込む</button>
@@ -665,6 +666,7 @@ document.addEventListener('click', e => {
     case 'settings': showSettings(); break;
     case 'help': showHelp(); break;
     case 'helpok': S.seenHelp = true; save(); closeSheet(); break;
+    case 'kuniquiz': S.kuniQuiz = S.kuniQuiz === false; save(); showSettings(); break;
     case 'sound': S.sound = !S.sound; save(); showSettings(); break;
     case 'export': { const t = $('#io'); t.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); t.select(); try { navigator.clipboard.writeText(t.value); toast('コピーしたよ'); } catch (e) {} break; }
     case 'import': {

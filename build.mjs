@@ -3,8 +3,10 @@ import * as esbuild from 'esbuild';
 import fs from 'fs';
 import crypto from 'crypto';
 import { makePrizes } from './src/mkprizes.mjs';
+import { makeQuiz } from './src/mkquiz.mjs';
 
 await makePrizes();
+await makeQuiz();
 
 const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', loader: { '.json': 'json', '.svg': 'text', '.css': 'text' } });
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');

@@ -113,3 +113,18 @@
 #gBig,#gCutin{paint-order:stroke fill;-webkit-text-stroke-width:4px;-webkit-text-stroke-color:#4a2360;white-space:nowrap}
 #gBig{text-shadow:0 3px 8px #0005}
 @media (max-width:385px){#gacha .tenjo{padding:7px 10px;font-size:11.5px;letter-spacing:-.02em}#gacha .tl b{font-size:16px}}
+/* ---- くにの クイズ（まわすボタンの 上まで 広げる） ---- */
+#gQuiz{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:432px;margin:0 auto;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:24px;background:#4a3566;color:#fff;text-align:center;overflow:auto}
+#gQuiz.on{display:flex}
+#gQuiz>*{flex:none}
+#gQuiz .qk{font-size:12px;font-weight:900;padding:3px 10px;border-radius:10px;background:#ffffff2e}
+#gQuiz .q{font-size:20px;font-weight:900;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#gQuiz .qflag{width:132px;height:88px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 4px #fff;margin:4px}
+#gQuiz.done .qflag{width:96px;height:64px}
+#gQuiz .qmap{aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#9fd3f5;box-shadow:0 0 0 4px #fff;margin:4px}
+#gQuiz .qmap svg{display:block;width:100%;height:100%}
+#gQuiz button{width:80%;min-height:48px;padding:6px 10px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-weight:900;font-size:17px;line-height:1.25;cursor:pointer;box-shadow:0 3px 0 #b9a5d6;touch-action:manipulation}
+#gQuiz button.ok{background:#1f8a4c;color:#fff}
+#gQuiz button.ng{background:#d4323f;color:#fff}
+#gQuiz button.next{background:#ffd34d;width:60%}
+#gQuiz .qn{font-size:13px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}

@@ -1,8 +1,11 @@
 // くにあつめ ガチャ：画面と 演出（レア度と 演出は engine.js、景品の えらび方は pick.js。景品の一覧は prizes.json ← npm run build が作る）
 import { CFG, KAKUTEI_TYPES, newState, newDay, decide, decideTen10 } from './engine.js';
 import { pick } from './pick.js';
+import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
+import { drawMap } from './quizmap.js';
 import { catSVG } from './cat.js';
 import PRIZES from './prizes.json';
+import QUIZ_DATA from './quiz.json';
 import MACHINE from './machine.svg';
 import CSS from './style.css';
 import { placeholder } from './placeholder.js';
@@ -23,6 +26,8 @@ export function initGacha(D) {
   const BYA2 = {}; for (const c of C.values()) BYA2[c.a2] = c.id;
   // c = 国の id（共通の景品は null）
   const ITEMS = PRIZES.map(([id, name, a2, r, kind, art]) => ({ id, name, c: a2 ? BYA2[a2] : null, a2, r, kind, art }));
+  const Z = loadQuiz(QUIZ_DATA);
+  const QT = { flag: 'こっき', cap: 'しゅと', fam: 'ゆうめいな もの', food: 'たべもの・しぜん', word: 'ことば', place: 'ばしょ', fact: 'まめちしき', map: 'ちず', gov: 'くにの しくみ', item: 'けいひん' };
   let fast = false, busy = false;
 
   // ---- 保存データ（S.gacha）。古い データや 読みこんだ バックアップに なければ ここで 足す ----
@@ -31,6 +36,7 @@ export function initGacha(D) {
     if (!g.items) g.items = {};          // 景品の id → もっている かず
     if (!g.kakera) g.kakera = 0;
     g.st = Object.assign(newState(), g.st);
+    if (!g.quiz) g.quiz = newQuizState(); // くにの クイズの 記録
     return g;
   }
   // 国名・首都・国旗の どれか1つで 買った国は ぜんぶ 対象
@@ -150,6 +156,50 @@ export function initGacha(D) {
     boom(W / 2, H / 2, '#ffe14d', 280); big('ぎゃくてん！！', '#ffe14d'); await sleep(1000); bigOff();
   }
 
+  // ---- くにの クイズ（せっていで オフに できる。スキップしても クイズは 止まる） ----
+  function fitMap() {
+    // 地図を、のこりの たかさに 入る いちばん 大きい サイズに する
+    const q = $('#gQuiz'), m = q.querySelector('.qmap'); if (!m) return;
+    const used = [...q.children].reduce((a, e) => a + (e === m || !e.offsetHeight ? 0 : e.offsetHeight + 8), 0);
+    m.style.width = Math.max(90, Math.min(q.clientWidth * (q.classList.contains('done') ? .6 : .74), (q.clientHeight - used - 32) * 1.5)) + 'px';
+  }
+  async function quiz(item, reward) {
+    if (D.S().kuniQuiz === false) return;
+    const own = new Set([...ownedSet()].map(id => C.get(id).a2)), Q = pickQuiz(Z, G().quiz, item, own);
+    if (Q) await ask(Q, reward);
+  }
+  async function ask(Q, reward) {
+    const q = $('#gQuiz'), skip = $('#gSkip'), skipWas = skip.style.display;
+    skip.style.display = 'none';
+    const ch = [Q.a, ...Q.w].map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const pic = Q.t === 'flag' ? `<img class="qflag" src="${FLAGS[Q.a2]}" alt="">` : Q.map ? `<div class="qmap">${drawMap(Z.maps[Q.a2])}</div>` : '';
+    q.innerHTML = `<div class="qk">${QT[Q.t]} クイズ　せいかいで かけら +${reward}</div><div class="q">${Q.q}</div>${pic}${ch.map(c => `<button type="button">${c}</button>`).join('')}`;
+    q.style.top = $('.tenjo').getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 + 'px';
+    q.className = 'on'; fitMap(); addEventListener('resize', fitMap);
+    const t0 = performance.now();
+    await hold(done => {
+      const bs = [...q.querySelectorAll('button')];
+      let answered = false;
+      for (const b of bs) b.onclick = () => {
+        // カプセルを つづけて タップした 指で、まちがって 答えないように
+        if (answered || performance.now() - t0 < 400) return;
+        answered = true;
+        const right = b.textContent === Q.a, g = G();
+        markQuiz(g.quiz, Q, right); if (right) g.kakera += reward;
+        D.save(); D.sfx(right ? 'ok' : 'ng');
+        $('#gKakera').textContent = 'かけら ' + g.kakera;
+        for (const x of bs) { if (x.textContent === Q.a) x.className = 'ok'; else if (x === b) x.className = 'ng'; else x.remove(); }
+        q.querySelector('.q').textContent = right ? `せいかい！ かけら +${reward}` : `ざんねん！ こたえは 「${Q.a}」`;
+        q.insertAdjacentHTML('beforeend', `<div class="qn">${Q.n}</div><button class="next" type="button">つぎへ ▶</button>`);
+        q.querySelector('.next').onclick = done;
+        q.classList.add('done'); fitMap();
+      };
+    });
+    removeEventListener('resize', fitMap);
+    q.className = ''; q.innerHTML = '';
+    skip.style.display = skipWas;
+  }
+
   async function runOne(plan, item, isNew) {
     if (plan.pre) await doPre(plan.pre);
     let color = plan.showColor;
@@ -183,6 +233,7 @@ export function initGacha(D) {
       for (let i = 0; i < plan.cats; i++) { const d = document.createElement('div'); d.className = 'cat'; d.innerHTML = catSVG('awake'); Object.assign(d.style, { left: (58 + i * 18) + '%', bottom: '3%', transform: 'scale(0)' }); $('#gCats').appendChild(d); await sleep(60); d.style.transform = 'scale(1)'; big('ねこ ' + (i + 1) + 'ひき！'); await sleep(700); }
       bigOff();
     }
+    await quiz(item, QUIZ.reward1);
     // パカッ
     cap.classList.add('tapme'); $('#gTapme').textContent = 'パカッと あける！'; $('#gTapme').style.display = 'block';
     await waitTap();
@@ -261,12 +312,15 @@ export function initGacha(D) {
     if (best >= 3) confetti(best >= 5 ? 60 : 36, ['#ffe14d', '#ff5a5f', '#4aa8ff', '#45d07a']);
     sfxFor(best); big(best >= 4 ? RN[best] + ' はいってる！' : (best >= 3 ? 'げきレア はいってる！' : 'でたよ！'), '#ffe14d');
     await sleep(600); await waitTap(); bigOff();
-    // 1つずつ
+    // 1つずつ（クイズは スキップしても 出す）
+    const asks = tenQuiz(plan.items);
     $('#gSkip').textContent = 'まとめて みる ▶▶';
     for (let i = 0; i < 10; i++) {
       const r = plan.items[i];
-      if (fast) break;
+      if (fast && !asks.has(i)) continue;
       t.classList.remove('on'); $('#gRays').classList.remove('on'); $('#gFx').innerHTML = '';
+      if (asks.has(i)) await quiz(items[i], QUIZ.reward10);
+      if (fast) continue;
       if (r >= 2) { rays(r); if (r >= 3) confetti(r >= 5 ? 60 : 36, r === 4 ? ['#ff5a5f', '#ffb13d', '#ffe14d', '#45d07a', '#4aa8ff', '#9b6bff'] : [RC[r], '#ffe14d', '#fff']); }
       sfxFor(r);
       showCard(items[i], r, (i + 1) + ' / 10', r >= 3 ? 'background:#ffe9e9;color:#c42a36' : 'background:#f3ecf8;color:#6b5d7b', countNote(items[i], news[i]));
@@ -341,10 +395,10 @@ export function initGacha(D) {
         <button id="gSkip" type="button">スキップ ▶▶</button>
       </div>
       <div class="row"><button class="btn" id="gB1" type="button">1かい まわす<small class="cost"></small></button><button class="btn main" id="gB10" type="button">10れん まわす<small class="cost"></small><small class="sr">スーパーレア↑1こ かくてい</small><span class="otoku">1かいぶん おとく！</span></button></div>
-      <div id="gInfo"></div></div>`;
+      <div id="gInfo"></div></div><div id="gQuiz"></div>`;
     $('#gB1').onclick = () => go(false);
     $('#gB10').onclick = () => go(true);
     $('#gSkip').onclick = e => { e.stopPropagation(); fast = true; $('#gTapme').style.display = 'none'; $('#gCutin').classList.remove('go'); [...pend].forEach(f => f()); };
   }
-  return { show, close, isOpen: () => el.classList.contains('on'), isBusy: () => busy, ITEMS, pickPrize, run: (ten, plan, items, news) => { busy = true; reset(); update(); return (ten ? runTen(plan, items, news) : runOne(plan, items[0], news[0])).finally(() => { busy = false; fast = false; reset(); update(); }); } };
+  return { show, close, isOpen: () => el.classList.contains('on'), isBusy: () => busy, ITEMS, pickPrize, Z, ask, run: (ten, plan, items, news) => { busy = true; reset(); update(); return (ten ? runTen(plan, items, news) : runOne(plan, items[0], news[0])).finally(() => { busy = false; fast = false; reset(); update(); }); } };
 }
