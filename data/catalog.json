@@ -6236,7 +6236,7 @@
 "rug": false,
 "noflip": true,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.85,
 "shape": "box"
 },
 {
