@@ -1,5 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
-import { N, BEAM, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
+import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 
 const f1 = v => Math.round(v * 10) / 10;
@@ -100,7 +100,7 @@ export const artScale = (m, art) => fitScale(m, art) * (m[6] || 1);
 function fitScale(m, art) {
   const [, , w, h] = art;
   if (m[0] === 'w') return Math.min((m[1] === 2 ? 74 : 38) / w, 52 / h);
-  if (m[0] === 'c') return Math.min(52 / w, 74 / h);
+  if (m[0] === 'c') return Math.min(47 / w, 67 / h); // 3つ ならべても 重ならない 大きさ
   if (isSmall(m)) return Math.min(36 / w, 62 / h);
   if (m[1] * m[2] === 1) return .19;
   return Math.min((m[1] + m[2]) * HW * 1.02 / w, (m[4] === 'gift' ? 170 : 130) / h); // gift = にわの 名所（背の 高い ものは 高く）
@@ -110,8 +110,12 @@ const CORD = 20;
 const hook = y => `<path d="M0 0V${y}" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-3.4-1h6.8v3a3.4 3 0 0 1-6.8 0z" fill="#8a6f5c"/>`;
 // つるす ものが ある ときだけ 出す、かべから かべへ わたした 木の はり
 export function beamBar() {
-  const [x0, y0] = P(0, BEAM, H), [x1] = P(BEAM, 0, H), w = x1 - x0;
-  return `<g transform="translate(${f1(x0)},${f1(y0)})"><rect y="-7" width="${f1(w)}" height="7" fill="#c08f61"/><path d="M0-7L4-10H${f1(w - 4)}L${f1(w)}-7z" fill="#e0b98d"/><path d="M0 0H${f1(w)}" stroke="#9a6f48" stroke-width="1"/></g>`;
+  const [x0, y] = P(0, BEAM, BEAM_Z), [x1] = P(BEAM, 0, BEAM_Z), r = .17, top = BEAM_Z + 7, low = BEAM_Z - 3;
+  // かべに 付く 受けの 板（at = かべの 場所を 画面の 点に する 関数）
+  const plate = (at, c) => pg([at(BEAM - r, top), at(BEAM + r, top), at(BEAM + r, low), at(BEAM - r, low)], c);
+  return plate((u, z) => P(0, u, z), '#a87a50') + plate((u, z) => P(u, 0, z), '#9a6f48') +
+    pg([[x0, y - 6], [x0 + 6, y - 9], [x1 - 6, y - 9], [x1, y - 6]], '#e0b98d') + pg([[x0, y - 6], [x1, y - 6], [x1, y], [x0, y]], '#c08f61') +
+    `<path d="M${f1(x0)} ${f1(y)}H${f1(x1)}" stroke="#9a6f48" stroke-width="1"/>`;
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 export function figure(it, m, flag, opt = {}) {

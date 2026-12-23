@@ -17,8 +17,9 @@ export const SILL = { u0: 2.95, u1: 5.05, z: 76, d: .46, at: [3.47, 4.53] };    
 const COL = { L: [.75, 2.25, 3.75, 5.25], R: [.75, 2.25, 5.5] };
 const ROW = [128, 74];
 const wallOk = (s, r, c) => c >= 0 && c < COL[s].length && !(s === 'L' && r === 1 && (c === 1 || c === 2));
-const HANG = [[1.2, 3.6], [2.4, 2.4], [3.6, 1.2]]; // i+j は どれも BEAM。だから 画面では 横 1れつに ならぶ
-export const BEAM = 4.8; // 木の はりの 場所（左の かべの j、右の かべの i）
+const HANG = [[.15, 1.85], [1, 1], [1.85, .15]]; // i+j は どれも BEAM。だから 画面では 横 1れつに ならぶ
+// 木の はりの 場所（左の かべの j、右の かべの i）と、はりの 下の 高さ。かべの 絵や まどに かからない ように、おくの 角に 近く、かべの 上の ふちより 少し 下に わたす
+export const BEAM = 2, BEAM_Z = H - 9;
 // 仮の絵の 家具で、上が 何pxの 高さか
 export const TOPZ = { table: 27, chest: 38, shelf: 74 };
 
@@ -48,7 +49,7 @@ export function anchor(p, meta, list, surf, G = ROOM_G) {
   if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); return G.P(p.i + w / 2, p.j + d / 2); }
   if (p.at === 's') return P(SHELF.d / 2, SHELF.at[p.k], SHELF.z);
   if (p.at === 'm') return P(SILL.at[p.k], SILL.d / 2, SILL.z);
-  if (p.at === 'c') return P(...HANG[p.k], H);
+  if (p.at === 'c') return P(...HANG[p.k], BEAM_Z);
   if (p.at === 'w') {
     const wide = meta(p.id)[1] === 2, cs = COL[p.s], u = wide ? (cs[p.c] + cs[p.c + 1]) / 2 : cs[p.c];
     return p.s === 'L' ? P(0, u, ROW[p.r]) : P(u, 0, ROW[p.r]);
