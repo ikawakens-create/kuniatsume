@@ -358,7 +358,7 @@
 "furn_ch_1":["f",2,1,"","bed"],
 "furn_at_1":["f",2,1,"","sofa"],
 "furn_gr_1":["f",1,1,"t","table"],
-"furn_se_1":["f",1,1,"t","table"],
+"furn_se_1":["f",1,1,"t","table",[[256,238]]],
 "furn_no_1":["f",1,1,"","chair"],
 "furn_fi_1":["f",2,2,"","bed"],
 "furn_dk_1":["f",1,1,"","chair"],
