@@ -405,6 +405,25 @@ FURNITURE = [
  ('ふわふわ雲のソファ','floor','2x1','LG','a fluffy cloud shaped two seat sofa with golden trim'),
  ('王様のベッド','floor','2x2','DM','a royal canopy bed'),
  ('クリスタルのピアノ','floor','2x2','DM','a grand piano made of crystal'),
+ # おいしい キッチン
+ ('冷蔵庫','floor','1x1','R','a rounded pastel retro refrigerator with small magnets'),
+ ('オーブンつきのコンロ','floor','1x1','SR','a kitchen stove with an oven and a steaming pot on top'),
+ ('流し台','floor','2x1','N','a wide kitchen sink cabinet with a faucet and some dishes'),
+ ('お料理カウンター','floor','2x1','SR','a wide wooden kitchen counter with an empty flat top'),
+ ('かべのフライパン','wall','1x1','N','a frying pan and cooking tools hanging on a small wooden rack'),
+ ('パンがとびだすトースター','floor','1x1','R','a small pastel toaster with two slices of bread popping up'),
+ # ゲームセンター
+ ('クレーンゲーム','floor','1x1','RB','an arcade claw machine full of plush toys with a soft rainbow shimmer'),
+ ('レースゲーム','floor','1x1','UR','an arcade racing game machine with a seat and a steering wheel'),
+ ('ポップコーンの機械','floor','1x1','R','a red and white popcorn machine full of popcorn'),
+ ('エアホッケー','floor','2x1','SR','an air hockey table with two mallets and a puck'),
+ ('ネオンの看板','wall','2x1','R','a glowing neon sign with a star and a game controller, no letters'),
+ # きょうりゅうの おへや
+ ('ティラノの骨','floor','2x2','DM','a Tyrannosaurus skeleton made of sparkling light-blue diamond on a museum stand'),
+ ('たまごのベッド','floor','2x2','UR','a cozy bed shaped like a cracked dinosaur egg'),
+ ('トリケラトプスのソファ','floor','2x1','RB','a cute two seat sofa shaped like a Triceratops with a soft rainbow shimmer'),
+ ('プテラノドンのつりかざり','hang','1x1','SR','a hanging mobile of a cute flying Pteranodon'),
+ ('化石の発掘セット','floor','1x1','N','a small fossil digging kit with a brush, a hammer and an ammonite in a stone'),
 ]
 
 SEASONAL = [
@@ -461,6 +480,9 @@ WALLS = [
  ('金の桜','LG','cherry blossoms on gold leaf (Japan)'),
  ('ヒエログリフ','LG','golden wall with simple Egyptian animal and eye symbols (Egypt)'),
  ('ダイヤの星もよう','DM','Arabian star geometry made of sparkling light-blue diamonds and gold (United Arab Emirates)'),
+ ('くだもの','N','cute fruits pattern with strawberries, lemons and apples on cream'),
+ ('ネオン','UR','dark purple with glowing pink and blue neon lines and stars'),
+ ('火山','SR','cute volcanoes, palm trees and little clouds in warm colors'),
 ]
 FLOORS = [
  ('フローリング','N','natural oak wood flooring'),('たたみ','SR','Japanese tatami mats (Japan)'),
@@ -478,6 +500,8 @@ FLOORS = [
  ('花と大理石','RB','white marble with colorful gemstone flower inlay and soft rainbow sheen (India)'),
  ('金の砂','LG','shiny golden sand with gentle ripples (Egypt)'),
  ('光る未来の床','DM','futuristic glowing crystal hexagon floor (Singapore)'),
+ ('ゲームの床','SR','retro arcade carpet with colorful geometric shapes and stars on navy'),
+ ('足あとの床','R','sandy ground with dinosaur footprints'),
 ]
 EXTERIORS = [
  ('ふつうのおうち','N','a cute small house with a red roof and white walls'),
@@ -509,7 +533,7 @@ COUNTRY_OF = {
  'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
-CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'item_cl_2']
+CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'item_cl_2']
 
 # ---- 箱庭（部屋）の印 ----
 # 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
@@ -520,25 +544,29 @@ FLOOR_ONLY = ['item_' + x for x in (
     'mx_3 gr_3 my_3 lb_1 so_1 st_1 '                            # 木と鉢
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
     'mw_1 pw_1').split()]                                       # 水そう
+# 共通の「小さい置物」。種類は 家具の まま（共通の景品を 置物に すると、ガチャの えらびかた〈pick.js〉では 出なくなる）
+SMALL_FURN = ['furn_42', 'furn_52']  # トースター、はっくつセット
 # しくもの（上に ほかの物を置ける）
 RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
 # あかり（よるに まわりが 明るくなる）
-LAMPS = 'furn_07 furn_19 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
+LAMPS = 'furn_07 furn_19 furn_47 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
 ART_SIZE = {'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）
 SHAPES = {
     'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
-    'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',
+    'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_50 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',
     'bench': 'item_ag_1 item_cu_3 furn_br_1 furn_au_1 furn_es_1 furn_vn_1',
-    'bed': 'furn_04 furn_32 furn_35 furn_ca_1 furn_id_1 furn_ch_1 furn_fi_1 furn_sg_1',
+    'bed': 'furn_04 furn_32 furn_35 furn_49 furn_ca_1 furn_id_1 furn_ch_1 furn_fi_1 furn_sg_1',
     'table': 'item_fr_2 item_cl_2 furn_02 furn_09 furn_jp_1 furn_gb_1 furn_pt_1 furn_be_1 furn_gr_1 furn_se_1 furn_ke_1 furn_ma_1 furn_et_1 furn_np_1 furn_co_1',
-    'chest': 'furn_21 furn_11 furn_12 furn_fr_1 furn_kr_1 furn_pl_1 furn_mn_1',
+    'chest': 'furn_21 furn_11 furn_12 furn_40 furn_fr_1 furn_kr_1 furn_pl_1 furn_mn_1',
     'shelf': 'furn_05 furn_33 furn_de_1 furn_nl_1 furn_my_1',
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
+    'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
+    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'bones': 'furn_48',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }

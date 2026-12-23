@@ -16,6 +16,7 @@ const T = {
   wall_34: ['tile', '#ffffff', '#2f5fae', '#a9c3e6'], wall_35: ['wave', '#8fd3ee', '#ffffff', '#5fb3de'], wall_36: ['nazca', '#e8c79c', '#fff4df', '#b98ad0'],
   wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
   wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
+  wall_41: ['fruit', '#fff8e6', '#f0605f', '#ffd34d', '#5fae5a'], wall_42: ['neon', '#2c2352', '#ff6fc4', '#5fe0f0', '#ffe27a'], wall_43: ['volcano', '#ffe6c4', '#b9785a', '#f2643c', '#6fb06a'],
   floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
   floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
   floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
@@ -24,6 +25,7 @@ const T = {
   floor_13: ['mosaic', '#efe4d2', '#c9a88a', '#9fb0b8', '#b9705c'], floor_14: ['carpet', '#c22f34', '#f2c55c', '#a3242b'], floor_15: ['star8', '#eef5ee', '#3f9d94', '#d9a53b', '#3b6fb0'],
   floor_16: ['tulip', '#eef8fa', '#d6413f', '#2f7fae'], floor_17: ['checker', '#fbf5e6', '#a9c9dc', '#d9b968'], floor_18: ['flower', '#fbfaf9', '#e07f8f', '#5fa8b8', '#e2b85a'],
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
+  floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
 };
 const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
 const TWO = [[10, 10], [30, 30]];
@@ -75,6 +77,11 @@ const M = {
   sand: (a, b) => `<path d="M0 9Q10 4 20 9T40 9M0 29Q10 24 20 29T40 29" stroke="${a}" fill="none" stroke-width="1.3"/>` + at([[9, 18], [31, 20], [21, 36]], `<circle r="1.4" fill="${b}"/>`),
   puff: a => at([[8, 9], [28, 5], [18, 21], [38, 23], [-2, 23], [8, 36], [29, 36]], `<circle r="8.5" fill="${a}" opacity=".75"/>`),
   mosaic: (a, b, c) => { let s = ''; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const k = (i * 3 + j * 5 + i * j) % 7; if (k < 3) s += `<rect x="${i * 5 + .5}" y="${j * 5 + .5}" width="4" height="4" fill="${[a, b, c][k]}"/>`; } return s; },
+  fruit: (a, b, c) => at([[10, 11]], `<path d="M0 8Q-9 1-6-4Q-3-6 0-4Q3-6 6-4Q9 1 0 8z" fill="${a}"/><path d="M-5-5L0-3L5-5L2-8H-2z" fill="${c}"/><path d="M-3 0v1M0 3v1M3 0v1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`) + at([[30, 30]], `<ellipse rx="8" ry="5.5" fill="${b}" transform="rotate(-25)"/><path d="M3-6Q8-10 9-5Q6-4 3-6z" fill="${c}"/>`) + at([[30, 10], [10, 30]], `<circle r="2" fill="${c}" opacity=".6"/>`),
+  neon: (a, b, c) => `<g fill="none" stroke-width="1.6" stroke-linejoin="round"><path d="M0 14L10 4L20 14L30 4L40 14" stroke="${a}"/><path d="M0 34L10 24L20 34L30 24L40 34" stroke="${b}"/></g>` + at([[10, 14], [30, 34]], `<path d="${star(4, 1.7)}" fill="${c}"/>`) + at([[30, 15], [10, 35]], `<circle r="2.4" fill="none" stroke="${a}" stroke-width="1.2"/>`),
+  volcano: (a, b, c) => at([[12, 14]], `<path d="M-10 7L-3-6H3L10 7z" fill="${a}"/><path d="M-3-6H3L5-1L2-3L0 1L-2-3L-5-1z" fill="${b}"/><circle cx="1" cy="-10" r="2.4" fill="#fff" opacity=".9"/>`) + at([[31, 32]], `<path d="M0 7Q2 0 0-4" stroke="${a}" stroke-width="2" fill="none"/><path d="M0-4Q-7-8-8-1Q-4-4 0-4Q4-4 8-1Q7-8 0-4z" fill="${c}"/>`),
+  arcade: (a, b, c) => `<path d="M4 6L12 3L10 12z" fill="${a}"/><path d="M22 10q4-6 8 0t8 0" stroke="${b}" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="25" y="24" width="8" height="8" fill="none" stroke="${a}" stroke-width="2" transform="rotate(20 29 28)"/>` + at([[10, 27]], `<path d="${star(5, 2.2)}" fill="${c}"/>`) + at([[19, 19], [36, 38], [3, 38]], `<circle r="1.6" fill="${b}"/>`),
+  foot: (a, b) => { const f = `<path d="M0 6Q-4 5-3 1L-7-4L-2-2L0-8L2-2L7-4L3 1Q4 5 0 6z" fill="${a}"/>`; return `<path d="M22 6q6 3 12 0M4 26q5 3 10 0" stroke="${b}" stroke-width="1.4" fill="none" stroke-linecap="round"/><g transform="translate(11,11) rotate(-15)">${f}</g><g transform="translate(29,30) rotate(15)">${f}</g>`; },
   hex: (a, b) => `<path d="M10 0L20 7V20L10 27L0 20V7zM30 0L40 7V20L30 27L20 20V7z" fill="none" stroke="${a}" stroke-width="1.8"/><path d="M20 20V7M10 27V40M30 27V40" stroke="${a}" stroke-width="1.8"/><circle cx="10" cy="13" r="3" fill="${b}"/><circle cx="30" cy="13" r="3" fill="${b}"/><circle cx="20" cy="33" r="3" fill="${b}"/>`,
 };
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）

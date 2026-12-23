@@ -3,7 +3,7 @@ import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
 import { initBook } from './book.js';
-import { foot, has, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
+import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
 import { THEMES, PRIZE, gotOf, taken, arrange } from './themes.js';
@@ -82,7 +82,7 @@ export function initRoom(D) {
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => has(meta(p.id), 'b')).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+    return drawList().filter(p => has(meta(p.id), 'b')).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
   }
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
@@ -136,7 +136,7 @@ export function initRoom(D) {
   function catOf(i) {
     if (inGarden()) return i.kind === 'house' ? 'house' : gardenMeta(i.id) ? i.kind : null;
     if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor';
-    const m = roomMeta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? null : m[0] === 'w' || m[0] === 'c' ? 'wall' : i.kind;
+    const m = roomMeta(i.id); return !m || (m[0] === 'g' && !has(m, 'l')) ? null : m[0] === 'w' || m[0] === 'c' ? 'wall' : isSmall(m) ? 'item' : i.kind; // 共通の 小さい 置物（トースターなど）も「おきもの」に 入れる
   }
   function tray(keep) {
     const box = $('#rTray');

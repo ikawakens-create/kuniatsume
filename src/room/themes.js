@@ -10,6 +10,9 @@ export const THEMES = [
   ['paris', 'パリの カフェ', 'fr', 'wall_11', 'floor_17', [['item_fr_2', { f: [3, 3] }], ['furn_fr_1', { f: [3, 0] }], ['item_fr_3', { t: ['furn_fr_1', 0] }], ['item_fr_1', { s: 1 }], ['furn_03', { f: [3, 2] }], ['furn_06', { f: [0, 5] }]]],
   ['hokuou', 'ほくおうの おへや', 'se', 'wall_08', 'floor_01', [['item_se_2', { f: [3, 0] }], ['furn_10', { f: [2, 2] }], ['furn_se_1', { f: [3, 3] }], ['item_se_1', { t: ['furn_se_1', 0] }], ['item_se_3', { w: ['L', 0, 1] }], ['furn_07', { f: [5, 0] }]]],
   ['diner', 'アメリカン ダイナー', 'us', 'wall_24', 'floor_03', [['item_us_2', { f: [3, 0] }], ['furn_us_1', { f: [1, 0] }], ['item_us_3', { f: [3, 3] }], ['item_us_1', { s: 0 }], ['furn_19', { c: 1 }], ['furn_11', { f: [0, 4, 1] }]]],
+  ['kitchen', 'おいしい キッチン', '🍳', 'wall_41', 'floor_08', [['furn_37', { f: [1, 0] }], ['furn_38', { f: [2, 0] }], ['furn_39', { f: [3, 0] }], ['furn_40', { f: [2, 3] }], ['furn_41', { w: ['R', 0, 1] }], ['furn_42', { t: ['furn_40', 0] }]]],
+  ['game', 'ゲームセンター', '🕹️', 'wall_42', 'floor_21', [['furn_43', { f: [1, 0] }], ['furn_44', { f: [2, 0] }], ['furn_45', { f: [4, 0] }], ['furn_46', { f: [2, 3] }], ['furn_47', { w: ['R', 0, 0] }], ['furn_us_1', { f: [0, 2, 1] }]]],
+  ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 3] }], ['furn_49', { f: [0, 2, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { s: 2 }], ['furn_06', { f: [0, 5] }]]],
 ].map(([id, name, mark, wall, floor, set]) => ({ id, name, mark, wall, floor, set, list: [wall, floor, ...set.map(x => x[0])] }));
 
 export const PRIZE = [[3, 100], [5, 300], [8, 1000]]; // [あつめた 数, コイン]。それぞれ 1回だけ
