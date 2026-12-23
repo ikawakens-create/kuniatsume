@@ -8,10 +8,15 @@ export const isNight = k => k === 'yoru' || k === 'oyasumi';
 // [ぜんたいに かける 色, こさ]。よるも 物が よく 見える 明るさに する
 const TINT = { asa: ['#ffb27a', .13], yuu: ['#ff7a3c', .24], yoru: ['#2b3a9c', .36], oyasumi: ['#141c5e', .46] };
 const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
-export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>';
+export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
+  [['rNp', '#ff4fa8'], ['rNc', '#2fd8ff']].map(([i, c]) => `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".45" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') +
+  `<clipPath id="rNw"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0), P(0, 0), P(0, N)])}"/></clipPath>` +
+  `<filter id="rNt" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="linear" slope="${(1 - TINT.yoru[1] + TINT.yoru[1] * parseInt(TINT.yoru[0].slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)}"/>`).join('')}</feComponentTransfer></filter>`;
 
 // へや・にわの 上に かさねる 色。lamps = あかりの 場所 [x, y, 大きさ]
-export function lightLayer(k, garden, lamps) {
+// neon = ネオンの 物 [x, y, はば, たかさ, 左の かべか, 絵, 手前の 物の 絵]。
+// かべに ピンクと 水色の 光を ひろげ、絵は 暗く しないで 描き直す。手前の 物は、よるの 色（rNt）で その 上に もう 1回 描く（かげが 2重に ならない ように、かんばんの はんいだけ）
+export function lightLayer(k, garden, lamps, neon = []) {
   let s = '';
   if (TINT[k]) {
     const [c, o] = TINT[k], dn = p => [p[0], p[1] + 18], st = `fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"`;
@@ -19,6 +24,10 @@ export function lightLayer(k, garden, lamps) {
     s += garden ? `<rect x="-400" y="-400" width="1160" height="1400" ${st}/>` : `<polygon points="${pts([[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]])}" ${st}/>`;
   }
   if (garden && isNight(k)) s += '<path d="M322 34a20 20 0 1 0 20 27a18 18 0 0 1-20-27z" fill="#ffeeb0"/>';
+  s += neon.map(([x, y, w, h, left, pic, front], i) => {
+    const g = (id, dx) => `<ellipse cx="${dx * w}" rx="${w}" ry="${h * .85}" fill="url(#${id})"/>`;
+    return `<g clip-path="url(#rNw)"><g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) skewY(${left ? -26.6 : 26.6})" style="mix-blend-mode:screen">${g('rNp', -.42)}${g('rNc', .42)}</g></g>${pic}${front ? `<clipPath id="rNf${i}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#rNf${i})"><g filter="url(#rNt)">${front}</g></g>` : ''}`;
+  }).join('');
   if (k === 'yoru') s += lamps.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#rGl)" style="mix-blend-mode:screen"/>`).join('');
   return s;
 }
