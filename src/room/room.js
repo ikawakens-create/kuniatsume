@@ -9,6 +9,7 @@ import { HOME, pattern } from './pattern.js';
 import { THEMES, PRIZE, gotOf, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, lightLayer, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, garden, figure, artScale, icon, glow } from './draw.js';
+const NEON = ['furn_47'];
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
@@ -82,13 +83,24 @@ export function initRoom(D) {
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => has(meta(p.id), 'b')).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+  }
+  // ネオンは 黄色く てらさず、自分の 色で 光らせる
+  function neon() {
+    if (inGarden()) return [];
+    const l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; };
+    return l.flatMap((p, i) => {
+      if (!NEON.includes(p.id)) return [];
+      const b = box(p), front = l.slice(i + 1).filter(q => { const c = box(q); return !NEON.includes(q.id) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]; });
+      const bar = l.some(q => q.at === 'c') ? beamBar() : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
+      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => sprite(q)).join('') + bar + front.slice(n).map(q => sprite(q)).join('')]];
+    });
   }
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k))) el.style.setProperty('--' + n, c);
     $('#rBeam').innerHTML = inGarden() ? '' : beam(k);
-    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : []);
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : []);
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
   function lightButton() {
