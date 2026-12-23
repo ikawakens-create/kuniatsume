@@ -1,5 +1,5 @@
 // ずかん：国ごと・テーマごとの 枠が 最初から あり、ガチャで 当てると うまる
-import { THEMES, PRIZE, CAN_SET, taken, gotOf, ready } from './themes.js';
+import { THEMES, CAN_SET, taken, gotOf, ready } from './themes.js';
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf'];
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド']; // ガチャと 同じ
 // [しぼりこみの なまえ, 画面の 文字]。countries.js の 地域の 順
@@ -33,8 +33,8 @@ export function initBook(D, box, { items, count, pic }) {
   const gift = () => THEMES.some(t => ready(D.S(), t, count).length > 0); // もらえる ごほうびが あるか
   function theme(t) {
     const n = gotOf(t, count), all = t.list.length, done = taken(D.S(), t.id);
-    const pr = PRIZE.map(([k, c]) => done.includes(k) ? `<span class="tg done"><b>${k}こ</b>✔ もらった</span>` : n >= k ? `<button type="button" class="tg on" data-prize="${t.id}:${k}"><b>${k}こ</b>🎁 ${c.toLocaleString()} もらう</button>` : `<span class="tg"><b>${k}こ</b>${D.coin(c)}</span>`).join('');
-    return `<section class="bp" data-theme="${t.id}"><h3>${D.FLAGS[t.mark] ? `<img src="${D.FLAGS[t.mark]}" alt="">` : `<i>${t.mark}</i>`}<span>${t.name}</span><em class="${n === all ? 'full' : ''}">${n === all ? '👑 ' : ''}${n} / ${all}</em></h3><div class="tgs">${pr}</div><div class="bg">${t.list.map(id => cell(items.get(id))).join('')}</div>${n >= CAN_SET ? `<button type="button" class="tset" data-set="${t.id}">このセットで かざる</button>` : `<p class="tnote">あと ${CAN_SET - n}こで「このセットで かざる」が つかえるよ</p>`}</section>`;
+    const pr = t.prizes.map(([k, c]) => done.includes(k) ? `<span class="tg done"><b>${k}こ</b>✔ もらった</span>` : n >= k ? `<button type="button" class="tg on" data-prize="${t.id}:${k}"><b>${k}こ</b>🎁 ${c.toLocaleString()} もらう</button>` : `<span class="tg"><b>${k}こ</b>${D.coin(c)}</span>`).join('');
+    return `<section class="bp" data-theme="${t.id}"><h3>${D.FLAGS[t.mark] ? `<img src="${D.FLAGS[t.mark]}" alt="">` : `<i>${t.mark}</i>`}<span>${t.name}</span><em class="${n === all ? 'full' : ''}">${n === all ? '👑 ' : ''}${n} / ${all}</em></h3><div class="tgs${t.prizes.length > 3 ? ' four' : ''}">${pr}</div><div class="bg">${t.list.map(id => cell(items.get(id))).join('')}</div>${n >= CAN_SET ? `<button type="button" class="tset" data-set="${t.id}">このセットで かざる</button>` : `<p class="tnote">あと ${CAN_SET - n}こで「このセットで かざる」が つかえるよ</p>`}</section>`;
   }
   function list() {
     if (tab === 'theme') {
