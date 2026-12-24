@@ -1,6 +1,6 @@
 // テーマ（ふつうは 8こずつ）と「このセットで かざる」の 置きかた。景品の id は data/ に あるもの だけ
 // [しるし（保存に つかう。かえない）, なまえ, 絵文字か 国, 壁紙, 床, [[景品, 置きかた]...]]
-// さいごに { more: 2こめを もっている とき だけ 置く もの, prize: 足す ごほうび } を 書ける
+// さいごに { more: 2こめを もっている とき だけ 置く もの, prize: 足す ごほうび, was: 作り直す 前の 中身（前に とどいて いた ごほうびを なくさない ため） } を 書ける
 //   置きかた: f = ゆか [i, j, 反対]、w = かべ [L か R, 段, 列]、c = てんじょう、s = たな、m = まどべ、t = 家具の 上 [家具の id, 番号]
 export const PRIZE = [[3, 100], [5, 300], [8, 1000]]; // [あつめた 数, コイン]。それぞれ 1回だけ
 export const THEMES = [
@@ -11,19 +11,21 @@ export const THEMES = [
   ['washitsu', 'わしつ', 'jp', 'wall_07', 'floor_02', [['furn_jp_1', { f: [2, 2] }], ['item_jp_3', { w: ['L', 0, 1] }], ['furn_21', { f: [1, 0] }], ['item_jp_2', { t: ['furn_21', 0] }], ['item_jp_1', { s: 1 }], ['furn_06', { f: [5, 0] }]]],
   ['paris', 'パリの カフェ', 'fr', 'wall_11', 'floor_17', [['item_fr_2', { f: [3, 3] }], ['furn_fr_1', { f: [3, 0] }], ['item_fr_3', { t: ['furn_fr_1', 0] }], ['item_fr_1', { s: 1 }], ['furn_03', { f: [3, 2] }], ['furn_06', { f: [0, 5] }]]],
   ['hokuou', 'ほくおうの おへや', 'se', 'wall_08', 'floor_01', [['item_se_2', { f: [3, 0] }], ['furn_10', { f: [2, 2] }], ['furn_se_1', { f: [3, 3] }], ['item_se_1', { t: ['furn_se_1', 0] }], ['item_se_3', { w: ['L', 0, 1] }], ['furn_07', { f: [5, 0] }]]],
-  ['diner', 'アメリカン ダイナー', 'us', 'wall_24', 'floor_03', [['item_us_2', { f: [3, 0] }], ['furn_us_1', { f: [1, 0] }], ['item_us_3', { f: [3, 3] }], ['item_us_1', { s: 0 }], ['furn_19', { c: 1 }], ['furn_11', { f: [0, 4, 1] }]]],
+  ['diner', 'アメリカン ダイナー', 'us', 'wall_24', 'floor_03', [['item_us_2', { f: [3, 0] }], ['furn_us_1', { f: [1, 0] }], ['furn_62', { f: [0, 4, 1] }], ['furn_63', { f: [1, 4] }], ['furn_64', { t: ['furn_62', 0] }], ['furn_65', { f: [3, 4] }], ['item_us_3', { f: [5, 2] }], ['item_us_1', { s: 0 }], ['furn_19', { c: 1 }], ['furn_66', { w: ['L', 0, 2] }]],
+    { more: [['furn_63', { f: [1, 5] }], ['furn_64', { t: ['furn_62', 1] }]], prize: [[12, 500]], was: ['wall_24', 'floor_03', 'item_us_2', 'furn_us_1', 'item_us_3', 'item_us_1', 'furn_19', 'furn_11'] }],
   ['kitchen', 'おいしい キッチン', '🍳', 'wall_41', 'floor_08', [['furn_37', { f: [1, 0] }], ['furn_38', { f: [2, 0] }], ['furn_39', { f: [3, 0] }], ['furn_40', { f: [2, 3] }], ['furn_41', { w: ['R', 0, 1] }], ['furn_42', { t: ['furn_40', 0] }]]],
   ['game', 'ゲームセンター', '🕹️', 'wall_42', 'floor_21', [['furn_43', { f: [0, 5, 1] }], ['furn_53', { f: [1, 0] }], ['furn_44', { f: [3, 0] }], ['furn_45', { f: [5, 2] }], ['furn_56', { f: [5, 0] }], ['furn_57', { f: [0, 1, 1] }], ['furn_54', { f: [0, 3, 1] }], ['furn_46', { f: [2, 2] }], ['furn_55', { f: [4, 5] }], ['furn_47', { w: ['R', 0, 0] }]],
     { more: [['furn_54', { f: [0, 4, 1] }], ['furn_44', { f: [4, 0] }], ['furn_43', { f: [0, 0] }], ['furn_56', { f: [0, 0] }], ['furn_46', { f: [1, 4] }], ['furn_55', { f: [5, 4] }], ['furn_47', { w: ['L', 0, 1] }]], prize: [[12, 500]] }],
   ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 4] }], ['furn_49', { f: [0, 3, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { m: 0 }], ['furn_06', { f: [0, 1] }], ['furn_61', { f: [1, 0] }], ['furn_58', { f: [5, 0] }], ['furn_60', { f: [2, 5] }], ['furn_59', { f: [5, 2] }]],
     { more: [['furn_59', { f: [0, 5] }], ['furn_60', { f: [3, 5] }]], prize: [[12, 500]] }],
-].map(([id, name, mark, wall, floor, set, { more = [], prize = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
+].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
 // 保存データ S.theme = { しるし: [もらった 数...] }
 export const taken = (S, id) => { const t = S.theme && typeof S.theme === 'object' && S.theme[id]; return Array.isArray(t) ? t : []; };
 export const gotOf = (t, count) => t.list.filter(id => count(id) > 0).length;
-export const ready = (S, t, count) => t.prizes.filter(([n]) => gotOf(t, count) >= n && !taken(S, t.id).includes(n));
+export const reached = (t, n, count) => gotOf(t, count) >= n || t.was.filter(id => count(id) > 0).length >= n; // ごほうびに とどいたか
+export const ready = (S, t, count) => t.prizes.filter(([n]) => reached(t, n, count) && !taken(S, t.id).includes(n));
 
 // もっている ものだけ ならべる。have(id) = へやに つかえる 数。きめた 場所に 置けない ときは、置ける 場所の はじめへ
 export function arrange(t, have, meta, canPut, spots) {

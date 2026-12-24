@@ -6,10 +6,10 @@ import { initBook } from './book.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
-import { THEMES, gotOf, taken, arrange } from './themes.js';
+import { THEMES, reached, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, lightLayer, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, garden, figure, artScale, icon, glow } from './draw.js';
-const NEON = ['furn_47'];
+const NEON = ['furn_47', 'furn_66'];
 const GLOW_AT = { furn_58: .12 }; // ゆかの あかりで、光る 所が ふつう（上から .35）と ちがう もの
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
@@ -185,7 +185,7 @@ export function initRoom(D) {
   // ---- テーマ ----
   function prize(v) {
     const [id, k] = v.split(':'), n = +k, S = D.S(), t = THEMES.find(x => x.id === id), p = t && t.prizes.find(x => x[0] === n);
-    if (!t || !p || gotOf(t, count) < n || taken(S, id).includes(n)) return;
+    if (!t || !p || !reached(t, n, count) || taken(S, id).includes(n)) return;
     if (!S.theme || typeof S.theme !== 'object' || Array.isArray(S.theme)) S.theme = {};
     S.theme[id] = [...taken(S, id), n]; S.coins += p[1]; D.save(); D.sfx('win');
     D.toast(`${p[1].toLocaleString()}コイン もらったよ！`); book.refresh(id); head();
