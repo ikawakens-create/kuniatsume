@@ -353,7 +353,7 @@
 "furn_55":["f",1,1,"","mole"],
 "furn_56":["f",1,1,"","medal"],
 "furn_57":["f",2,1,"","photo"],
-"furn_58":["f",1,1,"b","volcano"],
+"furn_58":["f",1,1,"b","volcano",null,0.85],
 "furn_59":["f",1,1,"","fern"],
 "furn_60":["f",1,1,"","babyegg"],
 "furn_61":["f",2,1,"","stego"],

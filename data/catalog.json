@@ -7096,7 +7096,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.85,
 "shape": "volcano"
 },
 {
