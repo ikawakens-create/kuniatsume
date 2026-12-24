@@ -11,9 +11,11 @@ const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(
 export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
   [['rNp', '#ff4fa8'], ['rNc', '#2fd8ff']].map(([i, c]) => `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".45" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') +
   `<clipPath id="rNw"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0), P(0, 0), P(0, N)])}"/></clipPath>` +
+  '<radialGradient id="rGo"><stop offset="0" stop-color="#ffc070" stop-opacity=".8"/><stop offset=".3" stop-color="#ff8a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>' +
+  `<clipPath id="rNr"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0, -18), P(N, N, -18), P(0, N, -18)])}"/></clipPath>` +
   `<filter id="rNt" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="linear" slope="${(1 - TINT.yoru[1] + TINT.yoru[1] * parseInt(TINT.yoru[0].slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)}"/>`).join('')}</feComponentTransfer></filter>`;
 
-// へや・にわの 上に かさねる 色。lamps = あかりの 場所 [x, y, 大きさ]
+// へや・にわの 上に かさねる 色。lamps = あかりの 場所 [x, y, 大きさ, オレンジ色か]
 // neon = ネオンの 物 [x, y, はば, たかさ, 左の かべか, 絵, 手前の 物の 絵]。
 // かべに ピンクと 水色の 光を ひろげ、絵は 暗く しないで 描き直す。手前の 物は、よるの 色（rNt）で その 上に もう 1回 描く（かげが 2重に ならない ように、かんばんの はんいだけ）
 export function lightLayer(k, garden, lamps, neon = []) {
@@ -28,7 +30,7 @@ export function lightLayer(k, garden, lamps, neon = []) {
     const g = (id, dx) => `<ellipse cx="${dx * w}" rx="${w}" ry="${h * .85}" fill="url(#${id})"/>`;
     return `<g clip-path="url(#rNw)"><g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) skewY(${left ? -26.6 : 26.6})" style="mix-blend-mode:screen">${g('rNp', -.42)}${g('rNc', .42)}</g></g>${pic}${front ? `<clipPath id="rNf${i}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#rNf${i})"><g filter="url(#rNt)">${front}</g></g>` : ''}`;
   }).join('');
-  if (k === 'yoru') s += lamps.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#rGl)" style="mix-blend-mode:screen"/>`).join('');
+  if (k === 'yoru') s += `<g style="mix-blend-mode:screen"${garden ? '' : ' clip-path="url(#rNr)"'}>` + lamps.map(([x, y, r, orange]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${orange ? 'rGo' : 'rGl'})"/>`).join('') + '</g>'; // へやの 外には 光を もらさない
   return s;
 }
 // まどから ゆかに のびる ひかり（物の 下に 描く）

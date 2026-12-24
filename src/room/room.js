@@ -10,6 +10,7 @@ import { THEMES, gotOf, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, lightLayer, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, garden, figure, artScale, icon, glow } from './draw.js';
 const NEON = ['furn_47'];
+const GLOW_AT = { furn_58: .12 }; // ゆかの あかりで、光る 所が ふつう（上から .35）と ちがう もの
 
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
@@ -83,7 +84,7 @@ export function initRoom(D) {
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : GLOW_AT[p.id] || .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58, p.id === 'furn_58']; });
   }
   // ネオンは 黄色く てらさず、自分の 色で 光らせる
   function neon() {

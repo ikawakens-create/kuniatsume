@@ -430,6 +430,11 @@ FURNITURE = [
  ('もぐらたたき','floor','1x1','N','an arcade whack-a-mole machine with cute moles popping out of holes and a soft hammer'),
  ('メダルゲーム','floor','1x1','LG','a golden arcade medal pusher machine with piles of shining gold medals behind glass'),
  ('写真シールの機械','floor','2x1','R','a pastel pink photo sticker booth with a curtain and a small screen'),
+ # きょうりゅうの おへや（あとから 足した 物）
+ ('火山のランプ','floor','1x1','R','a table lamp shaped like a small volcano with softly glowing orange lava'),
+ ('大きなシダのしげみ','floor','1x1','N','a big lush prehistoric fern bush growing among small mossy rocks'),
+ ('赤ちゃん恐竜のたまご','floor','1x1','SR','a cute baby dinosaur peeking out of a cracked spotted egg in a small nest'),
+ ('ステゴサウルスの本だな','floor','2x1','UR','a wooden bookshelf shaped like a cute Stegosaurus with plates along its back and books inside'),
 ]
 
 SEASONAL = [
@@ -557,10 +562,10 @@ RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
 # あかり（よるに まわりが 明るくなる）
-LAMPS = 'furn_07 furn_19 furn_47 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
+LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
-ART_SIZE = {'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）
+ART_SIZE = {'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）
 SHAPES = {
     'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
     'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_50 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',
@@ -572,7 +577,7 @@ SHAPES = {
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
-    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'bones': 'furn_48',
+    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'bones': 'furn_48',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }
