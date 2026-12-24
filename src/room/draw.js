@@ -19,7 +19,7 @@ const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e
 // 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
 // 壁紙・床に あわせて、まど・たな・ふちの 色を かえる（書いて いない ものは ふつうの 色）
 //   壁紙: base = かべの 下の ふち [左, 右]、frame = まどの わく、sill = まどべ、shelf = たな、top・side = かべの あつみ [左, 右]、night = まどは いつも 夜空
-//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、iron = 黒い 鉄の かざりを つける（色）、grass = かべの 下の 草の 色 [2つ]
+//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、iron = 黒い 鉄の かざりを つける（色）、flowers = まどべに 花ばこ、bulbs = かべの 上に 電球、grass = かべの 下の 草の 色 [2つ]
 //   床: edge = ゆかの あつみ [左, 右]、line = あつみの まん中の 線 [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）、sea = 化石の かわりに 貝と ヒトデ、stone = 石だたみに する（色）
 // 火山と ジャングル。よるは 火口が 赤く 光る
 const volcano = (w, h) => {
@@ -60,7 +60,7 @@ const parisView = (w, h) => {
 const WALL_SKIN = { wall_15: { base: ['#dcc08c', '#ecd5a4'], frame: '#c9ad85', sill: '#c9b08c', shelf: '#bfa684', top: ['#c5ebe5', '#b2e0da'], side: ['#93cfc9', '#7fbdb8'], drift: true, grass: ['#4fa58a', '#6fc0a0'], view: undersea },
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
-  wall_11: { base: ['#d8c08c', '#ead6a6'], frame: '#4a505e', sill: '#565c6b', shelf: '#4f5564', top: ['#eef0f3', '#dfe3e9'], side: ['#cdd3dc', '#b9c0cc'], iron: '#3c414d', view: parisView },
+  wall_11: { base: ['#d8c08c', '#ead6a6'], frame: '#4a505e', sill: '#565c6b', shelf: '#4f5564', top: ['#eef0f3', '#dfe3e9'], side: ['#cdd3dc', '#b9c0cc'], iron: '#3c414d', flowers: true, bulbs: true, view: parisView },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
 const FLOOR_SKIN = { floor_17: { stone: '#c3c0bd' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
@@ -109,6 +109,21 @@ function ironwork(at, len, c) {
   for (const [u, e] of [[.12, .5], [len - .12, -.5]]) d += `M${p(u, -9)}L${p(u, -22)}Q${p(u + e * .9, -20)} ${p(u + e, -10)}`;
   return `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`;
 }
+// まどべの 花ばこ。赤・ピンク・白の 花と、たれる はっぱ（at は rocks と 同じ）
+function flowerBox(at, len) {
+  const n = 11, col = ['#e8615c', '#ff9fb8', '#fff6ea', '#e8615c', '#ffd166']; let g = '', b = '';
+  for (let i = 0; i < n; i++) {
+    const p = at(len * (i + .5) / n, 3), x = f1(p[0]), y = p[1] + (i % 2 ? 2.5 : 0), d = [5, 10, 7, 13, 6][i % 5];
+    g += `<path d="M${x} ${f1(y)}q-3 ${f1(d / 2)} 0 ${d}q3-${f1(d / 2)} 0-${d}" fill="#4f9560"/><circle cx="${x}" cy="${f1(y + 1)}" r="4.6" fill="${i % 2 ? '#6fb277' : '#5aa268'}"/>`;
+    b += [[0, 0], [-2.1, 1.5], [2.1, 1.5], [-1.3, -2], [1.3, -2]].map(([u, v]) => `<circle cx="${f1(p[0] + u)}" cy="${f1(y + v - .6)}" r="1.7" fill="${col[i % 5]}"/>`).join('') + `<circle cx="${x}" cy="${f1(y - .6)}" r="1" fill="#ffe9a0"/>`;
+  }
+  return g + b;
+}
+// かべの 上に わたす 小さな 電球。よるは 光る（光は light.js が かさねる。場所は bulbSpots）
+const BULB = [(u, v) => P(0, u, v), (u, v) => P(u, 0, v)].flatMap(at => [0, 2, 4].map(u => [at(u, H - 13), at(u + 1, H - 31), at(u + 2, H - 13)]));
+const BULB_AT = BULB.flatMap(([p, q, e]) => [.12, .31, .5, .69, .88].map(t => [0, 1].map(k => p[k] * (1 - t) ** 2 + q[k] * 2 * t * (1 - t) + e[k] * t * t + k * 3)));
+const bulbs = () => `<path d="${BULB.map(([p, q, e]) => `M${p.map(f1)}Q${q.map(f1)} ${e.map(f1)}`).join('')}" fill="none" stroke="#6a6f7d"/>` + BULB_AT.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="2.3" fill="#ffe08a" stroke="#d9b05a" stroke-width=".6"/>`).join('');
+export const bulbSpots = wall => WALL_SKIN[wall] && WALL_SKIN[wall].bulbs ? BULB_AT : [];
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
@@ -126,6 +141,8 @@ export function shell(wall, floor) {
   s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
   if (k.drift) s += driftwood((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill) + driftwood((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
   if (k.iron) s += ironwork((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.iron) + ironwork((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.iron);
+  if (k.flowers) s += flowerBox((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0);
+  if (k.bulbs) s += bulbs();
   if (k.rock) s += rocks((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill);
   if (k.rock) s += rocks((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
   return s;

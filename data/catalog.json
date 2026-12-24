@@ -7535,7 +7535,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
-"lamp": false,
+"lamp": true,
 "artsize": 1,
 "shape": "awning"
 },
