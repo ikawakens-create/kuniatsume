@@ -343,7 +343,7 @@
 "furn_45":["f",1,1,"","arcade",null,1.1],
 "furn_46":["f",2,1,"","hockey"],
 "furn_47":["w",2,1,"b","box",null,1.2],
-"furn_48":["f",2,2,"","bones"],
+"furn_48":["f",2,2,"","bones",null,1.2],
 "furn_49":["f",2,2,"","bed"],
 "furn_50":["f",2,1,"","sofa"],
 "furn_51":["c",1,1,"","box"],
