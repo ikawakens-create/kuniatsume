@@ -441,6 +441,7 @@ FURNITURE = [
  ('いちごのミルクシェイク','floor','1x1','R','a tall glass of strawberry milkshake with whipped cream, a cherry and a striped straw'),
  ('ピンクのオープンカーのソファ','floor','2x1','RB','a two seat sofa shaped like a pink 1950s convertible car with a soft rainbow shimmer'),
  ('ハンバーガーのネオン','wall','2x1','SR','a glowing neon sign shaped like a hamburger, no letters'),
+ ('レトロなガソリンの機械','floor','1x1','UR','a tall red 1950s American gas pump with a round white globe on top, a hose and a nozzle, no letters'),
 ]
 
 SEASONAL = [
@@ -583,7 +584,7 @@ SHAPES = {
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
-    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'bones': 'furn_48',
+    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'bones': 'furn_48',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }

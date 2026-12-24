@@ -7260,6 +7260,26 @@
 "shape": "burger"
 },
 {
+"id": "furn_67",
+"file": "furn_67.png",
+"kind": "家具",
+"country": "（共通）",
+"name": "レトロなガソリンの機械",
+"place": "床",
+"size": "1x1",
+"rarity": "げきレア",
+"note": "",
+"prompt": "a tall red 1950s American gas pump with a round white globe on top, a hose and a nozzle, no letters. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "",
+"can": false,
+"small": false,
+"rug": false,
+"noflip": false,
+"lamp": false,
+"artsize": 1,
+"shape": "pump"
+},
+{
 "id": "furn_jp_1",
 "file": "furn_jp_1.png",
 "kind": "家具",
