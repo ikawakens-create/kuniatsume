@@ -7396,7 +7396,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.92,
 "shape": "turtle"
 },
 {
@@ -7436,7 +7436,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.92,
 "shape": "coral"
 },
 {
@@ -7456,7 +7456,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.92,
 "shape": "kelp"
 },
 {
