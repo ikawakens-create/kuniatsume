@@ -19,25 +19,55 @@ const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e
 // 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
 // 壁紙・床に あわせて、まど・たな・ふちの 色を かえる（書いて いない ものは ふつうの 色）
 //   壁紙: base = かべの 下の ふち [左, 右]、frame = まどの わく、sill = まどべ、shelf = たな、top・side = かべの あつみ [左, 右]、night = まどは いつも 夜空
-//   床: edge = ゆかの あつみ [左, 右]
-const WALL_SKIN = { wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_21: { edge: ['#4a3f86', '#372e68'] } };
+//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、grass = かべの 下に 草
+//   床: edge = ゆかの あつみ [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）
+// 火山と ジャングル。よるは 火口が 赤く 光る
+const volcano = (w, h) => {
+  const y = h * .74, x = w * .57, leaf = (a, b, k, c) => `<path transform="translate(${f1(a)},${f1(b)}) scale(${k})" d="M0 0q-3-15-15-16q8 5 10 11q-7-4-13 0q8-1 13 5zM0 0q3-15 15-16q-8 5-10 11q7-4 13 0q-8-1-13 5zM0 0q-3-12 0-21q3 9 0 21z" fill="${c}"/>`;
+  return `<g class="rDay" fill="#fff"><path d="M7 26a6 6 0 0 1 3-11a8 8 0 0 1 14 2a5 5 0 0 1-1 9z"/><path d="M${f1(x - 4)} 25q-9-4-3-11q0-10 10-8q9-6 13 3q9 3 3 10q-6 8-12 4z" opacity=".9"/></g>` +
+    `<g class="rNight"><path d="M14 12a8 8 0 1 0 8 11a7 7 0 0 1-8-11z" fill="#ffe9a0"/><circle cx="${f1(x)}" cy="30" r="27" fill="url(#rGl)"/></g>` +
+    `<path d="M${f1(x - 31)} ${f1(y)}L${f1(x - 8)} 31h16L${f1(x + 31)} ${f1(y)}z" fill="#9a6a58"/><path d="M${f1(x + 3)} 31h5L${f1(x + 31)} ${f1(y)}h-15z" fill="#7f5447"/><path d="M${f1(x - 8)} 31h16l5 12q-3 4-5-1q-2 11-5 2q-3 6-5 0q-4 3-10-1z" fill="#ff8a3c"/><path d="M${f1(x - 5)} 31h10l2 6q-3 3-5 0q-3 4-8 0z" fill="#ffd34d"/>` +
+    `<path d="M0 ${f1(y - 4)}Q${f1(w * .2)} ${f1(y - 13)} ${f1(w * .42)} ${f1(y - 3)}T${f1(w)} ${f1(y - 6)}V${h}H0z" fill="#5fa060"/><path d="M0 ${f1(y + 6)}Q${f1(w * .3)} ${f1(y - 2)} ${f1(w * .6)} ${f1(y + 6)}T${f1(w)} ${f1(y + 3)}V${h}H0z" fill="#3f8450"/>` +
+    leaf(9, h, 1.1, '#2f6e42') + leaf(w * .4, h + 2, .9, '#347a49') + leaf(w * .68, h + 1, .8, '#2f6e42') + leaf(w - 7, h, 1.15, '#347a49');
+};
+const WALL_SKIN = { wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: true, view: volcano },
+  wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
+const FLOOR_SKIN = { floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
+// 地層と 化石（アンモナイト・ほね・はっぱ・あしあと）
+function strata(a, b, [c1, c2, c3]) {
+  const L = N * 40, face = (o, y, k, fossils) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}">` + `<rect width="${L}" height="18" fill="${shade(c1, k)}"/><path d="M0 6q20-2.5 40 0t40 0t40 0t40 0t40 0t40 0V18H0z" fill="${shade(c2, k)}"/><path d="M0 12.5q30 2 60 0t60 0t60 0t60 0V18H0z" fill="${shade(c3, k)}"/>${fossils}</g>`;
+  const ink = 'fill="none" stroke="#f6e8cc" stroke-width="1.5" stroke-linecap="round"';
+  const shell = x => `<circle cx="${x}" cy="9.5" r="5.6" fill="#f0dfbd"/><path d="M${x} 9.5a1.4 1.4 0 0 1 2.4 1a3 3 0 0 1-5 .6a4 4 0 0 1 5.6-5" fill="none" stroke="#a87c50" stroke-width="1.1"/>`;
+  const bone = (x, y, t) => `<g transform="translate(${x},${y}) rotate(${t})" fill="#f6e8cc"><rect x="-6" y="-1.2" width="12" height="2.4"/><circle cx="-6.5" cy="-1.6" r="2"/><circle cx="-6.5" cy="1.6" r="2"/><circle cx="6.5" cy="-1.6" r="2"/><circle cx="6.5" cy="1.6" r="2"/></g>`;
+  const fern = x => `<path d="M${x - 9} 12Q${x} 10 ${x + 9} 6M${x - 5} 11.3l-1-4M${x - 1} 10.3l-1-4M${x + 3} 9l-1-4M${x - 4} 11.3l3 3.4M${x} 10l3 3.4M${x + 4} 8.4l3 3" ${ink}/>`;
+  return face(a, HH / 40, 1, bone(34, 9, 12) + shell(88) + fern(142) + bone(196, 10, -14)) + face(b, -HH / 40, .84, fern(40) + bone(92, 10, 10) + shell(150) + bone(206, 9, -10));
+}
+// 岩の たな。下を ごつごつに する（at = 前の 面の 場所 → 画面の 点）
+function rocks(at, len, c) {
+  const down = [9, 15, 11, 18, 12, 16, 8], n = down.length - 1, low = down.map((z, i) => at(len * i / n, -z + 2));
+  let s = pg([at(0, 5), at(len, 5), ...low.slice().reverse()], shade(c, .86));
+  for (let i = 0; i < n; i++) s += pg([at(len * i / n, 1), at(len * (i + .55) / n, 2.5), low[i]], shade(c, i % 2 ? .74 : .95));
+  return s + [.12, .5, .86].map(t => { const p = at(len * t, 4); return `<path d="M${f1(p[0] - 6)} ${f1(p[1] - 1)}q3-5 6-1q3-4 6 1q-2 6-4 2q-2 7-4 0q-3 4-4-2z" fill="#7fae5e"/>`; }).join('');
+}
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]);
+  let s = k.layers ? strata(a, b, k.layers) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]);
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/></g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
-  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g></g></g>`;
+  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.view ? `<svg width="${f1(uw)}" height="${h}">${k.view(uw, h)}</svg>` + `<rect x="${f1(uw / 2 - 1.5)}" width="3" height="${h}" fill="${k.frame}"/>` : `${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g>`}</g></g>`;
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
+  if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${(u + L) % 2 ? '#5f9450' : '#74a85c'}"/>`; }
   s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill);
   s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
+  if (k.rock) s += rocks((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill);
+  if (k.rock) s += rocks((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
   return s;
 }
 
