@@ -7176,7 +7176,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1.1,
+"artsize": 0.95,
 "shape": "counter"
 },
 {
@@ -7236,7 +7236,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1.3,
+"artsize": 1.2,
 "shape": "car"
 },
 {
