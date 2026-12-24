@@ -15,7 +15,7 @@ export const THEMES = [
   ['kitchen', 'おいしい キッチン', '🍳', 'wall_41', 'floor_08', [['furn_37', { f: [1, 0] }], ['furn_38', { f: [2, 0] }], ['furn_39', { f: [3, 0] }], ['furn_40', { f: [2, 3] }], ['furn_41', { w: ['R', 0, 1] }], ['furn_42', { t: ['furn_40', 0] }]]],
   ['game', 'ゲームセンター', '🕹️', 'wall_42', 'floor_21', [['furn_43', { f: [0, 5, 1] }], ['furn_53', { f: [1, 0] }], ['furn_44', { f: [3, 0] }], ['furn_45', { f: [5, 2] }], ['furn_56', { f: [5, 0] }], ['furn_57', { f: [0, 1, 1] }], ['furn_54', { f: [0, 3, 1] }], ['furn_46', { f: [2, 2] }], ['furn_55', { f: [4, 5] }], ['furn_47', { w: ['R', 0, 0] }]],
     { more: [['furn_54', { f: [0, 4, 1] }], ['furn_44', { f: [4, 0] }], ['furn_43', { f: [0, 0] }], ['furn_56', { f: [0, 0] }], ['furn_46', { f: [1, 4] }], ['furn_55', { f: [5, 4] }], ['furn_47', { w: ['L', 0, 1] }]], prize: [[12, 500]] }],
-  ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 3] }], ['furn_49', { f: [0, 2, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { s: 2 }], ['furn_06', { f: [0, 5] }]]],
+  ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 4] }], ['furn_49', { f: [0, 3, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { m: 0 }], ['furn_06', { f: [0, 1] }]]],
 ].map(([id, name, mark, wall, floor, set, { more = [], prize = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
