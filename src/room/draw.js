@@ -19,8 +19,8 @@ const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e
 // 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
 // 壁紙・床に あわせて、まど・たな・ふちの 色を かえる（書いて いない ものは ふつうの 色）
 //   壁紙: base = かべの 下の ふち [左, 右]、frame = まどの わく、sill = まどべ、shelf = たな、top・side = かべの あつみ [左, 右]、night = まどは いつも 夜空
-//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、grass = かべの 下の 草の 色 [2つ]
-//   床: edge = ゆかの あつみ [左, 右]、line = あつみの まん中の 線 [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）、sea = 化石の かわりに 貝と ヒトデ
+//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、iron = 黒い 鉄の かざりを つける（色）、grass = かべの 下の 草の 色 [2つ]
+//   床: edge = ゆかの あつみ [左, 右]、line = あつみの まん中の 線 [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）、sea = 化石の かわりに 貝と ヒトデ、stone = 石だたみに する（色）
 // 火山と ジャングル。よるは 火口が 赤く 光る
 const volcano = (w, h) => {
   const y = h * .74, x = w * .57, leaf = (a, b, k, c) => `<path transform="translate(${f1(a)},${f1(b)}) scale(${k})" d="M0 0q-3-15-15-16q8 5 10 11q-7-4-13 0q8-1 13 5zM0 0q3-15 15-16q-8 5-10 11q7-4 13 0q-8-1-13 5zM0 0q-3-12 0-21q3 9 0 21z" fill="${c}"/>`;
@@ -48,11 +48,21 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
+// パリの 町と エッフェルとう。よるは とうが 金色に 光る
+const parisView = (w, h) => {
+  const x = w * .27, y = h * .8, tower = c => `<path d="M${f1(x - 1)} 8h2l1.2 17l3 15L${f1(x + 13)} ${f1(y)}h-7q-6-13-12 0h-7L${f1(x - 5.2)} 40l3-15z" fill="${c}"/><path d="M${f1(x - 3.6)} 25h7.2M${f1(x - 6.4)} 40h12.8" stroke="${c}" stroke-width="2.6"/>`;
+  const house = (a, b, k, c) => `<rect x="${f1(a)}" y="${f1(h - k)}" width="${b}" height="${k}" fill="${c}"/><path d="M${f1(a - 1)} ${f1(h - k)}l3-7h${b - 4}l3 7z" fill="#6f7f9c"/><rect x="${f1(a + b - 6)}" y="${f1(h - k - 10)}" width="3" height="5" fill="#c98a6a"/>` + [3, b / 2 + 1].map(u => `<rect x="${f1(a + u)}" y="${f1(h - k + 4)}" width="4" height="6.5" rx="1.6" fill="#8fb6d6" class="rDay"/><rect x="${f1(a + u)}" y="${f1(h - k + 4)}" width="4" height="6.5" rx="1.6" fill="#ffd97a" class="rNight"/>`).join('');
+  return `<g class="rDay" fill="#fff"><path d="M46 20a6 6 0 0 1 3-10a8 8 0 0 1 14 2a5 5 0 0 1-1 8z"/><path d="M2 32a5 5 0 0 1 2-8a6 6 0 0 1 8 8z" opacity=".9"/></g>` +
+    `<g class="rNight"><path d="M58 9a8 8 0 1 0 8 11a7 7 0 0 1-8-11z" fill="#ffe9a0"/><path d="M45 24v4M43 26h4M6 14v4M4 16h4" stroke="#fff" stroke-width="1.2"/><circle cx="${f1(x)}" cy="38" r="30" fill="url(#rGl)"/></g>` +
+    `<path d="M0 ${f1(y - 3)}Q${f1(w * .3)} ${f1(y - 9)} ${f1(w * .55)} ${f1(y - 3)}T${f1(w)} ${f1(y - 6)}V${h}H0z" fill="#8fc08a"/><g class="rDay">${tower('#a8795a')}</g><g class="rNight">${tower('#ffcf5a')}</g>` +
+    house(-3, 14, 11, '#f3e3c8') + house(w * .4, 15, 20, '#f6ead6') + house(w * .4 + 15, 15, 27, '#ecd9bd') + house(w - 14, 15, 17, '#f6ead6');
+};
 const WALL_SKIN = { wall_15: { base: ['#dcc08c', '#ecd5a4'], frame: '#c9ad85', sill: '#c9b08c', shelf: '#bfa684', top: ['#c5ebe5', '#b2e0da'], side: ['#93cfc9', '#7fbdb8'], drift: true, grass: ['#4fa58a', '#6fc0a0'], view: undersea },
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
+  wall_11: { base: ['#d8c08c', '#ead6a6'], frame: '#4a505e', sill: '#565c6b', shelf: '#4f5564', top: ['#eef0f3', '#dfe3e9'], side: ['#cdd3dc', '#b9c0cc'], iron: '#3c414d', view: parisView },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_17: { stone: '#c3c0bd' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 // 地層と 化石（アンモナイト・ほね・はっぱ・あしあと）
@@ -70,6 +80,13 @@ function strata(a, b, [c1, c2, c3], sea) {
   }
   return face(a, HH / 40, 1, bone(34, 9, 12) + shell(88) + fern(142) + bone(196, 10, -14)) + face(b, -HH / 40, .84, fern(40) + bone(92, 10, 10) + shell(150) + bone(206, 9, -10));
 }
+// 石だたみの ふち（2だんの まるい 石）
+function cobbles(a, b, c) {
+  const L = N * 40, W = [17, 22, 15, 20, 24, 16, 19], face = (o, y, k, s) => { let r = `<rect width="${L}" height="18" fill="${shade(c, .72 * k)}"/>`;
+    for (const q of [0, 1]) for (let x = q ? -9 : 0, i = s + q * 3; x < L; i++) { const v = W[i % 7], x0 = Math.max(0, x), x1 = Math.min(L, x + v); r += `<rect x="${f1(x0 + .7)}" y="${q ? 9.5 : .8}" width="${f1(Math.max(1, x1 - x0 - 1.4))}" height="7.8" rx="2.8" fill="${shade(c, k * [1, .93, 1.05, .97, 1.02][i % 5])}"/>`; x += v; }
+    return `<g transform="${mat(o, [HW / 40, y], [0, 1])}">${r}</g>`; };
+  return face(a, HH / 40, 1, 0) + face(b, -HH / 40, .86, 2);
+}
 // 岩の たな。下を ごつごつに する（at = 前の 面の 場所 → 画面の 点）
 function rocks(at, len, c) {
   const down = [9, 15, 11, 18, 12, 16, 8], n = down.length - 1, low = down.map((z, i) => at(len * i / n, -z + 2));
@@ -84,10 +101,18 @@ function driftwood(at, len, c) {
   return pg([at(0, 5), at(len, 5), ...low.slice().reverse()], shade(c, .88), `stroke="${shade(c, .88)}" stroke-width="2" stroke-linejoin="round"`) + `<path d="${line(.05, .42, 2) + line(.5, .74, 3) + line(.36, .66, -2) + line(.1, .24, -1.5)}" stroke="${shade(c, .68)}" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="${f1(k[0])}" cy="${f1(k[1])}" rx="2.6" ry="1.8" fill="${shade(c, .66)}"/>` +
     `<path transform="translate(${f1(s[0])},${f1(s[1])}) scale(.8)" d="M0-6.5L1.9-2.2L6.4-2L2.9 1L4 5.6L0 3L-4 5.6L-2.9 1L-6.4-2L-1.9-2.2z" fill="#f08a70" stroke="#f08a70" stroke-width="1.6" stroke-linejoin="round"/>`;
 }
+// 鉄の たな。下に くるくる まいた 黒い 鉄の かざりを つける
+function ironwork(at, len, c) {
+  const p = (u, z) => at(u, z).map(f1).join(' '), n = Math.round(len / .54), g = len / n;
+  let d = `M${p(0, -9)}L${p(len, -9)}`;
+  for (let i = 0; i < n; i++) { const u = i * g, m = u + g / 2; d += `M${p(u, 0)}L${p(u, -9)}M${p(m, -8)}C${p(u, -8)} ${p(u + .02, 1)} ${p(m - .1, -1)}M${p(m, -8)}C${p(u + g, -8)} ${p(u + g - .02, 1)} ${p(m + .1, -1)}`; }
+  for (const [u, e] of [[.12, .5], [len - .12, -.5]]) d += `M${p(u, -9)}L${p(u, -22)}Q${p(u + e * .9, -20)} ${p(u + e, -10)}`;
+  return `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`;
+}
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = k.layers ? strata(a, b, k.layers, k.sea) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
+  let s = k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/></g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`;
@@ -100,6 +125,7 @@ export function shell(wall, floor) {
   s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill);
   s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
   if (k.drift) s += driftwood((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill) + driftwood((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
+  if (k.iron) s += ironwork((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.iron) + ironwork((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.iron);
   if (k.rock) s += rocks((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill);
   if (k.rock) s += rocks((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
   return s;
@@ -180,6 +206,13 @@ function shape(id, m, flag, flip) {
     case 'turtle': return shadow(0, 2, 22) + '<ellipse cx="-19" cy="4" rx="9" ry="5" fill="#8fd0a0"/><ellipse cx="18" cy="6" rx="9" ry="5" fill="#8fd0a0"/><ellipse cx="22" cy="-8" rx="8" ry="5" fill="#7fc090"/><circle cx="-24" cy="-12" r="9" fill="#9fdcb0"/><circle cx="-27" cy="-13" r="1.7" fill="#3a2a48"/><path d="M-23-18Q-22 4 0 5T23-18z" fill="#5fae8a"/><ellipse cy="-19" rx="24" ry="12" fill="#7fcaa4"/><ellipse cy="-20" rx="18" ry="8.5" fill="#a9e2c2"/>';
     case 'coral': return shadow(0, 2, 20) + '<ellipse cy="2" rx="18" ry="7" fill="#cbb490"/><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M-6 0V-22M-6-10Q-18-12-18-26M-6-16Q4-20 3-32" stroke="#ff8a90"/><path d="M12 2V-14M12-6Q22-8 22-20M12-10Q5-12 6-20" stroke="#ffa66b"/></g>';
     case 'kelp': return shadow(0, 2, 18) + '<ellipse cy="2" rx="16" ry="7" fill="#a39b8c"/>' + [[-9, 34, '#3f9a78'], [0, 46, '#58b58a'], [9, 36, '#46a582']].map(([x, h, c]) => `<path d="M${x} 0q-8-${h / 4} 0-${h / 2}t0-${h / 2}" fill="none" stroke="${c}" stroke-width="6.5" stroke-linecap="round"/>`).join('');
+    case 'arch': { const c1 = '#a9dcf0', z = 62, gold = pg([at(1.05, 1.62), at(1.95, 1.62), at(1.95, 1.62, 48), at(1.5, 1.62, 62), at(1.05, 1.62, 48)], '#ffd97a'); return sh + b(.2, .3, 2.6, 1.4, 0, 5, '#cfeaf5') + b(.3, .4, .75, 1.2, 5, z, c1) + b(1.05, .4, .9, .3, 5, z, '#ffe9a8') + gold + b(1.95, .4, .75, 1.2, 5, z, c1) + b(.3, .4, 2.4, 1.2, z + 5, 18, '#bfe8f7') + b(.2, .3, 2.6, 1.4, z + 23, 5, '#dff5fd') + b(.35, .45, 2.3, 1.1, z + 28, 9, c1) + [.5, 2.15].map(u => pg([at(u, 1.6, 20), at(u + .36, 1.6, 20), at(u + .36, 1.6, 52), at(u, 1.6, 52)], '#dff5fd')).join(''); }
+    case 'croissant': return sh + b(.1, .1, w - .2, .32, 4, 38, '#e0a04a') + b(.06, .1, .3, .8, 4, 26, '#d08a38') + b(.36, .34, w - .72, .58, 4, 17, '#f6cf86') + b(w - .36, .1, .3, .8, 4, 26, '#d08a38') + [.5, .85, 1.2].map(u => pg([at(u, .42, 24), at(u + .12, .42, 24), at(u + .3, .42, 42), at(u + .18, .42, 42)], '#c47c2e')).join('');
+    case 'bicycle': { const o = (u, z) => at(u, .5, z).map(f1).join(' '), wheel = u => { const p = at(u, .5, 17); return `<g transform="translate(${f1(p[0])},${f1(p[1])}) skewY(26.6)"><circle r="16" fill="none" stroke="#4a4f5c" stroke-width="3"/><path d="M-16 0H16M0-16V16M-11-11L11 11M-11 11L11-11" stroke="#b9c2cc" stroke-width="1"/></g>`; }, k = at(1.72, .5, 42);
+      return sh + wheel(.42) + wheel(1.58) + `<path d="M${o(.42, 17)}L${o(.95, 17)}L${o(.72, 42)}zM${o(.95, 17)}L${o(1.42, 40)}L${o(.72, 38)}M${o(1.58, 17)}L${o(1.4, 52)}M${o(1.28, 54)}L${o(1.52, 54)}" fill="none" stroke="#5fb8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M${o(.6, 46)}L${o(.86, 46)}" stroke="#7a5236" stroke-width="6" stroke-linecap="round"/><path d="M${f1(k[0] - 11)} ${f1(k[1] - 4)}h22l-3 15h-16z" fill="#c98d52"/>` + [[-8, -7, '#ff8fb0'], [0, -11, '#ffd34d'], [8, -7, '#ff6f61'], [-3, -4, '#fff'], [4, -4, '#c79bf0']].map(([x, y, c]) => `<circle cx="${f1(k[0] + x)}" cy="${f1(k[1] + y)}" r="5" fill="${c}"/>`).join(''); }
+    case 'street': return shadow(0, 2, 15) + '<path d="M-11 3Q0 9 11 3L6-6H-6z" fill="#3f4450"/><rect x="-2" y="-62" width="4" height="60" fill="#3f4450"/><circle cy="-34" r="3.4" fill="#3f4450"/><path d="M-9-84H9L6-62H-6z" fill="#ffe7a0" stroke="#3f4450" stroke-width="2"/><path d="M-12-84L0-95L12-84z" fill="#3f4450"/><circle cy="-96" r="2.4" fill="#3f4450"/>';
+    case 'poodle': return shadow(0, 2, 18) + '<ellipse cy="-10" rx="15" ry="12" fill="#fff"/><circle cx="17" cy="-16" r="5" fill="#fff"/><rect x="-11" y="-8" width="6" height="12" rx="3" fill="#f4eaf0"/><rect x="3" y="-8" width="6" height="12" rx="3" fill="#f4eaf0"/><circle cx="-4" cy="-33" r="11" fill="#fff"/><circle cx="-14" cy="-31" r="6.5" fill="#f1e2ea"/><circle cx="7" cy="-31" r="6.5" fill="#f1e2ea"/><circle cx="-8" cy="-33" r="1.7" fill="#3a2a48"/><circle cx="0" cy="-33" r="1.7" fill="#3a2a48"/><ellipse cx="-4" cy="-28" rx="2.4" ry="1.7" fill="#3a2a48"/><path d="M-16-42Q-10-51 1-48Q9-45 7-40Q-4-45-16-42z" fill="#e8615c"/><path d="M-13-22Q-3-17 7-22L8-17Q-3-12-13-17z" fill="#5a8fd0"/>';
+    case 'easel': return shadow(0, 2, 17) + '<path d="M-14 4L0-66L14 6M0-60L6-8" fill="none" stroke="#b9814f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-18-22L18-12" stroke="#a06c40" stroke-width="4" stroke-linecap="round"/><path d="M-17-58L17-48V-14L-17-24z" fill="#fffaf0" stroke="#d9c3a0" stroke-width="1.4"/><path d="M-15-34L15-25V-16L-15-25z" fill="#8fc08a"/><path d="M0-49L5-22L1-24L-1-25L-5-25z" fill="#c98a6a"/>';
     case 'bones': return sh + b(.2, .5, w - .4, d - 1, 0, 8, '#8a6f5c') + '<g fill="none" stroke="#6fbfd8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><g fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><path d="M-14-94Q-24-100-36-92L-54-82Q-56-76-48-76L-30-74L-48-70Q-46-64-36-65L-18-70Q-10-80-14-94z" fill="#dff6ff" stroke="#6fbfd8" stroke-width="2" stroke-linejoin="round"/><circle cx="-26" cy="-87" r="3" fill="#4a8fa8"/>';
     case 'gift': return giftBox(30, 36, flag, flip); // にわの 名所
     case 'doghouse': return sh + b(.2, .2, .6, .6, 0, 20, c) + pg([at(.3, .8), at(.7, .8), at(.7, .8, 13), at(.5, .8, 17), at(.3, .8, 13)], '#6b4a35') + pg([at(.8, .2, 20), at(.8, .8, 20), at(.8, .5, 36)], shade(c, .8)) + pg([at(.1, .9, 16), at(.9, .9, 16), at(.9, .5, 37), at(.1, .5, 37)], '#ee6a5c') + pg([at(.9, .1, 16), at(.9, .5, 37), at(.9, .5, 33), at(.9, .16, 14)], '#b84a40');
@@ -237,6 +270,10 @@ export function figure(it, m, flag, opt = {}) {
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
     s = '<g transform="skewY(26.6)"><circle r="19" fill="#d9a441"/><circle r="14.5" fill="#5cc3e6"/><path d="M-13 6Q0 0 13 7Q8 14.5 0 14.5T-13 6z" fill="#3a8fd0"/><path d="M-4 0l-6-4v8z" fill="#ff7a5a"/><ellipse cx="1" rx="6" ry="4" fill="#ff9a6b"/><circle cx="4" cy="-1" r="1" fill="#3a2a48"/></g>'; bx = [-19, -26, 19, 26];
+  } else if (m[4] === 'awning') { // カフェの ひよけ（右の かべの 向き。てまえに はり出す）
+    const q = (u, z, o) => [u * 30 - o, u * 15 + o * .5 - z], cs = ['#e8615c', '#fff6ea'], n = 7; s = '';
+    for (let i = 0; i < n; i++) { const u = -1 + 2 * i / n, v = -1 + 2 * (i + 1) / n, c = cs[i % 2], e = q(u, -8, 13), g = q(v, -8, 13); s += pg([q(u, 16, 0), q(v, 16, 0), g, e], c) + `<path d="M${e.map(f1)}L${g.map(f1)}v5q-${f1((g[0] - e[0]) / 2)} 5-${f1(g[0] - e[0])} ${f1(e[1] - g[1])}z" fill="${shade(c, .88)}"/>`; }
+    bx = [-43, -31, 30, 38];
   } else if (m[4] === 'burger') { // ハンバーガーの ネオン（右の かべの 向き）
     const l = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
     s = `<g transform="skewY(26.6)"><rect x="-34" y="-22" width="68" height="44" rx="10" fill="#3b2f5c"/>${l('M-24-4Q-22-16 0-16T24-4z', '#ffb04a') + l('M-26 2q6 5 13 0t13 0t13 0t13 0', '#7be07a') + l('M-24 8H24', '#ff5f8f') + l('M-24 13H24Q22 18 16 18H-16Q-22 18-24 13z', '#ffb04a')}</g>`; bx = [-34, -39, 34, 39];
@@ -246,7 +283,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, croissant: 44, bicycle: 56, street: 98, poodle: 50, easel: 68, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }
