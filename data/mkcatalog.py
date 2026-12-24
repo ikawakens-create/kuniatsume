@@ -54,10 +54,10 @@ for r in rows:
     r['noflip']=r['id'] in NO_FLIP
     r['lamp']=r['id'] in LAMPS
     r['artsize']=ART_SIZE.get(r['id'],1)
-    r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' and not r['small'] else ''
+    r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' and (not r['small'] or r['id'] in SHAPE_OF) else ''
 # checks
 assert len({r['id'] for r in rows})==len(rows)
-assert all(SHAPE_OF.get(i) in ('table','chest','shelf') for i in can)  # 物をのせられる家具は、上が平らな形
+assert all(SHAPE_OF.get(i) in ('table','chest','shelf','counter') for i in can)  # 物をのせられる家具は、上が平らな形
 assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}
 missing=[n for a,n in names.items() if a not in covered and a not in ('kp','ps','eh','gl','gf','pr','nc','fk')]
