@@ -17,19 +17,27 @@ const shadow = (x, y, rx) => `<ellipse cx="${f1(x + 3)}" cy="${f1(y)}" rx="${f1(
 const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e4) / 1e4).join(',')})`;
 
 // 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
-export function shell() {
+// 壁紙・床に あわせて、まど・たな・ふちの 色を かえる（書いて いない ものは ふつうの 色）
+//   壁紙: base = かべの 下の ふち [左, 右]、frame = まどの わく、sill = まどべ、shelf = たな、top・side = かべの あつみ [左, 右]、night = まどは いつも 夜空
+//   床: edge = ゆかの あつみ [左, 右]
+const WALL_SKIN = { wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
+const FLOOR_SKIN = { floor_21: { edge: ['#4a3f86', '#372e68'] } };
+const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
+export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
+export function shell(wall, floor) {
+  const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = pg([a, b, dn(b), dn(a)], '#e8c497') + pg([c, b, dn(b), dn(c)], '#d2a46d');
+  let s = pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]);
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
-  s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="#f1ece6"/></g>`;
-  s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="#fff"/>`;
+  s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/></g>`;
+  s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
-  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="#fff"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" class="rSky"/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" class="rSky"/><g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g><g class="rNight"><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g></g></g>`;
+  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g></g></g>`;
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
-  s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], '#fff') + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], '#f5f5f5') +
-    pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], '#ddd6cf') + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], '#cbc3bb');
-  s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, '#ffffff');
-  s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, '#d9a679');
+  s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
+    pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
+  s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill);
+  s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
   return s;
 }
 
@@ -82,6 +90,11 @@ function shape(id, m, flag, flip) {
     case 'sink': { const t = at(1.5, .28, 36); return sh + b(.06, .1, w - .12, .82, 0, 32, c) + b(.02, .06, w - .04, .9, 32, 4, '#f4efe8') + pg([at(1.1, .3, 36.5), at(1.75, .3, 36.5), at(1.75, .78, 36.5), at(1.1, .78, 36.5)], '#a9c4d0') + `<path d="M${f1(t[0])} ${f1(t[1])}v-13q0-5-5-4l-2 1v4" fill="none" stroke="#8a97a0" stroke-width="2.6" stroke-linecap="round"/>` + [.12, .72, 1.32].map(u => pg([at(u, .92, 5), at(u + .54, .92, 5), at(u + .54, .92, 27), at(u, .92, 27)], shade(c, 1.1))).join(''); }
     case 'arcade': return sh + b(.1, .1, .8, .8, 0, 30, c) + b(.1, .1, .8, .5, 30, 36, shade(c, .95)) + pg([at(.18, .6, 34), at(.82, .6, 34), at(.82, .6, 58), at(.18, .6, 58)], '#3a3560') + pg([at(.24, .6, 38), at(.76, .6, 38), at(.76, .6, 54), at(.24, .6, 54)], '#8fe0f0') + b(.06, .06, .88, .58, 66, 9, '#ffd34d') + [.32, .5, .68].map((u, n) => { const q = at(u, .76, 30.5); return `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="2.8" ry="1.6" fill="${['#ff5a5f', '#ffffff', '#4aa8e0'][n]}"/>`; }).join('');
     case 'hockey': { const q = (u, v) => at(u, v, 30.5), e = (p, r, f) => `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${r}" ry="${r / 2}" fill="${f}"/>`; return sh + legs(16) + b(.04, .06, w - .08, .88, 16, 14, c) + pg([q(.14, .16), q(w - .14, .16), q(w - .14, .84), q(.14, .84)], '#eafaff') + pg([q(w / 2 - .02, .16), q(w / 2 + .02, .16), q(w / 2 + .02, .84), q(w / 2 - .02, .84)], '#ff7a6b') + e(q(.4, .5), 5, '#ff5a5f') + e(q(1.6, .5), 5, '#4aa8e0') + e(q(1.2, .4), 3, '#4a4650'); }
+    case 'dance': { const pad = (u, v, f) => pg([at(u, v, 9), at(u + .24, v, 9), at(u + .24, v + .2, 9), at(u, v + .2, 9)], f); let s = sh + b(.1, .06, w - .2, .3, 0, 66, c) + pg([at(.34, .36, 30), at(w - .34, .36, 30), at(w - .34, .36, 58), at(.34, .36, 58)], '#3a3560') + pg([at(.42, .36, 34), at(w - .42, .36, 34), at(w - .42, .36, 54), at(.42, .36, 54)], '#8fe0f0') + b(.04, .38, w - .08, .58, 0, 9, '#5a4a9c'); for (const u of [.12, 1.14]) s += pad(u, .56, '#ff7cc0') + pad(u + .5, .56, '#4fd3e0') + pad(u + .25, .42, '#ffd34d') + pad(u + .25, .72, '#ffd34d'); return s; }
+    case 'taiko': { const q = at(.5, .72, 32); return sh + b(.1, .08, .8, .4, 0, 72, c) + pg([at(.18, .48, 44), at(.82, .48, 44), at(.82, .48, 66), at(.18, .48, 66)], '#8fe0f0') + b(.3, .5, .4, .4, 0, 18, '#7a5236') + `<g transform="translate(${f1(q[0])},${f1(q[1])})"><path d="M-17-3V9Q0 22 17 9V-3z" fill="#e0483e"/><ellipse cy="-3" rx="17" ry="9.5" fill="#fff3da" stroke="#b8322a" stroke-width="2"/><path d="M-9-9L5-3M10-11L2-2" stroke="#c98d52" stroke-width="2.6" stroke-linecap="round"/></g>`; }
+    case 'mole': { let s = sh + b(.08, .08, .84, .14, 0, 42, shade(c, .95)) + b(.06, .22, .88, .72, 0, 28, c); [[.28, .42], [.7, .42], [.48, .6], [.28, .8], [.7, .8]].forEach(([u, v], n) => { const q = at(u, v, 28.5); s += `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="6" ry="3.2" fill="#4a3a30"/>` + (n % 2 ? `<path d="M${f1(q[0] - 4.5)} ${f1(q[1])}v-5a4.5 5 0 0 1 9 0v5z" fill="#a8764a"/><circle cx="${f1(q[0])}" cy="${f1(q[1] - 4)}" r="1.4" fill="#ff8aa0"/>` : ''); }); return s; }
+    case 'medal': { const q = (u, z) => at(u, .92, z); let s = sh + b(.08, .08, .84, .84, 0, 30, '#e9b93a') + b(.12, .12, .76, .76, 30, 36, '#fff0b8') + pg([q(.16, 33), q(.84, 33), q(.84, 62), q(.16, 62)], '#5a4a9c') + b(.05, .05, .9, .9, 66, 10, '#ffd34d'); for (let n = 0; n < 9; n++) { const p = at(.24 + (n % 5) * .13, .92, 36 + Math.floor(n / 5) * 7); s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="4" ry="3" fill="#ffe27a" stroke="#c98d12" stroke-width=".8"/>`; } return s; }
+    case 'photo': return sh + b(.06, .1, w - .12, .82, 0, 72, '#f7b6d2') + b(.04, .08, w - .08, .86, 72, 6, '#ff8fc0') + pg([at(.16, .92, 6), at(1, .92, 6), at(1, .92, 62), at(.16, .92, 62)], '#fff4fa') + [.3, .46, .62, .78].map(u => pg([at(u, .92, 6), at(u + .06, .92, 6), at(u + .06, .92, 62), at(u, .92, 62)], '#ffc9df')).join('') + pg([at(1.16, .92, 32), at(1.78, .92, 32), at(1.78, .92, 58), at(1.16, .92, 58)], '#8fe0f0') + pg([at(1.3, .92, 14), at(1.64, .92, 14), at(1.64, .92, 20), at(1.3, .92, 20)], '#c9588f');
     case 'bones': return sh + b(.2, .5, w - .4, d - 1, 0, 8, '#8a6f5c') + '<g fill="none" stroke="#6fbfd8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><g fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><path d="M-14-94Q-24-100-36-92L-54-82Q-56-76-48-76L-30-74L-48-70Q-46-64-36-65L-18-70Q-10-80-14-94z" fill="#dff6ff" stroke="#6fbfd8" stroke-width="2" stroke-linejoin="round"/><circle cx="-26" cy="-87" r="3" fill="#4a8fa8"/>';
     case 'gift': return giftBox(30, 36, flag, flip); // にわの 名所
     case 'doghouse': return sh + b(.2, .2, .6, .6, 0, 20, c) + pg([at(.3, .8), at(.7, .8), at(.7, .8, 13), at(.5, .8, 17), at(.3, .8, 13)], '#6b4a35') + pg([at(.8, .2, 20), at(.8, .8, 20), at(.8, .5, 36)], shade(c, .8)) + pg([at(.1, .9, 16), at(.9, .9, 16), at(.9, .5, 37), at(.1, .5, 37)], '#ee6a5c') + pg([at(.9, .1, 16), at(.9, .5, 37), at(.9, .5, 33), at(.9, .16, 14)], '#b84a40');
@@ -141,7 +154,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }
