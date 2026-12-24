@@ -2,7 +2,7 @@
 # 項目: 国旗コード, 名前, 置き場所, 大きさ, レア度, 英語の題材
 # 置き場所: floor=床に置く / wall=壁に掛ける / hang=天井から下げる / garden=庭に置く（大きな名所は 小さくして部屋にも置ける）
 # 直したら python3 data/mkcatalog.py で catalog.json と kunihako_assets.csv を作り直す。id は順番で決まるので、足すときは最後に
-# 大きさ: 1x1 / 2x1 / 2x2（マス数）
+# 大きさ: 1x1 / 2x1 / 2x2 / 3x2（マス数。3x2 は テーマの スペシャルだけ）
 # のせられる: True の家具には 小さい置物を のせられる（箱庭で つかう）
 # レア度: N=ノーマル R=レア SR=スーパーレア UR=げきレア RB=にじいろ LG=超超超レア DM=ダイヤモンド
 
@@ -442,6 +442,16 @@ FURNITURE = [
  ('ピンクのオープンカーのソファ','floor','2x1','RB','a two seat sofa shaped like a pink 1950s convertible car with a soft rainbow shimmer'),
  ('ハンバーガーのネオン','wall','2x1','SR','a glowing neon sign shaped like a hamburger, no letters'),
  ('レトロなガソリンの機械','floor','1x1','UR','a tall red 1950s American gas pump with a round white globe on top, a hose and a nozzle, no letters'),
+ # うみの おへや（海の底の おうち。はじめの 1つは テーマの スペシャル）
+ ('沈んだ海賊船','floor','3x2','DM','a small sunken pirate ship made of sparkling light-blue crystal, overflowing with glowing golden treasure'),
+ ('大きな貝がらのベッド','floor','2x2','RB','a cozy bed inside a big open scallop shell with a soft rainbow shimmer and a pearl pillow'),
+ ('黄色い潜水艦','floor','2x1','UR','a cute round yellow submarine with portholes and a short periscope'),
+ ('タコのソファ','floor','2x1','SR','a cute two seat sofa shaped like a smiling octopus with curled arms'),
+ ('くらげのランプ','hang','1x1','SR','a cute jellyfish shaped hanging lamp with a softly glowing dome and short tentacles'),
+ ('ウミガメのテーブル','floor','1x1','R','a small round table shaped like a cute sea turtle with an empty flat shell top'),
+ ('船の丸い窓','wall','1x1','R','a round brass ship porthole window with the blue sea and a small fish behind the glass'),
+ ('サンゴのしげみ','floor','1x1','N','a low wide bush of pink and orange coral'),
+ ('ゆらゆらワカメ','floor','1x1','N','a low clump of wavy green seaweed on a small rock'),
 ]
 
 SEASONAL = [
@@ -551,7 +561,7 @@ COUNTRY_OF = {
  'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
-CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'item_cl_2']
+CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2']
 
 # ---- 箱庭（部屋）の印 ----
 # 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
@@ -569,7 +579,7 @@ RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
 # あかり（よるに まわりが 明るくなる）
-LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
+LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
 ART_SIZE = {'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
@@ -584,7 +594,7 @@ SHAPES = {
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
-    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'bones': 'furn_48',
+    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'ship': 'furn_68', 'shellbed': 'furn_69', 'sub': 'furn_70', 'octopus': 'furn_71', 'jelly': 'furn_72', 'turtle': 'furn_73', 'porthole': 'furn_74', 'coral': 'furn_75', 'kelp': 'furn_76', 'bones': 'furn_48',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }
