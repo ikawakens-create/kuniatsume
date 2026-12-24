@@ -84,7 +84,7 @@ export function initRoom(D) {
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : GLOW_AT[p.id] || .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58]; });
+    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).map(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; return [a[0] + (bx[0] + bx[2]) / 2, a[1] + bx[1] + tall * (p.at === 'c' ? .75 : p.at === 'w' ? .5 : GLOW_AT[p.id] || .35), p.at === 'c' ? 92 : tall > 50 ? 84 : 58, p.id === 'furn_58']; });
   }
   // ネオンは 黄色く てらさず、自分の 色で 光らせる
   function neon() {
