@@ -8216,7 +8216,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.305,
 "shape": "tsumikishiro"
 },
 {
@@ -8236,7 +8236,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.9,
 "shape": "merry"
 },
 {

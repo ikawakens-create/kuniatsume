@@ -29,7 +29,7 @@ export const railPath = (() => { const q = v => v * 40, a = `A${q(RR)} ${q(RR)} 
 const STEP = .25, CELLS = Array.from({ length: Math.floor(LAP / STEP) }, (_, k) => railAt(k * STEP));
 
 // ---- おしろの 門（おしろの まん中が 0,0。よこ 3マスの まん中、前の 面は j = 1） ----
-export const GATE = { w: .45, spring: 42, top: 62 };
+export const GATE = { w: .315, spring: 32.3, top: 45.4 }; // 本物の おしろの絵の 門（draw.js の STAND と LIFT で、絵の門の 前の はしを ここに 合わせて ある）
 const gatePts = (() => { const { w, spring, top } = GATE, l = [[-w, 0], [-w, spring]]; for (let k = 1; k < 8; k++) { const t = Math.PI * (1 - k / 8); l.push([Math.cos(t) * w, spring + Math.sin(t) * (top - spring)]); } return [...l, [w, spring], [w, 0]].map(([i, z]) => [(i - 1) * HW, (i + 1) * HH - z]); })();
 const hull = l => { const p = l.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const a of q) { while (h.length > 1 && x(h[h.length - 2], h[h.length - 1], a) <= 0) h.pop(); h.push(a); } h.pop(); return h; }; return [...half(p), ...half(p.reverse())]; };
 const toD = l => 'M' + l.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'z';
@@ -38,10 +38,11 @@ export const GATE_D = toD(gatePts);
 export const GATE_OUT = toD(hull([...gatePts, ...gatePts.map(([x, y]) => [x - HW * 2.4, y + HH * 2.4])]));
 
 // ---- 車両。どの むきでも 描ける ように、かんたんな 立体を くみあわせる。もどり値は [形, 色, 線の 色, 線の 太さ] の 列 ----
-export const CARS = [['loco', 0], ['blocks', .98], ['seat', 1.84]]; // [車両, 先頭からの きょり]
+export const TS = .84; // きしゃの 大きさ（門を とおれるように）
+export const CARS = [['loco', 0], ['blocks', .98 * TS], ['seat', 1.84 * TS]]; // [車両, 先頭からの きょり]
 const BODY = { loco: '#e8493f', blocks: '#3f8fd8', seat: '#ffc531' };
 export function car(kind, t) {
-  const c = Math.cos(t), n = Math.sin(t), out = [], q = (u, v, z) => { const i = u * c - v * n, j = u * n + v * c; return [(i - j) * HW, (i + j) * HH - z]; };
+  const c = Math.cos(t), n = Math.sin(t), out = [], q = (u, v, z) => { u *= TS; v *= TS; z *= TS; const i = u * c - v * n, j = u * n + v * c; return [(i - j) * HW, (i + j) * HH - z]; };
   const add = (l, col, w = .9) => out.push([toD(l), col, LINE, w]);
   const lit = (ni, nj, nz) => .9 + .16 * nz + .07 * nj - .1 * ni, seen = (ni, nj, nz) => .612 * (ni + nj) + .5 * nz > .001;
   // u0〜u1 に のびる 柱。sec = 切り口 [v, z]（左まわり）
@@ -50,7 +51,7 @@ export function car(kind, t) {
     for (const [u, k] of [[u0, -1], [u1, 1]]) if (seen(c * k, n * k, 0)) add(sec.map(([v, z]) => q(u, v, z)), shade(col, lit(c * k, n * k, 0)), w);
   };
   const rect = (v, z0, z1) => [[-v, z0], [v, z0], [v, z1], [-v, z1]], round = (r, z, e = 10) => Array.from({ length: e }, (_, k) => { const a = (k + .5) * 2 * Math.PI / e; return [Math.cos(a) * r, z + Math.sin(a) * r * 34]; });
-  const can = (u, r, z0, z1, col) => { const [x, y] = q(u, 0, 0), rx = f1(r * 39.6), ry = f1(r * 19.8); out.push([`M${f1(x - rx)} ${f1(y - z1)}V${f1(y - z0)}A${rx} ${ry} 0 0 0 ${f1(x + rx)} ${f1(y - z0)}V${f1(y - z1)}z`, shade(col, .92), LINE, .9], [`M${f1(x - rx)} ${f1(y - z1)}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0z`, shade(col, 1.08), LINE, .9]); };
+  const can = (u, r, z0, z1, col) => { const [x, y] = q(u, 0, 0), rx = f1(r * TS * 39.6), ry = f1(r * TS * 19.8); z0 *= TS; z1 *= TS; out.push([`M${f1(x - rx)} ${f1(y - z1)}V${f1(y - z0)}A${rx} ${ry} 0 0 0 ${f1(x + rx)} ${f1(y - z0)}V${f1(y - z1)}z`, shade(col, .92), LINE, .9], [`M${f1(x - rx)} ${f1(y - z1)}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0z`, shade(col, 1.08), LINE, .9]); };
   const disc = (u, v, z, r, col, w = .9) => add(Array.from({ length: 12 }, (_, k) => q(u + Math.cos(k * Math.PI / 6) * r, v, z + Math.sin(k * Math.PI / 6) * r * 34)), col, w);
   const side = c - n > 0 ? 1 : -1, wheels = l => l.forEach(([u, r]) => { disc(u, .27 * side, r * 34, r, '#4b4152'); disc(u, .275 * side, r * 34, r * .5, '#ffd95c', .6); });
   const far = l => l.map(p => [p, q(p[0], 0, 0)[1]]).sort((a, b) => a[1] - b[1]).forEach(([p]) => p[1]()); // おくから 順に
@@ -73,7 +74,7 @@ export function car(kind, t) {
 }
 export const carSvg = (kind, t) => car(kind, t).map(([d, f, s, w]) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`).join('');
 // 門で とまって いる きしゃ（おしろの まん中が 0,0）
-export const PARK = 1.12; // 先頭の 車両の まん中の j。ゆかの 台から はみ出しすぎない 場所
+export const PARK = 1.2; // 先頭の 車両の まん中の j。ゆかの 台から はみ出しすぎない 場所
 export const parked = id => `<clipPath id="${id}"><path d="${GATE_OUT}"/></clipPath><g clip-path="url(#${id})">${[...CARS].reverse().map(([k, back]) => { const j = PARK - .5 - back; return `<g transform="translate(${f1(-j * HW)},${f1(j * HH)})">${carSvg(k, Math.PI / 2)}</g>`; }).join('')}</g>`;
 
 // ---- メリーゴーランドの うま。a = 回った かくど。もどり値は おくから 順に [x, y, よこの むき, 色] ----
@@ -131,16 +132,16 @@ export function initKisha(canvas, done = () => {}) { // done = うまが とま�
     if (wait > 0) wait -= dt; else { s += dir * dt * SPEED * (fast > 0 ? 2 : 1); if (fast > 0) fast -= dt; if (free) { if (s > free[1]) { s = free[1]; dir = -1; wait = 1.2; } if (s < free[0]) { s = free[0]; dir = 1; wait = 1.2; } } else s %= LAP; }
     const list = CARS.map(([kind, back], n) => { const [i, j, t] = railAt(s - back); return { kind, i, j, t, n, p: P(i, j) }; });
     // よるは、ライトが せんろを てらす
-    const a = list[0], f = railAt(s + .45), lamp = P(f[0], f[1], 18), front = Math.cos(a.t) + Math.sin(a.t);
+    const a = list[0], f = railAt(s + .45 * TS), lamp = P(f[0], f[1], 18 * TS), front = Math.cos(a.t) + Math.sin(a.t);
     if (set.night) { const e = railAt(s + 1.15), m = P(e[0], e[1], 2); layer([m[0] - 34, m[1] - 20, 68, 40], null, { i: e[0] - .3, j: e[1] - .3, w: .6, d: .6 }, 0, q => { q.translate(m[0], m[1]); q.scale(1, .55); glow(q, 0, 0, 33, 'rgba(255,226,120,', .75); }); }
     for (const c of list.slice().sort((x, y) => x.i + x.j - y.i - y.j)) {
       const [x, y] = c.p; layer([x - 44, y - 62, 88, 92], q => {
-        q.fillStyle = 'rgba(42,20,56,.2)'; q.beginPath(); q.ellipse(x + 2, y + 1, 22, 11, 0, 0, 7); q.fill();
+        q.fillStyle = 'rgba(42,20,56,.2)'; q.beginPath(); q.ellipse(x + 2, y + 1, 22 * TS, 11 * TS, 0, 0, 7); q.fill();
         const e = sprite(c.kind, c.t); q.drawImage(e, x - 38, y - 50, e.width / k, e.height / k);
       }, { i: c.i - .3, j: c.j - .3, w: .6, d: .6 }, 0, set.night && !c.n && front > .2 && (q => { glow(q, lamp[0], lamp[1], 15, 'rgba(255,240,170,', .95); q.fillStyle = '#fffbe0'; q.beginPath(); q.arc(lamp[0], lamp[1], 2.6, 0, 7); q.fill(); }));
     }
     // けむり
-    made += dt; if (wait <= 0 && made > (fast > 0 ? .22 : .5)) { made = 0; const e = railAt(s + .3), m = P(e[0], e[1], 40); puffs.push({ x: m[0], y: m[1], i: e[0], j: e[1], a: 0 }); }
+    made += dt; if (wait <= 0 && made > (fast > 0 ? .22 : .5)) { made = 0; const e = railAt(s + .3 * TS), m = P(e[0], e[1], 40 * TS); puffs.push({ x: m[0], y: m[1], i: e[0], j: e[1], a: 0 }); }
     puffs = puffs.filter(p => (p.a += dt) < 1.5);
     if (puffs.length) { // 1つずつ 分けると 重いので、まとめて 描く
       const l = puffs.map(p => [p.x + p.a * 3, p.y - p.a * 15, 2.6 + p.a * 4, p.a]), x0 = Math.min(...l.map(p => p[0])) - 10, y0 = Math.min(...l.map(p => p[1])) - 10, p = puffs[puffs.length - 1];

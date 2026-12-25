@@ -3,6 +3,7 @@ import { spinSvg, hasParts } from './tobira.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
+import { CASTLE, parked } from './kisha.js';
 import { OMOCHA, OMOCHA_UP, omocha } from './kari_omocha.js';
 
 const f1 = v => Math.round(v * 10) / 10;
@@ -288,8 +289,8 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
-const LIFT = { furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
+const STAND = { furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
+const LIFT = { furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
 const ROUND = ['furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 // はりから 2本の ひもで つるす もの [上の はしの 高さ, ひもの 左右, ひもの 下]。DAY_ONLY = よるは ひるの 絵を かくす もの（形が 大きく かわる）
 const HANG = { furn_107: [-14.5, 21.7, 12.500] }, DAY_ONLY = ['furn_107', 'furn_117'];
@@ -313,6 +314,7 @@ export function figure(it, m, flag, opt = {}) {
     s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
     if (hang) s += [-1, 1].map(k => `<path d="M${k * hang[1]}-2V${hang[2]}" stroke="#4a2f20" stroke-width="2.600"/><path d="M${k * hang[1]}-2V${hang[2]}" stroke="#c9a063" stroke-width="1.400"/><circle cx="${k * hang[1]}" cy="${hang[2]}" r="1.900" fill="#3d3a40"/>`).join('');
     if (HOT[it.id]) s += `<g transform="translate(${f1(dx)},0)">${glowSvg(HOT[it.id], W, h, down)}</g>`;
+    if (it.id === CASTLE) s += `<g class="rPark">${parked('rPk' + popNo++)}</g>`; // 門で とまって いる きしゃ
     if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
     if (up) s = `<g class="rFl">${s}</g>`; // ふわふわ（かげと 光は 動かさない）
     s = cord + sh + s;
@@ -341,6 +343,12 @@ export function figure(it, m, flag, opt = {}) {
   else { s = giftBox(19, 25, flag, flip); bx = [-20, -48, 20, 11]; }
   if (flip) { s = `<g transform="scale(-1,1)">${s}</g>`; bx = [-bx[2], bx[1], -bx[0], bx[3]]; }
   return { s, bx };
+}
+// よるに 明るく なる まど（絵の中の 場所。1024x1024 の 絵で [まん中の x, 下の y, はば, 高さ, かたむき]。art = 絵の 左上と 大きさ）
+const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [239, 672, 27, 38, .5], [489, 790, 28, 40, .5], [562, 738, 25, 48, .5], [623, 738, 25, 48, -.5], [690, 787, 27, 34, -.5], [866, 633, 27, 44, -.5]] } };
+export function madoSvg(it, m) {
+  const { art: [ax, ay, aw], l } = WINDOWS[it.id], { bx } = figure(it, m, null), k = (bx[2] - bx[0]) / aw;
+  return l.map(([x, y, w, h, t]) => `<path transform="translate(${f1(bx[0] + (x - ax) * k)},${f1(bx[1] + (y - ay) * k)}) scale(${k.toFixed(4)}) matrix(1,${t},0,1,0,0)" d="M${-w / 2} 0V${-h + w / 2}A${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h + w / 2}V0z" fill="#ffe27a" stroke="#8a5a2c" stroke-width="3"/>`).join('');
 }
 const footQuad = (w, d) => [[0, 0], [w, 0], [w, d], [0, d]].map(([i, j]) => [((i - w / 2) - (j - d / 2)) * HW + 3, ((i - w / 2) + (j - d / 2)) * HH + 2]);
 

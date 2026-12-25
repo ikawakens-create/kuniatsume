@@ -1,6 +1,6 @@
 // 「おもちゃの せかい」の 仮の絵。足もとの まん中が 0,0。本物の 絵が ぜんぶ 入ったら、この ファイルは けす
 // 人も おもちゃの 大きさ（せの高さ 54）。いすは 18、テーブルは 30、門は 62、えほんの ドアは 56、えんぴつは 100 くらい
-import { GATE, GATE_D, parked, horseSvg, RIDE } from './kisha.js';
+import { horseSvg, RIDE } from './kisha.js';
 const LN = '#5a3324', RED = '#e8493f', YEL = '#ffc531', BLU = '#3f8fd8', GRN = '#4fb56c', WOOD = '#f3d3a0', CREAM = '#fff3da', ICE = '#a9e4f7';
 const f1 = v => Math.round(v * 10) / 10;
 const shade = (h, k) => '#' + [1, 3, 5].map(a => Math.round(Math.max(0, Math.min(255, parseInt(h.slice(a, a + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
@@ -27,22 +27,6 @@ const crystalRoof = (i, j, r, z, h) => { const [x, y] = X(i, j), a = r * 39.6, b
 const arch = (w, h, c) => pa(`M${-w} 0V${-h + w}A${w} ${w} 0 0 1 ${w} ${-h + w}V0z`, c, T);
 const win = (i, j, z, w = 4, h = 11) => onJ(i, j, z, arch(w, h, '#8a5a3c')) + lamp(onJ(i, j, z, arch(w, h, '#ffe27a')));
 const winI = (i, j, z, w, h) => onI(i, j, z, arch(w, h, '#8a5a3c')) + lamp(onI(i, j, z, arch(w, h, '#ffe27a')));
-const castle = (park = true) => {
-  const { w } = GATE, t = i => can(i, .5, .37, 0, 26, BLU) + can(i, .5, .37, 26, 52, CREAM) + can(i, .5, .37, 52, 78, BLU) + can(i, .5, .44, 78, 83, YEL) + cone(i, .5, .43, 83, 30, RED) + win(i - .03, .87, 34);
-  const face = (i0, i1, z0, z1, c) => poly([[i0, 1, z0], [i1, 1, z0], [i1, 1, z1], [i0, 1, z1]], c), id = name();
-  // 門の 中：むこうの かべと、せんろ
-  const inside = `<clipPath id="${id}"><path d="${GATE_D}"/></clipPath><g clip-path="url(#${id})">` + poly([[-w, -1, 0], [-w, 1, 0], [-w, 1, 70], [-w, -1, 70]], '#a8703f', '') + poly([[-w, -1], [w, -1], [w, 1], [-w, 1]], '#7a4c2c', '') + night(gl(...X(0, .6, 26), 34, .8)) + '</g>';
-  return sq(3, 2) +
-    block(-1.1, -.95, 1.1, 0, 0, 46, WOOD) + block(-1.1, -.95, 1.1, 0, 46, 88, CREAM) + poly([[1.1, 0, 41], [1.1, -.95, 41], [1.1, -.95, 47], [1.1, 0, 47]], '#3a86c9', T) + poly([[-1.1, 0, 41], [1.1, 0, 41], [1.1, 0, 47], [-1.1, 0, 47]], BLU, T) + winI(1.1, -.48, 56, 5.500, 18) + [-.95, -.32, .32, .95].map(i => block(i - .15, -.3, i + .15, 0, 88, 97, i * i < .2 ? RED : YEL)).join('') +
-    can(0, -.5, .36, 88, 116, CREAM) + win(0, -.14, 94, 4, 13) + can(0, -.5, .42, 116, 121, YEL) + crystalRoof(0, -.5, .42, 121, 38) + el(...X(0, -.5, 158), 3, 3, YEL, T) +
-    t(-1.08) + inside +
-    // 門の つみき（半円を くりぬいた 青い つみきの かわりに、赤い アーチ）
-    pa(`M${I(-.68, 1, 0)}L${I(-.68, 1, 74)}L${I(.68, 1, 74)}L${I(.68, 1, 0)}z${GATE_D}`, RED, `${O} fill-rule="evenodd"`) + `<path d="${GATE_D}" fill="none" stroke="${YEL}" stroke-width="3.200"/><path d="${GATE_D}" fill="none" stroke="${LN}" stroke-width=".900"/>` +
-    poly([[-.68, .2, 74], [.68, .2, 74], [.68, 1, 74], [-.68, 1, 74]], '#ff6a5e') + poly([[.68, 1, 0], [.68, .2, 0], [.68, .2, 74], [.68, 1, 74]], '#bd382f') +
-    // 三角の つみきと、水晶の ほうせき
-    poly([[.62, 1, 74], [.62, .7, 74], [0, .7, 98], [0, 1, 98]], '#3c9a57') + poly([[-.62, 1, 74], [.62, 1, 74], [0, 1, 98]], GRN) + onJ(0, 1, 83, pa('M-6-1L0-8L6-1L0 7z', ICE, 'stroke="#2f86b8" stroke-width="1.100" stroke-linejoin="round"') + pa('M-6-1L0-8V7z', '#eafbff', '')) +
-    t(1.08) + (park ? `<g class="rPark">${parked(name())}</g>` : '');
-};
 // ---- メリーゴーランドの オルゴール（2x2） ----
 const merry = () => {
   const [rx, ry, z] = RIDE.rim, n = 12, at = (k, q = 1, h = z) => { const a = Math.PI * 2 * k / n; return [f1(Math.cos(a) * rx * q), f1(Math.sin(a) * ry * q - h)]; }, [back, front] = horseSvg(.5), top = [0, -z - 27], c = [RED, CREAM, YEL, CREAM, BLU, CREAM, GRN, CREAM, '#f08bb0', CREAM, '#a884e0', CREAM];
@@ -86,9 +70,9 @@ const balloon = () => { const s = 'M0-3Q-23-1-23 20Q-22 38-5 46H5Q22 38 23 20Q23
 const duck = () => sh(19, 3) + `<g transform="translate(13,-24)">${li('M-4 1L3-1', '#b9791f', 3.600)}${pa('M3-1Q0-11 8-12Q15-10 11-3Q18-1 15 5Q9 9 6 3z', BLU, T)}<circle cx="8.500" cy="-6.500" r="1.900" fill="#fff"/><circle cx="11" cy="2" r="1.900" fill="#fff"/></g>` + pa('M-12 1Q-20 0-19 4Q-14 8-7 5zM6 4Q-1 5 1 8Q7 11 12 7z', '#ff9a3c') + pa('M-17-14Q-14-4-9-19Q2-24 12-17Q18-24 21-22Q21-5 10 2Q-2 7-12 2Q-19-4-17-14z', '#ffd84a') + pa('M-2-13Q9-16 12-10Q8-1-2-4Q-6-8-2-13z', '#ffc21f', T) + pa('M-9-46Q5-47 6-33Q5-20-8-20Q-21-21-21-34Q-20-45-9-46z', '#ffd84a') + pa('M-10-46q0-6 5-7q-2 4 1 6z', '#ffd84a', T) + pa('M-21-33Q-30-35-30-30Q-28-25-17-26Q-11-28-14-32z', '#ff9a3c') + li('M-28-30Q-21-29-15-30', '#b9601c', 1) + el(-15, -37, 2, 2.600, '#3a2a48') + el(-15.700, -38, .7, .8, '#fff') + el(-3, -36, 1.900, 2.500, '#3a2a48') + el(-3.700, -37, .7, .8, '#fff') + el(0, -30, 3, 1.900, '#ff9f7a', 'opacity=".8"') + pa('M-16-21Q-7-16 3-21L4-17Q-7-12-16-17z', RED, T);
 // ---- いろえんぴつの さく（1x1） ----
 const pencils = () => sh(22, 3) + [[-.36, 74, BLU], [-.12, 88, GRN], [.12, 70, YEL], [.36, 82, RED]].map(([i, h, c]) => { const [x, y] = X(i, 0), r = 6.400, t = f1(y - h); return pa(`M${x - r} ${y - 1}L${f1(x - 2)} ${y + 3}L${f1(x + 3.500)} ${f1(y + 2)}L${x + r} ${y - 2}V${t}H${x - r}z`, c) + `<path d="M${x - r + .5} ${y - 1}L${f1(x - 2)} ${y + 2.500}V${t}H${x - r + .5}z" fill="#fff" opacity=".28"/><path d="M${f1(x + 3.500)} ${y + 1.500}L${x + r - .5} ${y - 2}V${t}H${f1(x + 3.500)}z" fill="${LN}" opacity=".16"/>` + pa(`M${x - r} ${t}q2 4 4.400 0q2.700 5 5.500 0q1.500 3 2.900 0L${x + 1.800} ${f1(t - 15)}H${x - 1.800}z`, '#f8dfb4', T) + pa(`M${x + 2.600} ${f1(t - 12.500)}H${x - 2.600}L${x - .6} ${f1(t - 20)}h1.200z`, c, T); }).join('') + ((a, b) => li(`M${a[0] - 7} ${a[1]}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + 5)} ${b[0] + 7} ${b[1]}`, LN, 5.400) + li(`M${a[0] - 7} ${a[1]}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + 5)} ${b[0] + 7} ${b[1]}`, '#ffb3c8', 3.600))(X(-.36, 0, 34), X(.36, 0, 34));
-const DRAW = { tsumikishiro: castle, merry, ehon: book, bikkuri: jack, fukiyu: balloon, ahiru: duck, enpitsu: pencils };
-export const OMOCHA = { tsumikishiro: 1, merry: 1, ehon: 1, bikkuri: 1, fukiyu: 1, ahiru: 1, enpitsu: 1 };
-export const OMOCHA_UP = { tsumikishiro: 136, merry: 92, ehon: 92, bikkuri: 98, ahiru: 54, enpitsu: 108 }; // 絵の 上の はし
+const DRAW = { merry, ehon: book, bikkuri: jack, fukiyu: balloon, ahiru: duck, enpitsu: pencils };
+export const OMOCHA = { merry: 1, ehon: 1, bikkuri: 1, fukiyu: 1, ahiru: 1, enpitsu: 1 };
+export const OMOCHA_UP = { merry: 92, ehon: 92, bikkuri: 98, ahiru: 54, enpitsu: 108 }; // 絵の 上の はし
 export function omocha(k, bare) { card = !!bare; const s = DRAW[k](); card = false; return s; }
 // よるに 明るい まま 見せる まど（部屋の 暗さの 上に かさねる）
 export const omochaLit = k => { only = []; DRAW[k](); const s = only.join(''); only = null; return s; };

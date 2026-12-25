@@ -11,7 +11,7 @@ import { THEMES, reached, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, moonlight, doorLight, niji, beam, pageColors } from './light.js';
 import { initKisha, TRACK, CASTLE, MERRY } from './kisha.js';
 import { omochaLit } from './kari_omocha.js';
-import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
+import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
 const JACK = 'furn_117'; // さわると とびだす びっくりばこ
 const MADO = { furn_114: 'tsumikishiro', furn_116: 'ehon' }; // よるも まどだけ 明るい もの
@@ -20,13 +20,13 @@ const NEON_COLOR = { furn_114: [], furn_116: [], furn_95: [], furn_104: [], furn
 const GLOW_AT = { furn_115: .66, furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
-const CORE = { furn_114: [[.27, .67, 15, 'rGa'], [.62, .67, 15, 'rGa'], [.5, .36, 16, 'rGa'], [.41, .62, 30, 'rGa'], [.81, .44, 18, 'rGa'], [.5, .13, 22, 'rGm']], furn_116: [[.4, .63, 18, 'rGa'], [.66, .62, 20, 'rGa'], [.5, .3, 16, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const CORE = { furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.4, .63, 18, 'rGa'], [.66, .62, 20, 'rGa'], [.5, .3, 16, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
 const LIT = { furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
 const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_115: 52, furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
 const SKY = { wall_45: shooting, wall_46: aurora, wall_47: kage, wall_48: moonlight }; // よるの けしきで 動く もの
-const KIRA = { furn_114: [[.5, .06, .8], [.44, .17, .5], [.57, .2, .6], [.32, .44, .5]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const KIRA = { furn_114: [[.49, .04, .8], [.54, .12, .6], [.45, .13, .5], [.5, .17, .45]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -110,7 +110,7 @@ export function initRoom(D) {
       if (!NEON.includes(p.id)) return [];
       const b = box(p), front = l.slice(i + 1).filter(q => { const c = box(q); return (!NEON.includes(q.id) || MADO[q.id]) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]; });
       const bar = l.some(q => q.at === 'c') ? beamBar(skin('wall')) : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
-      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', MADO[p.id] ? `<g transform="translate(${at(p).map(v => v.toFixed(1))})${p.f ? ' scale(-1,1)' : ''}">${omochaLit(MADO[p.id])}</g>` : sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
+      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', MADO[p.id] ? `<g transform="translate(${at(p).map(v => v.toFixed(1))})${p.f ? ' scale(-1,1)' : ''}">${item(p.id).art ? madoSvg(item(p.id), meta(p.id)) : omochaLit(MADO[p.id])}</g>` : sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
     });
   }
   // キラキラは、手前の 物に かくれる 場所には 出さない

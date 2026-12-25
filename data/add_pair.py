@@ -167,6 +167,13 @@ def andon(im):
         out.append(Image.fromarray(o.clip(0, 255).astype(np.uint8)))
     return out
 
+# ---- おしろ。門の おくの みどりの かべが とちゅうで 切れて、へやの かべが 見えるので、ゆかまで のばす ----
+def deep(im):
+    m = poly(im.size, [(345, 640), (404, 630), (404, 762), (345, 791)])
+    wall = Image.new('RGBA', im.size, (72, 128, 98, 0)); wall.putalpha(m)
+    wall.alpha_composite(im)
+    return wall
+
 # ---- びっくりばこ。閉じた絵の ふたの すきまから 出ていた 白い ものが、小さくすると 耳に 見えないので、とびだした絵の ウサギの 耳に かえる ----
 RIM = lambda x: 580 + (x - 339) * .464  # 箱の 口の、左てまえの ふち
 def ears(shut, out):
@@ -197,6 +204,8 @@ def main(src):
         more, flat = {}, {}
         if pid == 'furn_104':
             day, night, more, flat = door(day, night)
+        if pid == 'furn_114':
+            day = deep(day); night = day
         if pid == 'furn_117':
             day = ears(day, night)
         if pid == 'furn_109':
