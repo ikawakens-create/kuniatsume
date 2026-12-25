@@ -1,5 +1,4 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
-import { HOTEL, HOTEL_UP } from './kari_hotel.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
@@ -158,7 +157,6 @@ function giftBox(w, h, flag, flip) { // プレゼントの 箱
     `<path transform="translate(0,${-h}) scale(${f1(w / 13)})" d="M0 0q-9-9-3-9q3 2 3 9q0-7 3-9q6 0-3 9z" fill="${r}"/>` + badge(flag, mat([-w * .84, -h * .72], [1, .5], [0, 1]), f1(w * .68), flip);
 }
 function shape(id, m, flag, flip) {
-  if (HOTEL[m[4]]) return HOTEL[m[4]]();
   const [w, d] = [m[1], m[2]], c = palOf(id), wood = '#d9a679', at = (i, j, z = 0) => [((i - w / 2) - (j - d / 2)) * HW, ((i - w / 2) + (j - d / 2)) * HH - z];
   const b = (...a) => box(at, ...a), sh = pg([at(.02, .02), at(w + .12, .02), at(w + .12, d + .1), at(.02, d + .1)], '#2a1438', 'opacity=".16"');
   const flagF = (i, j, z, s = 13) => badge(flag, front(at(i, j, z), s), s, flip);
@@ -250,7 +248,7 @@ function fitScale(m, art) {
 }
 // はりから つるす 金具と 短い ひも（はりの 下が 0,0）。CORD = ひもの 長さ
 const CORD = 20;
-const hook = y => `<path d="M0 0V${y}" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-3.4-1h6.8v3a3.4 3 0 0 1-6.8 0z" fill="#8a6f5c"/>`;
+const hook = y => `<path d="M0 0V${y}" stroke="var(--hook,#8a6f5c)" stroke-width="1.6"/><path d="M-3.4-1h6.8v3a3.4 3 0 0 1-6.8 0z" fill="var(--hook,#8a6f5c)"/>`;
 // つるす ものが ある ときだけ 出す、かべから かべへ わたした 木の はり
 export function beamBar(wall) {
   const c = (WALL_SKIN[wall] && WALL_SKIN[wall].beam) || ['#e0b98d', '#c08f61', '#9a6f48', '#a87a50', '#9a6f48'];
@@ -274,7 +272,7 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_93: [.197, 9] };
+const STAND = { furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
 const ROUND = ['furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
@@ -292,8 +290,6 @@ export function figure(it, m, flag, opt = {}) {
     s = cord + sh + s;
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
-  } else if (m[4] === 'icechandelier') { // こおりの シャンデリア（仮の絵）
-    s = `<g transform="translate(0,5) scale(1.15)">${HOTEL.icechandelier()}</g>`; bx = [-35, 5, 35, 85];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -307,7 +303,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, ...HOTEL_UP, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }

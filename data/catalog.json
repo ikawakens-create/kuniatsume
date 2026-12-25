@@ -7856,7 +7856,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.25,
 "shape": "icechandelier"
 },
 {
@@ -7916,7 +7916,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.2,
 "shape": "aurorafire"
 },
 {
@@ -7936,7 +7936,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.12,
 "shape": "icedeer"
 },
 {
@@ -7976,7 +7976,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.88,
 "shape": "hatstand"
 },
 {
@@ -7996,7 +7996,7 @@
 "rug": true,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.74,
 "shape": "furrug"
 },
 {
