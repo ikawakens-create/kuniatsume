@@ -5,9 +5,9 @@ import CSS from './style.css';
 import { initBook } from './book.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
-import { HOME, pattern } from './pattern.js';
+import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
 const NEON = ['furn_47', 'furn_66', 'furn_95']; // 自分で 光る もの（よるも 暗く しない）
 const NEON_COLOR = { furn_95: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
@@ -120,7 +120,8 @@ export function initRoom(D) {
     if (night && !each) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
     if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
-    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() : '') + (isNight(k) ? twinkle(sparkles()) : '');
+    if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : '') + (isNight(k) ? twinkle(sparkles()) : '');
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
   function lightButton() {

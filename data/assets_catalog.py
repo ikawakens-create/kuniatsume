@@ -473,8 +473,8 @@ FURNITURE = [
  ('星の旗','floor','1x1','N','a white flag with one orange star on a silver pole standing in moon dust'),
  ('光る星のかけら','floor','1x1','N','a low pile of glowing yellow star shaped crystal pieces'),
  # こおりの ホテル（はじめの 1つは テーマの スペシャル）
- ('オーロラのすべり台','floor','3x2','DM','a tall curving slide carved from clear ice with a glowing green and purple aurora colored sliding lane and an ice arch gate at the top'),
- ('氷のシャンデリア','hang','1x1','RB','a round two-tier chandelier made of ice with icicles and small candles'),
+ ('オーロラのすべり台','floor','3x2','DM','a tall curving slide carved from clear ice with a glowing green and purple aurora colored sliding lane, flowing ice handrails on both sides and a pointed ice arch at the top'),
+ ('結晶のシャンデリア','hang','1x1','RB','a chandelier made of ice shaped like a six-armed snowflake with small candles and hanging ice drops'),
  ('毛皮の氷のベッド','floor','2x2','UR','a big bed made of ice blocks with a tall crystal headboard, a beige fur blanket, a red knitted throw and white pillows'),
  ('氷の受付カウンター','floor','2x1','SR','a hotel front desk made of ice with a snowflake on the front, a golden bell and a red guest book'),
  ('オーロラの暖炉','floor','1x1','SR','a small fireplace made of ice blocks with green and purple flames'),
@@ -543,7 +543,7 @@ WALLS = [
  ('火山','SR','cute volcanoes, palm trees and little clouds in warm colors'),
  ('パリの町なみ','UR','a wide view of cream colored Paris buildings with blue-grey roofs, a small Eiffel Tower far away and a pale blue sky'),
  ('地球が見える宇宙','UR','a wide view of deep blue and purple space with one big blue Earth, small stars, a ringed planet and low grey moon hills at the bottom'),
- ('氷のブロック','UR','a wide view of an ice hotel wall made of big light-blue ice blocks with one large round arched window on the left'),
+ ('氷の宮殿','UR','a wide view of an ice palace wall with tall ice pillars and pointed arches fading from pale aqua to soft blue violet'),
 ]
 FLOORS = [
  ('フローリング','N','natural oak wood flooring'),('たたみ','SR','Japanese tatami mats (Japan)'),
@@ -565,7 +565,7 @@ FLOORS = [
  ('足あとの床','R','sandy ground with dinosaur footprints'),
  ('石だたみ','R','old Paris cobblestones laid in a fan pattern, warm light grey and cream'),
  ('月の地面','R','soft pale grey moon ground with a few big shallow round craters'),
- ('つるつるの氷','R','smooth polished light-blue ice floor with large pale tiles and a few soft white scratches'),
+ ('雪の結晶','R','one large original snowflake design in the middle of a polished light-blue ice floor'),
 ]
 EXTERIORS = [
  ('ふつうのおうち','N','a cute small house with a red roof and white walls'),

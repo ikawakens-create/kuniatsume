@@ -1,7 +1,7 @@
 // じかんの ひかり：あさ・ひる・ゆう・よる・おやすみ（でんきを けした よる）
 // S.light が なければ 本当の 時計に あわせる（おやすみは 自分で えらんだ ときだけ）
 import { P, N, H, HW, HH, SILL } from './geo.js';
-import { RIBBONS, ribbon, AURORA_DEFS, PANE } from './scene.js';
+import { RIBBONS, ribbon, AURORA_DEFS, PANE, TRACERY } from './scene.js';
 export const LIGHTS = [['auto', '🕒', 'とけい'], ['asa', '🌅', 'あさ'], ['hiru', '☀️', 'ひる'], ['yuu', '🌇', 'ゆう'], ['yoru', '🌙', 'よる'], ['oyasumi', '💤', 'おやすみ']];
 export const byClock = h => h >= 5 && h < 10 ? 'asa' : h >= 10 && h < 16 ? 'hiru' : h >= 16 && h < 19 ? 'yuu' : 'yoru';
 export const isLight = k => LIGHTS.some(l => l[0] === k && k !== 'auto');
@@ -36,10 +36,14 @@ export function aurora() {
   const f = Array.from({ length: 3 }, () => ''), q = P(0, N);
   for (const [k, r] of RIBBONS.entries()) for (let x = 0, i = 0; x < 240; x += 8, i++) { const h = 130 + 50 * Math.sin(x / 13 + k * 2); f[(Math.floor(i / 2) + k) % 3] += `<rect x="${x}" y="${(-h - k * 56).toFixed(0)}" width="9" height="${h.toFixed(0)}" fill="url(#${r[0]})"/>`; }
   const o = P(0, N, H), floor = `<g transform="matrix(${HW / 40},${-HH / 40},${-HW / 40},${-HH / 40},${q[0]},${q[1]})" opacity=".8">${f.map((s, n) => `<g class="rAu rAt" style="animation-delay:${-n * 3.300}s">${s}</g>`).join('')}</g>`;
-  return AURORA_DEFS + `<clipPath id="rWp2"><path d="${PANE}"/></clipPath><clipPath id="rFc"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g transform="matrix(${HW / 40},${-HH / 40},0,1,${o[0]},${o[1]})"><g clip-path="url(#rWp2)">${g.map((s, n) => `<g class="rAu" style="animation-delay:${(-n * 1.700).toFixed(1)}s">${s}</g>`).join('')}<path d="M118 13V120M54 74H182" stroke="#8fb0d6" stroke-width="3.500"/></g></g><g clip-path="url(#rFc)"><path d="M0 200H360V400H0z" fill="#141f66" opacity=".42"/>${floor}${glow(128, 290, 74, 34, 'rGm', 0)}${glow(196, 322, 80, 30, 'rGp', -4)}${glow(258, 282, 60, 26, 'rGm', -7)}</g>`;
+  return AURORA_DEFS + `<clipPath id="rWp2"><path d="${PANE}"/></clipPath><clipPath id="rFc"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g transform="matrix(${HW / 40},${-HH / 40},0,1,${o[0]},${o[1]})"><g clip-path="url(#rWp2)">${g.map((s, n) => `<g class="rAu" style="animation-delay:${(-n * 1.700).toFixed(1)}s">${s}</g>`).join('')}<g opacity=".8">${TRACERY}</g></g></g><g clip-path="url(#rFc)"><path d="M0 200H360V400H0z" fill="#141f66" opacity=".42"/>${floor}${glow(128, 290, 74, 34, 'rGm', 0)}${glow(196, 322, 80, 30, 'rGp', -4)}${glow(258, 282, 60, 26, 'rGm', -7)}</g>`;
 }
 // 氷の 家具が、よるに ゆっくり 緑と むらさきに そまる（へや ぜんたいに 2色の うすい 光を かさねる）
 export const icetint = () => `<g clip-path="url(#rNr)">${[['rGm', 60, 215, 150, 0], ['rGp', 300, 245, 140, -5]].map(([c, x, y, r, t]) => `<circle class="rAu rAt" style="animation-delay:${t}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`).join('')}</g>`;
+// ゆかの もようを ゆかの 向きに 光らせる（240 = 6マス）
+export const floorGlow = g => `<g transform="matrix(${HW / 40},${HH / 40},${-HW / 40},${HH / 40},${P(0, 0)})">${g}</g>`;
+// へやの 中を まう きらきらの 雪。5つずつ いっしょに 動かす（1つずつ 動かすと スマホで 重い）
+export const snowfall = () => `<g clip-path="url(#rNr)" fill="#fff">${Array.from({ length: 5 }, (_, g) => `<g class="rSn" style="animation-delay:${(-g * 2.200).toFixed(1)}s">${Array.from({ length: 5 }, (_, k) => { const n = g * 5 + k, x = 24 + n * 137 % 312, y = 70 + n * 89 % 210, r = [2.600, 1.500, 3.400, 1.900, 1.300][k]; return k % 2 ? `<circle cx="${x}" cy="${y}" r="${r * .7}" opacity=".85"/>` : `<path transform="translate(${x},${y}) scale(${r / 10})" d="M0-14Q1.300-1.300 14 0Q1.300 1.300 0 14Q-1.300 1.300-14 0Q-1.300-1.300 0-14z"/>`; }).join('')}</g>`).join('')}</g>`;
 // 宇宙の けしきの よる：ときどき 流れ星 [どちらの かべ, 角から どこまで（はじめ, おわり）, 高さ（はじめ, おわり）, 何秒目]。物の うしろに 描く
 const SHOOT = [['L', 1.6, 4.2, .93, .8, 1.5], ['R', 1.5, 3.7, .95, .86, 5], ['L', 2.8, 5.2, .9, .72, 8.5]];
 export const shooting = () => `<linearGradient id="rSt"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fffbe0"/></linearGradient>` + SHOOT.map(([s, u, v, a, b, t]) => {

@@ -1,3 +1,4 @@
+import { crystal } from './crystal.js';
 // 「こおりの ホテル」の 仮の絵。足もとの まん中が 0,0。本物の 絵が ぜんぶ 入ったら、この ファイルは けす
 const LN = '#4a7196', C0 = '#f6fcff', C1 = '#dcf1fb', C2 = '#b4dcf1', C3 = '#86bfe2', C4 = '#5f9fcd', C5 = '#4682b5', RED = '#d64b4b', REDD = '#aa3540', FUR = '#e3cba8', FURD = '#c6a57c', GOLD = '#e9b250', INK = '#2f4a6e';
 const f1 = v => Math.round(v * 10) / 10;
@@ -21,19 +22,27 @@ function slide() {
   let s = pa(`${line(1, 0)}L${I(P[n][0], P[n][1] + W, 0)}L${I(P[0][0], P[0][1] + W, 0)}z`, C2, O); // 氷の かたまりの 前の 面
   for (let k = 2; k < n - 3; k += 3) s += li(`M${I(...e(k, 1, -4))}L${I(e(k, 1)[0], e(k, 1)[1], 2)}`, k % 2 ? C1 : C3, 2.2);
   s += pa(`M${I(...e(4, 1, -30))}Q${I(e(6, 1)[0], e(6, 1)[1], 44)} ${I(...e(8, 1, -14))}L${I(e(8, 1)[0], e(8, 1)[1], 1)}L${I(e(4, 1)[0], e(4, 1)[1], 1)}z`, C5, 'opacity=".55"');
+  // 流れる 氷の 手すり
+  const rail = (sd, z, m) => 'M' + P.slice(3).map((_, k) => I(...e(k + 3, sd, z + m * Math.sin(k * .9)))).join('L');
+  const end = (() => { const [x, y] = I(...e(n, -1, 20)).split(' ').map(Number); return `M${x} ${y}q-7 3-8 9q1 5 5 3q3-3-1-5`; })();
+  const post = [4, 7, 10, 13, 16, 19, 21].map(k => `M${I(...e(k, -1, 8))}Q${I(...e(k + 1, -1, 12))} ${I(...e(k, -1, 20))}`).join('');
+  s += li(rail(-1, 20, 1.500) + post + end, C5, 4.200) + li(rail(-1, 20, 1.500) + post + end, C0, 2.400);
   s += pa(`${line(-1, 10)}L${P.map((_, k) => I(...e(n - k, -1, 0))).join('L')}z`, C1, O);
   for (let k = 0; k < n; k++) s += pa('M' + [e(k, -1), e(k + 1, -1), e(k + 1, 1), e(k, 1)].map(p => I(...p)).join('L') + 'z', mix(k / n), `stroke="${mix(k / n)}" stroke-width=".8"`);
   s += li(line(-.35, .5), '#fff', 2.4) + li(line(.35, .5), '#ffffff90', 1.6);
   s += pa(`${line(1, 9)}L${P.map((_, k) => I(...e(n - k, 1, -2))).join('L')}z`, C0, O);
+  for (let k = 5; k < n - 3; k += 3) { const [x, y] = I(...e(k, 1, -9)).split(' ').map(Number), q = 1.150 - k * .035, d = `M0 0q-3 12-13 13q-7-1-5-6q4-3 5 2M0 0q3 9 9 9q5-1 3-5q-3-2-4 1`; s += `<g transform="translate(${x},${y}) scale(${f1(q * 10) / 10})">${li(d, C5, 3.600) + li(d, '#fff', 2)}</g>`; } // 前の 面の うずまき
   const g = (j, z) => I(-1.2, j, z); // 上の 門
   return sh(1, 0) + pa(`M${I(-1.4, -.6)}L${I(1.4, -.6)}L${I(1.4, .75)}L${I(-1.4, .75)}z`, '#1c2a5a', 'opacity=".12"') +
-    pa(`M${g(-.62, 90)}L${g(-.62, 128)}Q${g(-.6, 160)} ${g(-.02, 162)}Q${g(.62, 160)} ${g(.62, 128)}L${g(.62, 0)}L${g(.3, 0)}L${g(.3, 128)}Q${g(.3, 142)} ${g(0, 142)}Q${g(-.32, 142)} ${g(-.32, 128)}L${g(-.32, 90)}z`, C1, O) + s;
+    pa(`M${g(-.62, 90)}L${g(-.62, 128)}Q${g(-.5, 150)} ${g(0, 170)}Q${g(.5, 150)} ${g(.62, 128)}L${g(.62, 0)}L${g(.3, 0)}L${g(.3, 128)}Q${g(.24, 140)} ${g(0, 150)}Q${g(-.26, 140)} ${g(-.32, 128)}L${g(-.32, 90)}z`, C1, O) + s;
 }
 export const HOTEL = {
   iceslide: slide,
-  icechandelier: () => { // はりの 下に つるす（y = 20 から）
-    const ring = (y, rx, ry, m, l, c) => el(0, y, rx, ry, 'none', `stroke="${C4}" stroke-width="5"`) + el(0, y, rx, ry, 'none', `stroke="${C0}" stroke-width="2.800"`) + Array.from({ length: m }, (_, k) => { const a = Math.PI * (k + .5) / m, x = f1(Math.cos(a) * rx), z = f1(y + Math.sin(a) * ry); return pa(`M${x - 2.600} ${z}h5.200l-2.600 ${l + (k % 2) * 5}z`, k % 2 ? C2 : c, `stroke="${LN}" stroke-width=".8"`); }).join('');
-    return li('M0 0V12', C4, 2.400) + li('M0 0V12', C1, 1.200) + '<g transform="translate(0,-10)">' + li('M0 22L-24 44M0 22L24 44M0 22L-9 49M0 22L9 49', C2, 1.300) + el(0, 22, 4, 4, C0, O) + ring(44, 26, 7, 9, 13, C0) + [-18, -6, 6, 18].map((x, k) => { const y = k % 3 ? 47 : 44; return el(x, y - 5, 2, 5, '#fff', `stroke="${C4}" stroke-width=".6"`) + pa(`M${x} ${y - 16}q3 4 0 7q-3-3 0-7z`, '#ffc257') + night(gl(x, y - 11, 12, 12, .8)); }).join('') + ring(58, 14, 4, 6, 14, C1) + '</g>';
+  icechandelier: () => { // 雪の 結晶の 形（ななめ 上から 見た 向き）。はりの 下に つるす
+    const tip = Array.from({ length: 6 }, (_, k) => { const a = Math.PI * (k / 3 + 1 / 6); return [f1(Math.cos(a) * 30), f1(36 + Math.sin(a) * 16.500)]; });
+    const drop = ([x, y], l, c) => pa(`M${x} ${y}l2.800 5L${x} ${f1(y + l)}l-2.800 ${f1(5 - l)}z`, c, `stroke="${LN}" stroke-width=".7"`), flake = (c, w, f, y = 36) => `<g transform="translate(0,${y}) scale(1,.55) rotate(30)">${crystal(34, c, w, f)}</g>`;
+    const candle = ([x, y]) => pa(`M${x - 1.700} ${y}v-8h3.400v8z`, '#fff', `stroke="${C4}" stroke-width=".6"`) + pa(`M${x} ${y - 16}q3 4 0 7q-3-3 0-7z`, '#ffc257') + night(gl(x, y - 11, 9, 9, .7));
+    return li('M0 0V16', C4, 2.400) + li('M0 0V16', C1, 1.200) + li(tip.map(([x, y]) => `M0 16L${f1(x * .6)} ${f1(36 + (y - 36) * .6)}`).join(''), C2, 1) + el(0, 16, 3.200, 3.200, C0, O) + tip.filter(t => t[1] < 36).map(candle).join('') + flake(C5, 4.500, C5, 37.500) + flake(C0, 2.400, '#ffffffd0') + tip.filter(t => t[1] >= 36).map(t => drop(t, 13, C1) + candle(t)).join('') + pa('M0 37L5 43L0 62L-5 43z', C1, O) + pa('M0 37L5 43L0 62z', C3);
   },
   furbed: () => poly([[-.92, -.86], [.98, -.86], [.98, .92], [-.92, .92]], '#1c2a5a', 'opacity=".16"') + // 氷の 柱を ならべた 頭の 板
     [[-.78, 46], [-.5, 56], [-.18, 66], [.16, 60], [.48, 52], [.76, 42]].map(([j, z]) => pa(`M${I(-.82, j + .17)}L${I(-.82, j + .17, z - 12)}L${I(-.82, j, z)}L${I(-.82, j - .17, z - 12)}L${I(-.82, j - .17)}z`, j > 0 ? C1 : C2, O) + li(`M${I(-.82, j, z - 3)}L${I(-.82, j, 20)}`, '#fff', 1.400)).join('') +

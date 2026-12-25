@@ -41,9 +41,11 @@
 .rAt{animation-name:rAt;opacity:.7}
 @keyframes rAt{0%,100%{opacity:.4}45%{opacity:.95}}
 @keyframes rAu{0%,100%{opacity:.12}30%{opacity:.95}60%{opacity:.35}80%{opacity:.7}}
+.rSn{animation:rSn 11s linear infinite;opacity:.6;will-change:transform,opacity}
+@keyframes rSn{0%{opacity:0;transform:translate(8px,-26px)}15%,80%{opacity:.95}50%{transform:translate(-5px,8px)}100%{opacity:0;transform:translate(6px,42px)}}
 .rFl{animation:rFl 4s steps(12) infinite alternate}
 @keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}
-@media (prefers-reduced-motion:reduce){.rSh,.rFl,.rAu{animation:none}.rpop{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.rSh,.rFl,.rAu,.rSn{animation:none}.rpop{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
 @media (max-width:340px){.rhint{font-size:11.5px;padding-left:2px;padding-right:2px;white-space:nowrap}.rhint.rbig{white-space:normal}}
 .rc.sw{padding-top:4px}.rc.sw .ri{height:46px;padding:0 1px}.rc.sw em{position:absolute;top:7px;left:7px;right:auto;bottom:auto;padding:1px 6px;border-radius:9px;background:#0f8a53;color:#fff;font-size:10px;font-style:normal;line-height:1.5}
 @media (max-width:345px){.rcats{gap:3px;padding:0 6px}.rcats button{font-size:11.5px;padding:0 3px}}
