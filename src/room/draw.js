@@ -256,13 +256,14 @@ export function beamBar() {
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 // よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ, こさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
-const HOT = { furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
+const HOT = { furn_85: [[.385, .4, .12, .07], [.385, .4, .12, .07], [.372, .56, .07, .042], [.372, .56, .07, .042]], furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
 // よるに 石だたみへ こぼれる 光 [左から, 上から, 横, たて, こさ]。物の うしろに 描く
 const POOL = { furn_77: [[.2, .98, .46, .17, .5]], furn_81: [[.5, .985, 1.15, .13, .5]] };
 // 屋根の 上の はと（景品では ない おまけ。へやと にわだけで、ずかんと ガチャには 出さない）[左から, 上から, 右向きか]。足もとの 場所。物と いっしょに 動く
 const HATO = { furn_77: [[.13, .175, 1], [.3, .228, 0]], furn_80: [[.5, .085, 0]] };
 const hato = (l, W, h, down) => l.map(([u, t, right]) => `<g transform="translate(${f1((u - .5) * W)},${f1(down - h + h * t)})${right ? ' scale(-1,1)' : ''}"><image href="${HATO_ART}" x="${f1(-HATO_SIZE[2])}" y="${f1(-HATO_SIZE[3])}" width="${f1(HATO_SIZE[0])}" height="${HATO_SIZE[1]}"/></g>`).join('');
 const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o = 1]) => `<ellipse cx="${f1((u - .5) * W)}" cy="${f1(down - h + h * t)}" rx="${f1(rx * W)}" ry="${f1(ry * h)}" fill="url(#rGh)" opacity="${o}"/>`).join('')}</g>`;
+const ROUND = ['furn_85', 'furn_86']; // 台が まるい 2x2 の もの（かげも まるく）
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
@@ -270,7 +271,7 @@ export function figure(it, m, flag, opt = {}) {
     const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k;
     const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + CORD : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1);
     const cord = m[0] === 'c' ? hook(CORD + 1) : '';
-    const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
+    const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : ROUND.includes(it.id) ? `<ellipse cx="3" cy="${f1(down - W * .2)}" rx="${f1(W * .52)}" ry="${f1(W * .25)}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
     if (HOT[it.id]) s += glowSvg(HOT[it.id], W, h, down);

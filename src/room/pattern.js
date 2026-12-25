@@ -1,6 +1,6 @@
 // 壁紙と 床の もよう。本物の絵（items/）が あれば それを、なければ ここの 仮の もようを くりかえす
 // 1まい = 40x40。[もよう, 地の色, 色1, 色2, 色3]
-import { SCENE_W, SCENE_H, SCENES } from './scene.js';
+import { SCENE_W, SCENE_H, SCENES, OVER } from './scene.js';
 const T = {
   wall_00: ['dotstripe', '#fdf0dc', '#fbe7cb', '#f3c9a2'],
   wall_01: ['plaster', '#fbf5ea', '#efe5d3'], wall_02: ['dots', '#fbd3dc', '#ffffff'], wall_03: ['stripe', '#ffffff', '#bfe8d6', '#8fd3b8'],
@@ -95,14 +95,17 @@ const M = {
 };
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
 export const hasPattern = id => !!(T[id] && M[T[id][0]]);
+// 1まいの 大きさが ちがう 絵。月の じめんは クレーターが ななめから 見た だ円なので、たてに 1.4倍 のばして まるく する
+const TILE = { floor_24: 150 }, TILE_H = { floor_24: 210 };
+export const hasOver = id => !!OVER[id];
 export const isScene = id => !!T[id] && T[id][0] === 'scene'; // けしきの かべがみ（絵は 横長 1440x495）
 // <pattern>。pid は 画面の 中で ほかと 重ならない 名前
 export function pattern(pid, id, art) {
   if (isScene(id)) { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
     const img = (v, f, c = '') => `<image${c} data-art="${id}" href="items/${f}.webp?v=${v}" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMax slice"/>`;
-    return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(-157 4) scale(.56)' : 'translate(-86 1) scale(.31)'}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
+    return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(-157 4) scale(.56)' : 'translate(-86 1) scale(.31)'}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') + (OVER[id] ? OVER[id](pid === 'rWp') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
   }
-  if (art) { const s = id.startsWith('floor') ? 80 : 64; return `<pattern id="${pid}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${s}" preserveAspectRatio="none"/></pattern>`; }
+  if (art) { const s = TILE[id] || (id.startsWith('floor') ? 80 : 64), h = TILE_H[id] || s; return `<pattern id="${pid}" width="${s}" height="${h}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${h}" preserveAspectRatio="none"/></pattern>`; }
   const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
   return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;
 }

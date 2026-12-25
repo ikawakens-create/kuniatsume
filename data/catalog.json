@@ -7636,7 +7636,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.4,
 "shape": "rocket"
 },
 {
@@ -7656,7 +7656,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.88,
 "shape": "dome"
 },
 {
