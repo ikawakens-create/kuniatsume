@@ -74,6 +74,7 @@
 #room[data-light=oyasumi]{--bg:#cfd0ea}
 #room:not(.garden):not(.book){background:var(--bg)}
 .rSky{fill:var(--sky)}.rSky2{fill:var(--sky2)}.rSun{fill:var(--sun)}.rHill{fill:var(--hill)}.rNight{display:none}
+.noShelf .rShelf,.noSill .rSill{display:none}
 #room[data-light=yoru] .rNight,#room[data-light=oyasumi] .rNight{display:inline}
 #room[data-light=yoru] .rDay,#room[data-light=oyasumi] .rDay,#room[data-light=yoru] .rSun,#room[data-light=oyasumi] .rSun{display:none}
 #rLamp{position:absolute;left:10px;top:6px;display:flex;align-items:flex-start;gap:8px}

@@ -18,9 +18,15 @@ export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color=
 // へや・にわの 上に かさねる 色。lamps = あかりの 場所 [x, y, 大きさ, 光の 色（なければ 黄色）]
 // neon = ネオンの 物 [x, y, はば, たかさ, 左の かべか, 絵, 手前の 物の 絵, 光の 色 2つ（なければ ピンクと 水色）]。
 // かべに 2色の 光を ひろげ、絵は 暗く しないで 描き直す。手前の 物は、よるの 色（rNt）で その 上に もう 1回 描く（かげが 2重に ならない ように、かんばんの はんいだけ）
-export function lightLayer(k, garden, lamps, neon = []) {
+// 外の けしきの よる：けしきの 絵は はじめから 夜の 色なので、ゆかと ふちだけを 暗く する（物は rNt で 暗く する）。まどや とうの 光を にごらせない
+export function sceneNight() {
+  const [c, o] = TINT.yoru, dn = p => [p[0], p[1] + 18], A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
+  const ring = [[[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]], [A, B, C, d, P(0, 0), a]].map(q => 'M' + pts(q).split(' ').join('L') + 'z').join('');
+  return `<path d="${ring}" fill-rule="evenodd" fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"/>`;
+}
+export function lightLayer(k, garden, lamps, neon = [], plain = false) {
   let s = '';
-  if (TINT[k]) {
+  if (TINT[k] && !plain) {
     const [c, o] = TINT[k], dn = p => [p[0], p[1] + 18], st = `fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"`;
     const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
     s += garden ? `<rect x="-400" y="-400" width="1160" height="1400" ${st}/>` : `<polygon points="${pts([[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]])}" ${st}/>`;
