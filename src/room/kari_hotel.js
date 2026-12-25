@@ -23,35 +23,6 @@ const ogee = (w, y, t) => `M${-w} 0V${-y}Q${f1(-w * .9)} ${f1(-(y + (t - y) * .6
 const gem = (x, y, w, h, a = C0, b = C3) => pa(`M${f1(x - w)} ${f1(y - h * .3)}L${x} ${f1(y - h)}L${f1(x + w)} ${f1(y - h * .3)}L${x} ${y}z`, a, `stroke="${LN}" stroke-width=".8" stroke-linejoin="round"`) + pa(`M${x} ${f1(y - h)}L${f1(x + w)} ${f1(y - h * .3)}L${x} ${y}z`, b);
 const curl = 'M0 0q-3 12-13 13q-7-1-5-6q4-3 5 2M0 0q3 12 13 13q7-1 5-6q-4-3-5 2'; // くるっとした つる
 
-// すべりだい：高い 門から、ゆったりした S字で おりる。下は 水晶の 束、両がわは レースの ような 手すり
-function slide() {
-  const n = 30, W = .36, at = t => { const e = t < .08 ? 0 : (t - .08) / .92; return [-1.15 + 2.4 * t, -.1 + .5 * Math.sin(t * Math.PI * 1.9 + .55), 100 * (.5 + .5 * Math.cos(Math.PI * Math.min(1, e * 1.040) ** .82)) + 4]; };
-  const P = Array.from({ length: n + 1 }, (_, k) => at(k / n)), side = P.map((p, k) => { const a = P[Math.max(0, k - 1)], b = P[Math.min(n, k + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; });
-  const e = (k, s, z = 0) => [P[k][0] + side[k][0] * W * s, P[k][1] + side[k][1] * W * s, P[k][2] + z], xy = (...a) => I(...e(...a)).split(' ').map(Number), mix = t => { const c = [[126, 240, 200], [110, 214, 240], [170, 150, 250], [235, 150, 225]], q = Math.min(2.999, t * 3), i = Math.floor(q); return `rgb(${c[i].map((v, m) => Math.round(v + (c[i + 1][m] - v) * (q - i))).join(',')})`; };
-  const line = (s, z) => 'M' + P.map((_, k) => I(...e(k, s, z))).join('L'), back = (s, z) => P.map((_, k) => I(...e(n - k, s, z))).join('L');
-  const g = (j, z) => I(-1.2, j - .02, z), gate = (w, y, t) => `M${g(-w, 0)}L${g(-w, y)}Q${g(-w * .9, y + (t - y) * .62)} ${g(0, t)}Q${g(w * .9, y + (t - y) * .62)} ${g(w, y)}L${g(w, 0)}`;
-  let s = pa(`M${I(-1.4, -.6)}L${I(1.35, -.8)}L${I(1.35, .75)}L${I(-1.4, .8)}z`, '#1c2a5a', 'opacity=".13"');
-  s += pa(`${gate(.56, 118, 166)}L${g(.42, 0)}L${g(.42, 116)}Q${g(.38, 140)} ${g(0, 150)}Q${g(-.38, 140)} ${g(-.42, 116)}L${g(-.42, 0)}z`, C1, O) + li(gate(.49, 117, 158), '#fff', 1.500);
-  // 水晶の 束（おくから 手前へ）
-  s += pa(`${line(1, -3)}L${I(P[n][0], P[n][1] + W * .5, 0)}L${I(e(0, 1)[0], e(0, 1)[1], 0)}z`, '#8fa9e6', '');
-  for (let k = 0; k < n - 2; k += 2) { const [x, y] = xy(k, 1, -2), z = P[k][2] - 2, w = 4.200 + (k % 3) * .9, dn = y + z, c = ['#eaf8ff', '#c9d2fa', '#b9e6f6'][k / 2 % 3]; if (z < 9) continue; s += pa(`M${f1(x - w)} ${f1(y + 7)}L${x} ${f1(y - 1)}L${f1(x + w)} ${f1(y + 7)}L${f1(x + w * .8)} ${f1(dn)}L${x} ${f1(dn + 3)}L${f1(x - w * .8)} ${f1(dn)}z`, c, `stroke="${C4}" stroke-width=".9" stroke-linejoin="round"`) + pa(`M${x} ${f1(y - 1)}L${f1(x + w)} ${f1(y + 7)}L${f1(x + w * .8)} ${f1(dn)}L${x} ${f1(dn + 3)}z`, '#7f9be0', 'opacity=".45"') + li(`M${f1(x - w * .4)} ${f1(y + 10)}V${f1(Math.max(y + 11, dn - 6))}`, '#fff', 1.200); }
-  for (const [k, h, w] of [[4, 34, 5], [9, 26, 4.500], [14, 22, 4], [19, 15, 3.500], [1, 24, 4]]) { const [x, y] = I(e(k, 1)[0] + .06, e(k, 1)[1] + .16, 0).split(' ').map(Number); s += gem(x, y + 2, w, h, '#f4fbff', '#9fb4ee'); }
-  // おくの 手すり（とがった アーチの レース）
-  let lace = '', top = 'M' + P.slice(2).map((_, k) => I(...e(k + 2, -1, 24))).join('L');
-  for (let k = 2; k < n - 1; k += 2) { const a = I(...e(k, -1, 4)), b = I(...e(k + 1, -1, 22)), c = I(...e(k + 2, -1, 4)); lace += `M${a}Q${I(...e(k, -1, 16))} ${b}Q${I(...e(k + 2, -1, 16))} ${c}`; }
-  const [ex, ey] = xy(n, -1, 24); top += `q-7 2-8 8q1 5 5 3q3-3-1-5M${ex} ${ey}L${I(...e(n, -1, 2))}`;
-  s += pa(`${top.split('q')[0]}L${P.slice(2).map((_, k) => I(...e(n - k, -1, 2))).join('L')}z`, '#eaf6ff', 'opacity=".5"') + li(lace, C4, 2.400) + li(lace, '#fff', 1.200) + li(top, C5, 4) + li(top, C0, 2.300);
-  for (let k = 0; k < n; k++) s += pa('M' + [e(k, -1), e(k + 1, -1), e(k + 1, 1), e(k, 1)].map(p => I(...p)).join('L') + 'z', mix(k / n), `stroke="${mix(k / n)}" stroke-width=".8"`);
-  s += li(line(-.4, .5), '#fff', 2.200) + li(line(.3, .5), '#ffffff90', 1.500);
-  // 前の ふち と、下に たれる レース
-  s += pa(`${line(1, 6)}L${back(1, -3)}z`, C0, O);
-  let hang = '', dots = ''; for (let k = 1; k < n - 1; k += 2) { hang += `M${I(...e(k, 1, -3))}Q${I(...e(k, 1, -9))} ${I(...e(k + 1, 1, -13))}Q${I(...e(k + 2, 1, -9))} ${I(...e(Math.min(n, k + 2), 1, -3))}`; const [x, y] = xy(k + 1, 1, -14); if (P[k][2] > 15) dots += el(x, y, 1.500, 1.900, '#fff', `stroke="${C4}" stroke-width=".6"`); }
-  s += pa(hang, '#f6fcff', `stroke="${C4}" stroke-width=".9"`) + dots;
-  const [fx, fy] = xy(n, 1, 6); s += li(`M${fx} ${fy}q-7 2-8 8q1 5 5 3q3-3-1-5`, C5, 3.800) + li(`M${fx} ${fy}q-7 2-8 8q1 5 5 3q3-3-1-5`, C0, 2.200);
-  // 門の 柱と かざり
-  const [ax, ay] = g(0, 166).split(' ').map(Number);
-  return s + [-.49, .49].map(j => { const [x, y] = g(j, 118).split(' ').map(Number); return gem(x, y + 4, 4, 15, C0, '#9fb4ee'); }).join('') + `<g transform="translate(${ax},${ay + 3})">${crystal(13, C5, 3.200, C5)}${crystal(13, C0, 1.500, '#fff')}</g>`;
-}
 // らせん階段：まん中の 水晶の 柱を 1まわり半して、かべの 門へ のぼる。段は オーロラ色
 const spiral = () => {
   const N = 27, R = 1.06, TOP = 112, rad = Math.PI / 180, mix = t => { const c = [[235, 150, 225], [170, 150, 250], [110, 214, 240], [126, 240, 200]], q = Math.min(2.999, t * 3), i = Math.floor(q); return `rgb(${c[i].map((v, m) => Math.round(v + (c[i + 1][m] - v) * (q - i))).join(',')})`; };
@@ -133,7 +104,7 @@ const rug = () => { // 雪の 結晶の 形の 白い 毛皮
   return pa(ring(37, 9, 4), '#5b6fb8', 'opacity=".5"') + pa(ring(36, 9, 1.500), FS, `stroke="${FE}" stroke-width="1.300" stroke-linejoin="round"`) + pa(ring(34.500, 9, -.8), '#fff') + `<g transform="scale(1,.5)">${crystal(33, '#cfc6ea', 2.400)}</g>` + li('M-31 0q3-2 5 0M26 2q3-2 5 0M-12-13q3-2 5 0M9 13q3-2 5 0', FS, 1.200);
 };
 export const HOTEL = {
-  iceslide: slide, icespiral: spiral,
+  icespiral: spiral,
   icechandelier: () => { // 雪の 結晶の 形（ななめ 上から 見た 向き）。はりの 下に つるす
     const tip = Array.from({ length: 6 }, (_, k) => { const a = Math.PI * (k / 3 + 1 / 6); return [f1(Math.cos(a) * 30), f1(36 + Math.sin(a) * 16.500)]; });
     const drop = ([x, y], l, c) => pa(`M${x} ${y}l2.800 5L${x} ${f1(y + l)}l-2.800 ${f1(5 - l)}z`, c, `stroke="${LN}" stroke-width=".7"`), flake = (c, w, f, y = 36) => `<g transform="translate(0,${y}) scale(1,.55) rotate(30)">${crystal(34, c, w, f)}</g>`;
@@ -142,4 +113,4 @@ export const HOTEL = {
   },
   furbed: bed, icedesk: desk, aurorafire: fire, icedeer: deer, juicetower: juice, hatstand: cloak, furrug: rug,
 };
-export const HOTEL_UP = { iceslide: 134, icespiral: 150, furbed: 70, icedesk: 41, aurorafire: 70, icedeer: 92, juicetower: 62, hatstand: 98, furrug: 0 };
+export const HOTEL_UP = { icespiral: 150, furbed: 70, icedesk: 41, aurorafire: 70, icedeer: 92, juicetower: 62, hatstand: 98, furrug: 0 };
