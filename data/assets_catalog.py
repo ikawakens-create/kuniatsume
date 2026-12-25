@@ -484,7 +484,7 @@ FURNITURE = [
  ('ふわふわの毛皮ラグ','floor','2x2','N','a small fluffy white fur rug shaped like a six-armed snowflake with soft lavender shading'),
  # にんじゃやしき（はじめの 1つは テーマの スペシャル）
  ('からくり回転とびら','floor','3x1','DM','a section of an old Japanese house wall with a big secret revolving door turned half open, showing a glowing golden secret room with light-blue crystal treasure'),
- ('光る巻物','floor','1x1','RB','a large open paper scroll with a simple treasure map of the world, floating above a small red stand'),
+ ('光る巻物','floor','1x1','RB','a large open paper scroll with a simple treasure map of the world, held up by a small black lacquer display stand with a red base'),
  ('大きなガマガエル','floor','2x2','UR','a big friendly round green toad with an indigo cloth tied around its neck, sitting'),
  ('天井のなわばしご','hang','1x1','SR','a wooden ceiling hatch with a rope ladder hanging down'),
  ('忍者の道具だな','floor','2x1','SR','a low dark wooden cabinet with a hidden panel showing toy ninja tools with rounded corners and one secret drawer pulled out'),

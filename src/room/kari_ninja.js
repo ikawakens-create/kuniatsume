@@ -51,12 +51,12 @@ const door = () => {
   return poly([[-1.500, -.5], [1.560, -.5], [1.560, -.1], [-1.500, -.1]], '#2a1438', 'opacity=".18"') + day(inner(8, false)) + night(inner(52, true)) + frame + night(front(52, true)) + night(gl(-6, -48, 34, 52, .28));
 };
 
-// ---- ひかる まきもの：小さな 台の 上で ふわっと ひらく。中は 世界の 地図と 宝の 道 ----
+// ---- ひかる まきもの：黒い うるしの かざり台に かけて ある。中は 世界の 地図と 宝の 道 ----
 const LAND = 'M-17-6q3-6 9-5q5 1 3 4q-3 2-4 5q0 5-3 8q-3-1-2-5q-4-3-3-7zM-1-9q4-3 7-1l-2 4q5 1 4 6q-1 5-4 6q-2-3-2-6q-4-1-5-4zM8-10q6-2 10 1q1 4-3 5q-1 3-4 2q-4-2-3-8zM13 5q4-1 5 1q0 3-4 3z';
 const scroll = () => {
   const roll = (x, a) => pa(`M${x - 4}-73V${-31}Q${x}-28 ${x + 4}-31V-73Q${x}-76 ${x - 4}-73z`, '#e9d3a2', O) + pa(`M${x - 4}-68V-64Q${x}-61 ${x + 4}-64V-68Q${x}-65 ${x - 4}-68zM${x - 4}-40V-36Q${x}-33 ${x + 4}-36V-40Q${x}-37 ${x - 4}-40z`, SH) + [-75, -29].map(y => pa(`M${x - 2} ${y}v${a * (y < -50 ? -5 : 5)}h4v${a * (y < -50 ? 5 : -5)}z`, G2, O)).join('');
-  return sh(20) + block(-.34, -.34, .34, .34, 0, 5, W2, W3, '#3a2013') + block(-.26, -.26, .26, .26, 5, 13, '#e2553a', SH, SD) + gl(0, -20, 26, 12, .9) + `<g class="rFl"><g transform="translate(0,-4)">` +
-    pa('M-22-72Q-11-66 0-70T22-72V-32Q11-38 0-34T-22-32z', '#fff6da', O) + pa('M-22-72Q-11-66 0-70T22-72V-69Q11-65 0-67T-22-69zM-22-35Q-11-31 0-37T22-35V-32Q11-38 0-34T-22-32z', IN) + `<g transform="translate(0,-52)">${pa(LAND, '#7fb98a', 'stroke="#4f8a5c" stroke-width=".8"')}<path d="M-13 4Q-6-9 2 1T14-4" fill="none" stroke="${SH}" stroke-width="1.500" stroke-dasharray="2.500 2"/>${li('M12-7l4 5M16-7l-4 5', SH, 1.800)}</g>` + night(`<g transform="translate(0,-52)">${pa(LAND, G1, `stroke="${G2}" stroke-width=".8"`)}<path d="M-13 4Q-6-9 2 1T14-4" fill="none" stroke="${SH}" stroke-width="1.500" stroke-dasharray="2.500 2"/>${li('M12-7l4 5M16-7l-4 5', SH, 1.800)}</g>`) + roll(-23, 1) + roll(23, 1) + '</g></g>';
+  return sh(20) + block(-.34, -.34, .34, .34, 0, 5, W2, W3, '#3a2013') + block(-.26, -.26, .26, .26, 5, 13, '#e2553a', SH, SD) + `<g transform="translate(0,12) scale(.9)">` + li('M0-24V-74', '#2f2226', 6) + li('M-25-27Q-14-20 0-24Q14-20 25-27M-25-74Q-12-79 0-76Q12-79 25-74', '#2f2226', 4) + li('M-1.500-24V-70', '#6b545c', 1.200) +
+    pa('M-22-72Q-11-66 0-70T22-72V-32Q11-38 0-34T-22-32z', '#fff6da', O) + pa('M-22-72Q-11-66 0-70T22-72V-69Q11-65 0-67T-22-69zM-22-35Q-11-31 0-37T22-35V-32Q11-38 0-34T-22-32z', IN) + `<g transform="translate(0,-52)">${pa(LAND, '#7fb98a', 'stroke="#4f8a5c" stroke-width=".8"')}<path d="M-13 4Q-6-9 2 1T14-4" fill="none" stroke="${SH}" stroke-width="1.500" stroke-dasharray="2.500 2"/>${li('M12-7l4 5M16-7l-4 5', SH, 1.800)}</g>` + night(`<g transform="translate(0,-52)">${pa(LAND, G1, `stroke="${G2}" stroke-width=".8"`)}<path d="M-13 4Q-6-9 2 1T14-4" fill="none" stroke="${SH}" stroke-width="1.500" stroke-dasharray="2.500 2"/>${li('M12-7l4 5M16-7l-4 5', SH, 1.800)}</g>`) + roll(-23, 1) + roll(23, 1) + '</g>' + el(0, -13.500, 4.500, 2, G1, O);
 };
 // ---- おおきな ガマガエル（2x2）。ひるは ねむって いて、よるに 目を あける ----
 const toad = () => {
@@ -83,7 +83,7 @@ const rack = () => {
   const tools = face(-.84, .84, 20, 47, ID) + onI([-.56, F0, 35], `<g transform="rotate(15)">${star4(8)}</g>`) + onI([-.12, F0, 39], `<g transform="rotate(-10)">${star4(5.500)}</g>`) + onI([-.14, F0, 26], `<g transform="rotate(30)">${star4(4.500, '#9aa4b2')}</g>`) +
     onI([.2, F0, 34], `<g fill="none" stroke-width="2"><ellipse cy="4" rx="7" ry="6" stroke="#d9b26a"/><ellipse cy="4" rx="3.600" ry="3" stroke="#b98d48"/></g>` + li('M5-1Q9-6 5-9Q0-12-3-7', '#d3dae2', 2.400)) + onI([.62, F0, 24], [[-6, 0, SH], [0, 0, G1], [6, 0, '#6fb58a'], [-3, -6, IL], [3, -6, SH]].map(([x, y, c]) => el(x, y, 3.600, 3.600, c, `stroke="${LN}" stroke-width=".7"`)).join('')) +
     // かくし引き出し（まきものが 入って いる）
-    face(-.84, 0, 6, 18, W0) + pull(-.42, 13) + block(.06, F0, .8, F0 + .3, 6, 17, G1, W0, W2) + (([x, y]) => el(x, y, 9, 3.600, '#fff6da', O) + el(x, y, 2.500, 3.600, SH))(X(.43, F0 + .14, 19));
+    face(0, .84, 6, 18, W0) + pull(.42, 13) + block(-.8, F0, -.06, F0 + .3, 6, 17, G1, W0, W2) + (([x, y]) => el(x, y, 9, 3.600, '#fff6da', O) + el(x, y, 2.500, 3.600, SH))(X(-.43, F0 + .14, 19));
   return poly([[-1, -.4], [1.040, -.4], [1.040, .56], [-1, .56]], '#2a1438', 'opacity=".16"') + block(-.92, -.36, .92, F0, 0, 48, W0, W1, W2) + day(plain) + night(tools) + block(-1, -.42, 1, .44, 48, TZ, '#a8703f', W2, W3) + [[-.96, .42], [.96, .42], [.96, -.38]].map(([i, j]) => { const [x, y] = X(i, j, 50); return el(x, y, 2, 2, '#2f2a30'); }).join('');
 };
 // ---- からくり あんどん。紙に にんじゃの かげが うつる ----
@@ -106,5 +106,5 @@ const mizu = () => { const one = (x, y) => `<g transform="translate(${x},${y}) s
   return one(-13, -6) + one(13, 3); };
 
 export const NINJA = { karakuri: door, makimono: scroll, gama: toad, nawabashigo: ladder, dougu: rack, andon, shurimato: target, dango, maruta: logg, mizugumo: mizu };
-export const NINJA_UP = { karakuri: 118, makimono: 84, gama: 64, nawabashigo: 126, dougu: 50, andon: 62, dango: 26, maruta: 46, mizugumo: 18, shurimato: 0 };
+export const NINJA_UP = { karakuri: 118, makimono: 62, gama: 64, nawabashigo: 126, dougu: 50, andon: 62, dango: 26, maruta: 46, mizugumo: 18, shurimato: 0 };
 export const ninja = (k, bare) => { card = !!bare; const s = NINJA[k](); card = false; return s; };
