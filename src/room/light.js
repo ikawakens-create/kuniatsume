@@ -44,7 +44,7 @@ export function aurora() {
 // にんじゃやしきの よる：しょうじの むこうを、にんじゃの かげが そーっと 通る
 export function kage() {
   const [a, b, t, u] = SHOUJI, o = P(0, 0, H);
-  return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 46},${u - 27})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}<path d="M-6-30.500q5.500-1.500 11 0v3.400q-5.500 1.600-11 0z" fill="#ffc65e"/></g></g></g></g>`;
+  return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 46},${u - 27})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}<path d="M-17-1h34v14h-34z"/><path d="M-6-30.500q5.500-1.500 11 0v3.400q-5.500 1.600-11 0z" fill="#ffc65e"/></g></g></g></g>`;
 }
 // ひらいた からくりとびらから、金色の 光が ゆかに のびる。power = こさ
 export const doorLight = (doors, power) => `<clipPath id="rKf"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g clip-path="url(#rKf)" opacity="${power}">${doors.map((p, n) => {
@@ -52,7 +52,9 @@ export const doorLight = (doors, power) => `<clipPath id="rKf"><polygon points="
   return `<linearGradient id="rKl${n}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#ffd86a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb93c" stop-opacity="0"/></linearGradient><polygon points="${f([[.4, .2], [2.600, .2], [3.300, 3], [.1, 3]])}" fill="url(#rKl${n})"/>`;
 }).join('')}</g>`;
 // にじ色の 光の わ（かべ）と、ゆかに おちる 光。物の 下に 描く（手前の カエルなどに かからない）。l = [まん中 x, y, はば, 高さ]
-export const niji = l => l.map(([x, y, w, h]) => { const g = (a, cy, rx, ry) => `<g clip-path="url(#${a})"><ellipse class="rNi2" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#rGn)"/></g>`; return g('rNw', y - h * .14, w * 1.25, w * 1.25) + g('rNr', y + h * .4, w * 1.15, w * .52); }).join('');
+// かべと ゆかの はしでは、まっすぐ 切れて 見えない ように うすく きえる
+const NIJI_X = [P(0, N)[0], P(N, 0)[0]], NIJI_MASK = `<linearGradient id="rNx" gradientUnits="userSpaceOnUse" x1="${NIJI_X[0]}" x2="${NIJI_X[1]}" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="rNm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="480" height="520"><path d="M-50-50H430V470H-50z" fill="url(#rNx)"/></mask>`;
+export const niji = l => l.length ? NIJI_MASK + `<g mask="url(#rNm)" opacity=".8">${l.map(([x, y, w, h]) => { const g = (a, cy, rx, ry) => `<g clip-path="url(#${a})"><ellipse class="rNi2" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#rGn)"/></g>`; return g('rNw', y - h * .1, w * .86, w * .86) + g('rNr', y + h * .4, w * 1.05, w * .48); }).join('')}</g>` : '';
 // 氷の 家具が、よるに ゆっくり 緑と むらさきに そまる（へや ぜんたいに 2色の うすい 光を かさねる）
 export const icetint = () => `<g clip-path="url(#rNr)">${[['rGm', 60, 215, 150, 0], ['rGp', 300, 245, 140, -5]].map(([c, x, y, r, t]) => `<circle class="rAu rAt" style="animation-delay:${t}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`).join('')}</g>`;
 // ゆかの もようを ゆかの 向きに 光らせる（240 = 6マス）
