@@ -7,7 +7,7 @@ import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, 
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
 const NEON = ['furn_47', 'furn_66'];
 const NEON_COLOR = { furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
@@ -113,6 +113,7 @@ export function initRoom(D) {
     const open = !inGarden() && isOpen(skin('wall')), night = open && k === 'yoru';
     if (night) $('#rObjs').setAttribute('filter', 'url(#rNt)'); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
+    if (!inGarden() && isNight(k) && skin('wall') === 'wall_45') $('#rBeam').innerHTML += shooting();
     $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) ? twinkle(sparkles()) : '');
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
