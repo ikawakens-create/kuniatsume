@@ -92,9 +92,10 @@ const M = {
 };
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
 export const hasPattern = id => !!(T[id] && M[T[id][0]]);
+export const isScene = id => !!T[id] && T[id][0] === 'scene'; // けしきの かべがみ（絵は 横長 1440x495）
 // <pattern>。pid は 画面の 中で ほかと 重ならない 名前
 export function pattern(pid, id, art) {
-  if (T[id] && T[id][0] === 'scene') { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
+  if (isScene(id)) { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
     const img = (v, f, c = '') => `<image${c} data-art="${id}" href="items/${f}.webp?v=${v}" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMax slice"/>`;
     return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(-157 4) scale(.56)' : 'translate(-86 1) scale(.31)'}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') : paris()}</pattern>`;
   }
