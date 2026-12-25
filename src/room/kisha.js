@@ -173,14 +173,14 @@ export function initKisha(canvas, done = () => {}) { // done = うまが とま�
     const from = best[0] * STEP + CARS[CARS.length - 1][1] + .65, to = (best[0] + best[1]) * STEP - .75; return to - from > 1 ? [from, to] : false;
   }
   return {
-    // o = { track: せんろの ゆかか, night, objs: [{ n, id, i, j, w, d, f, x, y, svg }], P, view, css }。o が なければ とめる。もどり値 = [きしゃが はしるか, うまが 回るか]
+    // o = { still: メリーゴーランドの 馬を うごかさない（馬も いっしょの 絵）, track: せんろの ゆかか, night, objs: [{ n, id, i, j, w, d, f, x, y, svg }], P, view, css }。o が なければ とめる。もどり値 = [きしゃが はしるか, うまが 回るか]
     show(o) {
       if (!o || matchMedia('(prefers-reduced-motion:reduce)').matches) { set = null; cancelAnimationFrame(raf); raf = 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); return [false, false]; }
       const box = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), [vx, vy, vw, vh] = o.view, u = Math.min(box.width / vw, box.height / vh);
       const W = Math.round(box.width * dpr), Hh = Math.round(box.height * dpr); if (canvas.width !== W || canvas.height !== Hh) { canvas.width = W; canvas.height = Hh; }
       if (k !== u * dpr) { k = u * dpr; shapes.clear(); stencils.clear(); }
       const castle = o.track && o.objs.find(p => p.id === CASTLE), through = castle && !castle.f && castle.i + 1.5 === i0 && castle.j >= j0 + .5 && castle.j + 2 <= j1 - RR ? castle : null, way = castle ? free(o.objs.filter(p => p !== through && !p.rug)) : false;
-      const was = set; set = { ...o, run: way !== false, free: way, merry: o.objs.filter(p => p.id === MERRY), ox: Math.round(vx * k - (W - vw * k) / 2), oy: Math.round(vy * k - (Hh - vh * k) / 2) };
+      const was = set; set = { ...o, run: way !== false, free: way, merry: o.still ? [] : o.objs.filter(p => p.id === MERRY), ox: Math.round(vx * k - (W - vw * k) / 2), oy: Math.round(vy * k - (Hh - vh * k) / 2) };
       for (const p of set.objs) { p.gate = p === through; const id = name(p); if (!stencils.has(id)) { stencils.set(id, null); stencil(p.svg, o.css, k).then(i => { stencils.set(id, i); for (const q of (set && set.objs) || []) if (name(q) === id) q.img = i; }, () => {}); } p.img = stencils.get(id); }
       const now = JSON.stringify([way, through && through.j]); if (now !== key || !was) { key = now; puffs = []; dir = 1; wait = 0; s = way ? way[0] : through ? through.j + PARK - RR - j0 + .5 : 0; }
       if (!raf && (set.run || set.merry.length)) { last = 0; raf = requestAnimationFrame(frame); }

@@ -22,6 +22,7 @@ import finish_items as F
 
 TARGET, K = (73, 210), .12  # あざやかさ, 明るさ と、どれだけ 近づけるか
 OUT = os.path.join(D, '..', 'items')
+VIVID = {'furn_115': (1.55, .97)}  # あわい色の絵を、部屋の こい色に あわせて あざやかに する（あざやかさ, 明るさ の 倍率）
 
 def tone(im):
     """ひるの絵から、あざやかさと 明るさを 何倍に するかを きめる"""
@@ -174,7 +175,7 @@ def main(src):
         pid = f[:-9]
         alone = not os.path.exists(os.path.join(src, pid + '_yoru.png'))  # よるの絵が ない ものは、ひるの絵だけ
         day, night = [F.remove_bg(Image.open(os.path.join(src, f'{pid}_{t}.png'))) for t in ('hiru', 'hiru' if alone else 'yoru')]
-        g = tone(day); day, night = paint(day, g), paint(night, g)
+        g = [t * v for t, v in zip(tone(day), VIVID.get(pid, (1, 1)))]; day, night = paint(day, g), paint(night, g)
         more, flat = {}, {}
         if pid == 'furn_104':
             day, night, more, flat = door(day, night)

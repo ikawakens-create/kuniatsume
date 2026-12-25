@@ -22,7 +22,7 @@ const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から ど�
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
 const CORE = { furn_114: [[.27, .67, 15, 'rGa'], [.62, .67, 15, 'rGa'], [.5, .36, 16, 'rGa'], [.41, .62, 30, 'rGa'], [.81, .44, 18, 'rGa'], [.5, .13, 22, 'rGm']], furn_116: [[.4, .63, 18, 'rGa'], [.66, .62, 20, 'rGa'], [.5, .3, 16, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
 const LIT = { furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
-const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_115: 62, furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
+const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_115: 52, furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
 const SKY = { wall_45: shooting, wall_46: aurora, wall_47: kage, wall_48: moonlight }; // よるの けしきで 動く もの
@@ -204,7 +204,7 @@ export function initRoom(D) {
     const l = L(), go = !edit && !inGarden() && view === 'room' && l.some(p => p.at === 'f' && (p.id === CASTLE || p.id === MERRY));
     const objs = go ? l.filter(p => p.at === 'f').map(p => { const [w, d] = foot(meta(p.id), p.f), [x, y] = at(p), on = l.filter(q => q.at === 't' && q.on === p.n).map(q => { const a = at(q); return `<g transform="translate(${(a[0] - x).toFixed(1)},${(a[1] - y).toFixed(1)})">${fig(q).s}</g>`; }).join(''); return { n: p.n, id: p.id, i: p.i, j: p.j, w, d, f: p.f, x, y, rug: has(meta(p.id), 'r'), svg: `<g class="${turned.has(p.n) ? 'rTurn' : ''}">${fig(p).s}</g>${on}` }; }) : [];
     const night = isNight(light()), hide = n => (n ? '.rDay,.rTurn .rNight{display:none}.rTurn .rDay{display:inline}' : '.rNight,.rTurn .rDay{display:none}.rTurn .rNight{display:inline}') + '.rPark{display:none}';
-    const [run, ride] = kisha.show(go ? { track: skin('floor') === TRACK, night, objs, P: ROOM_G.P, view: ROOM_G.view, css: hide(night) } : null);
+    const [run, ride] = kisha.show(go ? { still: !!item(MERRY).art, track: skin('floor') === TRACK, night, objs, P: ROOM_G.P, view: ROOM_G.view, css: hide(night) } : null);
     el.classList.toggle('runTrain', run); el.classList.toggle('runHorse', ride);
   }
   function paintSpots() {
