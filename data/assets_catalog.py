@@ -481,7 +481,7 @@ FURNITURE = [
  ('氷のトナカイ','floor','1x1','R','an ice sculpture of a sitting reindeer on a round ice base'),
  ('ベリーのジュースタワー','floor','1x1','R','a small tower of clear ice cups filled with red and purple berry juice on a round ice stand'),
  ('あったか帽子かけ','floor','1x1','N','an ice hat stand with a red and an orange knitted hat, a red scarf and a blue mitten'),
- ('ふわふわの毛皮ラグ','floor','2x2','N','a soft brown and cream reindeer fur rug with a wavy edge'),
+ ('ふわふわの毛皮ラグ','floor','2x2','N','a small fluffy white fur rug with a wavy edge and soft lavender shading'),
 ]
 
 SEASONAL = [
@@ -609,7 +609,7 @@ FLOOR_ONLY = ['item_' + x for x in (
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
     'mw_1 pw_1').split()]                                       # 水そう
 # 共通の「小さい置物」。種類は 家具の まま（共通の景品を 置物に すると、ガチャの えらびかた〈pick.js〉では 出なくなる）
-SMALL_FURN = ['furn_42', 'furn_52', 'furn_64']  # トースター、はっくつセット、ミルクシェイク
+SMALL_FURN = ['furn_42', 'furn_52', 'furn_64', 'furn_101']  # トースター、はっくつセット、ミルクシェイク
 # しくもの（上に ほかの物を置ける）
 RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10', 'furn_103']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける

@@ -3,6 +3,7 @@
 #room .phead,#rFoot{width:100%;max-width:460px;margin:0 auto;flex:none}
 #rStage{position:relative;flex:1;min-height:0;width:100%;max-width:460px;margin:0 auto}
 #rSvg{display:block;width:100%;height:100%}
+#rAir{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
 #room.edit #rSvg{touch-action:none}
 #rSvg image{pointer-events:none}
 .rtitle2{font-size:18px;font-weight:900;padding-left:6px}
@@ -37,12 +38,13 @@
 /* 流れ星：11秒に 1回、1秒 ながれる。ユーフォー：ゆっくり 上下（こまかく きざんで 描き直しを へらす） */
 .rSh{animation:rSh 11s linear infinite;opacity:0}
 @keyframes rSh{0%{opacity:0;transform:translateX(0)}2%{opacity:1}7%{opacity:1}10%,100%{opacity:0;transform:translateX(var(--d))}}
-.rAu{animation:rAu 10s steps(40) infinite;opacity:.4}
+.rAu{animation:rAu 10s infinite;opacity:.4}
+/* 1びょうに 8回だけ、ぜんぶ 同じ ときに 描き直す（ばらばらだと スマホで 重い）。steps の 数は 秒 x 8、animation-delay は .125 の 倍数 */
+@keyframes rAu{0%{opacity:.12;animation-timing-function:steps(24)}30%{opacity:.95;animation-timing-function:steps(24)}60%{opacity:.35;animation-timing-function:steps(16)}80%{opacity:.7;animation-timing-function:steps(16)}100%{opacity:.12}}
 .rAt{animation-name:rAt;opacity:.7}
-@keyframes rAt{0%,100%{opacity:.4}45%{opacity:.95}}
-@keyframes rAu{0%,100%{opacity:.12}30%{opacity:.95}60%{opacity:.35}80%{opacity:.7}}
-.rSn{animation:rSn 11s linear infinite;opacity:.6;will-change:transform,opacity}
-@keyframes rSn{0%{opacity:0;transform:translate(8px,-26px)}15%,80%{opacity:.95}50%{transform:translate(-5px,8px)}100%{opacity:0;transform:translate(6px,42px)}}
+@keyframes rAt{0%{opacity:.4;animation-timing-function:steps(40)}50%{opacity:.95;animation-timing-function:steps(40)}100%{opacity:.4}}
+.rSn{animation:rSn 12s infinite;opacity:.6}
+@keyframes rSn{0%{opacity:0;transform:translate(8px,-26px);animation-timing-function:steps(12)}12.5%{opacity:.95;transform:translate(3.5px,-17px);animation-timing-function:steps(36)}50%{opacity:.95;transform:translate(-5px,8px);animation-timing-function:steps(24)}75%{opacity:.95;transform:translate(0,25px);animation-timing-function:steps(24)}100%{opacity:0;transform:translate(6px,42px)}}
 .rFl{animation:rFl 4s steps(12) infinite alternate}
 @keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}
 @media (prefers-reduced-motion:reduce){.rSh,.rFl,.rAu,.rSn{animation:none}.rpop{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
