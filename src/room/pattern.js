@@ -97,7 +97,7 @@ const M = {
 // くりかえさない ゆか（へや ぜんたいで 1まい。240 = 6マス）。まん中に 大きな 雪の 結晶
 M.one = () => '';
 // 長い 板の ゆかと、かくしとびら。HATCH = とびらの 場所 [左, 上, 大きさ]
-const HATCH = [80, 128, 48];
+const HATCH = [79.5, 128, 49];
 const boards = () => { const c = ['#a9744a', '#9c683f', '#b07c50', '#a26e45', '#966239', '#ad784c']; let s = ''; for (let r = 0; r < 12; r++) { const y = r * 20, k = [70, 150, 110, 190, 40, 130][r % 6]; s += `<rect y="${y}" width="${k}" height="20" fill="${c[r % 6]}"/><rect x="${k}" y="${y}" width="${240 - k}" height="20" fill="${c[(r + 2) % 6]}"/><path d="M0 ${y}H240M${k} ${y}v20" stroke="#6b4329" stroke-width="1.300"/><path d="M${k * .2} ${y + 7}h${k * .4}M${k + 18} ${y + 13}h${(240 - k) * .4}" stroke="#7f5230" stroke-width=".8" opacity=".6"/><path d="M0 ${y + 2}H240" stroke="#cf9f70" stroke-width=".9" opacity=".6"/>`; } return s; };
 const lid = () => { const [x, y, w] = HATCH; return `<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="#b98556" stroke="#4f301c" stroke-width="2"/><path d="M${x} ${y + w / 3}h${w}M${x} ${y + w * 2 / 3}h${w}" stroke="#7f5230" stroke-width="1.200"/><path d="M${x + 6} ${y}v${w}M${x + w - 6} ${y}v${w}" stroke="#8a5a38" stroke-width="4"/><circle cx="${x + w / 2}" cy="${y + w - 9}" r="5" fill="none" stroke="#2f2a30" stroke-width="2.400"/>`; };
 // よるは ふたが 上に ひらいて、金色の あなと はしごが 見える。ふかさは 画面の 下むき（ゆかの 上では ななめ 1:1）

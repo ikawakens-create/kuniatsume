@@ -2,7 +2,7 @@
 
 つかいかた: python3 data/add_pair.py 絵のフォルダ → npm run build
   フォルダに 景品のid_hiru.png と 景品のid_yoru.png を入れる（同じ大きさ・同じ場所に かいた絵）。
-  大きさは data/art_list.csv の S/M/L/W（ファイル名のところは 景品のid_hiru）。
+  よるの絵が ない ものは _hiru だけで よい。大きさは data/art_list.csv の S/M/L/W（ファイル名のところは 景品のid_hiru）。
 
 2まいを 同じ場所で切り、同じだけ色を直すので、よるに かわっても 物が うごかない。
 items/景品のid.webp（ひる）と items/景品のid_yoru.webp（よる）を作る。
@@ -137,20 +137,32 @@ def door(day, night):
     naka = np.array(without_door(night)).astype(float); naka[..., 3] *= np.array(poly(day.size, [(410, 226), (692, 364), (692, 900), (410, 900)])) / 255.
     return full, {'waku': Image.fromarray(frame.astype(np.uint8)), 'naka': Image.fromarray(naka.astype(np.uint8))}, {'omote': board(day), 'ura': back(night)}
 
+def no_hooks(im):
+    """なわばしご: 左おくの 辺だけに ある つり金具を 消す（かたむいて 見えるため）。となりの 木の わくを ずらして うめる。つる ひもは draw.js で 左右に 足す"""
+    a = np.array(im); out = a.copy()
+    for x0, x1, dx in ((396, 424, 28), (473, 501, -28)):
+        for x in range(x0, x1):
+            y = int(238 - (x - 409) * .5)
+            out[80:y, x] = a[80 - dx // 2:y - dx // 2, x + dx]
+    return Image.fromarray(out)
+
 def main(src):
     size = {r[1]: r[2] for r in csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')) if len(r) > 2}
     for f in sorted(os.listdir(src)):
         if not f.endswith('_hiru.png'):
             continue
         pid = f[:-9]
-        day, night = [F.remove_bg(Image.open(os.path.join(src, f'{pid}_{t}.png'))) for t in ('hiru', 'yoru')]
+        alone = not os.path.exists(os.path.join(src, pid + '_yoru.png'))  # よるの絵が ない ものは、ひるの絵だけ
+        day, night = [F.remove_bg(Image.open(os.path.join(src, f'{pid}_{t}.png'))) for t in ('hiru', 'hiru' if alone else 'yoru')]
         g = tone(day); day, night = paint(day, g), paint(night, g)
         more, flat = {}, {}
         if pid == 'furn_104':
             night, more, flat = door(day, night)
+        if pid == 'furn_107':
+            day, night = no_hooks(day), no_hooks(night)
         boxes = [i.getchannel('A').point(lambda v: 255 * (v > 10)).getbbox() for i in (day, night)]
         box = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
-        for name, im in {pid: day, pid + '_yoru': night, **{f'{pid}_{k}': v for k, v in more.items()}}.items():
+        for name, im in {pid: day, **({} if alone else {pid + '_yoru': night}), **{f'{pid}_{k}': v for k, v in more.items()}}.items():
             c = im.crop(box); save(F.place(c, (c.width / 2, c.height), size[pid]), name)
         for k, v in flat.items():
             save(v, f'{pid}_{k}')

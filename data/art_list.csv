@@ -1,4 +1,4 @@
-もとの絵のファイル名（拡張子なし）,景品のid,大きさ（S/M/L/W、かべがみ・ゆかは T）,中心（ふつうは空らん／全体）
+もとの絵のファイル名（拡張子なし）,景品のid,大きさ（S/M/L/W、かべがみ・ゆかは T／けしき K／1まいの ゆか O）,中心（ふつうは空らん／全体）
 M_eiffel,item_fr_1,M,
 S_maneki,item_jp_2,S,
 S_soccer,item_br_2,S,
@@ -147,3 +147,7 @@ M_kesshou_rug,furn_103,M,全体
 furn_104_hiru,furn_104,L,全体
 furn_106_hiru,furn_106,M,全体
 furn_108_hiru,furn_108,L,
+kabegami_ninja,wall_47,K,
+yuka_ninja,floor_26,O,
+furn_105_hiru,furn_105,M,全体
+furn_107_hiru,furn_107,M,全体
