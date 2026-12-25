@@ -122,13 +122,14 @@ export const hasPattern = id => !!(T[id] && M[T[id][0]]);
 const TILE = { floor_24: 150 }, TILE_H = { floor_24: 210 };
 export const hasOver = id => !!OVER[id];
 export const isScene = id => !!T[id] && T[id][0] === 'scene'; // けしきの かべがみ（絵は 横長 1440x495）
+const CARD_X = { wall_48: [2, 2] }; // カードで 見せる 場所（ふつうは まん中。こどもべやは 左の らくがき）
 // <pattern>。pid は 画面の 中で ほかと 重ならない 名前
 export function pattern(pid, id, art) {
   if (isScene(id)) { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
     const img = (v, f, c = '') => `<image${c} data-art="${id}" href="items/${f}.webp?v=${v}" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMax slice"/>`;
-    return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(-157 4) scale(.56)' : 'translate(-86 1) scale(.31)'}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') + (OVER[id] ? OVER[id](pid === 'rWp') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
+    return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? `translate(${CARD_X[id] ? CARD_X[id][1] : -157} 4) scale(.56)` : `translate(${CARD_X[id] ? CARD_X[id][0] : -86} 1) scale(.31)`}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') + (OVER[id] ? OVER[id](pid === 'rWp') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
   }
-  if (ONE[id]) return `<pattern id="${pid}" width="240" height="240" patternUnits="userSpaceOnUse"${pid === 'rFl' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(4 4) scale(.383)' : 'translate(3 -9) scale(.29)'}"`}>${art ? `<image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="240" height="240" preserveAspectRatio="none"/>` : ONE[id](pid)}</pattern>`;
+  if (ONE[id]) return `<pattern id="${pid}" width="240" height="240" patternUnits="userSpaceOnUse"${pid === 'rFl' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(4 4) scale(.383)' : 'translate(3 -9) scale(.29)'}"`}>${art ? `<image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="240" height="240" preserveAspectRatio="none"/>${id === 'floor_27' ? rails() : ''}` : ONE[id](pid)}</pattern>`;
   if (art) { const s = TILE[id] || (id.startsWith('floor') ? 80 : 64), h = TILE_H[id] || s; return `<pattern id="${pid}" width="${s}" height="${h}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${h}" preserveAspectRatio="none"/></pattern>`; }
   const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
   return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;

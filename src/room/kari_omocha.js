@@ -40,21 +40,6 @@ const merry = () => {
     Array.from({ length: 6 }, (_, k) => k).sort((a, b) => Math.abs(b - 2.5) - Math.abs(a - 2.5)).map(k => { const [a, b] = at(k), [u, v] = at(k + 1); return pa(`M${a} ${b}L${u} ${v}v5q${f1((a - u) / 4)} 6 ${f1((a - u) / 2)} ${f1((b - v) / 2 + 1)}q${f1((a - u) / 4)} 5 ${f1((a - u) / 2)} ${f1((b - v) / 2 - 1)}z`, k % 2 ? CREAM : '#f08bb0', T); }).join('') +
     `<g class="rHorse">${Array.from({ length: 11 }, (_, k) => { const a = Math.PI * (k + .5) / 11; return el(Math.cos(a) * rx, Math.sin(a) * ry - z + 1, 1.500, 1.500, '#ffe27a'); }).join('')}</g>` + el(0, top[1], 4.500, 4.500, YEL, O) + night(gl(0, -36, 30, .35));
 };
-// ---- とびだす えほんの おうち（2x1）。ひらいた 本から 紙の 家が とびだす ----
-const book = () => {
-  const paper = (l, c) => poly(l, c, O), j = -.16, b = -.47, w = .44, wall = 62, top = 94;
-  // ひらいた ページ。まん中が ひくく、ふくらんで 見える
-  const page = k => { const q = (u, v, z) => I(k * u, v, z); return pa(`M${q(.96, .47, 3)}L${q(.96, .47, 7)}Q${q(.5, .47, 14)} ${q(0, .47, 5)}V${X(0, .47, 3)[1]}z`, '#f3e6cc', T) + (k > 0 ? pa(`M${q(.96, .47, 3)}L${q(.96, -.47, 3)}L${q(.96, -.47, 7)}L${q(.96, .47, 7)}z`, '#e2d2b2', T) : '') + pa(`M${q(0, -.47, 5)}Q${q(.5, -.47, 14)} ${q(.96, -.47, 7)}L${q(.96, .47, 7)}Q${q(.5, .47, 14)} ${q(0, .47, 5)}z`, '#fffdf6', T); };
-  const text = (u0, u1) => [.12, .24, .36].map((v, n) => li(`M${I(u0, v, 9.500)}Q${I((u0 + u1) / 2, v, 11.500)} ${I(u1 - (n === 2 ? .18 : 0), v, 9.500)}`, '#b9c4cf', 1.600)).join('');
-  const tree = (i, k, c) => { const [x, y] = X(i, -.2, 9); return `<g transform="translate(${x},${y}) skewY(26.600) scale(${k})">${pa('M-3 0V-12H3V0z', '#b9814f', T) + pa('M0-46Q10-34 7-30Q15-20 10-16Q17-8 0-8T-10-16Q-15-20-7-30Q-10-34 0-46z', c, O)}</g>`; };
-  return sq(2, 1) + block(-1, -.5, 1, .5, 0, 3, BLU) + page(-1) + page(1) + text(-.86, -.3) + text(.34, .88) + tree(-.74, .95, '#5fbf78') + tree(.76, .82, '#7fcf8a') +
-    // 家の 横（紙の おりめ）と 正面
-    paper([[w, j, 7], [w, b, 7], [w, b, wall], [w, j, wall]], '#f0c98f') + paper([[w + .1, j + .05, wall - 5], [0, j + .05, top], [0, b, top], [w + .1, b, wall - 5]], '#d94a3f') + paper([[-w, j, 7], [w, j, 7], [w, j, wall], [0, j, top - 5], [-w, j, wall]], '#ffe9b0') +
-    pa(`M${I(-w - .1, j + .05, wall - 5)}L${I(0, j + .05, top)}L${I(w + .1, j + .05, wall - 5)}L${I(w + .1, j + .05, wall - 14)}L${I(0, j + .05, top - 11)}L${I(-w - .1, j + .05, wall - 14)}z`, RED) +
-    // ドア（人が とおれる 高さ）と まど
-    onJ(-.1, j, 7, pa('M-7.500 0V-40Q-7.500-48 0-48T7.500-40V0z', BLU) + el(4.500, -21, 1.500, 1.500, YEL, T) + pa('M-3.800-30V-37Q-3.800-41 0-41T3.800-37V-30z', '#cfeefa', T)) + lamp(onJ(-.1, j, 7, pa('M-3.800-30V-37Q-3.800-41 0-41T3.800-37V-30z', '#ffe27a', T))) +
-    ((bar) => onJ(.26, j, 30, pa('M-4.500 0V-13H4.500V0z', '#cfeefa') + bar + pa('M-6 0h12v4h-12z', GRN, T)) + lamp(onJ(.26, j, 30, pa('M-4.500 0V-13H4.500V0z', '#ffe27a') + bar)))(li('M0 0V-13M-4.500-6.500H4.500', CREAM, 1.300)) + onJ(0, j, 66, `<circle r="5" cy="-3" fill="#cfeefa" ${O}/>`) + lamp(onJ(0, j, 66, `<circle r="5" cy="-3" fill="#ffe27a" ${O}/>`));
-};
 // ---- びっくりばこ（1x1）。ふだんは ふたの すきまから のぞいて いる。さわると とびだす ----
 const face = `<path d="M-6-13Q-13-33-7-34T-1-15zM6-13Q13-33 7-34T1-15z" fill="#fff" ${O}/><path d="M-6.500-17Q-10-29-7-30T-3-17zM6.500-17Q10-29 7-30T3-17z" fill="#ffb3c4"/><path d="M0-17Q15-17 14-4Q13 7 0 7T-14-4Q-15-17 0-17z" fill="#fff" ${O}/><circle cx="-5" cy="-6" r="1.900" fill="#3a2a48"/><circle cx="5" cy="-6" r="1.900" fill="#3a2a48"/><ellipse cx="-9.500" cy="-1.500" rx="2.800" ry="1.800" fill="#ffb3a8"/><ellipse cx="9.500" cy="-1.500" rx="2.800" ry="1.800" fill="#ffb3a8"/><path d="M-1.500-3h3l-1.500 1.700z" fill="#f0708a"/>`;
 const jack = () => {
@@ -64,15 +49,13 @@ const jack = () => {
   return sh(19) + day(box + hole + `<clipPath id="rJb"><path d="M-30-60H30V${f1(-26 - 4)}L0-22L-30-30z"/></clipPath><g clip-path="url(#rJb)"><g transform="translate(0,-26)">${face.replace(/<path d="M-6-13.*?<path d="M0-17/s, '<path d="M0-17')}</g></g>` + poly([[-.38, -.38, 36], [.38, -.38, 36], [.38, .38, 41], [-.38, .38, 41]], '#ff6a5e') + poly([[-.38, .38, 37.500], [.38, .38, 37.500], [.38, .38, 41], [-.38, .38, 41]], '#d94038', T) + poly([[.38, .38, 37.500], [.38, -.38, 32.500], [.38, -.38, 36], [.38, .38, 41]], '#bd382f', T)) +
     night(box + lid + hole + `<g class="rBoing">${spring}<g transform="translate(0,-62)">${pa('M-11 7Q0 14 11 7L14 14L7 12L4 17L0 13L-4 17L-7 12L-14 14z', GRN, T)}${face}<path d="M-5 0Q0 6 5 0z" fill="#e0505f" ${T}/></g></g>`);
 };
-// ---- ふうせんの ききゅう（天井） ----
-const balloon = () => { const s = 'M0-3Q-23-1-23 20Q-22 38-5 46H5Q22 38 23 20Q23-1 0-3z'; return pa(s, RED) + pa('M-9-1Q-18 20-5 46H5Q18 20 9-1Q0-4-9-1z', YEL, '') + pa('M-3-3Q-6 20-1.500 46H1.500Q6 20 3-3z', RED, '') + pa(s, 'none') + `<path d="M8-1Q20 6 18 24Q16 38 5 46Q23 38 23 20Q22 2 8-1z" fill="${LN}" opacity=".12"/>` + li('M-16 12Q-14 5-8 3', '#ffffffd0', 3.400) + pa('M-5 46H5L3 50H-3z', '#c8392f', T) + li('M-5 47L-9 58M5 47L9 58M0 50V57', LN, 1.100) + pa('M-11 57H11L8.500 72Q0 75-8.500 72z', '#e2a965') + li('M-10 62Q0 65 10 62M-9 67Q0 70 9 67', '#a8703f', 1.200) + el(0, 57, 11, 3.200, '#8a5a3c', T) + night(gl(0, 40, 17, .55)); };
 // ---- ぜんまいの アヒル（1x1） ----
 const duck = () => sh(19, 3) + `<g transform="translate(13,-24)">${li('M-4 1L3-1', '#b9791f', 3.600)}${pa('M3-1Q0-11 8-12Q15-10 11-3Q18-1 15 5Q9 9 6 3z', BLU, T)}<circle cx="8.500" cy="-6.500" r="1.900" fill="#fff"/><circle cx="11" cy="2" r="1.900" fill="#fff"/></g>` + pa('M-12 1Q-20 0-19 4Q-14 8-7 5zM6 4Q-1 5 1 8Q7 11 12 7z', '#ff9a3c') + pa('M-17-14Q-14-4-9-19Q2-24 12-17Q18-24 21-22Q21-5 10 2Q-2 7-12 2Q-19-4-17-14z', '#ffd84a') + pa('M-2-13Q9-16 12-10Q8-1-2-4Q-6-8-2-13z', '#ffc21f', T) + pa('M-9-46Q5-47 6-33Q5-20-8-20Q-21-21-21-34Q-20-45-9-46z', '#ffd84a') + pa('M-10-46q0-6 5-7q-2 4 1 6z', '#ffd84a', T) + pa('M-21-33Q-30-35-30-30Q-28-25-17-26Q-11-28-14-32z', '#ff9a3c') + li('M-28-30Q-21-29-15-30', '#b9601c', 1) + el(-15, -37, 2, 2.600, '#3a2a48') + el(-15.700, -38, .7, .8, '#fff') + el(-3, -36, 1.900, 2.500, '#3a2a48') + el(-3.700, -37, .7, .8, '#fff') + el(0, -30, 3, 1.900, '#ff9f7a', 'opacity=".8"') + pa('M-16-21Q-7-16 3-21L4-17Q-7-12-16-17z', RED, T);
 // ---- いろえんぴつの さく（1x1） ----
 const pencils = () => sh(22, 3) + [[-.36, 74, BLU], [-.12, 88, GRN], [.12, 70, YEL], [.36, 82, RED]].map(([i, h, c]) => { const [x, y] = X(i, 0), r = 6.400, t = f1(y - h); return pa(`M${x - r} ${y - 1}L${f1(x - 2)} ${y + 3}L${f1(x + 3.500)} ${f1(y + 2)}L${x + r} ${y - 2}V${t}H${x - r}z`, c) + `<path d="M${x - r + .5} ${y - 1}L${f1(x - 2)} ${y + 2.500}V${t}H${x - r + .5}z" fill="#fff" opacity=".28"/><path d="M${f1(x + 3.500)} ${y + 1.500}L${x + r - .5} ${y - 2}V${t}H${f1(x + 3.500)}z" fill="${LN}" opacity=".16"/>` + pa(`M${x - r} ${t}q2 4 4.400 0q2.700 5 5.500 0q1.500 3 2.900 0L${x + 1.800} ${f1(t - 15)}H${x - 1.800}z`, '#f8dfb4', T) + pa(`M${x + 2.600} ${f1(t - 12.500)}H${x - 2.600}L${x - .6} ${f1(t - 20)}h1.200z`, c, T); }).join('') + ((a, b) => li(`M${a[0] - 7} ${a[1]}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + 5)} ${b[0] + 7} ${b[1]}`, LN, 5.400) + li(`M${a[0] - 7} ${a[1]}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + 5)} ${b[0] + 7} ${b[1]}`, '#ffb3c8', 3.600))(X(-.36, 0, 34), X(.36, 0, 34));
-const DRAW = { merry, ehon: book, bikkuri: jack, fukiyu: balloon, ahiru: duck, enpitsu: pencils };
-export const OMOCHA = { merry: 1, ehon: 1, bikkuri: 1, fukiyu: 1, ahiru: 1, enpitsu: 1 };
-export const OMOCHA_UP = { merry: 92, ehon: 92, bikkuri: 98, ahiru: 54, enpitsu: 108 }; // 絵の 上の はし
+const DRAW = { merry, bikkuri: jack, ahiru: duck, enpitsu: pencils };
+export const OMOCHA = { merry: 1, bikkuri: 1, ahiru: 1, enpitsu: 1 };
+export const OMOCHA_UP = { merry: 92, bikkuri: 98, ahiru: 54, enpitsu: 108 }; // 絵の 上の はし
 export function omocha(k, bare) { card = !!bare; const s = DRAW[k](); card = false; return s; }
 // よるに 明るい まま 見せる まど（部屋の 暗さの 上に かさねる）
 export const omochaLit = k => { only = []; DRAW[k](); const s = only.join(''); only = null; return s; };
