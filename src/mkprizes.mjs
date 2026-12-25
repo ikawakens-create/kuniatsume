@@ -3,7 +3,7 @@
 import fs from 'fs';
 import crypto from 'crypto';
 import sharp from 'sharp';
-import { hasPattern } from './room/pattern.js';
+import { hasPattern, isScene } from './room/pattern.js';
 import { hasHouse } from './room/house.js';
 import { THEMES } from './room/themes.js';
 
@@ -40,12 +40,14 @@ export async function makePrizes() {
     if (fs.existsSync(f)) {
       // 絵の まわりの すきまを はかる（ガチャでは 大きく 見せる）
       const { data, info: { width: W, height: H } } = await sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-      if (W !== 512 || H !== 512) throw new Error('絵は 512x512 に してね: ' + f);
+      const scene = isScene(x.id), [okW, okH] = scene ? [1440, 495] : [512, 512];
+      if (W !== okW || H !== okH) throw new Error(`絵は ${okW}x${okH} に してね: ${f}`);
       let x0 = W, y0 = H, x1 = 0, y1 = 0;
       for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) if (data[(y * W + i) * 4 + 3] > 10) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       const ver = p => crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 6), night = `items/${x.id}_yoru.webp`;
       // 6つめは、よるに 上に かさねる 絵（まどの 夜空。data/add_night.py）が ある ときだけ
-      row.push([x0, y0, x1 - x0 + 1, y1 - y0 + 1, ver(f), ...(fs.existsSync(night) ? [ver(night)] : [])]); art++;
+      // けしきは 横長なので、ガチャの カードでは エッフェルとうの まわりだけを 四角く 見せる
+      row.push([...(scene ? [332, 168, 176, 176] : [x0, y0, x1 - x0 + 1, y1 - y0 + 1]), ver(f), ...(fs.existsSync(night) ? [ver(night)] : [])]); art++;
     }
     out.push(row);
     if ((kind === 'wall' || kind === 'floor') && !hasPattern(x.id)) throw new Error('src/room/pattern.js に 仮の もようを 足してね: ' + x.id);

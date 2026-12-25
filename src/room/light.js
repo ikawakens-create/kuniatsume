@@ -8,7 +8,8 @@ export const isNight = k => k === 'yoru' || k === 'oyasumi';
 // [ぜんたいに かける 色, こさ]。よるも 物が よく 見える 明るさに する
 const TINT = { asa: ['#ffb27a', .13], yuu: ['#ff7a3c', .24], yoru: ['#2b3a9c', .36], oyasumi: ['#141c5e', .46] };
 const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
-export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
+export const LIGHT_DEFS = '<radialGradient id="rGh"><stop offset="0" stop-color="#fff3a0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".8"/><stop offset="1" stop-color="#ffae2e" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
   [['rNp', '#ff4fa8'], ['rNc', '#2fd8ff'], ['rNo', '#ff9a3c']].map(([i, c]) => `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".45" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') +
   `<clipPath id="rNw"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0), P(0, 0), P(0, N)])}"/></clipPath>` +
   '<radialGradient id="rGj"><stop offset="0" stop-color="#ffe6c8" stop-opacity=".5"/><stop offset=".35" stop-color="#f59ae6" stop-opacity=".42"/><stop offset="1" stop-color="#c77af0" stop-opacity="0"/></radialGradient><radialGradient id="rGg"><stop offset="0" stop-color="#fff0a0" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc42e" stop-opacity=".42"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient><radialGradient id="rGo"><stop offset="0" stop-color="#ffc070" stop-opacity=".8"/><stop offset=".3" stop-color="#ff8a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>' +
@@ -18,9 +19,17 @@ export const LIGHT_DEFS = '<radialGradient id="rGl"><stop offset="0" stop-color=
 // へや・にわの 上に かさねる 色。lamps = あかりの 場所 [x, y, 大きさ, 光の 色（なければ 黄色）]
 // neon = ネオンの 物 [x, y, はば, たかさ, 左の かべか, 絵, 手前の 物の 絵, 光の 色 2つ（なければ ピンクと 水色）]。
 // かべに 2色の 光を ひろげ、絵は 暗く しないで 描き直す。手前の 物は、よるの 色（rNt）で その 上に もう 1回 描く（かげが 2重に ならない ように、かんばんの はんいだけ）
-export function lightLayer(k, garden, lamps, neon = []) {
+// 外の けしきの よる：けしきの 絵は はじめから 夜の 色なので、ゆかと ふちだけを 暗く する（物は rNt で 暗く する）。まどや とうの 光を にごらせない
+export function sceneNight() {
+  const [c, o] = TINT.yoru, dn = p => [p[0], p[1] + 18], A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
+  const ring = [[[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]], [A, B, C, d, P(0, 0), a]].map(q => 'M' + pts(q).split(' ').join('L') + 'z').join('');
+  return `<path d="${ring}" fill-rule="evenodd" fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"/>`;
+}
+// よるに 水晶が キラッと 光る 星 [x, y, 大きさ, 何番目]。物の 絵とは べつに 描く（絵ごと 動かすと スマホで 重い）
+export const twinkle = l => l.map(([x, y, r, n]) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r})"><path class="rTw" style="animation-delay:${(-(n * 4 % 9) * 4.2 / 9).toFixed(2)}s" d="M0-10Q.9-.9 10 0Q.9.9 0 10Q-.9.9-10 0Q-.9-.9 0-10z" fill="#fff"/></g>`).join('');
+export function lightLayer(k, garden, lamps, neon = [], plain = false) {
   let s = '';
-  if (TINT[k]) {
+  if (TINT[k] && !plain) {
     const [c, o] = TINT[k], dn = p => [p[0], p[1] + 18], st = `fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"`;
     const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
     s += garden ? `<rect x="-400" y="-400" width="1160" height="1400" ${st}/>` : `<polygon points="${pts([[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]])}" ${st}/>`;

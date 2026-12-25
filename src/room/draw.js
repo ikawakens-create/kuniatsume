@@ -1,4 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
+import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 
@@ -19,8 +20,8 @@ const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e
 // 何も ない へや（まどと たなは はじめから ある）。もようは rWp と rFl（room.js が pattern.js で 作る）
 // 壁紙・床に あわせて、まど・たな・ふちの 色を かえる（書いて いない ものは ふつうの 色）
 //   壁紙: base = かべの 下の ふち [左, 右]、frame = まどの わく、sill = まどべ、shelf = たな、top・side = かべの あつみ [左, 右]、night = まどは いつも 夜空
-//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、grass = かべの 下の 草の 色 [2つ]
-//   床: edge = ゆかの あつみ [左, 右]、line = あつみの まん中の 線 [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）、sea = 化石の かわりに 貝と ヒトデ
+//     view = まどの 外の けしき（はば, たかさ）、rock = たなと まどべを 岩に する、drift = 流木に する、open = 外の けしき（まどが なく、たなと まどべは 使う ときだけ 出る）、grass = かべの 下の 草の 色 [2つ]
+//   床: edge = ゆかの あつみ [左, 右]、line = あつみの まん中の 線 [左, 右]、layers = あつみを 地層に する [上, 中, 下]（左の 色。右は 少し 暗く）、sea = 化石の かわりに 貝と ヒトデ、stone = 石だたみに する（色）
 // 火山と ジャングル。よるは 火口が 赤く 光る
 const volcano = (w, h) => {
   const y = h * .74, x = w * .57, leaf = (a, b, k, c) => `<path transform="translate(${f1(a)},${f1(b)}) scale(${k})" d="M0 0q-3-15-15-16q8 5 10 11q-7-4-13 0q8-1 13 5zM0 0q3-15 15-16q-8 5-10 11q7-4 13 0q-8-1-13 5zM0 0q-3-12 0-21q3 9 0 21z" fill="${c}"/>`;
@@ -48,13 +49,15 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_15: { base: ['#dcc08c', '#ecd5a4'], frame: '#c9ad85', sill: '#c9b08c', shelf: '#bfa684', top: ['#c5ebe5', '#b2e0da'], side: ['#93cfc9', '#7fbdb8'], drift: true, grass: ['#4fa58a', '#6fc0a0'], view: undersea },
+const WALL_SKIN = { wall_44: { open: true, sill: '#3f7a65', shelf: '#3f7a65', top: ['#f7efe0', '#ece2cf'], side: ['#d9cdb8', '#c6b9a3'] },
+   wall_15: { base: ['#dcc08c', '#ecd5a4'], frame: '#c9ad85', sill: '#c9b08c', shelf: '#bfa684', top: ['#c5ebe5', '#b2e0da'], side: ['#93cfc9', '#7fbdb8'], drift: true, grass: ['#4fa58a', '#6fc0a0'], view: undersea },
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
+export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
 // 地層と 化石（アンモナイト・ほね・はっぱ・あしあと）
 function strata(a, b, [c1, c2, c3], sea) {
   const L = N * 40, face = (o, y, k, fossils) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}">` + `<rect width="${L}" height="18" fill="${shade(c1, k)}"/><path d="M0 6q20-2.5 40 0t40 0t40 0t40 0t40 0t40 0V18H0z" fill="${shade(c2, k)}"/><path d="M0 12.5q30 2 60 0t60 0t60 0t60 0V18H0z" fill="${shade(c3, k)}"/>${fossils}</g>`;
@@ -69,6 +72,13 @@ function strata(a, b, [c1, c2, c3], sea) {
     return face(a, HH / 40, 1, scallop(30, '#fff1e2') + star(82, '#f08a70') + snail(134) + scallop(186, '#f9c8d4') + star(222, '#ffb35a')) + face(b, -HH / 40, .88, snail(28) + scallop(80, '#f9c8d4') + star(130, '#f08a70') + scallop(180, '#fff1e2') + snail(218));
   }
   return face(a, HH / 40, 1, bone(34, 9, 12) + shell(88) + fern(142) + bone(196, 10, -14)) + face(b, -HH / 40, .84, fern(40) + bone(92, 10, 10) + shell(150) + bone(206, 9, -10));
+}
+// 石だたみの ふち（2だんの まるい 石）
+function cobbles(a, b, c) {
+  const L = N * 40, W = [17, 22, 15, 20, 24, 16, 19], face = (o, y, k, s) => { let r = `<rect width="${L}" height="18" fill="${shade(c, .72 * k)}"/>`;
+    for (const q of [0, 1]) for (let x = q ? -9 : 0, i = s + q * 3; x < L; i++) { const v = W[i % 7], x0 = Math.max(0, x), x1 = Math.min(L, x + v); r += `<rect x="${f1(x0 + .7)}" y="${q ? 9.5 : .8}" width="${f1(Math.max(1, x1 - x0 - 1.4))}" height="7.8" rx="2.8" fill="${shade(c, k * [1, .93, 1.05, .97, 1.02][i % 5])}"/>`; x += v; }
+    return `<g transform="${mat(o, [HW / 40, y], [0, 1])}">${r}</g>`; };
+  return face(a, HH / 40, 1, 0) + face(b, -HH / 40, .86, 2);
 }
 // 岩の たな。下を ごつごつに する（at = 前の 面の 場所 → 画面の 点）
 function rocks(at, len, c) {
@@ -87,18 +97,19 @@ function driftwood(at, len, c) {
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = k.layers ? strata(a, b, k.layers, k.sea) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
+  let s = k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
-  s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/></g>`;
-  s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`;
+  s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
+  s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}">${k.open ? `<rect x="${W}" width="${W}" height="${H}" fill="url(#rWp)" transform="translate(${-W})"/>` : `<rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`}`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
-  s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.view ? `<svg width="${f1(uw)}" height="${h}">${k.view(uw, h)}</svg>` + `<rect x="${f1(uw / 2 - 1.5)}" width="3" height="${h}" fill="${k.frame}"/>` : `${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g>`}</g></g>`;
+  if (!k.open) s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.view ? `<svg width="${f1(uw)}" height="${h}">${k.view(uw, h)}</svg>` + `<rect x="${f1(uw / 2 - 1.5)}" width="3" height="${h}" fill="${k.frame}"/>` : `${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g>`}</g>`;
+  s += '</g>';
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
   if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${k.grass[(u + L + 1) % 2]}"/>`; }
-  s += box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill);
-  s += box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
+  const sill = box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill), shelf = box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
+  s += k.open ? `<g class="rSill">${sill}</g><g class="rShelf">${shelf}</g>` : sill + shelf;
   if (k.drift) s += driftwood((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill) + driftwood((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
   if (k.rock) s += rocks((u, z) => P(SILL.u0 + u, SILL.d, SILL.z - 5 + z), SILL.u1 - SILL.u0, k.sill);
   if (k.rock) s += rocks((u, z) => P(SHELF.d, SHELF.u0 + u, SHELF.z - 5 + z), SHELF.u1 - SHELF.u0, k.shelf);
@@ -180,6 +191,20 @@ function shape(id, m, flag, flip) {
     case 'turtle': return shadow(0, 2, 22) + '<ellipse cx="-19" cy="4" rx="9" ry="5" fill="#8fd0a0"/><ellipse cx="18" cy="6" rx="9" ry="5" fill="#8fd0a0"/><ellipse cx="22" cy="-8" rx="8" ry="5" fill="#7fc090"/><circle cx="-24" cy="-12" r="9" fill="#9fdcb0"/><circle cx="-27" cy="-13" r="1.7" fill="#3a2a48"/><path d="M-23-18Q-22 4 0 5T23-18z" fill="#5fae8a"/><ellipse cy="-19" rx="24" ry="12" fill="#7fcaa4"/><ellipse cy="-20" rx="18" ry="8.5" fill="#a9e2c2"/>';
     case 'coral': return shadow(0, 2, 20) + '<ellipse cy="2" rx="18" ry="7" fill="#cbb490"/><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M-6 0V-22M-6-10Q-18-12-18-26M-6-16Q4-20 3-32" stroke="#ff8a90"/><path d="M12 2V-14M12-6Q22-8 22-20M12-10Q5-12 6-20" stroke="#ffa66b"/></g>';
     case 'kelp': return shadow(0, 2, 18) + '<ellipse cy="2" rx="16" ry="7" fill="#a39b8c"/>' + [[-9, 34, '#3f9a78'], [0, 46, '#58b58a'], [9, 36, '#46a582']].map(([x, h, c]) => `<path d="M${x} 0q-8-${h / 4} 0-${h / 2}t0-${h / 2}" fill="none" stroke="${c}" stroke-width="6.5" stroke-linecap="round"/>`).join('');
+    case 'arch': { const c1 = '#a9dcf0', g = '#f0c869', z = 62, gold = pg([at(1.05, 1.62), at(1.95, 1.62), at(1.95, 1.62, 48), at(1.5, 1.62, 62), at(1.05, 1.62, 48)], '#ffe08a'); return sh + b(.2, .3, 2.6, 1.4, 0, 5, '#cfeaf5') + b(.3, .4, .75, 1.2, 5, z, c1) + b(1.05, .4, .9, .3, 5, z, '#ffe9a8') + gold + b(1.95, .4, .75, 1.2, 5, z, c1) + b(.3, .4, 2.4, 1.2, z + 5, 18, '#bfe8f7') + b(.2, .3, 2.6, 1.4, z + 23, 4, g) + b(.35, .45, 2.3, 1.1, z + 27, 10, c1) + b(.3, .4, 2.4, 1.2, z + 37, 3, g) + [.45, 2.12].map(u => pg([at(u, 1.6, 18), at(u + .42, 1.6, 18), at(u + .42, 1.6, 54), at(u, 1.6, 54)], g) + pg([at(u + .05, 1.6, 21), at(u + .37, 1.6, 21), at(u + .37, 1.6, 51), at(u + .05, 1.6, 51)], '#e2f6fd')).join('') + pg([at(.3, 1.6, 65), at(2.7, 1.6, 65), at(2.7, 1.6, 68), at(.3, 1.6, 68)], g) + pg([at(2.7, .4, 65), at(2.7, 1.6, 65), at(2.7, 1.6, 68), at(2.7, .4, 68)], shade(g, .85)); }
+    case 'parkbench': { const gr = '#2f6b57', g = '#e0b44f'; return sh + [.28, w - .38].map(u => b(u, .22, .1, .08, 0, 38, g) + b(u, .74, .1, .08, 0, 16, g)).join('') + [22, 29, 36].map(z => b(.16, .2, w - .32, .06, z, 5, gr)).join('') + [.3, .48, .66].map(v => b(.16, v, w - .32, .15, 14, 3, shade(gr, 1.12))).join('') + [.22, w - .32].map(u => b(u, .24, .1, .58, 26, 2.5, g)).join(''); }
+    case 'bicycle': { const o = (u, z) => at(u, .5, z).map(f1).join(' '), wheel = u => { const p = at(u, .5, 14); return `<g transform="translate(${f1(p[0])},${f1(p[1])}) skewY(26.6)"><circle r="13.5" fill="none" stroke="#4a4f5c" stroke-width="2.6"/><path d="M-13 0H13M0-13V13M-9-9L9 9M-9 9L9-9" stroke="#b9c2cc" stroke-width=".9"/></g>`; }, k = at(1.7, .5, 36);
+      return sh + wheel(.42) + wheel(1.58) + `<path d="M${o(.42, 14)}L${o(.95, 14)}L${o(.74, 35)}zM${o(.95, 14)}L${o(1.42, 34)}L${o(.74, 32)}M${o(1.58, 14)}L${o(1.4, 44)}M${o(1.28, 46)}L${o(1.52, 46)}" fill="none" stroke="#f3e6cf" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${o(.62, 39)}L${o(.86, 39)}" stroke="#7a5236" stroke-width="5.5" stroke-linecap="round"/><path d="M${f1(k[0] - 10)} ${f1(k[1] - 4)}h20l-3 13h-14z" fill="#c98d52"/>` + [[-7, -7, '#ff9fb8'], [0, -10, '#fff6ea'], [7, -7, '#e8615c'], [-3, -4, '#ffd98a'], [4, -4, '#ff9fb8']].map(([x, y, c]) => `<circle cx="${f1(k[0] + x)}" cy="${f1(k[1] + y)}" r="4.6" fill="${c}"/>`).join(''); }
+    case 'wagon': { const gr = '#2f6b57', g = '#e0b44f', post = (u, v) => b(u, v, .05, .05, 34, 36, g), wheel = u => { const p = at(u, .9, 9); return `<g transform="translate(${f1(p[0])},${f1(p[1])}) skewY(26.6)"><circle r="8.5" fill="none" stroke="${g}" stroke-width="2.6"/><path d="M-8 0H8M0-8V8" stroke="${g}" stroke-width="1.2"/><circle r="1.8" fill="${g}"/></g>`; };
+      let s = sh + b(.14, .2, w - .28, .62, 12, 20, gr) + pg([at(.14, .82, 29), at(w - .14, .82, 29), at(w - .14, .82, 32), at(.14, .82, 32)], g) + post(.16, .22) + post(w - .22, .22); const q = ['#e8615c', '#ff9fb8', '#fff6ea', '#ffd98a', '#d9b3ea'];
+      for (const [r, v] of [.36, .56, .76].entries()) for (let n = 0; n < 7; n++) { const p = at(.28 + n * .235, v, 38 - r * 2); s += `<circle cx="${f1(p[0])}" cy="${f1(p[1] + 2)}" r="4.6" fill="${n % 2 ? '#6fae7a' : '#5a9b69'}"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 1)}" r="3.5" fill="${q[(n + r * 2) % 5]}"/>`; }
+      s += post(.16, .78) + post(w - .22, .78) + wheel(.45) + wheel(1.55);
+      const n = 8, L = w - .04; for (let i = 0; i < n; i++) { const u = .02 + L * i / n, v = .02 + L * (i + 1) / n, c = i % 2 ? '#fff6ea' : gr, m = at((u + v) / 2, 1, 57); s += pg([at(u, .5, 80), at(v, .5, 80), at(v, 1, 66), at(u, 1, 66)], c) + `<path d="M${at(u, 1, 66).map(f1)}L${at(v, 1, 66).map(f1)}L${at(v, 1, 61).map(f1)}Q${m.map(f1)} ${at(u, 1, 61).map(f1)}z" fill="${shade(c, .88)}"/>`; }
+      return s + pg([at(w - .02, .5, 80), at(w - .02, 1, 66), at(w - .02, .04, 66)], shade(gr, .8)) + `<path d="M${at(.02, .5, 80).map(f1)}L${at(w - .02, .5, 80).map(f1)}" stroke="${g}" stroke-width="2.2" stroke-linecap="round"/>`; }
+    case 'street': { const gr = '#2f6b57', g = '#e0b44f'; return shadow(0, 2, 15) + `<path d="M-10 3Q0 8 10 3L5-7H-5z" fill="${gr}"/><rect x="-1.9" y="-64" width="3.8" height="62" fill="${gr}"/><g fill="${g}"><rect x="-4" y="-10" width="8" height="2.5" rx="1"/><rect x="-3.5" y="-36" width="7" height="2.5" rx="1"/><rect x="-5" y="-66" width="10" height="2.5" rx="1"/></g><path d="M-8.5-86H8.500L5.5-66H-5.500z" fill="#ffeaa8" stroke="${gr}" stroke-width="1.8"/><path d="M-11-86L0-96L11-86z" fill="${gr}"/><circle cy="-98" r="2.5" fill="${g}"/>`; }
+    case 'poodle': return shadow(0, 2, 16) + '<g transform="scale(.86)"><path d="M-9 3Q-13-22 0-24Q15-22 14 1Q4 6-9 3z" fill="#fff"/><circle cx="17" cy="-4" r="5" fill="#fff"/><path d="M12-2Q15-1 15-4" stroke="#eadfe6" fill="none"/><rect x="-9" y="-10" width="5.5" height="14" rx="2.7" fill="#f6eef3"/><rect x="-1" y="-10" width="5.5" height="14" rx="2.7" fill="#f6eef3"/><circle cx="-3" cy="-31" r="11" fill="#fff"/><circle cx="-13" cy="-28" r="6.5" fill="#f1e2ea"/><circle cx="8" cy="-28" r="6.5" fill="#f1e2ea"/><circle cx="-7" cy="-31" r="1.7" fill="#3a2a48"/><circle cx="1" cy="-31" r="1.7" fill="#3a2a48"/><ellipse cx="-3" cy="-26" rx="2.4" ry="1.7" fill="#3a2a48"/><path d="M-15-39Q-9-49 2-45Q10-42 8-37Q-3-42-15-39z" fill="#e8615c"/><path d="M-12-20Q-2-15 8-20L9-15Q-2-10-12-15z" fill="#2f6b57"/></g>';
+    case 'easel': return shadow(0, 2, 17) + '<path d="M-13 4L0-58L13 6M0-52L6-8" fill="none" stroke="#b9814f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17-20L17-10" stroke="#a06c40" stroke-width="3.8" stroke-linecap="round"/><path d="M-16-51L16-41V-12L-16-22z" fill="#fff8e8" stroke="#d9c3a0" stroke-width="1.4"/><g transform="translate(0,-31) skewY(17.4)"><path d="M-14 6h28v6h-28z" fill="#e6dac6"/><path d="M-9 8V-8H9V8H4V1Q4-4 0-4T-4 1V8z" fill="#8fcfe8"/><path d="M-10-8h20" stroke="#e0b44f" stroke-width="2"/></g>';
+    case 'adtower': { const gr = '#2f6b57', g = '#e0b44f'; return shadow(0, 3, 17) + `<g transform="scale(.86)"><path d="M-17-8V2A17 7.5 0 0 0 17 2V-8z" fill="${gr}"/><path d="M-14-62V-9A14 6 0 0 0 14-9V-62z" fill="#f6ead2"/><path d="M-12-55l11 4.500v36l-11-4.500z" fill="#e88f7c"/><circle cx="-6.5" cy="-38" r="3.6" fill="#fff3da"/><path d="M-10-25l7 3" stroke="#fff3da" stroke-width="2"/><path d="M1-50.500l11-4.500v36l-11 4.500z" fill="#9cc9dc"/><path d="M4-26l2.5-14l2.5 12z" fill="#fff3da"/><path d="M-17-9A17 7.5 0 0 0 17-9" fill="none" stroke="${g}" stroke-width="2"/><path d="M-19-70V-63A19 8 0 0 0 19-63V-70z" fill="${gr}"/><path d="M-19-63A19 8 0 0 0 19-63" fill="none" stroke="${g}" stroke-width="2"/><ellipse cy="-70" rx="19" ry="8" fill="${shade(gr, 1.15)}"/><path d="M-14-71Q-13-88 0-91Q13-88 14-71A14 6 0 0 1-14-71z" fill="${gr}"/><path d="M-6-68Q-6-84 0-91Q6-84 6-68" fill="none" stroke="${g}" stroke-width="1.3"/><path d="M0-91v-6" stroke="${g}" stroke-width="2"/><circle cy="-98" r="2.6" fill="${g}"/></g>`; }
     case 'bones': return sh + b(.2, .5, w - .4, d - 1, 0, 8, '#8a6f5c') + '<g fill="none" stroke="#6fbfd8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><g fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46-20Q28-50 4-52Q-16-54-22-78M4-50L10-26L2-6M-6-52L-12-30L-4-12M-14-62L-22-54"/></g><path d="M-14-94Q-24-100-36-92L-54-82Q-56-76-48-76L-30-74L-48-70Q-46-64-36-65L-18-70Q-10-80-14-94z" fill="#dff6ff" stroke="#6fbfd8" stroke-width="2" stroke-linejoin="round"/><circle cx="-26" cy="-87" r="3" fill="#4a8fa8"/>';
     case 'gift': return giftBox(30, 36, flag, flip); // にわの 名所
     case 'doghouse': return sh + b(.2, .2, .6, .6, 0, 20, c) + pg([at(.3, .8), at(.7, .8), at(.7, .8, 13), at(.5, .8, 17), at(.3, .8, 13)], '#6b4a35') + pg([at(.8, .2, 20), at(.8, .8, 20), at(.8, .5, 36)], shade(c, .8)) + pg([at(.1, .9, 16), at(.9, .9, 16), at(.9, .5, 37), at(.1, .5, 37)], '#ee6a5c') + pg([at(.9, .1, 16), at(.9, .5, 37), at(.9, .5, 33), at(.9, .16, 14)], '#b84a40');
@@ -222,6 +247,14 @@ export function beamBar() {
     `<path d="M${f1(x0)} ${f1(y)}H${f1(x1)}" stroke="#9a6f48" stroke-width="1"/>`;
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
+// よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ, こさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
+const HOT = { furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
+// よるに 石だたみへ こぼれる 光 [左から, 上から, 横, たて, こさ]。物の うしろに 描く
+const POOL = { furn_77: [[.2, .98, .46, .17, .5]], furn_81: [[.5, .985, 1.15, .13, .5]] };
+// 屋根の 上の はと（景品では ない おまけ。へやと にわだけで、ずかんと ガチャには 出さない）[左から, 上から, 右向きか]。足もとの 場所。物と いっしょに 動く
+const HATO = { furn_77: [[.13, .175, 1], [.3, .228, 0]], furn_80: [[.5, .085, 0]] };
+const hato = (l, W, h, down) => l.map(([u, t, right]) => `<g transform="translate(${f1((u - .5) * W)},${f1(down - h + h * t)})${right ? ' scale(-1,1)' : ''}"><image href="${HATO_ART}" x="${f1(-HATO_SIZE[2])}" y="${f1(-HATO_SIZE[3])}" width="${f1(HATO_SIZE[0])}" height="${HATO_SIZE[1]}"/></g>`).join('');
+const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o = 1]) => `<ellipse cx="${f1((u - .5) * W)}" cy="${f1(down - h + h * t)}" rx="${f1(rx * W)}" ry="${f1(ry * h)}" fill="url(#rGh)" opacity="${o}"/>`).join('')}</g>`;
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
@@ -232,6 +265,9 @@ export function figure(it, m, flag, opt = {}) {
     const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
+    if (HOT[it.id]) s += glowSvg(HOT[it.id], W, h, down);
+    if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
+    if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [-W / 2, down - h, W / 2, down];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
@@ -246,7 +282,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }
