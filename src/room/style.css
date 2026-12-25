@@ -38,8 +38,8 @@
 .rSh{animation:rSh 11s linear infinite;opacity:0}
 @keyframes rSh{0%{opacity:0;transform:translateX(0)}2%{opacity:1}7%{opacity:1}10%,100%{opacity:0;transform:translateX(var(--d))}}
 .rAu{animation:rAu 10s steps(40) infinite;opacity:.4}
-.rAt{animation-name:rAt;opacity:.4}
-@keyframes rAt{0%,100%{opacity:.2}45%{opacity:.62}}
+.rAt{animation-name:rAt;opacity:.7}
+@keyframes rAt{0%,100%{opacity:.4}45%{opacity:.95}}
 @keyframes rAu{0%,100%{opacity:.12}30%{opacity:.95}60%{opacity:.35}80%{opacity:.7}}
 .rFl{animation:rFl 4s steps(12) infinite alternate}
 @keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}

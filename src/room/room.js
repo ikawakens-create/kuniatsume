@@ -17,7 +17,7 @@ const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'r
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
 const SKY = { wall_45: shooting, wall_46: aurora }; // よるの けしきで 動く もの
-const KIRA = { furn_95: [[.12, .1, .8], [.3, .3, .6], [.42, .45, .9], [.62, .62, .7], [.8, .84, .8], [.2, .62, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const KIRA = { furn_96: [[.12, .62, .5], [.32, .8, .45], [.52, .94, .6], [.7, .74, .45], [.9, .64, .55]], furn_95: [[.12, .1, .8], [.3, .3, .6], [.42, .45, .9], [.62, .62, .7], [.8, .84, .8], [.2, .62, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -96,11 +96,12 @@ export function initRoom(D) {
   function neon() {
     if (inGarden()) return [];
     const l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; };
+    const lit1 = (q, s) => { const t = q ? sprite(q) : s; return dark() === 'rNi' ? `<g filter="url(#rNi)">${t}</g>` : t; };
     return l.flatMap((p, i) => {
       if (!NEON.includes(p.id)) return [];
       const b = box(p), front = l.slice(i + 1).filter(q => { const c = box(q); return !NEON.includes(q.id) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]; });
       const bar = l.some(q => q.at === 'c') ? beamBar(skin('wall')) : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
-      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => sprite(q)).join('') + bar + front.slice(n).map(q => sprite(q)).join(''), NEON_COLOR[p.id], dark()]];
+      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
     });
   }
   // キラキラは、手前の 物に かくれる 場所には 出さない
@@ -113,7 +114,10 @@ export function initRoom(D) {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k))) el.style.setProperty('--' + n, c);
     const open = !inGarden() && isOpen(skin('wall')), night = open && k === 'yoru';
-    if (night) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
+    // こおりの ホテルは、物を 1つずつ 光らせる（ふちに オーロラの 色が つく）
+    const each = night && dark() === 'rNi';
+    for (const g of $('#rObjs').children) if (each) g.setAttribute('filter', 'url(#rNi)'); else g.removeAttribute('filter');
+    if (night && !each) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
     if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
     $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() : '') + (isNight(k) ? twinkle(sparkles()) : '');
