@@ -25,6 +25,12 @@ export function sceneNight() {
   const ring = [[[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]], [A, B, C, d, P(0, 0), a]].map(q => 'M' + pts(q).split(' ').join('L') + 'z').join('');
   return `<path d="${ring}" fill-rule="evenodd" fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"/>`;
 }
+// 宇宙の けしきの よる：ときどき 流れ星 [どちらの かべ, 角から どこまで（はじめ, おわり）, 高さ（はじめ, おわり）, 何秒目]。物の うしろに 描く
+const SHOOT = [['L', 1.6, 4.2, .93, .8, 1.5], ['R', 1.5, 3.7, .95, .86, 5], ['L', 2.8, 5.2, .9, .72, 8.5]];
+export const shooting = () => `<linearGradient id="rSt"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fffbe0"/></linearGradient>` + SHOOT.map(([s, u, v, a, b, t]) => {
+  const [p, q] = [[u, a], [v, b]].map(([w, z]) => s === 'L' ? P(0, w, H * z) : P(w, 0, H * z)), d = Math.hypot(q[0] - p[0], q[1] - p[1]), r = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+  return `<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) rotate(${r.toFixed(1)})"><g class="rSh" style="--d:${d.toFixed(0)}px;animation-delay:${t}s"><path d="M-52 0L0-1.800A1.800 1.800 0 0 1 0 1.800z" fill="url(#rSt)"/><circle r="5" fill="#fff" opacity=".25"/><circle r="2.200" fill="#fff"/></g></g>`;
+}).join('');
 // よるに 水晶が キラッと 光る 星 [x, y, 大きさ, 何番目]。物の 絵とは べつに 描く（絵ごと 動かすと スマホで 重い）
 export const twinkle = l => l.map(([x, y, r, n]) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r})"><path class="rTw" style="animation-delay:${(-(n * 4 % 9) * 4.2 / 9).toFixed(2)}s" d="M0-10Q.9-.9 10 0Q.9.9 0 10Q-.9.9-10 0Q-.9-.9 0-10z" fill="#fff"/></g>`).join('');
 export function lightLayer(k, garden, lamps, neon = [], plain = false) {

@@ -34,7 +34,12 @@
 @keyframes rpop{0%{transform:translateY(-14px) scale(1.12)}100%{transform:none}}
 .rTw{animation:rTw 4.2s ease-in-out infinite;opacity:0;will-change:transform,opacity}
 @keyframes rTw{0%,45%,100%{opacity:0;transform:scale(.2) rotate(0)}20%{opacity:1;transform:scale(1) rotate(20deg)}}
-@media (prefers-reduced-motion:reduce){.rpop{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
+/* 流れ星：11秒に 1回、1秒 ながれる。ユーフォー：ゆっくり 上下（こまかく きざんで 描き直しを へらす） */
+.rSh{animation:rSh 11s linear infinite;opacity:0}
+@keyframes rSh{0%{opacity:0;transform:translateX(0)}2%{opacity:1}7%{opacity:1}10%,100%{opacity:0;transform:translateX(var(--d))}}
+.rFl{animation:rFl 4s steps(12) infinite alternate}
+@keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}
+@media (prefers-reduced-motion:reduce){.rSh,.rFl{animation:none}.rpop{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
 @media (max-width:340px){.rhint{font-size:11.5px;padding-left:2px;padding-right:2px;white-space:nowrap}.rhint.rbig{white-space:normal}}
 .rc.sw{padding-top:4px}.rc.sw .ri{height:46px;padding:0 1px}.rc.sw em{position:absolute;top:7px;left:7px;right:auto;bottom:auto;padding:1px 6px;border-radius:9px;background:#0f8a53;color:#fff;font-size:10px;font-style:normal;line-height:1.5}
 @media (max-width:345px){.rcats{gap:3px;padding:0 6px}.rcats button{font-size:11.5px;padding:0 3px}}

@@ -6,9 +6,9 @@ const MARK = {
   furn: '<path d="M24 14h40a5 5 0 0 1 5 5v36H19V19a5 5 0 0 1 5-5z" fill="#9fdcc8"/><rect x="13" y="52" width="66" height="15" rx="6" fill="#6cc4aa"/><path d="M19 67h8v22h-8zM65 67h8v22h-8z" fill="#b98455"/>',
 };
 let n = 0;
-export function placeholder(item, flag) {
+export function placeholder(item, flag, art) {
   if (item.kind === 'house') return houseIcon(item.id);
-  if (item.kind === 'wall' || item.kind === 'floor') { const p = 'gp' + n++; return `<svg viewBox="0 0 100 100"><defs>${pattern(p, item.id)}</defs><rect x="4" y="4" width="92" height="92" rx="9" fill="url(#${p})" stroke="#6b4a35" stroke-width="2"/>${flag ? `<rect x="64" y="69" width="28" height="21.5" rx="2" fill="#fff"/><image href="${flag}" x="65.5" y="70.5" width="25" height="18.5" preserveAspectRatio="xMidYMid slice"/>` : ''}</svg>`; }
+  if (item.kind === 'wall' || item.kind === 'floor') { const p = 'gp' + n++; return `<svg viewBox="0 0 100 100"><defs>${pattern(p, item.id, art)}</defs><rect x="4" y="4" width="92" height="92" rx="9" fill="url(#${p})" stroke="#6b4a35" stroke-width="2"/>${flag ? `<rect x="64" y="69" width="28" height="21.5" rx="2" fill="#fff"/><image href="${flag}" x="65.5" y="70.5" width="25" height="18.5" preserveAspectRatio="xMidYMid slice"/>` : ''}</svg>`; }
   return `<svg viewBox="0 0 100 100"><g stroke="#6b4a35" stroke-width="2.4" stroke-linejoin="round">${MARK[item.kind]}</g>` +
     (flag ? `<rect x="28" y="51" width="44" height="33" rx="3" fill="#fff" stroke="#6b4a35" stroke-width="2"/><image href="${flag}" x="30" y="53" width="40" height="29" preserveAspectRatio="xMidYMid slice"/>` : '') + '</svg>';
 }
