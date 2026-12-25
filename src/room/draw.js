@@ -1,5 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
-import { MORI, MORI_UP } from './kari_mori.js';
+import { HOTEL, HOTEL_UP } from './kari_hotel.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
@@ -50,14 +50,14 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_46: { open: true, sill: '#c9d6e6', shelf: '#c9d6e6', top: ['#f6faff', '#e6eef8'], side: ['#cbd9ea', '#b7c8de'] },
+const WALL_SKIN = { wall_46: { open: true, sill: '#d3ecf8', shelf: '#d3ecf8', top: ['#f2fbff', '#dff2fb'], side: ['#b9dbec', '#9cc7df'], beam: ['#eefaff', '#b4dcf1', '#86bfe2', '#a5d3ea', '#8cc4e2'] },
    wall_45: { open: true, sill: '#c3c7d6', shelf: '#c3c7d6', top: ['#d8dbe8', '#c9cddd'], side: ['#b1b6cb', '#9ea3bd'] },
    wall_44: { open: true, sill: '#3f7a65', shelf: '#3f7a65', top: ['#f7efe0', '#ece2cf'], side: ['#d9cdb8', '#c6b9a3'] },
    wall_15: { base: ['#dcc08c', '#ecd5a4'], frame: '#c9ad85', sill: '#c9b08c', shelf: '#bfa684', top: ['#c5ebe5', '#b2e0da'], side: ['#93cfc9', '#7fbdb8'], drift: true, grass: ['#4fa58a', '#6fc0a0'], view: undersea },
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_25: { snow: ['#f4f8fe', '#a98a72', '#8a6c58'] }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
@@ -102,16 +102,15 @@ function moonRock(a, b, [c1, c2]) {
   const L = N * 40, face = (o, y, k, m) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><rect width="${L}" height="18" fill="${shade(c1, k)}"/><path d="M0 9q14-4 28 1t26-1t30 2t24-3t32 2t28-1t36 2t36-2V18H0z" fill="${shade(c2, k)}"/>` + [[22, 6, 5], [58, 12, 3.5], [96, 6, 6.5], [140, 12, 4.5], [176, 6, 4], [214, 10, 6]].map(([x, z, r]) => `<ellipse cx="${m ? L - x : x}" cy="${z}" rx="${r}" ry="${r * .62}" fill="${shade(c2, k * .82)}"/><ellipse cx="${(m ? L - x : x) + .6}" cy="${z + .9}" rx="${r * .74}" ry="${f1(r * .42)}" fill="${shade(c1, k * .96)}"/>`).join('') + '</g>';
   return face(a, HH / 40, 1, 0) + face(b, -HH / 40, .86, 1);
 }
-// 雪の つもった 土の ふち（雪が たれて、土に 小石と 根）
-function snowEdge(a, b, [c1, c2, c3]) {
-  const L = N * 40, drip = 'M0 0H240V6' + [[-18, 9], [-20, 5], [-22, 11], [-18, 6], [-24, 10], [-20, 5.500], [-22, 9], [-20, 5], [-22, 11], [-18, 6], [-20, 9], [-16, 6]].reduce(([s, x], [d, y], i, l) => [s + `C${x + d * .35} ${i ? l[i - 1][1] : 6} ${x + d * .65} ${y} ${x + d} ${y}`, x + d], ['', 240])[0] + 'z';
-  const face = (o, y, k, m) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><rect width="${L}" height="18" fill="${shade(c2, k)}"/><path d="M0 14q20-2 40 0t40 0t40 0t40 0t40 0t40 0V18H0z" fill="${shade(c3, k)}"/>` + [[30, 13, 4], [74, 15, 3], [118, 13.500, 4.500], [165, 15, 3.200], [212, 13, 4]].map(([x, z, r]) => `<ellipse cx="${m ? L - x : x}" cy="${z}" rx="${r}" ry="${r * .6}" fill="${shade('#b9b3bd', k)}"/>`).join('') + `<g${m ? ` transform="translate(${L},0) scale(-1,1)"` : ''}><path d="${drip}" transform="translate(0,1.600)" fill="${shade('#b9cde6', k)}"/><path d="${drip}" fill="${shade(c1, m ? .9 : 1)}"/></g></g>`;
-  return face(a, HH / 40, 1, 0) + face(b, -HH / 40, .84, 1);
+// 氷の かたまりの ふち（ブロックと つらら）
+function iceEdge(a, b, c) {
+  const L = N * 40, face = (o, y, k, m) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><path d="M0 0H${L}V14` + Array.from({ length: 24 }, (_, i) => { const h = [6, 1, 9, 3, 5, 0, 7, 2][(i + m * 3) % 8]; return `l-5 ${h}l-5 ${-h}`; }).join('') + `z" fill="${shade(c, k)}"/><path d="M0 2.500H${L}" stroke="${shade('#f6fcff', k)}" stroke-width="5"/>` + [38, 92, 131, 187].map(x => `<path d="M${m ? L - x : x} 5V14" stroke="${shade('#f6fcff', k)}" stroke-width="1.400"/><path d="M${(m ? L - x : x) + 9} 7l7 5" stroke="#fff" stroke-width="1.200" stroke-linecap="round" opacity=".8"/>`).join('') + '</g>';
+  return face(a, HH / 40, 1, 0) + face(b, -HH / 40, .86, 1);
 }
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = k.snow ? snowEdge(a, b, k.snow) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
+  let s = k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}">${k.open ? `<rect x="${W}" width="${W}" height="${H}" fill="url(#rWp)" transform="translate(${-W})"/>` : `<rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`}`;
@@ -159,7 +158,7 @@ function giftBox(w, h, flag, flip) { // プレゼントの 箱
     `<path transform="translate(0,${-h}) scale(${f1(w / 13)})" d="M0 0q-9-9-3-9q3 2 3 9q0-7 3-9q6 0-3 9z" fill="${r}"/>` + badge(flag, mat([-w * .84, -h * .72], [1, .5], [0, 1]), f1(w * .68), flip);
 }
 function shape(id, m, flag, flip) {
-  if (MORI[m[4]]) return MORI[m[4]]();
+  if (HOTEL[m[4]]) return HOTEL[m[4]]();
   const [w, d] = [m[1], m[2]], c = palOf(id), wood = '#d9a679', at = (i, j, z = 0) => [((i - w / 2) - (j - d / 2)) * HW, ((i - w / 2) + (j - d / 2)) * HH - z];
   const b = (...a) => box(at, ...a), sh = pg([at(.02, .02), at(w + .12, .02), at(w + .12, d + .1), at(.02, d + .1)], '#2a1438', 'opacity=".16"');
   const flagF = (i, j, z, s = 13) => badge(flag, front(at(i, j, z), s), s, flip);
@@ -253,13 +252,14 @@ function fitScale(m, art) {
 const CORD = 20;
 const hook = y => `<path d="M0 0V${y}" stroke="#8a6f5c" stroke-width="1.6"/><path d="M-3.4-1h6.8v3a3.4 3 0 0 1-6.8 0z" fill="#8a6f5c"/>`;
 // つるす ものが ある ときだけ 出す、かべから かべへ わたした 木の はり
-export function beamBar() {
+export function beamBar(wall) {
+  const c = (WALL_SKIN[wall] && WALL_SKIN[wall].beam) || ['#e0b98d', '#c08f61', '#9a6f48', '#a87a50', '#9a6f48'];
   const [x0, y] = P(0, BEAM, BEAM_Z), [x1] = P(BEAM, 0, BEAM_Z), r = .17, top = BEAM_Z + 7, low = BEAM_Z - 3;
   // かべに 付く 受けの 板（at = かべの 場所を 画面の 点に する 関数）
-  const plate = (at, c) => pg([at(BEAM - r, top), at(BEAM + r, top), at(BEAM + r, low), at(BEAM - r, low)], c);
-  return plate((u, z) => P(0, u, z), '#a87a50') + plate((u, z) => P(u, 0, z), '#9a6f48') +
-    pg([[x0, y - 6], [x0 + 6, y - 9], [x1 - 6, y - 9], [x1, y - 6]], '#e0b98d') + pg([[x0, y - 6], [x1, y - 6], [x1, y], [x0, y]], '#c08f61') +
-    `<path d="M${f1(x0)} ${f1(y)}H${f1(x1)}" stroke="#9a6f48" stroke-width="1"/>`;
+  const plate = (at, q) => pg([at(BEAM - r, top), at(BEAM + r, top), at(BEAM + r, low), at(BEAM - r, low)], q);
+  return plate((u, z) => P(0, u, z), c[3]) + plate((u, z) => P(u, 0, z), c[4]) +
+    pg([[x0, y - 6], [x0 + 6, y - 9], [x1 - 6, y - 9], [x1, y - 6]], c[0]) + pg([[x0, y - 6], [x1, y - 6], [x1, y], [x0, y]], c[1]) +
+    `<path d="M${f1(x0)} ${f1(y)}H${f1(x1)}" stroke="${c[2]}" stroke-width="1"/>`;
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 // よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ, こさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
@@ -292,6 +292,8 @@ export function figure(it, m, flag, opt = {}) {
     s = cord + sh + s;
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
+  } else if (m[4] === 'icechandelier') { // こおりの シャンデリア（仮の絵）
+    s = `<g transform="translate(0,5)">${HOTEL.icechandelier()}</g>`; bx = [-29, 5, 29, 82];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -305,7 +307,7 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, ...MORI_UP, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, ...HOTEL_UP, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
     s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }

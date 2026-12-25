@@ -472,16 +472,16 @@ FURNITURE = [
  ('星を見る望遠鏡','floor','1x1','R','a white telescope with orange rings on a silver tripod, looking up'),
  ('星の旗','floor','1x1','N','a white flag with one orange star on a silver pole standing in moon dust'),
  ('光る星のかけら','floor','1x1','N','a low pile of glowing yellow star shaped crystal pieces'),
- # オーロラの もり（はじめの 1つは テーマの スペシャル）
- ('水晶のトナカイとそり','floor','3x2','DM','a reindeer made of sparkling light-blue crystal pulling a small red wooden sled with golden runners and a white fur blanket'),
- ('雪の赤いおうち','floor','2x2','RB','a small red wooden Nordic cottage with white window frames and thick snow on the roof'),
- ('ぱちぱちたき火','floor','1x1','SR','a cozy campfire with a ring of round stones and crossed logs'),
- ('森のトロール','floor','1x1','SR','a small friendly forest troll with a big round nose, mossy green hair and a little tail'),
- ('氷の池','floor','2x1','R','a small flat frozen pond with light-blue ice and a soft snow rim'),
- ('白いキツネ','floor','1x1','R','a small white arctic fox with a red scarf, sitting'),
- ('切り株のテーブル','floor','1x1','N','a low round tree stump table with a flat top and a little snow on one edge'),
- ('雪のもみの木','floor','1x1','N','a slim green fir tree with snow on the branches, no decorations'),
- ('雪玉のランタン','floor','1x1','N','a small snow lantern made of stacked snowballs with a candle inside'),
+ # こおりの ホテル（はじめの 1つは テーマの スペシャル）
+ ('オーロラのすべり台','floor','3x2','DM','a tall curving slide carved from clear ice with a glowing green and purple aurora colored sliding lane and an ice arch gate at the top'),
+ ('氷のシャンデリア','hang','1x1','RB','a round two-tier chandelier made of ice with icicles and small candles'),
+ ('毛皮の氷のベッド','floor','2x2','UR','a big bed made of ice blocks with a tall crystal headboard, a beige fur blanket, a red knitted throw and white pillows'),
+ ('氷の受付カウンター','floor','2x1','SR','a hotel front desk made of ice with a snowflake on the front, a golden bell and a red guest book'),
+ ('オーロラの暖炉','floor','1x1','SR','a small fireplace made of ice blocks with green and purple flames'),
+ ('氷のトナカイ','floor','1x1','R','an ice sculpture of a sitting reindeer on a round ice base'),
+ ('ベリーのジュースタワー','floor','1x1','R','a small tower of clear ice cups filled with red and purple berry juice on a round ice stand'),
+ ('あったか帽子かけ','floor','1x1','N','an ice hat stand with a red and an orange knitted hat, a red scarf and a blue mitten'),
+ ('ふわふわの毛皮ラグ','floor','2x2','N','a soft brown and cream reindeer fur rug with a wavy edge'),
 ]
 
 SEASONAL = [
@@ -543,7 +543,7 @@ WALLS = [
  ('火山','SR','cute volcanoes, palm trees and little clouds in warm colors'),
  ('パリの町なみ','UR','a wide view of cream colored Paris buildings with blue-grey roofs, a small Eiffel Tower far away and a pale blue sky'),
  ('地球が見える宇宙','UR','a wide view of deep blue and purple space with one big blue Earth, small stars, a ringed planet and low grey moon hills at the bottom'),
- ('雪の森','UR','a wide view of a snowy fir forest with soft white hills under a pale blue winter sky'),
+ ('氷のブロック','UR','a wide view of an ice hotel wall made of big light-blue ice blocks with one large round arched window on the left'),
 ]
 FLOORS = [
  ('フローリング','N','natural oak wood flooring'),('たたみ','SR','Japanese tatami mats (Japan)'),
@@ -565,7 +565,7 @@ FLOORS = [
  ('足あとの床','R','sandy ground with dinosaur footprints'),
  ('石だたみ','R','old Paris cobblestones laid in a fan pattern, warm light grey and cream'),
  ('月の地面','R','soft pale grey moon ground with a few big shallow round craters'),
- ('雪の地面','R','soft white and pale blue snow ground with a few gentle drifts'),
+ ('つるつるの氷','R','smooth polished light-blue ice floor with large pale tiles and a few soft white scratches'),
 ]
 EXTERIORS = [
  ('ふつうのおうち','N','a cute small house with a red roof and white walls'),
@@ -597,7 +597,7 @@ COUNTRY_OF = {
  'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
-CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_101']
+CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98']
 
 # ---- 箱庭（部屋）の印 ----
 # 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
@@ -611,11 +611,11 @@ FLOOR_ONLY = ['item_' + x for x in (
 # 共通の「小さい置物」。種類は 家具の まま（共通の景品を 置物に すると、ガチャの えらびかた〈pick.js〉では 出なくなる）
 SMALL_FURN = ['furn_42', 'furn_52', 'furn_64']  # トースター、はっくつセット、ミルクシェイク
 # しくもの（上に ほかの物を置ける）
-RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10']
+RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10', 'furn_103']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08']
 # あかり（よるに まわりが 明るくなる）
-LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_97 furn_103 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
+LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_99 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
 ART_SIZE = {'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
@@ -630,7 +630,7 @@ SHAPES = {
     'lamp': 'furn_07 furn_cl_1',
     'plant': 'furn_06',
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
-    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'ship': 'furn_68', 'shellbed': 'furn_69', 'sub': 'furn_70', 'octopus': 'furn_71', 'jelly': 'furn_72', 'turtle': 'furn_73', 'porthole': 'furn_74', 'coral': 'furn_75', 'kelp': 'furn_76', 'arch': 'furn_77', 'parkbench': 'furn_78', 'bicycle': 'furn_79', 'wagon': 'furn_80', 'street': 'furn_81', 'poodle': 'furn_82', 'easel': 'furn_83', 'adtower': 'furn_84', 'rocket': 'furn_85', 'dome': 'furn_86', 'rover': 'furn_87', 'ufo': 'furn_88', 'nekonaut': 'furn_89', 'alien': 'furn_90', 'antenna': 'furn_91', 'telescope': 'furn_92', 'flag': 'furn_93', 'shards': 'furn_94', 'crystaldeer': 'furn_95', 'redhouse': 'furn_96', 'campfire': 'furn_97', 'troll': 'furn_98', 'icepond': 'furn_99', 'whitefox': 'furn_100', 'stump': 'furn_101', 'snowfir': 'furn_102', 'snowlantern': 'furn_103', 'bones': 'furn_48',
+    'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'ship': 'furn_68', 'shellbed': 'furn_69', 'sub': 'furn_70', 'octopus': 'furn_71', 'jelly': 'furn_72', 'turtle': 'furn_73', 'porthole': 'furn_74', 'coral': 'furn_75', 'kelp': 'furn_76', 'arch': 'furn_77', 'parkbench': 'furn_78', 'bicycle': 'furn_79', 'wagon': 'furn_80', 'street': 'furn_81', 'poodle': 'furn_82', 'easel': 'furn_83', 'adtower': 'furn_84', 'rocket': 'furn_85', 'dome': 'furn_86', 'rover': 'furn_87', 'ufo': 'furn_88', 'nekonaut': 'furn_89', 'alien': 'furn_90', 'antenna': 'furn_91', 'telescope': 'furn_92', 'flag': 'furn_93', 'shards': 'furn_94', 'iceslide': 'furn_95', 'icechandelier': 'furn_96', 'furbed': 'furn_97', 'icedesk': 'furn_98', 'aurorafire': 'furn_99', 'icedeer': 'furn_100', 'juicetower': 'furn_101', 'hatstand': 'furn_102', 'furrug': 'furn_103', 'bones': 'furn_48',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }
