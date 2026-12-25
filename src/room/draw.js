@@ -246,8 +246,11 @@ export function beamBar() {
     `<path d="M${f1(x0)} ${f1(y)}H${f1(x1)}" stroke="#9a6f48" stroke-width="1"/>`;
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.bare 影なし。もどり値は 絵と だいたいの はんい
-// よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
-const HOT = { furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]] };
+// よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ, こさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
+const HOT = { furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
+// よるに 石だたみへ こぼれる 光 [左から, 上から, 横, たて, こさ]。物の うしろに 描く
+const POOL = { furn_77: [[.2, .98, .46, .17, .5]], furn_81: [[.5, .985, 1.15, .13, .5]] };
+const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o = 1]) => `<ellipse cx="${f1((u - .5) * W)}" cy="${f1(down - h + h * t)}" rx="${f1(rx * W)}" ry="${f1(ry * h)}" fill="url(#rGh)" opacity="${o}"/>`).join('')}</g>`;
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
@@ -258,7 +261,8 @@ export function figure(it, m, flag, opt = {}) {
     const sh = opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, W * .42) : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
-    if (HOT[it.id]) s += `<g class="rNight">${HOT[it.id].map(([u, t, rx, ry]) => `<ellipse cx="${f1((u - .5) * W)}" cy="${f1(down - h + h * t)}" rx="${f1(rx * W)}" ry="${f1(ry * h)}" fill="url(#rGh)"/>`).join('')}</g>`;
+    if (HOT[it.id]) s += glowSvg(HOT[it.id], W, h, down);
+    if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [-W / 2, down - h, W / 2, down];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];

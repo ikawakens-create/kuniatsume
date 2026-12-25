@@ -7516,7 +7516,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.86,
 "shape": "bicycle"
 },
 {
@@ -7556,7 +7556,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.15,
 "shape": "street"
 },
 {
@@ -7576,7 +7576,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.66,
 "shape": "poodle"
 },
 {
@@ -7596,7 +7596,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.8,
 "shape": "easel"
 },
 {

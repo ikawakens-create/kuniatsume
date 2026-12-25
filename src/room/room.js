@@ -11,7 +11,7 @@ import { LIGHTS, byClock, isLight, isNight, lightLayer, sceneNight, beam, pageCo
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
 const NEON = ['furn_47', 'furn_66'];
 const NEON_COLOR = { furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
-const GLOW_AT = { furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .2 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
+const GLOW_AT = { furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 const GLOW_COLOR = { furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_68: 74, furn_77: 78 };
 
