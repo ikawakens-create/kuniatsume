@@ -9,7 +9,8 @@ export const isNight = k => k === 'yoru' || k === 'oyasumi';
 // [ぜんたいに かける 色, こさ]。よるも 物が よく 見える 明るさに する
 const TINT = { asa: ['#ffb27a', .13], yuu: ['#ff7a3c', .24], yoru: ['#2b3a9c', .36], oyasumi: ['#141c5e', .46] };
 const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
-export const LIGHT_DEFS = '<radialGradient id="rGh"><stop offset="0" stop-color="#fff3a0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".8"/><stop offset="1" stop-color="#ffae2e" stop-opacity="0"/></radialGradient>' +
+export const LIGHT_DEFS = '<radialGradient id="rGn">' + [[0, '#fff3b8', .85], [.36, '#ffe9a0', .7], [.5, '#ff9ec4', .62], [.6, '#ffc27a', .56], [.7, '#fff08a', .5], [.79, '#8df0b0', .44], [.88, '#7fc8ff', .36], [.95, '#b99aff', .22], [1, '#b99aff', 0]].map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('') + '</radialGradient>' +
+  '<radialGradient id="rGh"><stop offset="0" stop-color="#fff3a0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".8"/><stop offset="1" stop-color="#ffae2e" stop-opacity="0"/></radialGradient>' +
   '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
   [['rNp', '#ff4fa8'], ['rNc', '#2fd8ff'], ['rNo', '#ff9a3c']].map(([i, c]) => `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".45" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') +
   `<clipPath id="rNw"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0), P(0, 0), P(0, N)])}"/></clipPath>` +
@@ -43,13 +44,15 @@ export function aurora() {
 // にんじゃやしきの よる：しょうじの むこうを、にんじゃの かげが そーっと 通る
 export function kage() {
   const [a, b, t, u] = SHOUJI, o = P(0, 0, H);
-  return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 36},${u - 26})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}</g></g></g></g>`;
+  return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 46},${u - 27})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}<path d="M-6-30.500q5.500-1.500 11 0v3.400q-5.500 1.600-11 0z" fill="#ffc65e"/></g></g></g></g>`;
 }
 // ひらいた からくりとびらから、金色の 光が ゆかに のびる。power = こさ
 export const doorLight = (doors, power) => `<clipPath id="rKf"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g clip-path="url(#rKf)" opacity="${power}">${doors.map((p, n) => {
   const at = (a, b) => p.f ? P(p.i + b, p.j + a) : P(p.i + a, p.j + b), a = at(1.500, .5), b = at(1.700, 3), f = l => pts(l.map(q => at(...q)));
   return `<linearGradient id="rKl${n}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#ffd86a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb93c" stop-opacity="0"/></linearGradient><polygon points="${f([[.4, .2], [2.600, .2], [3.300, 3], [.1, 3]])}" fill="url(#rKl${n})"/>`;
 }).join('')}</g>`;
+// にじ色の 光の わ（かべ）と、ゆかに おちる 光。物の 下に 描く（手前の カエルなどに かからない）。l = [まん中 x, y, はば, 高さ]
+export const niji = l => l.map(([x, y, w, h]) => { const g = (a, cy, rx, ry) => `<g clip-path="url(#${a})"><ellipse class="rNi2" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#rGn)"/></g>`; return g('rNw', y - h * .14, w * 1.25, w * 1.25) + g('rNr', y + h * .4, w * 1.15, w * .52); }).join('');
 // 氷の 家具が、よるに ゆっくり 緑と むらさきに そまる（へや ぜんたいに 2色の うすい 光を かさねる）
 export const icetint = () => `<g clip-path="url(#rNr)">${[['rGm', 60, 215, 150, 0], ['rGp', 300, 245, 140, -5]].map(([c, x, y, r, t]) => `<circle class="rAu rAt" style="animation-delay:${t}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`).join('')}</g>`;
 // ゆかの もようを ゆかの 向きに 光らせる（240 = 6マス）

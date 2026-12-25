@@ -132,10 +132,14 @@ def door(day, night):
     keep = np.array(hole).astype(float) / 255
     # ゆかの 金色が 左の 柱の 下に 少し 見える
     a, n = np.array(day).astype(float), np.array(night).astype(float)
+    # わくは かべの 柱と 同じ 茶色なので、少し こい 赤茶に して 目立たせる
+    wood = np.clip((205 - a[..., 0]) / 30, 0, 1)[..., None] * (1 - keep[..., None])
+    a[..., :3] *= 1 - wood * (1 - np.array([.88, .74, .70]))
     frame = a.copy(); frame[..., 3] *= 1 - keep
     full = Image.fromarray((n * keep[..., None] + a * (1 - keep[..., None])).clip(0, 255).astype(np.uint8))
     naka = np.array(without_door(night)).astype(float); naka[..., 3] *= np.array(poly(day.size, [(410, 226), (692, 364), (692, 900), (410, 900)])) / 255.
-    return full, {'waku': Image.fromarray(frame.astype(np.uint8)), 'naka': Image.fromarray(naka.astype(np.uint8))}, {'omote': board(day), 'ura': back(night)}
+    day = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    return day, full, {'waku': Image.fromarray(frame.astype(np.uint8)), 'naka': Image.fromarray(naka.astype(np.uint8))}, {'omote': board(day), 'ura': back(night)}
 
 def no_hooks(im):
     """なわばしご: 左おくの 辺だけに ある つり金具を 消す（かたむいて 見えるため）。となりの 木の わくを ずらして うめる。つる ひもは draw.js で 左右に 足す"""
@@ -145,6 +149,22 @@ def no_hooks(im):
             y = int(238 - (x - 409) * .5)
             out[80:y, x] = a[80 - dx // 2:y - dx // 2, x + dx]
     return Image.fromarray(out)
+
+def andon(im):
+    """あんどん: 絵の 右の 紙は 明かりが ついて 見える。ひるは 明かりを 消し、よるは 両方の 紙を 明るくする"""
+    a = np.array(im).astype(float); rgb = a[..., :3]
+    out = []
+    for left, right in (((238, 229, 206), (216, 203, 174)), ((255, 243, 190), (255, 224, 132))):
+        o = a.copy()
+        for pts, col in (([(376, 330), (504, 394), (504, 762), (376, 716)], left), ([(520, 394), (650, 330), (650, 716), (520, 762)], right)):
+            m = np.array(poly(im.size, pts)) > 128
+            paper = m & (rgb.min(-1) > 105) & (rgb[..., 0] > 165)
+            w = np.array(Image.fromarray((paper * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16))).astype(float) + 1
+            for c in range(3):  # 紙の 明るさの むらだけを ならす（かげ絵と 木の わくは そのまま）
+                b = np.array(Image.fromarray(np.where(paper, rgb[..., c], 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16))).astype(float) * 255 / w
+                o[..., c] = np.where(paper, rgb[..., c] * col[c] / np.maximum(b, 60), o[..., c])
+        out.append(Image.fromarray(o.clip(0, 255).astype(np.uint8)))
+    return out
 
 def main(src):
     size = {r[1]: r[2] for r in csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')) if len(r) > 2}
@@ -157,7 +177,9 @@ def main(src):
         g = tone(day); day, night = paint(day, g), paint(night, g)
         more, flat = {}, {}
         if pid == 'furn_104':
-            night, more, flat = door(day, night)
+            day, night, more, flat = door(day, night)
+        if pid == 'furn_109':
+            day, night = andon(day); alone = False
         if pid == 'furn_107':
             day, night = no_hooks(day), no_hooks(night)
         boxes = [i.getchannel('A').point(lambda v: 255 * (v > 10)).getbbox() for i in (day, night)]

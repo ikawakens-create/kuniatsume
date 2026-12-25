@@ -3,7 +3,6 @@ import { spinSvg, hasParts } from './tobira.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
-import { NINJA, NINJA_UP, ninja } from './kari_ninja.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -167,12 +166,11 @@ function giftBox(w, h, flag, flip) { // プレゼントの 箱
     `<path d="M${-w / 2} ${f1(-h - d / 2)}L${w / 2} ${f1(-h + d / 2)}M${w / 2} ${f1(-h - d / 2)}L${-w / 2} ${f1(-h + d / 2)}" stroke="${r}" stroke-width="${f1(w * .22)}"/>` +
     `<path transform="translate(0,${-h}) scale(${f1(w / 13)})" d="M0 0q-9-9-3-9q3 2 3 9q0-7 3-9q6 0-3 9z" fill="${r}"/>` + badge(flag, mat([-w * .84, -h * .72], [1, .5], [0, 1]), f1(w * .68), flip);
 }
-function shape(id, m, flag, flip, bare, turn) {
+function shape(id, m, flag, flip) {
   const [w, d] = [m[1], m[2]], c = palOf(id), wood = '#d9a679', at = (i, j, z = 0) => [((i - w / 2) - (j - d / 2)) * HW, ((i - w / 2) + (j - d / 2)) * HH - z];
   const b = (...a) => box(at, ...a), sh = pg([at(.02, .02), at(w + .12, .02), at(w + .12, d + .1), at(.02, d + .1)], '#2a1438', 'opacity=".16"');
   const flagF = (i, j, z, s = 13) => badge(flag, front(at(i, j, z), s), s, flip);
   const legs = (h, k = .08) => [[.1, .1], [w - .1 - k, .1], [.1, d - .1 - k], [w - .1 - k, d - .1 - k]].map(([i, j]) => b(i, j, k, k, 0, h, '#b9814f')).join('');
-  if (NINJA[m[4]]) return ninja(m[4], bare, turn);
   switch (m[4]) {
     case 'chair': return shadow(0, 2, 20) + legs(16) + b(.16, .1, .68, .14, 16, 34, c) + b(.12, .12, .76, .76, 16, 7, c) + flagF(.5, .24, 36, 11);
     case 'sofa': return sh + b(.06, .06, w - .12, .26, 4, 42, c) + b(.06, .1, .24, .82, 4, 27, c) + b(.3, .3, w - .6, .62, 4, 17, shade(c, 1.06)) + b(w - .3, .1, .24, .82, 4, 27, c) + flagF(w / 2, .32, 33);
@@ -313,16 +311,14 @@ export function figure(it, m, flag, opt = {}) {
   } else if (m[4] === 'burger') { // ハンバーガーの ネオン（右の かべの 向き）
     const l = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
     s = `<g transform="skewY(26.6)"><rect x="-34" y="-22" width="68" height="44" rx="10" fill="#3b2f5c"/>${l('M-24-4Q-22-16 0-16T24-4z', '#ffb04a') + l('M-26 2q6 5 13 0t13 0t13 0t13 0', '#7be07a') + l('M-24 8H24', '#ff5f8f') + l('M-24 13H24Q22 18 16 18H-16Q-22 18-24 13z', '#ffb04a')}</g>`; bx = [-34, -39, 34, 39];
-  } else if (m[4] === 'shurimato') { s = ninja('shurimato'); bx = [-20, -30, 20, 26];
-  } else if (m[4] === 'nawabashigo') { s = ninja('nawabashigo', opt.bare); bx = [-34, 0, 34, 132];
   } else if (m[0] === 'w') { // がくぶち（右の かべの 向き）
     const a = m[1] === 2 ? 30 : 16, h = 17, c = palOf(it.id), q = (e, col) => pg([[-a + e, -a / 2 - h + e * 1.5], [a - e, a / 2 - h + e * .5], [a - e, a / 2 + h - e * 1.5], [-a + e, -a / 2 + h - e * .5]], col);
     s = q(0, '#b9814f') + q(3, '#fffaf0') + q(5, c) + badge(flag, front([0, 1], 18), 18, flip); bx = [-a, -h - a / 2, a, h + a / 2];
   } else if (m[0] === 'c') { // つりさげる あかり
     const c = palOf(it.id); s = hook(CORD + 6) + `<g transform="translate(0,${CORD})"><path d="M-7 4H7L22 28Q0 38-22 28z" fill="${c}"/><ellipse cy="31" rx="13" ry="4" fill="#fff3c4"/>${badge(flag, 'translate(-7,13)', 14, flip)}</g>`; bx = [-22, CORD, 22, 36 + CORD];
   } else if (m[4]) {
-    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, ...NINJA_UP, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
-    s = shape(it.id, m, flag, flip, opt.bare, opt.turn); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
+    const up = has(m, 'r') ? 0 : { bench: 20, bed: 40, table: 30, chest: 40, shelf: 76, fridge: 74, stove: 46, sink: 52, arcade: 77, hockey: 32, dance: 68, taiko: 74, mole: 44, medal: 78, photo: 80, volcano: 70, fern: 56, babyegg: 54, stego: 80, counter: 44, stool: 42, shake: 40, car: 44, pump: 88, ship: 84, shellbed: 58, sub: 50, octopus: 46, turtle: 36, coral: 40, kelp: 50, arch: 76, parkbench: 38, bicycle: 46, wagon: 66, street: 100, poodle: 42, easel: 60, adtower: 86, bones: 74, lamp: 84, plant: 72, gift: 50, doghouse: 34, fountain: 40, flowers: 24, gbench: 30, slide: 46, swing: 52, tree: 72 }[m[4]] || 50, y = (w + d) / 2 * HH;
+    s = shape(it.id, m, flag, flip); bx = [-(w + d) / 2 * HW, (w * d > 1 || !up ? -y : 2) - up, (w + d) / 2 * HW, y];
   } else if (small) { s = giftBox(12, 15, flag, flip); bx = [-13, -31, 13, 8]; }
   else if (w === 2) { s = shape(it.id, [m[0], w, d, m[3], 'box'], flag, flip); bx = [-42, -62, 42, 21]; }
   else { s = giftBox(19, 25, flag, flip); bx = [-20, -48, 20, 11]; }
@@ -332,7 +328,7 @@ export function figure(it, m, flag, opt = {}) {
 const footQuad = (w, d) => [[0, 0], [w, 0], [w, d], [0, d]].map(([i, j]) => [((i - w / 2) - (j - d / 2)) * HW + 3, ((i - w / 2) + (j - d / 2)) * HH + 2]);
 
 // カード・ずかん・ガチャで 見せる 絵。よるに 形が かわる ものは、よるの 絵（見どころ）を 見せる
-const NIGHT_CARD = ['furn_104', 'furn_106', 'furn_107', 'furn_108'];
+const NIGHT_CARD = ['furn_104', 'furn_106', 'furn_107', 'furn_108', 'furn_109'];
 export const cardArt = it => NIGHT_CARD.includes(it.id) && it.art[5] ? `items/${it.id}_yoru.webp?v=${it.art[5]}` : `items/${it.id}.webp?v=${it.art[4]}`;
 // もちものの カードに 出す 絵
 export function icon(it, m, flag) {

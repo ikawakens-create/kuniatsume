@@ -8116,7 +8116,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.78,
 "shape": "andon"
 },
 {
@@ -8136,7 +8136,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.32,
 "shape": "shurimato"
 },
 {
@@ -8156,7 +8156,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.85,
 "shape": "dango"
 },
 {
@@ -8176,7 +8176,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.82,
 "shape": "maruta"
 },
 {
@@ -8196,7 +8196,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.88,
 "shape": "mizugumo"
 },
 {

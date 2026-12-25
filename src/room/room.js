@@ -8,7 +8,7 @@ import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, 
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, doorLight, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, doorLight, niji, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
 const NEON = ['furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
@@ -16,13 +16,13 @@ const NEON_COLOR = { furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn
 const GLOW_AT = { furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
-const CORE = { furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .42, 56, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const CORE = { furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
 const LIT = { furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
 const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
 const SKY = { wall_45: shooting, wall_46: aurora, wall_47: kage }; // よるの けしきで 動く もの
-const KIRA = { furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const KIRA = { furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -133,18 +133,18 @@ export function initRoom(D) {
     const open = isOpenDoor(p), from = open ? OPEN : SHUT, to = (open ? SHUT : OPEN) + 360, i = item(DOOR), T = 1500; let start = 0;
     const end = () => { spin = 0; if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); if (!open) D.sfx('win'); };
     D.sfx('tap');
-    if (i.art && !hasParts(i) || matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+    if (!hasParts(i) || matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
     const pic = t => figure(i, meta(DOOR), null, { flip: p.f, turn: t }).s, doors = () => el.querySelectorAll(`[data-door="${p.n}"]`);
     const step = now => {
       if (!spin) return;
       const t = Math.min(1, (now - start) / T); if (t >= 1) return end();
       const a = from + (to - from) * (1 - (1 - t) ** 2);
-      for (const g of doors()) if (i.art) turnTo(g, a); else g.innerHTML = pic(a);
+      for (const g of doors()) turnTo(g, a);
       spin = requestAnimationFrame(step);
     };
-    const go = () => { if (spin !== me) return; start = performance.now(); if (i.art) for (const g of doors()) { g.innerHTML = pic(from); turnTo(g, from); } spin = requestAnimationFrame(step); };
+    const go = () => { if (spin !== me) return; start = performance.now(); for (const g of doors()) { g.innerHTML = pic(from); turnTo(g, from); } spin = requestAnimationFrame(step); };
     const me = spin = -Date.now(); // 絵を まって いる しるし（とちゅうで やめたら かわる）
-    if (i.art) loadParts(i).then(go, () => { if (spin === me) end(); }); else go(); // 絵が 読めない ときは、回らずに ひらく
+    loadParts(i).then(go, () => { if (spin === me) end(); }); // 絵が 読めない ときは、回らずに ひらく
   }
   function stopDoor() { cancelAnimationFrame(spin); spin = 0; turned.clear(); }
   const dark = () => skin('wall') === 'wall_46' ? 'rNi' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
@@ -159,6 +159,7 @@ export function initRoom(D) {
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
     if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
     if (!inGarden()) { const d = L().filter(p => p.id === DOOR && p.at === 'f' && isOpenDoor(p)); if (d.length) $('#rBeam').innerHTML += doorLight(d, isNight(k) ? 1 : .8); }
+    if (!inGarden() && k === 'yoru') $('#rBeam').innerHTML += niji(L().filter(p => p.id === 'furn_105' && p.at === 'f').map(p => { const a = at(p), { bx } = fig(p); return [a[0] + (bx[0] + bx[2]) / 2, a[1] + (bx[1] + bx[3]) / 2, bx[2] - bx[0], bx[3] - bx[1]]; }));
     if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
     $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (each ? flame() : '');
     $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : '') + (isNight(k) ? twinkle(sparkles()) : edit || inGarden() ? '' : twinkle(gleam())); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い

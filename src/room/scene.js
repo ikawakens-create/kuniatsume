@@ -86,7 +86,8 @@ const washitsu = () => {
     beamH(0, 13) + beamH(40, 8) + beamH(157, 8) + beamH(122, 5, 0, 240) + beamH(134, 5, b) + [2, 78, 236, 244, b + 4, 478].map(x => post(x)).join('') +
     `<g class="rNight"><path d="M0 0H480V48H0zM0 122H${a - 5}V165H0zM${b} 134H480V165H${b}zM0 48H7V122H0zM74 48H83V122H74zM231 48H249V122H231zM${b} 48H${b + 9}V134H${b}zM473 48H480V134H473z" fill="#1c2560" opacity=".5"/></g>`;
 };
-const yashiki = () => `<path class="rNight" d="M0 0H480V165H0z" fill="#1f2860" opacity=".58"/>` + windowsN();
+// ひるは かべを 少し 明るく して、手前の 物（とくに からくりとびら）を 目立たせる
+const yashiki = () => `<path class="rDay" d="M0 0H480V165H0z" fill="#fff3d8" opacity=".2"/><path class="rNight" d="M0 0H480V165H0z" fill="#1f2860" opacity=".58"/>` + windowsN();
 export const OVER = { wall_45: space, wall_46: lodge, wall_47: yashiki }; // 本物の 絵の 上に かさねる もの
 // 絵が 読みこめない ときの かわり
 const moonbase = room => `<linearGradient id="rSd" x2="0" y2="1"><stop offset="0" stop-color="#3a3f80"/><stop offset=".72" stop-color="#7f83c4"/><stop offset=".73" stop-color="#cfd0da"/></linearGradient><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#rSd)"/>` + space(room);
