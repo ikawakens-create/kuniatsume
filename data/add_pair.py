@@ -12,6 +12,7 @@ items/景品のid.webp（ひる）と items/景品のid_yoru.webp（よる）を
   _naka  ひみつの へや（よるの絵から、とびらを消した もの）
   _omote とびらの おもて（まっすぐに のばした絵）
   _ura   とびらの うら（金色。コードで描く）
+メリーゴーランド（furn_115）は、馬の ある絵（_hiru）と、馬の ない絵（_kara.png）を入れる。
 """
 import csv, os, sys
 import numpy as np
@@ -22,6 +23,7 @@ import finish_items as F
 
 TARGET, K = (73, 210), .12  # あざやかさ, 明るさ と、どれだけ 近づけるか
 OUT = os.path.join(D, '..', 'items')
+VIVID = {'furn_119': (1.5, 1), 'furn_115': (1.55, .97), 'furn_116': (1.3, .98), 'furn_118': (1.3, 1)}  # あわい色の絵を、部屋の こい色に あわせて あざやかに する（あざやかさ, 明るさ の 倍率）
 
 def tone(im):
     """ひるの絵から、あざやかさと 明るさを 何倍に するかを きめる"""
@@ -166,6 +168,85 @@ def andon(im):
         out.append(Image.fromarray(o.clip(0, 255).astype(np.uint8)))
     return out
 
+# ---- おしろ。門の おくの みどりの かべが とちゅうで 切れて、へやの かべが 見えるので、ゆかまで のばす ----
+def deep(im):
+    m = poly(im.size, [(345, 640), (404, 630), (404, 762), (345, 791)])
+    wall = Image.new('RGBA', im.size, (72, 128, 98, 0)); wall.putalpha(m)
+    wall.alpha_composite(im)
+    return wall
+
+# ---- びっくりばこ。閉じた絵の ふたの すきまから 出ていた 白い ものが、小さくすると 耳に 見えないので、とびだした絵の ウサギの 耳に かえる ----
+RIM = lambda x: 580 + (x - 339) * .464  # 箱の 口の、左てまえの ふち
+def ears(shut, out):
+    a, b = shut.convert('RGBA'), out.convert('RGBA')
+    lid = [(338, 566), (363, 570), (493, 626), (500, 637), (524, 639), (536, 630), (640, 597)]  # ふたの 下の はし
+    gap = poly(a.size, lid + [(584, 622), (512, 664), (507, 676), (339, 612), (345, 583)])
+    hole = poly(a.size, lid + [(640, 600), (507, 660), (339, 581)])  # すきまの 中は 暗い
+    base = Image.composite(b, a, gap)
+    dark = Image.new('RGBA', a.size, (74, 44, 28, 255))
+    base = Image.composite(dark, base, hole)
+    for pts, foot, x in (([(440, 115), (532, 115), (524, 200), (506, 226), (480, 224), (446, 228)], (478, 214), 398), ([(528, 236), (560, 150), (650, 150), (650, 210), (570, 268), (548, 250)], (556, 256), 452)):
+        m = poly(b.size, pts); e = Image.new('RGBA', b.size); e.paste(b, (0, 0), m)
+        dx, dy = round(x - foot[0]), round(RIM(x) + 6 - foot[1])
+        q = Image.new('RGBA', a.size); q.paste(e, (dx, dy))
+        front = poly(a.size, [(0, 0), (1024, 0), (1024, RIM(1024)), (0, RIM(0))])  # ふちより 下は 箱の かげに かくれる
+        base.alpha_composite(Image.composite(q, Image.new('RGBA', a.size), front))
+    return base
+
+# ---- メリーゴーランド。馬の ある絵と ない絵（_kara）の ちがいから、手前の馬だけを 切りぬく。止まって いる 絵も、同じ 馬を ならべて 作る ----
+# 数字は 1024x1024 の 絵の 中。src/room/kisha.js の RIDE と 同じ 式（かたちを 変えるときは 両方）
+RIDE = dict(x=512, y=643, rx=150, ry=66, n=5, size=.86, foot=(510, 714))
+UMA = (384, 500, 612, 700)  # 手前の馬の はんい
+def horse_cut(full, bare):
+    a, b = [np.array(i.convert('RGBA')).astype(float) for i in (full, bare)]
+    d = np.abs(a[..., :3] - b[..., :3]).max(-1); H, W = d.shape
+    wall = Image.fromarray(((d > 34) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+    keep = np.array(poly((W, H), [(391, 617), (403, 602), (404, 583), (410, 571), (423, 566), (438, 570), (445, 577), (456, 572), (467, 572), (466, 562), (478, 562), (493, 572), (520, 571), (522, 575), (523, 561), (535, 543), (539, 526), (555, 516), (567, 512), (573, 519), (582, 510), (586, 521), (590, 533), (593, 543), (590, 549), (599, 572), (598, 583), (586, 586), (575, 582), (569, 585), (567, 593), (568, 611), (582, 614), (589, 626), (588, 641), (579, 670), (575, 680), (549, 680), (553, 667), (562, 652), (558, 643), (520, 639), (505, 638), (484, 637), (462, 644), (482, 662), (486, 683), (466, 683), (449, 650), (433, 669), (423, 687), (409, 687), (409, 667), (424, 650), (433, 630), (431, 620), (422, 630), (408, 637), (392, 627)])) > 128
+    block = (np.array(wall) > 0) & keep
+    out = np.zeros((H, W), bool); st = [(0, 0)]; out[0, 0] = True  # 外から ぬりつぶして、とどかない 所が 馬
+    while st:
+        y, x = st.pop()
+        for v, u in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= v < H and 0 <= u < W and not out[v, u] and not block[v, u]:
+                out[v, u] = True; st.append((v, u))
+    m = Image.fromarray(((~out) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7))
+    c = full.convert('RGBA'); c.putalpha(m)
+    return c.crop(UMA)
+
+def dye(im, turn):
+    """たてがみ・しっぽ・くらの 色だけを かえる（白い 体と 金色は そのまま）"""
+    hsv = np.array(im.convert('RGB').convert('HSV')).astype(int); h, s = hsv[..., 0], hsv[..., 1]
+    m = (s > 22) & ((h > 195) | (h < 4)); hsv[..., 0] = np.where(m, (h + turn) % 256, h)
+    o = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGBA'); o.putalpha(im.getchannel('A')); return o
+
+def ride(bare, uma, spin):
+    """馬を のせた 絵を 1まい 作る"""
+    R = RIDE; k = 2; a = np.array(bare.convert('RGBA'))[..., 3] > 60; W, H = bare.size
+    low = []  # やねの 下の はし
+    for x in range(W):
+        ys = np.flatnonzero(a[:480, x]); low.append(ys[-1] if len(ys) else 0)
+    roof = [(x, low[x] if not 446 <= x <= 578 else 454 - ((x - 512) / 58) ** 2 * 22) for x in range(262, 762, 3) if low[x]]
+    top = poly((W, H), [(262, 0)] + roof + [(761, 0)]); post = poly((W, H), COLUMN)
+    im = bare.convert('RGBA'); L = []
+    for n in range(R['n']):
+        t = spin + n * 2 * np.pi / R['n']; L.append((np.sin(t), np.cos(t), n))
+    for sn, cs, n in sorted(L):
+        q = Image.new('RGBA', (W * k, H * k)); g = ImageDraw.Draw(q); x, y = R['x'] + R['rx'] * cs, R['y'] + R['ry'] * sn; z = R['size'] * (.94 + .06 * sn)
+        g.ellipse([(x - 40) * k, (y - 13) * k, (x + 40) * k, (y + 13) * k], fill=(96, 52, 60, 46))
+        g.ellipse([(x - 10) * k, (y - 5) * k, (x + 10) * k, (y + 5) * k], fill=(196, 146, 74, 255), outline=(110, 68, 40, 255), width=3)
+        g.rectangle([(x - 5) * k, 380 * k, (x + 5) * k, y * k], fill=(212, 164, 92, 255), outline=(120, 76, 44, 255), width=3)
+        w = sn / np.sqrt(sn * sn + .05) * 1.024; u = uma[n % len(uma)]; bob = 7 * np.sin(spin * 2 + n * 2.5)
+        if abs(w) > .02:
+            j = u.resize((max(1, round(u.width * abs(w) * z * k)), round(u.height * z * k)), Image.LANCZOS)
+            if w < 0: j = j.transpose(Image.FLIP_LEFT_RIGHT)
+            fx = (R['foot'][0] - UMA[0]) * abs(w) * z * k; fx = j.width - fx if w < 0 else fx
+            q.alpha_composite(j, (round(x * k - fx), round((y - bob - 10 - (R['foot'][1] - 10 - UMA[1]) * z) * k)))
+        q = q.resize((W, H), Image.LANCZOS); al = np.array(q); hide = np.array(top) / 255.
+        if sn < 0: hide = np.maximum(hide, np.array(post) / 255.)
+        al[..., 3] = al[..., 3] * (1 - hide); im.alpha_composite(Image.fromarray(al))
+    return im
+COLUMN = [(438, 380), (586, 380), (577, 470), (572, 482), (571, 652), (541, 667), (484, 667), (453, 652), (452, 482), (446, 470)]
+
 def main(src):
     size = {r[1]: r[2] for r in csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')) if len(r) > 2}
     for f in sorted(os.listdir(src)):
@@ -174,14 +255,25 @@ def main(src):
         pid = f[:-9]
         alone = not os.path.exists(os.path.join(src, pid + '_yoru.png'))  # よるの絵が ない ものは、ひるの絵だけ
         day, night = [F.remove_bg(Image.open(os.path.join(src, f'{pid}_{t}.png'))) for t in ('hiru', 'hiru' if alone else 'yoru')]
-        g = tone(day); day, night = paint(day, g), paint(night, g)
+        g = [t * v for t, v in zip(tone(day), VIVID.get(pid, (1, 1)))]; day, night = paint(day, g), paint(night, g)
         more, flat = {}, {}
         if pid == 'furn_104':
             day, night, more, flat = door(day, night)
+        if pid == 'furn_114':
+            day = deep(day); night = day
+        if pid == 'furn_117':
+            day = ears(day, night)
         if pid == 'furn_109':
             day, night = andon(day); alone = False
         if pid == 'furn_107':
             day, night = no_hooks(day), no_hooks(night)
+        if pid == 'furn_115':  # _kara = 馬の ない絵、_uma = 回す 馬（たてがみの 色ちがい 3とう）
+            bare = paint(F.remove_bg(Image.open(os.path.join(src, pid + '_kara.png'))), g)
+            u = horse_cut(day, bare); uma = [u, dye(u, -40), dye(u, -95)]
+            more['kara'] = bare; day = night = ride(bare, uma, np.pi / 2)
+            strip = Image.new('RGBA', (480, 140))
+            for k, h in enumerate(uma): strip.paste(h.resize((160, 140), Image.LANCZOS), (k * 160, 0))
+            flat['uma'] = strip
         boxes = [i.getchannel('A').point(lambda v: 255 * (v > 10)).getbbox() for i in (day, night)]
         box = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
         for name, im in {pid: day, **({} if alone else {pid + '_yoru': night}), **{f'{pid}_{k}': v for k, v in more.items()}}.items():
