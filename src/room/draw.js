@@ -3,8 +3,7 @@ import { spinSvg, hasParts } from './tobira.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
-import { CASTLE, parked } from './kisha.js';
-import { OMOCHA, OMOCHA_UP, omocha } from './kari_omocha.js';
+import { CASTLE, MERRY, parked } from './kisha.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -283,7 +282,7 @@ export function beamBar(wall) {
 }
 // it = 景品 { id, a2, art }。 opt.flip 左右を 反対、opt.turn からくりとびらの かくど、opt.bare 影なし。もどり値は 絵と だいたいの はんい
 // よるに 絵の 中を 金色に する 光（門の 中など）[左から, 上から, 横の 大きさ, たての 大きさ, こさ]（絵を 1と して）。物の 一部なので、手前の 物に かくれる
-const HOT = { furn_115: [[.185, .122, .036, .022], [.315, .111, .036, .022], [.616, .111, .036, .022], [.746, .122, .036, .022], [.075, .167, .036, .022], [.858, .167, .036, .022], [.021, .215, .036, .022], [.910, .215, .036, .022], [.080, .267, .036, .022], [.179, .283, .036, .022], [.308, .319, .036, .022], [.466, .309, .036, .022], [.623, .319, .036, .022], [.750, .283, .036, .022], [.851, .267, .036, .022]], furn_91: [[.352, .25, .13, .085]], furn_94: [[.5, .42, .36, .34], [.22, .5, .16, .2], [.78, .5, .16, .2]], furn_87: [[.722, .715, .07, .085], [.722, .715, .07, .085], [.934, .574, .065, .08], [.934, .574, .065, .08]], furn_90: [[.277, .04, .17, .11], [.855, .07, .17, .11]], furn_88: [[.034, .645, .04, .055], [.093, .716, .04, .055], [.177, .775, .04, .055], [.278, .818, .04, .055], [.384, .842, .04, .055], [.498, .851, .04, .055], [.612, .842, .04, .055], [.719, .818, .04, .055], [.820, .775, .04, .055], [.905, .716, .04, .055], [.965, .645, .04, .055], [.5, .97, .13, .08]], furn_85: [[.385, .4, .12, .07], [.385, .4, .12, .07], [.372, .56, .07, .042], [.372, .56, .07, .042]], furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
+export const HOT = { furn_115: [[.185, .122, .036, .022], [.315, .111, .036, .022], [.616, .111, .036, .022], [.746, .122, .036, .022], [.075, .167, .036, .022], [.858, .167, .036, .022], [.021, .215, .036, .022], [.910, .215, .036, .022], [.080, .267, .036, .022], [.179, .283, .036, .022], [.308, .319, .036, .022], [.466, .309, .036, .022], [.623, .319, .036, .022], [.750, .283, .036, .022], [.851, .267, .036, .022]], furn_91: [[.352, .25, .13, .085]], furn_94: [[.5, .42, .36, .34], [.22, .5, .16, .2], [.78, .5, .16, .2]], furn_87: [[.722, .715, .07, .085], [.722, .715, .07, .085], [.934, .574, .065, .08], [.934, .574, .065, .08]], furn_90: [[.277, .04, .17, .11], [.855, .07, .17, .11]], furn_88: [[.034, .645, .04, .055], [.093, .716, .04, .055], [.177, .775, .04, .055], [.278, .818, .04, .055], [.384, .842, .04, .055], [.498, .851, .04, .055], [.612, .842, .04, .055], [.719, .818, .04, .055], [.820, .775, .04, .055], [.905, .716, .04, .055], [.965, .645, .04, .055], [.5, .97, .13, .08]], furn_85: [[.385, .4, .12, .07], [.385, .4, .12, .07], [.372, .56, .07, .042], [.372, .56, .07, .042]], furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
 // よるに 石だたみへ こぼれる 光 [左から, 上から, 横, たて, こさ]。物の うしろに 描く
 const POOL = { furn_77: [[.2, .98, .46, .17, .5]], furn_81: [[.5, .985, 1.15, .13, .5]] };
 // 屋根の 上の はと（景品では ない おまけ。へやと にわだけで、ずかんと ガチャには 出さない）[左から, 上から, 右向きか]。足もとの 場所。物と いっしょに 動く
@@ -317,6 +316,7 @@ export function figure(it, m, flag, opt = {}) {
     const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * .2)}" rx="${f1(W * (LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', it.id === 'furn_116' ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
+    if (it.id === MERRY && !opt.bare) s = `<image href="items/${MERRY}_kara.webp?v=${v}" ${box}/>` + s.replace('<image', '<image class="rHorse"'); // 馬は 回る ときだけ canvas に 描く
     if (hang) s += [-1, 1].map(k => `<path d="M${k * hang[1]}-2V${hang[2]}" stroke="#4a2f20" stroke-width="2.600"/><path d="M${k * hang[1]}-2V${hang[2]}" stroke="#c9a063" stroke-width="1.400"/><circle cx="${k * hang[1]}" cy="${hang[2]}" r="1.900" fill="#3d3a40"/>`).join('');
     if (HOT[it.id]) s += `<g transform="translate(${f1(dx)},0)">${glowSvg(HOT[it.id], W, h, down)}</g>`;
     if (it.id === CASTLE) s += `<g class="rPark">${parked('rPk' + popNo++)}</g>`; // 門で とまって いる きしゃ
@@ -325,9 +325,6 @@ export function figure(it, m, flag, opt = {}) {
     s = cord + sh + s;
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
-  } else if (OMOCHA[m[4]]) { // おもちゃの せかいの 仮の絵
-    s = omocha(m[4], opt.bare); const up = OMOCHA_UP[m[4]], hw = { bikkuri: 18, enpitsu: 22, ahiru: 27 }[m[4]] || (w + d) * HW / 2;
-    if (m[0] === 'c') { s = hook(CORD + 1) + `<g transform="translate(0,${CORD})">${s}</g>`; bx = [-24, CORD - 3, 24, CORD + 74]; } else bx = [-hw, -up, hw, w * d === 1 ? 11 : (w + d) / 2 * HH];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -361,9 +358,15 @@ const footQuad = (w, d) => [[0, 0], [w, 0], [w, d], [0, d]].map(([i, j]) => [((i
 // カード・ずかん・ガチャで 見せる 絵。よるに 形が かわる ものは、よるの 絵（見どころ）を 見せる
 const NIGHT_CARD = ['furn_117', 'furn_104', 'furn_106', 'furn_107', 'furn_108', 'furn_109'];
 export const cardArt = it => NIGHT_CARD.includes(it.id) && it.art[5] ? `items/${it.id}_yoru.webp?v=${it.art[5]}` : `items/${it.id}.webp?v=${it.art[4]}`;
+// カードの おしろにも、門から 出て くる きしゃを 付ける（512x512 の 絵の 中の 場所に 合わせる）
+export function cardTrain(it, m) {
+  if (it.id !== CASTLE || !it.art) return '';
+  const [x, y, aw, ah] = it.art, { bx } = figure(it, m, null, { bare: true }), k = (bx[2] - bx[0]) / aw;
+  return `<g transform="translate(${f1(x - bx[0] / k)},${f1(y - bx[1] / k)}) scale(${(1 / k).toFixed(4)})">${parked('rPc' + popNo++)}</g>`;
+}
 // もちものの カードに 出す 絵
 export function icon(it, m, flag) {
-  if (it.art) { const [x, y, w, h] = it.art; return `<svg viewBox="${x} ${y} ${w} ${h}"><image data-art="${it.id}" href="${cardArt(it)}" width="512" height="512"/></svg>`; }
+  if (it.art) { const [x, y, w, h] = it.art; return `<svg viewBox="${x} ${y} ${w} ${h}"><image data-art="${it.id}" href="${cardArt(it)}" width="512" height="512"/>${cardTrain(it, m)}</svg>`; }
   const { s, bx } = figure(it, m, flag, { bare: true }), p = 3, y0 = m[0] === 'c' ? bx[1] - 14 : bx[1];
   return `<svg viewBox="${f1(bx[0] - p)} ${f1(y0 - p)} ${f1(bx[2] - bx[0] + p * 2)} ${f1(bx[3] - y0 + p * 2)}">${s}</svg>`;
 }

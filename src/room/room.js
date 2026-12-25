@@ -9,10 +9,10 @@ import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
 import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, moonlight, doorLight, niji, beam, pageColors } from './light.js';
-import { initKisha, TRACK, CASTLE, MERRY } from './kisha.js';
-import { omochaLit } from './kari_omocha.js';
-import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
+import { initKisha, onRail, TRACK, CASTLE, MERRY } from './kisha.js';
+import { HOT, beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
+const AHIRU = 'furn_119'; // さわると 歩く アヒル
 const JACK = 'furn_117'; // さわると とびだす びっくりばこ
 const MADO = { furn_114: 'tsumikishiro', furn_116: 'ehon' }; // よるも まどだけ 明るい もの
 const NEON = ['furn_114', 'furn_116', 'furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
@@ -80,7 +80,7 @@ export function initRoom(D) {
     const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k;
     return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
   }
-  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : p.id === AHIRU ? ` data-ahiru="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${p.id === AHIRU ? `<g class="rAhi"><g>${fig(p).s}</g></g>` : fig(p).s}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
@@ -110,7 +110,7 @@ export function initRoom(D) {
       if (!NEON.includes(p.id)) return [];
       const b = box(p), front = l.slice(i + 1).filter(q => { const c = box(q); return (!NEON.includes(q.id) || MADO[q.id]) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]; });
       const bar = l.some(q => q.at === 'c') ? beamBar(skin('wall')) : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
-      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', MADO[p.id] ? `<g transform="translate(${at(p).map(v => v.toFixed(1))})${p.f ? ' scale(-1,1)' : ''}">${item(p.id).art ? madoSvg(item(p.id), meta(p.id)) : omochaLit(MADO[p.id])}</g>` : sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
+      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', MADO[p.id] ? `<g transform="translate(${at(p).map(v => v.toFixed(1))})${p.f ? ' scale(-1,1)' : ''}">${madoSvg(item(p.id), meta(p.id))}</g>` : sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
     });
   }
   // キラキラは、手前の 物に かくれる 場所には 出さない
@@ -130,10 +130,18 @@ export function initRoom(D) {
   const isOpenDoor = p => isNight(light()) !== turned.has(p.n);
   // しまって いる とびらの すきまが、ひるも ときどき キラッと 光る（さわると 何か ある しるし）
   const gleam = () => L().filter(p => p.id === DOOR && p.at === 'f' && !isOpenDoor(p)).map((p, n) => { const a = at(p); return [a[0] + (p.f ? 26 : -26), a[1] - 14, .75, n]; });
+  // アヒルは、となりの マスが あいて いれば 歩いて いって もどる。線路や ほかの物が あれば、その場で あしぶみ する
+  function walk(p) {
+    const g = $(`#rObjs [data-ahiru="${p.n}"]`); if (!g || g.classList.contains('rGo') || g.classList.contains('rYura')) return;
+    const rail = skin('floor') === TRACK, open = (i, j) => canPut({ ...p, i, j }, meta, L(), G()) && !(rail && onRail(i, j)), d = open(p.i + 1, p.j) ? 1 : open(p.i, p.j + 1) ? -1 : 0; // 1 = 右てまえへ、-1 = 左てまえへ
+    if (d) { const s = .5, a = g.querySelector('.rAhi'); a.style.setProperty('--x', d * 28 * s + 'px'); a.style.setProperty('--y', 14 * s + 'px'); a.style.setProperty('--k', (d > 0) === !!p.f ? 1 : -1); }
+    D.sfx('ok'); g.classList.add(d ? 'rGo' : 'rYura'); setTimeout(() => g.classList.remove('rGo', 'rYura'), d ? 4600 : 2300);
+  }
   function tapDoor(e) {
     if (edit || inGarden() || spin || pickLight) return;
     const [x, y] = pt(e), l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return x > a[0] + bx[0] && x < a[0] + bx[2] && y > a[1] + bx[1] && y < a[1] + bx[3]; }, hits = l.filter(p => box(p) && p.at === 'f'), p = hits[hits.length - 1];
     if (p && p.id === JACK) { const out = turned.has(p.n) === isNight(light()); if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); const g = $(`#rObjs [data-jack="${p.n}"]`); if (g && out) g.classList.add('rPopNow'); D.sfx(out ? 'win' : 'tap'); return; }
+    if (p && p.id === AHIRU) return walk(p);
     if (p && p.id === CASTLE) { D.sfx('ok'); return kisha.whistle(); }
     if (p && p.id === MERRY) { D.sfx('ok'); kisha.turn(); return stage(); }
     if (!p || p.id !== DOOR) return;
@@ -202,9 +210,9 @@ export function initRoom(D) {
   function stage() {
     if (!kisha) return;
     const l = L(), go = !edit && !inGarden() && view === 'room' && l.some(p => p.at === 'f' && (p.id === CASTLE || p.id === MERRY));
-    const objs = go ? l.filter(p => p.at === 'f').map(p => { const [w, d] = foot(meta(p.id), p.f), [x, y] = at(p), on = l.filter(q => q.at === 't' && q.on === p.n).map(q => { const a = at(q); return `<g transform="translate(${(a[0] - x).toFixed(1)},${(a[1] - y).toFixed(1)})">${fig(q).s}</g>`; }).join(''); return { n: p.n, id: p.id, i: p.i, j: p.j, w, d, f: p.f, x, y, rug: has(meta(p.id), 'r'), svg: `<g class="${turned.has(p.n) ? 'rTurn' : ''}">${fig(p).s}</g>${on}` }; }) : [];
-    const night = isNight(light()), hide = n => (n ? '.rDay,.rTurn .rNight{display:none}.rTurn .rDay{display:inline}' : '.rNight,.rTurn .rDay{display:none}.rTurn .rNight{display:inline}') + '.rPark{display:none}';
-    const [run, ride] = kisha.show(go ? { still: !!item(MERRY).art, track: skin('floor') === TRACK, night, objs, P: ROOM_G.P, view: ROOM_G.view, css: hide(night) } : null);
+    const objs = go ? l.filter(p => p.at === 'f').map(p => { const [w, d] = foot(meta(p.id), p.f), [x, y] = at(p), on = l.filter(q => q.at === 't' && q.on === p.n).map(q => { const a = at(q); return `<g transform="translate(${(a[0] - x).toFixed(1)},${(a[1] - y).toFixed(1)})">${fig(q).s}</g>`; }).join(''); return { n: p.n, id: p.id, i: p.i, j: p.j, w, d, f: p.f, x, y, bx: fig(p).bx, hot: HOT[p.id], rug: has(meta(p.id), 'r'), svg: `<g class="${turned.has(p.n) ? 'rTurn' : ''}">${fig(p).s}</g>${on}` }; }) : [];
+    const night = isNight(light()), hide = n => (n ? '.rDay,.rTurn .rNight{display:none}.rTurn .rDay{display:inline}' : '.rNight,.rTurn .rDay{display:none}.rTurn .rNight{display:inline}') + '.rPark,.noUma .rHorse{display:none}';
+    const [run, ride] = kisha.show(go ? { uma: `items/${MERRY}_uma.webp?v=${item(MERRY).art[4]}`, track: skin('floor') === TRACK, night, objs, P: ROOM_G.P, view: ROOM_G.view, css: hide(night) } : null);
     el.classList.toggle('runTrain', run); el.classList.toggle('runHorse', ride);
   }
   function paintSpots() {

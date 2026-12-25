@@ -8316,7 +8316,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.84,
 "shape": "ahiru"
 },
 {
@@ -8336,7 +8336,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.5,
 "shape": "enpitsu"
 },
 {
