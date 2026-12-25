@@ -10,6 +10,7 @@ import MACHINE from './machine.svg';
 import CSS from './style.css';
 import { placeholder } from './placeholder.js';
 import { hasOver } from '../room/pattern.js';
+import { cardArt } from '../room/draw.js';
 
 const COST1 = 110, COST10 = 1000, GASE_KAKERA = 3;
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド'];
@@ -57,8 +58,8 @@ export function initGacha(D) {
     const ph = placeholder(i, i.a2 ? FLAGS[i.a2] : null);
     if (!i.art) return ph;
     if (hasOver(i.id)) return placeholder(i, null, i.art).replace('<svg', `<svg class="gart" data-id="${i.id}"`); // 地球を かさねた けしき
-    const [x, y, w, h, v] = i.art;
-    return `<svg class="gart" viewBox="${x} ${y} ${w} ${h}" data-id="${i.id}"><image href="items/${i.id}.webp?v=${v}" width="512" height="512"/></svg>`;
+    const [x, y, w, h] = i.art;
+    return `<svg class="gart" viewBox="${x} ${y} ${w} ${h}" data-id="${i.id}"><image href="${cardArt(i)}" width="512" height="512"/></svg>`;
   }
   el.addEventListener('error', e => {
     const s = e.target.closest && e.target.closest('.gart'); if (!s) return;

@@ -30,6 +30,8 @@ export async function makePrizes() {
   const room = {};
   const names = Object.fromEntries(fs.readFileSync('data/prize_names.tsv', 'utf8').trim().split('\n').map(l => l.split('\t')));
   const cat = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8'));
+  // 7つめは、さわると 回る とびらの 部品（data/add_pair.py）が ある ときだけ
+  const parts = id => { const l = ['waku', 'naka', 'omote', 'ura'].map(k => `items/${id}_${k}.webp`); return l.every(f => fs.existsSync(f)) ? [crypto.createHash('sha1').update(Buffer.concat(l.map(f => fs.readFileSync(f)))).digest('hex').slice(0, 6)] : []; };
   const out = []; let art = 0;
   for (const x of cat) {
     const kind = KIND[x.kind];
@@ -44,10 +46,12 @@ export async function makePrizes() {
       if (W !== okW || H !== okH) throw new Error(`絵は ${okW}x${okH} に してね: ${f}`);
       let x0 = W, y0 = H, x1 = 0, y1 = 0;
       for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) if (data[(y * W + i) * 4 + 3] > 10) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      // よるの 絵の ほうが 大きい ことも ある（なわばしご）ので、両方が 入る はんいに する
+      if (!scene && fs.existsSync(`items/${x.id}_yoru.webp`)) { const n = await sharp(`items/${x.id}_yoru.webp`).ensureAlpha().raw().toBuffer(); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) if (n[(y * W + i) * 4 + 3] > 10) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
       const ver = p => crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 6), night = `items/${x.id}_yoru.webp`;
       // 6つめは、よるに 上に かさねる 絵（まどの 夜空。data/add_night.py）が ある ときだけ
       // けしきは 横長なので、ガチャの カードでは エッフェルとうの まわりだけを 四角く 見せる
-      row.push([...(scene ? [332, 168, 176, 176] : isOne(x.id) ? [0, 0, 512, 512] : [x0, y0, x1 - x0 + 1, y1 - y0 + 1]), ver(f), ...(fs.existsSync(night) ? [ver(night)] : [])]); art++;
+      row.push([...(scene ? [332, 168, 176, 176] : isOne(x.id) ? [0, 0, 512, 512] : [x0, y0, x1 - x0 + 1, y1 - y0 + 1]), ver(f), ...(fs.existsSync(night) ? [ver(night)] : []), ...parts(x.id)]); art++;
     }
     out.push(row);
     if ((kind === 'wall' || kind === 'floor') && !hasPattern(x.id)) throw new Error('src/room/pattern.js に 仮の もようを 足してね: ' + x.id);
@@ -55,7 +59,7 @@ export async function makePrizes() {
     const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
   const ids = new Set(out.map(r => r[0]));
-  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_yoru)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
+  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_yoru|_waku|_naka|_omote|_ura)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');

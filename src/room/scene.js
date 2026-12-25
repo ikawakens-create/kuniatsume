@@ -61,8 +61,35 @@ const peak = ([x, y, l, r]) => { const d = 122 - y, at = (e, k) => `${(x + (e - 
 const outside = () => `<linearGradient id="rWd" x2="0" y2="1"><stop offset="0" stop-color="#6a9df0"/><stop offset=".6" stop-color="#a4dcff"/><stop offset="1" stop-color="#eafaff"/></linearGradient><clipPath id="rWe"><path d="${PANE}"/></clipPath><path d="${PANE}" fill="url(#rWd)"/><g class="rDay" clip-path="url(#rWe)">${[[72, 88, 36, 110], [168, 76, 130, 208], [122, 70, 78, 168]].map(peak).join('')}<path d="M46 114q36-10 72-2t72-4V126H46z" fill="#fff"/><path d="M46 121q36-7 72-1t72-3V126H46z" fill="#c4e6ff"/></g>`;
 const lodge = () => `<linearGradient id="rWn" x2="0" y2="1"><stop offset="0" stop-color="#0a1240"/><stop offset="1" stop-color="#2b3f86"/></linearGradient>${AURORA_DEFS}<clipPath id="rWc"><path d="${PANE}"/></clipPath>${outside()}<path class="rNight" d="M0 0H480V165H0z" fill="#141f66" opacity=".6"/><g class="rNight" clip-path="url(#rWc)"><rect width="240" height="124" fill="url(#rWn)"/><g fill="#fff">${stars(150, 91, .8)}</g><g transform="translate(0,28)">${curtain(4, .5, 240)}</g><path d="M52 104L78 84L98 99L126 76L156 101L184 86V122H52z" fill="#1c2b66"/><path d="M52 112q33-9 66-2t66-3V122H52z" fill="#8fa6d8"/></g>` + // まどの わく
   `<path d="${PANE}" fill="none" stroke="#7fb4d6" stroke-width="11"/><path d="${PANE}" fill="none" stroke="#eefaff" stroke-width="8"/>${TRACERY}<g class="rNight"><path d="${PANE}" fill="none" stroke="#3f7f9e" stroke-width="8" opacity=".35"/></g>`;
-export const OVER = { wall_45: space, wall_46: lodge }; // 本物の 絵の 上に かさねる もの
+// にんじゃやしき（wall_47）。こげ茶の 柱・しっくい・しょうじ・丸い まど。よるは しょうじの むこうに 明かりが つき、にんじゃの かげが うつる
+export const SHOUJI = [250, 351, 49, 157]; // しょうじの 場所 [左, 右, 上, 下]
+const MARU = [401, 77, 28, 25]; // 丸い まど [x, y, よこ, たて]
+export const BUST = '<path d="M-5-20h10q10 1 11 12l1 8h-34l1-8q1-11 11-12z"/><circle cy="-27" r="8.500"/><path d="M6-31q7-5 13-3q-3 4-8 5q6 1 8 6q-7 1-13-4z"/>'; // にんじゃの かげ（足もとが 0,0）
+// しょうじと 丸い まど。本物の 絵にも、この 2つを かさねる
+const windowsN = () => {
+  const [a, b, t, u] = SHOUJI, [mx, my, rx, ry] = MARU;
+  const w = (b - a) / 2, grid = x => `<path d="M${x + w / 3} ${t}V${u - 24}M${x + w * 2 / 3} ${t}V${u - 24}${[1, 2, 3, 4].map(k => `M${x} ${t + (u - 24 - t) * k / 5}H${x + w}`).join('')}" stroke="#8a5a38" stroke-width="1.500"/><rect x="${x}" y="${u - 24}" width="${w}" height="24" fill="#8f603c"/><path d="M${x + w / 2} ${u - 24}V${u}" stroke="#6b4329" stroke-width="1"/><rect x="${x + 1.500}" y="${t + 1}" width="${w - 3}" height="${u - t - 2}" fill="none" stroke="#5a3722" stroke-width="3"/>`;
+  const take = (x, k, c) => `<path d="M${x} ${my + 30}L${x + k} ${my - 30}" stroke="${c}" stroke-width="4"/>` + [-16, -2, 12].map(y => `<path d="M${x + k * (30 - y) / 60 - 2.500} ${my + y}h5" stroke="#ffffff90" stroke-width="1"/>`).join(''), leafs = c => [[384, 74, -20], [392, 70, 30], [409, 80, 10], [416, 74, 50], [380, 100, 20], [414, 104, -10]].map(([x, y, r]) => `<path transform="translate(${x},${y}) rotate(${r})" d="M0 0q6-4 13 0q-7 4-13 0zM0 0q2-6 9-8q-2 7-9 8z" fill="${c}"/>`).join('');
+  return `<linearGradient id="rJn" x2="0" y2="1"><stop offset="0" stop-color="#ffb84a"/><stop offset="1" stop-color="#ffe8a0"/></linearGradient><clipPath id="rJm"><ellipse cx="${mx}" cy="${my}" rx="${rx}" ry="${ry}"/></clipPath>` +
+    // しょうじ
+    `<rect x="${a}" y="${t}" width="${b - a}" height="${u - t}" fill="#fffaf0"/><rect class="rNight" x="${a}" y="${t}" width="${b - a}" height="${u - t}" fill="url(#rJn)"/>${grid(a) + grid(a + w)}` +
+    // 丸い まど（竹と 月）
+    `<g clip-path="url(#rJm)"><rect x="${mx - rx}" y="${my - ry}" width="${rx * 2}" height="${ry * 2}" fill="#bfe6f5"/><g class="rDay">${`<g transform="translate(3,-11)">${take(382, 6, '#7fb968') + take(398, -5, '#5f9d58') + take(414, 4, '#8cc476') + leafs('#4f8a4c')}</g>`}</g><g class="rNight"><rect x="${mx - rx}" y="${my - ry}" width="${rx * 2}" height="${ry * 2}" fill="#182057"/><g transform="translate(2,-11)"><ellipse cx="406" cy="86" rx="15" ry="13" fill="#fff0b0"/>${take(377, 5, '#0f1a3c')}<path d="M380 70q9-5 15 3q-9 2-15-3zM380 82q10-1 12 7q-9 0-12-7zM379 95q8-5 14 2q-8 3-14-2z" fill="#0f1a3c"/></g></g></g><ellipse cx="${mx}" cy="${my}" rx="${rx}" ry="${ry}" fill="none" stroke="#472b19" stroke-width="7"/><ellipse cx="${mx}" cy="${my}" rx="${rx}" ry="${ry}" fill="none" stroke="#8a5a38" stroke-width="4.500"/><path d="M${mx - rx} ${my + 4}H${mx + rx}M${mx - 9} ${my - ry}V${my + ry}" stroke="#6b4329" stroke-width="2.200"/>`;
+};
+const washitsu = () => {
+  const [a, b] = SHOUJI, post = (x, w = 9) => `<rect x="${x - w / 2}" width="${w}" height="165" fill="#6b4329"/><rect x="${x - w / 2}" width="2.200" height="165" fill="#8f603c"/><path d="M${x + w / 2} 0V165" stroke="#472b19" stroke-width=".9"/>`, beamH = (y, h, x0 = 0, x1 = 480) => `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="${h}" fill="#744a2d"/><path d="M${x0} ${y + .8}H${x1}" stroke="#9a6a43" stroke-width="1.600"/><path d="M${x0} ${y + h}H${x1}" stroke="#472b19" stroke-width=".9"/>`;
+  return `<linearGradient id="rJk" x2="0" y2="1"><stop offset="0" stop-color="#ead8b2"/><stop offset=".4" stop-color="#f6e9cc"/><stop offset="1" stop-color="#efdfbb"/></linearGradient><rect width="480" height="165" fill="url(#rJk)"/><path d="M20 70q10-3 20 0M58 92q9 3 18 0M362 60q7-3 14 0M440 108q9 3 18 0M96 62q8-3 16 0M150 80q8 3 16 0" fill="none" stroke="#dcc698" stroke-width="1.400" stroke-linecap="round"/>` +
+    `<path class="rNight" d="M0 0H480V165H0z" fill="#232c66" opacity=".62"/>` +
+    // 左の かべの 下は 板ばり
+    `<rect y="125" width="240" height="40" fill="#8f603c"/><path d="${Array.from({ length: 12 }, (_, k) => `M${k * 20 + 10} 126V165`).join('')}" stroke="#6b4329" stroke-width="1.200"/><rect x="${b}" y="138" width="${480 - b}" height="27" fill="#8f603c"/><path d="${Array.from({ length: 6 }, (_, k) => `M${b + 12 + k * 20} 139V165`).join('')}" stroke="#6b4329" stroke-width="1.200"/>` +
+    windowsN() +
+    beamH(0, 13) + beamH(40, 8) + beamH(157, 8) + beamH(122, 5, 0, 240) + beamH(134, 5, b) + [2, 78, 236, 244, b + 4, 478].map(x => post(x)).join('') +
+    `<g class="rNight"><path d="M0 0H480V48H0zM0 122H${a - 5}V165H0zM${b} 134H480V165H${b}zM0 48H7V122H0zM74 48H83V122H74zM231 48H249V122H231zM${b} 48H${b + 9}V134H${b}zM473 48H480V134H473z" fill="#1c2560" opacity=".5"/></g>`;
+};
+// ひるは かべを 少し 明るく して、手前の 物（とくに からくりとびら）を 目立たせる
+const yashiki = () => `<path class="rDay" d="M0 0H480V165H0z" fill="#fff3d8" opacity=".2"/><path class="rNight" d="M0 0H480V165H0z" fill="#1f2860" opacity=".58"/>` + windowsN();
+export const OVER = { wall_45: space, wall_46: lodge, wall_47: yashiki }; // 本物の 絵の 上に かさねる もの
 // 絵が 読みこめない ときの かわり
 const moonbase = room => `<linearGradient id="rSd" x2="0" y2="1"><stop offset="0" stop-color="#3a3f80"/><stop offset=".72" stop-color="#7f83c4"/><stop offset=".73" stop-color="#cfd0da"/></linearGradient><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#rSd)"/>` + space(room);
 const icehotel = () => palace() + lodge();
-export const SCENES = { wall_44: paris, wall_45: moonbase, wall_46: icehotel };
+export const SCENES = { wall_44: paris, wall_45: moonbase, wall_46: icehotel, wall_47: washitsu };
