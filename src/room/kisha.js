@@ -8,7 +8,7 @@ const shade = (h, k) => '#' + [1, 3, 5].map(a => Math.round(Math.max(0, Math.min
 
 // ---- せんろ。マスの 数で あらわす 角の まるい 四角（ゆかの 絵 pattern.js と 同じ 線） ----
 export const TRACK = 'floor_27', CASTLE = 'furn_114', MERRY = 'furn_115';
-const RAIL = { i0: 1.5, i1: 5.5, j0: .5, j1: 5.5, r: 1 };
+const RAIL = { i0: 1.5, i1: 5.5, j0: 1.5, j1: 5.5, r: 1 };
 const { i0, i1, j0, j1, r: RR } = RAIL, ARC = Math.PI / 2 * RR, V = j1 - j0 - 2 * RR, U = i1 - i0 - 2 * RR;
 export const LAP = 2 * (U + V) + 4 * ARC;
 // s = おくの 角を 出てからの 長さ → [i, j, むき]。門を 出て、手前を まわり、まどの 下を とおって もどる
@@ -179,7 +179,7 @@ export function initKisha(canvas, done = () => {}) { // done = うまが とま�
       const box = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), [vx, vy, vw, vh] = o.view, u = Math.min(box.width / vw, box.height / vh);
       const W = Math.round(box.width * dpr), Hh = Math.round(box.height * dpr); if (canvas.width !== W || canvas.height !== Hh) { canvas.width = W; canvas.height = Hh; }
       if (k !== u * dpr) { k = u * dpr; shapes.clear(); stencils.clear(); }
-      const castle = o.track && o.objs.find(p => p.id === CASTLE), through = castle && !castle.f && castle.i + 1.5 === i0 && castle.j >= 1 && castle.j + 2 <= j1 - RR ? castle : null, way = castle ? free(o.objs.filter(p => p !== through && !p.rug)) : false;
+      const castle = o.track && o.objs.find(p => p.id === CASTLE), through = castle && !castle.f && castle.i + 1.5 === i0 && castle.j >= j0 + .5 && castle.j + 2 <= j1 - RR ? castle : null, way = castle ? free(o.objs.filter(p => p !== through && !p.rug)) : false;
       const was = set; set = { ...o, run: way !== false, free: way, merry: o.objs.filter(p => p.id === MERRY), ox: Math.round(vx * k - (W - vw * k) / 2), oy: Math.round(vy * k - (Hh - vh * k) / 2) };
       for (const p of set.objs) { p.gate = p === through; const id = name(p); if (!stencils.has(id)) { stencils.set(id, null); stencil(p.svg, o.css, k).then(i => { stencils.set(id, i); for (const q of (set && set.objs) || []) if (name(q) === id) q.img = i; }, () => {}); } p.img = stencils.get(id); }
       const now = JSON.stringify([way, through && through.j]); if (now !== key || !was) { key = now; puffs = []; dir = 1; wait = 0; s = way ? way[0] : through ? through.j + PARK - RR - j0 + .5 : 0; }
