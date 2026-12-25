@@ -19,6 +19,8 @@ export const LIGHT_DEFS = '<radialGradient id="rGn">' + [[0, '#fff3b8', .85], [.
   // こおりの ホテルの よる：暗く して、左の ふちに 緑、右の ふちに むらさきの 光を つける
   ['rNi', .6, 'rNh', .9].map((id, i, l) => i % 2 ? '' : `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="d"><feFuncR type="linear" slope="${l[i + 1]}"/><feFuncG type="linear" slope=".68"/><feFuncB type="linear" slope=".9"/></feComponentTransfer><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="2" intercept="-.8"/></feComponentTransfer><feOffset in="a" dx="1" dy=".5" result="go"/><feFlood flood-color="#6dffc4" flood-opacity="0.95"/><feComposite in2="a" operator="in"/><feComposite in2="go" operator="out" result="g"/><feOffset in="a" dx="-1" dy=".4" result="po"/><feFlood flood-color="#d08cff" flood-opacity="0.95"/><feComposite in2="a" operator="in"/><feComposite in2="po" operator="out" result="p"/><feMerge><feMergeNode in="d"/><feMergeNode in="g"/><feMergeNode in="p"/></feMerge></filter>`).join('') +
   // 足の 細い 赤い ウマは、ふちの 光が ギザギザに 見えるので 暗く する だけ
+  // 明かりを けした こどもべや。ふつうの よるより 少し 暗く して、光る ものを 目立たせる
+  '<filter id="rNk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".96"/></feComponentTransfer></filter>' +
   '<filter id="rNj" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".88"/><feFuncG type="linear" slope=".7"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>' +
   `<filter id="rNt" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="linear" slope="${(1 - TINT.yoru[1] + TINT.yoru[1] * parseInt(TINT.yoru[0].slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)}"/>`).join('')}</feComponentTransfer></filter>`;
 
@@ -45,6 +47,11 @@ export function aurora() {
 export function kage() {
   const [a, b, t, u] = SHOUJI, o = P(0, 0, H);
   return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 46},${u - 27})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}<path d="M-17-1h34v14h-34z"/><path d="M-6-30.500q5.500-1.500 11 0v3.400q-5.500 1.600-11 0z" fill="#ffc65e"/></g></g></g></g>`;
+}
+// おもちゃの せかいの よる：高い まどから 月の 光が ゆかに おちる（まどの さんの かげも）
+export function moonlight() {
+  const w = (a, b, c, d) => pts([P(a + c * .25, c), P(b + c * .25, c), P(b + d * .25, d), P(a + d * .25, d)]);
+  return `<clipPath id="rMn"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g clip-path="url(#rMn)" fill="#cfe0ff" opacity=".42"><path d="M0 200H360V400H0z" fill="#101a5c" opacity=".75"/>${[[2.300, 3.250], [3.400, 4.350]].map(([a, b]) => `<polygon points="${w(a, b, 1.100, 2.700)}"/><polygon points="${w(a, b, 2.850, 4.700)}"/>`).join('')}</g>`;
 }
 // ひらいた からくりとびらから、金色の 光が ゆかに のびる。power = こさ
 export const doorLight = (doors, power) => `<clipPath id="rKf"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g clip-path="url(#rKf)" opacity="${power}">${doors.map((p, n) => {

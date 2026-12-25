@@ -3,6 +3,7 @@ import { spinSvg, hasParts } from './tobira.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
+import { OMOCHA, OMOCHA_UP, omocha } from './kari_omocha.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -50,7 +51,8 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', top: ['#7d5233', '#6d4529'], side: ['#5f3c24', '#4f301c'], beam: ['#a06c42', '#7a4c2c', '#4f301c', '#6d4529', '#5f3c24'], kawara: true },
+const WALL_SKIN = { wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
+   wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', top: ['#7d5233', '#6d4529'], side: ['#5f3c24', '#4f301c'], beam: ['#a06c42', '#7a4c2c', '#4f301c', '#6d4529', '#5f3c24'], kawara: true },
    wall_46: { open: true, sill: '#d3ecf8', shelf: '#d3ecf8', top: ['#f2fbff', '#dff2fb'], side: ['#b9dbec', '#9cc7df'], beam: ['#eefaff', '#b4dcf1', '#86bfe2', '#a5d3ea', '#8cc4e2'] },
    wall_45: { open: true, sill: '#c3c7d6', shelf: '#c3c7d6', top: ['#d8dbe8', '#c9cddd'], side: ['#b1b6cb', '#9ea3bd'] },
    wall_44: { open: true, sill: '#3f7a65', shelf: '#3f7a65', top: ['#f7efe0', '#ece2cf'], side: ['#d9cdb8', '#c6b9a3'] },
@@ -58,7 +60,7 @@ const WALL_SKIN = { wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', to
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_27: { edge: ['#ffd98a', '#eec06a'], line: ['#8fd3b8', '#74bb9f'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
@@ -264,6 +266,10 @@ export function beamBar(wall) {
   const c = (WALL_SKIN[wall] && WALL_SKIN[wall].beam) || ['#e0b98d', '#c08f61', '#9a6f48', '#a87a50', '#9a6f48'];
   const [x0, y] = P(0, BEAM, BEAM_Z), [x1] = P(BEAM, 0, BEAM_Z), r = .17, top = BEAM_Z + 7, low = BEAM_Z - 3;
   // かべに 付く 受けの 板（at = かべの 場所を 画面の 点に する 関数）
+  if (WALL_SKIN[wall] && WALL_SKIN[wall].pencil) { // おもちゃの せかい：長い えんぴつの はり
+    const w = (a, b, q) => `<rect x="${f1(a)}" y="${f1(y - 9)}" width="${f1(b - a)}" height="9" fill="${q}"/><rect x="${f1(a)}" y="${f1(y - 9)}" width="${f1(b - a)}" height="3" fill="#fff" opacity=".35"/><rect x="${f1(a)}" y="${f1(y - 2.500)}" width="${f1(b - a)}" height="2.500" fill="#5a3324" opacity=".18"/>`;
+    return w(x0 - 2, x0 + 8, '#ff8fa8') + w(x0 + 8, x0 + 15, '#c3ccd4') + w(x0 + 15, x1 - 15, '#3f8fd8') + `<path d="M${f1(x1 - 15)} ${f1(y - 9)}L${f1(x1 + 3)} ${f1(y - 4.500)}L${f1(x1 - 15)} ${f1(y)}z" fill="#f8dfb4"/><path d="M${f1(x1 - 4)} ${f1(y - 6.200)}L${f1(x1 + 3)} ${f1(y - 4.500)}L${f1(x1 - 4)} ${f1(y - 2.800)}z" fill="#3f8fd8"/><path d="M${f1(x0 - 2)} ${f1(y - 9)}H${f1(x1 - 15)}L${f1(x1 + 3)} ${f1(y - 4.500)}L${f1(x1 - 15)} ${f1(y)}H${f1(x0 - 2)}z" fill="none" stroke="#5a3324" stroke-width="1" stroke-linejoin="round"/>`;
+  }
   const plate = (at, q) => pg([at(BEAM - r, top), at(BEAM + r, top), at(BEAM + r, low), at(BEAM - r, low)], q);
   return plate((u, z) => P(0, u, z), c[3]) + plate((u, z) => P(u, 0, z), c[4]) +
     pg([[x0, y - 6], [x0 + 6, y - 9], [x1 - 6, y - 9], [x1, y - 6]], c[0]) + pg([[x0, y - 6], [x1, y - 6], [x1, y], [x0, y]], c[1]) +
@@ -304,6 +310,9 @@ export function figure(it, m, flag, opt = {}) {
     s = cord + sh + s;
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
+  } else if (OMOCHA[m[4]]) { // おもちゃの せかいの 仮の絵
+    s = omocha(m[4], opt.bare); const up = OMOCHA_UP[m[4]], hw = { biidama: 11, saikoro: 17, botan: 21, bikkuri: 18, enpitsu: 22, ahiru: 27 }[m[4]] || (w + d) * HW / 2;
+    if (m[0] === 'c') { s = hook(CORD + 1) + `<g transform="translate(0,${CORD})">${s}</g>`; bx = [-24, CORD - 3, 24, CORD + 74]; } else bx = [-hw, -up, hw, w * d === 1 ? 11 : (w + d) / 2 * HH];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -328,7 +337,7 @@ export function figure(it, m, flag, opt = {}) {
 const footQuad = (w, d) => [[0, 0], [w, 0], [w, d], [0, d]].map(([i, j]) => [((i - w / 2) - (j - d / 2)) * HW + 3, ((i - w / 2) + (j - d / 2)) * HH + 2]);
 
 // カード・ずかん・ガチャで 見せる 絵。よるに 形が かわる ものは、よるの 絵（見どころ）を 見せる
-const NIGHT_CARD = ['furn_104', 'furn_106', 'furn_107', 'furn_108', 'furn_109'];
+const NIGHT_CARD = ['furn_117', 'furn_104', 'furn_106', 'furn_107', 'furn_108', 'furn_109'];
 export const cardArt = it => NIGHT_CARD.includes(it.id) && it.art[5] ? `items/${it.id}_yoru.webp?v=${it.art[5]}` : `items/${it.id}.webp?v=${it.art[4]}`;
 // もちものの カードに 出す 絵
 export function icon(it, m, flag) {
