@@ -97,6 +97,7 @@ const M = {
 // くりかえさない ゆか（へや ぜんたいで 1まい。240 = 6マス）。まん中に 大きな 雪の 結晶
 M.one = () => '';
 const ONE = { floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
+export const isOne = id => !!ONE[id]; // 絵は 768x768（ゆか ぜんたいに 広げるので、大きい まま）
 export const FLOOR_GLOW = { floor_25: () => `<g opacity=".65" transform="translate(120,120)">${crystal(96, '#7ff5e6', 6.500)}${crystal(96, '#f0fffc', 2.200, '#c79bff50')}</g>` }; // よるに うっすら 光る もよう
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
 export const hasPattern = id => !!(T[id] && M[T[id][0]]);

@@ -7836,7 +7836,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.33,
 "shape": "icespiral"
 },
 {
@@ -7876,7 +7876,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.12,
 "shape": "furbed"
 },
 {
@@ -7896,7 +7896,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.08,
 "shape": "icedesk"
 },
 {
