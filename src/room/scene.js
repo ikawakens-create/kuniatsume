@@ -23,7 +23,7 @@ export const paris = () => `<linearGradient id="rPs" x2="0" y2="1"><stop offset=
   HOUSES.map(house).join('') + windows.map(pane).join('') + `<path class="rDay" d="${HOUSES.map(dusk).join('')}" fill="#eef5f8" opacity=".36"/><g class="rNight"><path d="${HOUSES.map(dusk).join('')}" fill="#26327a" opacity=".56"/>${windows.filter(w => w[2]).map(lamp).join('')}</g>` + [10, 40, 72, 104, 136, 168, 200, 232, 250, 282, 314, 346, 378, 410, 442, 472].map((x, n) => tree(x, n % 2 ? .9 : 1.05)).join('') + `<rect y="${SCENE_H - 3}" width="${SCENE_W}" height="3" fill="#cfc6b8"/>`;
 
 // 月から 見た 宇宙：青い 地球・わの ある 星・月の おか。ひるは 太陽に てらされた 明るい 青むらさき、よるは 天の川と 地球の 町の 明かり
-const EARTH = [402, 60, 33];
+const EARTH = [406, 55, 33];
 const stars = (n, seed, r) => { let a = seed, s = ''; const f = () => (a = (a * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const x = f() * SCENE_W, y = f() * 118; if (Math.hypot(x - EARTH[0], y - EARTH[1]) > EARTH[2] + 5) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * (.5 + f() * .8)).toFixed(1)}"/>`; } return s; };
 const kira = (x, y, k) => `<path transform="translate(${x},${y}) scale(${k})" d="M0-10Q.9-.9 10 0Q.9.9 0 10Q-.9.9-10 0Q-.9-.9 0-10z"/>`;
 const hills = (y, h, c, n, o) => { let d = `M0 ${SCENE_H}V${y}`; for (let k = 0; k < n; k++) { const x = SCENE_W / n; d += `q${x / 2} ${-h * (1 + ((k * 7 + o) % 5) / 5)} ${x} 0`; } return `<path d="${d}V${SCENE_H}z" fill="${c}"/>`; };
