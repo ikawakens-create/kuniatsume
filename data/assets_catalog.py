@@ -501,9 +501,6 @@ FURNITURE = [
  ('風船の気球','hang','1x1','SR','a hot air balloon made from a red and yellow striped toy balloon with a small wooden basket'),
  ('ぜんまいのアヒル','floor','1x1','R','a yellow wind-up toy duck with a red collar and a big blue key on its back'),
  ('色えんぴつのさく','floor','1x1','R','four tall colored pencils standing in a row like a fence, tied with a pink ribbon'),
- ('ボタンのテーブル','floor','1x1','R','a small table made of a wooden spool of pink thread with a big blue four-hole button on top'),
- ('サイコロのいす','floor','1x1','N','a stool shaped like a big white dice with rounded corners'),
- ('大きなビー玉','floor','1x1','N','a big clear glass marble with a blue and red swirl inside, resting on a yellow bottle cap'),
 ]
 
 SEASONAL = [
@@ -623,7 +620,7 @@ COUNTRY_OF = {
  'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
-CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98', 'furn_108', 'furn_121']
+CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98', 'furn_108']
 
 # ---- 箱庭（部屋）の印 ----
 # 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
@@ -635,13 +632,13 @@ FLOOR_ONLY = ['item_' + x for x in (
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
     'mw_1 pw_1').split()]                                       # 水そう
 # 共通の「小さい置物」。種類は 家具の まま（共通の景品を 置物に すると、ガチャの えらびかた〈pick.js〉では 出なくなる）
-SMALL_FURN = ['furn_42', 'furn_52', 'furn_64', 'furn_101', 'furn_111', 'furn_123']  # トースター、はっくつセット、ミルクシェイク
+SMALL_FURN = ['furn_42', 'furn_52', 'furn_64', 'furn_101', 'furn_111']  # トースター、はっくつセット、ミルクシェイク
 # しくもの（上に ほかの物を置ける）
 RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10', 'furn_103']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
 NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08', 'furn_105']
 # あかり（よるに まわりが 明るくなる）
-LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_99 furn_104 furn_105 furn_109 furn_115 furn_123 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
+LAMPS = 'furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_99 furn_104 furn_105 furn_109 furn_115 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
 ART_SIZE = {'furn_109': .78, 'furn_110': 1.32, 'furn_111': .85, 'furn_112': .79, 'furn_113': .98, 'furn_107': 2.165, 'furn_104': 1.309, 'furn_106': .816, 'furn_108': .956, 'furn_96': 1.25, 'furn_99': 1.03, 'furn_100': 1.12, 'furn_102': .88, 'furn_103': .74, 'furn_95': 1.28, 'furn_97': 1.12, 'furn_98': 1.08, 'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
@@ -657,7 +654,7 @@ SHAPES = {
     'plant': 'furn_06',
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
     'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'ship': 'furn_68', 'shellbed': 'furn_69', 'sub': 'furn_70', 'octopus': 'furn_71', 'jelly': 'furn_72', 'turtle': 'furn_73', 'porthole': 'furn_74', 'coral': 'furn_75', 'kelp': 'furn_76', 'arch': 'furn_77', 'parkbench': 'furn_78', 'bicycle': 'furn_79', 'wagon': 'furn_80', 'street': 'furn_81', 'poodle': 'furn_82', 'easel': 'furn_83', 'adtower': 'furn_84', 'rocket': 'furn_85', 'dome': 'furn_86', 'rover': 'furn_87', 'ufo': 'furn_88', 'nekonaut': 'furn_89', 'alien': 'furn_90', 'antenna': 'furn_91', 'telescope': 'furn_92', 'flag': 'furn_93', 'shards': 'furn_94', 'icespiral': 'furn_95', 'icechandelier': 'furn_96', 'furbed': 'furn_97', 'icedesk': 'furn_98', 'aurorafire': 'furn_99', 'icedeer': 'furn_100', 'juicetower': 'furn_101', 'hatstand': 'furn_102', 'furrug': 'furn_103', 'karakuri': 'furn_104', 'makimono': 'furn_105', 'gama': 'furn_106', 'nawabashigo': 'furn_107', 'dougu': 'furn_108', 'andon': 'furn_109', 'shurimato': 'furn_110', 'dango': 'furn_111', 'maruta': 'furn_112', 'katanakake': 'furn_113', 'bones': 'furn_48',
-    'tsumikishiro': 'furn_114', 'merry': 'furn_115', 'ehon': 'furn_116', 'bikkuri': 'furn_117', 'fukiyu': 'furn_118', 'ahiru': 'furn_119', 'enpitsu': 'furn_120', 'botan': 'furn_121', 'saikoro': 'furn_122', 'biidama': 'furn_123',
+    'tsumikishiro': 'furn_114', 'merry': 'furn_115', 'ehon': 'furn_116', 'bikkuri': 'furn_117', 'fukiyu': 'furn_118', 'ahiru': 'furn_119', 'enpitsu': 'furn_120',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }

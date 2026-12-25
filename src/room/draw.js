@@ -311,7 +311,7 @@ export function figure(it, m, flag, opt = {}) {
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
   } else if (OMOCHA[m[4]]) { // おもちゃの せかいの 仮の絵
-    s = omocha(m[4], opt.bare); const up = OMOCHA_UP[m[4]], hw = { biidama: 11, saikoro: 17, botan: 21, bikkuri: 18, enpitsu: 22, ahiru: 27 }[m[4]] || (w + d) * HW / 2;
+    s = omocha(m[4], opt.bare); const up = OMOCHA_UP[m[4]], hw = { bikkuri: 18, enpitsu: 22, ahiru: 27 }[m[4]] || (w + d) * HW / 2;
     if (m[0] === 'c') { s = hook(CORD + 1) + `<g transform="translate(0,${CORD})">${s}</g>`; bx = [-24, CORD - 3, 24, CORD + 74]; } else bx = [-hw, -up, hw, w * d === 1 ? 11 : (w + d) / 2 * HH];
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
