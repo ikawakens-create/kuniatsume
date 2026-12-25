@@ -292,7 +292,15 @@ const STAND = { furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4]
 const LIFT = { furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
 const ROUND = ['furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 // はりから 2本の ひもで つるす もの [上の はしの 高さ, ひもの 左右, ひもの 下]。DAY_ONLY = よるは ひるの 絵を かくす もの（形が 大きく かわる）
-const HANG = { furn_107: [-14.5, 21.7, 12.500] }, DAY_ONLY = ['furn_107'];
+const HANG = { furn_107: [-14.5, 21.7, 12.500] }, DAY_ONLY = ['furn_107', 'furn_117'];
+// 箱から とびだす もの。箱の 口の 手前の ふち [左から, 上から] より 上だけ ばねで のびちぢみ（.rBoing）する
+const POP = { furn_117: [[0, .595], [.388, .702], [.775, .602]] };
+let popNo = 0;
+const popSvg = (id, img, x0, y0, W, h) => {
+  const n = popNo++, l = POP[id].map(([u, t]) => [x0 + u * W, y0 + t * h]), a = l[0], b = l[l.length - 1], line = d => l.map(p => `L${f1(p[0])} ${f1(p[1] + d)}`).join(''), far = 400;
+  const clip = (k, y, d) => `<clipPath id="rPu${n}${k}"><path d="M${-far} ${y}V${f1(a[1] + d)}${line(d)}L${far} ${f1(b[1] + d)}V${y}z"/></clipPath>`;
+  return `<g class="rNight">${clip('a', far, -.6)}${clip('b', -far, .6)}<g clip-path="url(#rPu${n}a)">${img}</g><g class="rBoing" style="transform-origin:${f1(l[1][0])}px ${f1(l[1][1])}px"><g clip-path="url(#rPu${n}b)">${img}</g></g></g>`;
+};
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
@@ -302,7 +310,7 @@ export function figure(it, m, flag, opt = {}) {
     const hang = HANG[it.id], cord = m[0] === 'c' && !hang ? hook(CORD + 1) : '';
     const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * .2)}" rx="${f1(W * (LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
-    s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
+    s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
     if (hang) s += [-1, 1].map(k => `<path d="M${k * hang[1]}-2V${hang[2]}" stroke="#4a2f20" stroke-width="2.600"/><path d="M${k * hang[1]}-2V${hang[2]}" stroke="#c9a063" stroke-width="1.400"/><circle cx="${k * hang[1]}" cy="${hang[2]}" r="1.900" fill="#3d3a40"/>`).join('');
     if (HOT[it.id]) s += `<g transform="translate(${f1(dx)},0)">${glowSvg(HOT[it.id], W, h, down)}</g>`;
     if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);

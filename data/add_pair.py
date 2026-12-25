@@ -167,6 +167,24 @@ def andon(im):
         out.append(Image.fromarray(o.clip(0, 255).astype(np.uint8)))
     return out
 
+# ---- びっくりばこ。閉じた絵の ふたの すきまから 出ていた 白い ものが、小さくすると 耳に 見えないので、とびだした絵の ウサギの 耳に かえる ----
+RIM = lambda x: 580 + (x - 339) * .464  # 箱の 口の、左てまえの ふち
+def ears(shut, out):
+    a, b = shut.convert('RGBA'), out.convert('RGBA')
+    lid = [(338, 566), (363, 570), (493, 626), (500, 637), (524, 639), (536, 630), (640, 597)]  # ふたの 下の はし
+    gap = poly(a.size, lid + [(584, 622), (512, 664), (507, 676), (339, 612), (345, 583)])
+    hole = poly(a.size, lid + [(640, 600), (507, 660), (339, 581)])  # すきまの 中は 暗い
+    base = Image.composite(b, a, gap)
+    dark = Image.new('RGBA', a.size, (74, 44, 28, 255))
+    base = Image.composite(dark, base, hole)
+    for pts, foot, x in (([(440, 115), (532, 115), (524, 200), (506, 226), (480, 224), (446, 228)], (478, 214), 398), ([(528, 236), (560, 150), (650, 150), (650, 210), (570, 268), (548, 250)], (556, 256), 452)):
+        m = poly(b.size, pts); e = Image.new('RGBA', b.size); e.paste(b, (0, 0), m)
+        dx, dy = round(x - foot[0]), round(RIM(x) + 6 - foot[1])
+        q = Image.new('RGBA', a.size); q.paste(e, (dx, dy))
+        front = poly(a.size, [(0, 0), (1024, 0), (1024, RIM(1024)), (0, RIM(0))])  # ふちより 下は 箱の かげに かくれる
+        base.alpha_composite(Image.composite(q, Image.new('RGBA', a.size), front))
+    return base
+
 def main(src):
     size = {r[1]: r[2] for r in csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')) if len(r) > 2}
     for f in sorted(os.listdir(src)):
@@ -179,6 +197,8 @@ def main(src):
         more, flat = {}, {}
         if pid == 'furn_104':
             day, night, more, flat = door(day, night)
+        if pid == 'furn_117':
+            day = ears(day, night)
         if pid == 'furn_109':
             day, night = andon(day); alone = False
         if pid == 'furn_107':
