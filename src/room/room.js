@@ -2,7 +2,7 @@
 import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
-import { SHUT, OPEN } from './kari_ninja.js';
+import { SHUT, OPEN, hasParts, loadParts, turnTo } from './tobira.js';
 import { initBook } from './book.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
@@ -16,7 +16,7 @@ const NEON_COLOR = { furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn
 const GLOW_AT = { furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
-const CORE = { furn_104: [[.62, .55, 80, 'rGa']], furn_105: [[.5, .42, 56, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const CORE = { furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .42, 56, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
 const LIT = { furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
 const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
@@ -130,18 +130,21 @@ export function initRoom(D) {
     if (edit || inGarden() || spin || pickLight) return;
     const [x, y] = pt(e), l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return x > a[0] + bx[0] && x < a[0] + bx[2] && y > a[1] + bx[1] && y < a[1] + bx[3]; }, hits = l.filter(p => box(p) && p.at === 'f'), p = hits[hits.length - 1];
     if (!p || p.id !== DOOR) return;
-    const open = isOpenDoor(p), from = open ? OPEN : SHUT, to = (open ? SHUT : OPEN) + 360, i = item(DOOR), start = performance.now(), T = 1500;
+    const open = isOpenDoor(p), from = open ? OPEN : SHUT, to = (open ? SHUT : OPEN) + 360, i = item(DOOR), T = 1500; let start = 0;
     const end = () => { spin = 0; if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); if (!open) D.sfx('win'); };
     D.sfx('tap');
-    if (i.art || matchMedia('(prefers-reduced-motion:reduce)').matches) return end(); // 本物の 絵が 入ったら、絵に 合わせた 動きを 作る
+    if (i.art && !hasParts(i) || matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+    const pic = t => figure(i, meta(DOOR), null, { flip: p.f, turn: t }).s, doors = () => el.querySelectorAll(`[data-door="${p.n}"]`);
     const step = now => {
       if (!spin) return;
       const t = Math.min(1, (now - start) / T); if (t >= 1) return end();
-      const k = 1 - (1 - t) ** 2, s = figure(i, meta(DOOR), null, { flip: p.f, turn: from + (to - from) * k }).s;
-      for (const g of el.querySelectorAll(`[data-door="${p.n}"]`)) g.innerHTML = s;
+      const a = from + (to - from) * (1 - (1 - t) ** 2);
+      for (const g of doors()) if (i.art) turnTo(g, a); else g.innerHTML = pic(a);
       spin = requestAnimationFrame(step);
     };
-    spin = requestAnimationFrame(step);
+    const go = () => { if (spin !== me) return; start = performance.now(); if (i.art) for (const g of doors()) { g.innerHTML = pic(from); turnTo(g, from); } spin = requestAnimationFrame(step); };
+    const me = spin = -Date.now(); // 絵を まって いる しるし（とちゅうで やめたら かわる）
+    if (i.art) loadParts(i).then(go, () => { if (spin === me) end(); }); else go(); // 絵が 読めない ときは、回らずに ひらく
   }
   function stopDoor() { cancelAnimationFrame(spin); spin = 0; turned.clear(); }
   const dark = () => skin('wall') === 'wall_46' ? 'rNi' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く

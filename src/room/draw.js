@@ -1,4 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
+import { spinSvg, hasParts } from './tobira.js';
 import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
@@ -283,8 +284,8 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
-const LIFT = { furn_95: 8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
+const STAND = { furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
+const LIFT = { furn_95: 8, furn_104: 6.7, furn_106: 7.7 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
 const ROUND = ['furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
@@ -295,7 +296,7 @@ export function figure(it, m, flag, opt = {}) {
     const cord = m[0] === 'c' ? hook(CORD + 1) : '';
     const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * .2)}" rx="${f1(W * (LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', 'opacity=".15"');
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
-    s = `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
+    s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
     if (HOT[it.id]) s += glowSvg(HOT[it.id], W, h, down);
     if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
     if (up) s = `<g class="rFl">${s}</g>`; // ふわふわ（かげと 光は 動かさない）
@@ -327,9 +328,12 @@ export function figure(it, m, flag, opt = {}) {
 }
 const footQuad = (w, d) => [[0, 0], [w, 0], [w, d], [0, d]].map(([i, j]) => [((i - w / 2) - (j - d / 2)) * HW + 3, ((i - w / 2) + (j - d / 2)) * HH + 2]);
 
+// カード・ずかん・ガチャで 見せる 絵。よるに 形が かわる ものは、よるの 絵（見どころ）を 見せる
+const NIGHT_CARD = ['furn_104', 'furn_106', 'furn_107', 'furn_108'];
+export const cardArt = it => NIGHT_CARD.includes(it.id) && it.art[5] ? `items/${it.id}_yoru.webp?v=${it.art[5]}` : `items/${it.id}.webp?v=${it.art[4]}`;
 // もちものの カードに 出す 絵
 export function icon(it, m, flag) {
-  if (it.art) { const [x, y, w, h, v] = it.art; return `<svg viewBox="${x} ${y} ${w} ${h}"><image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" width="512" height="512"/></svg>`; }
+  if (it.art) { const [x, y, w, h] = it.art; return `<svg viewBox="${x} ${y} ${w} ${h}"><image data-art="${it.id}" href="${cardArt(it)}" width="512" height="512"/></svg>`; }
   const { s, bx } = figure(it, m, flag, { bare: true }), p = 3, y0 = m[0] === 'c' ? bx[1] - 14 : bx[1];
   return `<svg viewBox="${f1(bx[0] - p)} ${f1(y0 - p)} ${f1(bx[2] - bx[0] + p * 2)} ${f1(bx[3] - y0 + p * 2)}">${s}</svg>`;
 }

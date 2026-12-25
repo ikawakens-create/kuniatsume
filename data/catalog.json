@@ -8016,7 +8016,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.309,
 "shape": "karakuri"
 },
 {
@@ -8056,7 +8056,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.816,
 "shape": "gama"
 },
 {
@@ -8096,7 +8096,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.956,
 "shape": "dougu"
 },
 {

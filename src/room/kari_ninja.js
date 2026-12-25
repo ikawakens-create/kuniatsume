@@ -1,6 +1,7 @@
 // 「にんじゃやしき」の 仮の絵。足もとの まん中が 0,0。本物の 絵が ぜんぶ 入ったら、この ファイルは けす
 // ひるの すがた（ふつうの 道具）と よるの すがた（にんじゃの 道具）が ある。card = カードの 中では、いつも よるの すがた
 import { BUST } from './scene.js';
+import { SHUT, OPEN } from './tobira.js';
 const LN = '#4a2f20', W0 = '#c08a5a', W1 = '#94603a', W2 = '#6f4428', W3 = '#4f2f1c', PL = '#f4e6c8', PS = '#dfc99f', IN = '#2f4a86', ID = '#1f3264', IL = '#5674b8', SH = '#d9482f', SD = '#a83222', G0 = '#fff0a8', G1 = '#ffd24a', G2 = '#e8a020', G3 = '#a86a12';
 const f1 = v => Math.round(v * 10) / 10;
 const el = (x, y, rx, ry, f, e = '') => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${rx}" ry="${ry}" fill="${f}" ${e}/>`;
@@ -19,7 +20,6 @@ let card = false;
 const day = s => card ? '' : `<g class="rDay">${s}</g>`, night = s => card ? s : `<g class="rNight">${s}</g>`;
 
 // ---- からくり かいてんとびら（3x1）。まん中の じくで くるっと 回る。t = 回した かくど ----
-export const SHUT = 8, OPEN = 52; // とびらの かくど（ひる、よる）
 const PW = 1.12, PH = 100, FT = 122, AX = -.4, F = -.3; // とびらの はばの 半分・高さ、わくの 高さ、じくの 場所、わくの 前
 const leaf = (t, gold) => { // とびらの 板
   const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180), h = PW - .03, th = .045, q = (u, v, z) => [u * c - v * s, AX + u * s + v * c, z];
