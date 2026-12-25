@@ -95,6 +95,9 @@
 .noShelf .rShelf,.noSill .rSill{display:none}
 #room[data-light=yoru] .rNight,#room[data-light=oyasumi] .rNight{display:inline}
 #room[data-light=yoru] .rDay,#room[data-light=oyasumi] .rDay,#room[data-light=yoru] .rSun,#room[data-light=oyasumi] .rSun{display:none}
+/* さわって 回した からくりとびらは、ひると よるの すがたが ぎゃく */
+#room[data-light] .rTurn .rNight{display:inline}#room[data-light] .rTurn .rDay{display:none}
+#room[data-light=yoru] .rTurn .rNight,#room[data-light=oyasumi] .rTurn .rNight{display:none}#room[data-light=yoru] .rTurn .rDay,#room[data-light=oyasumi] .rTurn .rDay{display:inline}
 #rLamp{position:absolute;left:10px;top:6px;display:flex;align-items:flex-start;gap:8px}
 .rlb{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;font-size:22px;line-height:1}
 .rlist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 14px #0004}

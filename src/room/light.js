@@ -41,12 +41,15 @@ export function aurora() {
   return AURORA_DEFS + `<clipPath id="rWp2"><path d="${PANE}"/></clipPath><clipPath id="rFc"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g transform="matrix(${HW / 40},${-HH / 40},0,1,${o[0]},${o[1]})"><g clip-path="url(#rWp2)">${g.map((s, n) => `<g class="rAu" style="animation-delay:${-n * 1.750}s">${s}</g>`).join('')}<g opacity=".8">${TRACERY}</g></g></g><g clip-path="url(#rFc)"><path d="M0 200H360V400H0z" fill="#141f66" opacity=".42"/>${floor}${glow(128, 290, 74, 34, 'rGm', 0)}${glow(196, 322, 80, 30, 'rGp', -4)}${glow(258, 282, 60, 26, 'rGm', -7)}</g>`;
 }
 // にんじゃやしきの よる：しょうじの むこうを、にんじゃの かげが そーっと 通る
-export function kage(doors = []) {
+export function kage() {
   const [a, b, t, u] = SHOUJI, o = P(0, 0, H);
-  // ひらいた とびらから、金色の 光が ゆかに のびる
-  const beamG = doors.map(p => { const at = (a, b) => p.f ? P(p.i + b, p.j + a) : P(p.i + a, p.j + b), a = at(1.500, .5), b = at(1.700, 3), f = l => pts(l.map(q => at(...q))); return `<linearGradient id="rKl" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#ffd86a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb93c" stop-opacity="0"/></linearGradient><polygon points="${f([[.4, .2], [2.600, .2], [3.300, 3], [.1, 3]])}" fill="url(#rKl)"/>`; }).join('');
-  return `${beamG}<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 36},${u - 26})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}</g></g></g></g>`;
+  return `<clipPath id="rKg"><rect x="${a + 3}" y="${t + 3}" width="${b - a - 6}" height="${u - t - 27}"/></clipPath><g transform="matrix(${HW / 40},${HH / 40},0,1,${o[0]},${o[1]}) translate(-240,0)" clip-path="url(#rKg)"><g transform="translate(${a + 36},${u - 26})"><g class="rKa" fill="#4a2a38"><g transform="scale(1.500,1.600)">${BUST}</g></g></g></g>`;
 }
+// ひらいた からくりとびらから、金色の 光が ゆかに のびる。power = こさ
+export const doorLight = (doors, power) => `<clipPath id="rKf"><polygon points="${pts([P(0, 0), P(N, 0), P(N, N), P(0, N)])}"/></clipPath><g clip-path="url(#rKf)" opacity="${power}">${doors.map((p, n) => {
+  const at = (a, b) => p.f ? P(p.i + b, p.j + a) : P(p.i + a, p.j + b), a = at(1.500, .5), b = at(1.700, 3), f = l => pts(l.map(q => at(...q)));
+  return `<linearGradient id="rKl${n}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#ffd86a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb93c" stop-opacity="0"/></linearGradient><polygon points="${f([[.4, .2], [2.600, .2], [3.300, 3], [.1, 3]])}" fill="url(#rKl${n})"/>`;
+}).join('')}</g>`;
 // 氷の 家具が、よるに ゆっくり 緑と むらさきに そまる（へや ぜんたいに 2色の うすい 光を かさねる）
 export const icetint = () => `<g clip-path="url(#rNr)">${[['rGm', 60, 215, 150, 0], ['rGp', 300, 245, 140, -5]].map(([c, x, y, r, t]) => `<circle class="rAu rAt" style="animation-delay:${t}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`).join('')}</g>`;
 // ゆかの もようを ゆかの 向きに 光らせる（240 = 6マス）

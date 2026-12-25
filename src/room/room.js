@@ -2,13 +2,15 @@
 import PRIZES from '../gacha/prizes.json';
 import ROOM from './room.json';
 import CSS from './style.css';
+import { SHUT, OPEN } from './kari_ninja.js';
 import { initBook } from './book.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, doorLight, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
+const DOOR = 'furn_104'; // さわると 回る からくりとびら
 const NEON = ['furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
 const NEON_COLOR = { furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
 const GLOW_AT = { furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
@@ -74,7 +76,7 @@ export function initRoom(D) {
     const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k;
     return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
   }
-  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}"${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
@@ -89,11 +91,11 @@ export function initRoom(D) {
   const flagOn = (fl, x, y) => fl ? `<rect x="${x}" y="${y}" width="20" height="14.5" rx="1.5" fill="#fff"/><image href="${fl}" x="${x + 1}" y="${y + 1}" width="18" height="12.5" preserveAspectRatio="xMidYMid slice"/>` : '';
   // ---- じかんの ひかり ----
   // もようがえの あいだは、いつも ひる（置く 場所が 見やすい ように）
-  let lit = '', pickLight = false;
+  let lit = '', pickLight = false, spin = 0; const turned = new Set(); // turned = さわって 回した とびらの 番号（保存は しない）
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => CORE[p.id] || has(meta(p.id), 'b') && !NEON.includes(p.id)).flatMap(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; const gx = p.f ? 1 - (GLOW_X[p.id] || .5) : GLOW_X[p.id] || .5; return [...(NEON.includes(p.id) ? [] : [[a[0] + bx[0] + (bx[2] - bx[0]) * gx, a[1] + bx[1] + tall * (GLOW_AT[p.id] || (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35)), GLOW_SIZE[p.id] || (p.at === 'c' ? 92 : tall > 50 ? 84 : 58), GLOW_COLOR[p.id]]]), ...(CORE[p.id] || []).map(([u, v, r, c]) => [a[0] + bx[0] + (bx[2] - bx[0]) * (p.f ? 1 - u : u), a[1] + bx[1] + tall * v, r, c])]; });
+    return drawList().filter(p => !(p.id === DOOR && !isOpenDoor(p))).filter(p => CORE[p.id] || has(meta(p.id), 'b') && !NEON.includes(p.id)).flatMap(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; const gx = p.f ? 1 - (GLOW_X[p.id] || .5) : GLOW_X[p.id] || .5; return [...(NEON.includes(p.id) ? [] : [[a[0] + bx[0] + (bx[2] - bx[0]) * gx, a[1] + bx[1] + tall * (GLOW_AT[p.id] || (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35)), GLOW_SIZE[p.id] || (p.at === 'c' ? 92 : tall > 50 ? 84 : 58), GLOW_COLOR[p.id]]]), ...(CORE[p.id] || []).map(([u, v, r, c]) => [a[0] + bx[0] + (bx[2] - bx[0]) * (p.f ? 1 - u : u), a[1] + bx[1] + tall * v, r, c])]; });
   }
   // ネオンは 黄色く てらさず、自分の 色で 光らせる
   function neon() {
@@ -120,6 +122,28 @@ export function initRoom(D) {
     if (l.slice(i + 1).some(q => { const c = box(q); return c[0] < m[2] && c[2] > m[0] && c[1] < m[3] && c[3] > m[1]; })) return '';
     return `<clipPath id="rFm"><path d="M${t(.324, .75)}L${t(.324, .6)}Q${t(.345, .53)} ${t(.433, .508)}Q${t(.53, .56)} ${t(.55, .62)}L${t(.55, .813)}z"/></clipPath><g clip-path="url(#rFm)">${sprite(p)}</g>`;
   }
+  // ---- からくりとびら：さわると くるっと 1かい 回って、ひらく・しまる（もようがえの あいだは 回らない） ----
+  const isOpenDoor = p => isNight(light()) !== turned.has(p.n);
+  // しまって いる とびらの すきまが、ひるも ときどき キラッと 光る（さわると 何か ある しるし）
+  const gleam = () => L().filter(p => p.id === DOOR && p.at === 'f' && !isOpenDoor(p)).map((p, n) => { const a = at(p); return [a[0] + (p.f ? 26 : -26), a[1] - 14, .75, n]; });
+  function tapDoor(e) {
+    if (edit || inGarden() || spin || pickLight) return;
+    const [x, y] = pt(e), l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return x > a[0] + bx[0] && x < a[0] + bx[2] && y > a[1] + bx[1] && y < a[1] + bx[3]; }, hits = l.filter(p => box(p) && p.at === 'f'), p = hits[hits.length - 1];
+    if (!p || p.id !== DOOR) return;
+    const open = isOpenDoor(p), from = open ? OPEN : SHUT, to = (open ? SHUT : OPEN) + 360, i = item(DOOR), start = performance.now(), T = 1500;
+    const end = () => { spin = 0; if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); if (!open) D.sfx('win'); };
+    D.sfx('tap');
+    if (i.art || matchMedia('(prefers-reduced-motion:reduce)').matches) return end(); // 本物の 絵が 入ったら、絵に 合わせた 動きを 作る
+    const step = now => {
+      if (!spin) return;
+      const t = Math.min(1, (now - start) / T); if (t >= 1) return end();
+      const k = 1 - (1 - t) ** 2, s = figure(i, meta(DOOR), null, { flip: p.f, turn: from + (to - from) * k }).s;
+      for (const g of el.querySelectorAll(`[data-door="${p.n}"]`)) g.innerHTML = s;
+      spin = requestAnimationFrame(step);
+    };
+    spin = requestAnimationFrame(step);
+  }
+  function stopDoor() { cancelAnimationFrame(spin); spin = 0; turned.clear(); }
   const dark = () => skin('wall') === 'wall_46' ? 'rNi' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
@@ -130,17 +154,18 @@ export function initRoom(D) {
     for (const g of $('#rObjs').children) if (each && g.dataset.lit !== '') g.setAttribute('filter', `url(#${g.dataset.lit || 'rNi'})`); else g.removeAttribute('filter');
     if (night && !each) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
-    if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')](L().filter(p => p.id === 'furn_104' && p.at === 'f'));
+    if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
+    if (!inGarden()) { const d = L().filter(p => p.id === DOOR && p.at === 'f' && isOpenDoor(p)); if (d.length) $('#rBeam').innerHTML += doorLight(d, isNight(k) ? 1 : .8); }
     if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
     $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (each ? flame() : '');
-    $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : '') + (isNight(k) ? twinkle(sparkles()) : ''); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
+    $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : '') + (isNight(k) ? twinkle(sparkles()) : edit || inGarden() ? '' : twinkle(gleam())); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
   function lightButton() {
     const now = isLight(D.S().light) ? D.S().light : 'auto', l = LIGHTS.find(x => x[0] === light());
     $('#rLamp').innerHTML = edit || view === 'book' ? '' : `<button type="button" data-do="light" class="rlb" aria-label="じかんの ひかり">${l[1]}</button>` + (pickLight ? `<div class="rlist">${LIGHTS.map(([k, i, n]) => `<button type="button" data-light-set="${k}" class="${k === now ? 'on' : ''}"><i>${i}</i>${n}</button>`).join('')}</div>` : '');
   }
-  function setLight(k) { const S = D.S(); if (k === 'auto') delete S.light; else S.light = k; pickLight = false; D.save(); D.sfx('ok'); shine(); lightButton(); }
+  function setLight(k) { const S = D.S(); if (k === 'auto') delete S.light; else S.light = k; pickLight = false; stopDoor(); D.save(); D.sfx('ok'); paint(); lightButton(); }
 
   // 壁紙と 床（なければ はじめの もの）
   const skin = k => store()[k] || FIRST[k];
@@ -243,7 +268,7 @@ export function initRoom(D) {
     load(); D.save(); D.sfx('ok'); D.toast('もとの へやに もどしたよ'); update();
   }
   function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else { book.clear(); scene(); } update(); }
-  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); for (const s of ['#rSvg', '#rAir']) $(s).setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(skin('wall'), skin('floor')); }
+  function scene() { stopDoor(); cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); for (const s of ['#rSvg', '#rAir']) $(s).setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(skin('wall'), skin('floor')); }
 
   // ---- えらぶ・置く ----
   function choose(p, placed) {
@@ -350,7 +375,7 @@ export function initRoom(D) {
     if (!p || p.id !== e.pointerId || e.type !== 'pointerup' || !p.b.isConnected || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14) return;
     pressedAt = { t: Date.now(), x: e.clientX, y: e.clientY }; act(p.b);
   }
-  function click(e) { const b = e.target.closest(BTN); if (pressedAt && Date.now() - pressedAt.t < 600 && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 24) return; const z = e.target.closest('[data-zk]'); if (z) { D.sfx('tap'); book.open(z.dataset.zk); } else if (b) act(b); }
+  function click(e) { const b = e.target.closest(BTN); if (pressedAt && Date.now() - pressedAt.t < 600 && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 24) return; const z = e.target.closest('[data-zk]'); if (z) { D.sfx('tap'); book.open(z.dataset.zk); } else if (b) act(b); else if (e.target.closest('#rSvg')) tapDoor(e); }
   function act(b) {
     if (b.dataset.lightSet) return setLight(b.dataset.lightSet);
     if (b.dataset.view) return setView(b.dataset.view);
@@ -365,7 +390,7 @@ export function initRoom(D) {
       case 'light': pickLight = !pickLight; D.sfx('tap'); lightButton(); break;
       case 'undress': undress(); break;
       case 'keep': delete D.S().room.back; D.save(); D.sfx('ok'); update(); break;
-      case 'edit': edit = true; cur = null; D.sfx('tap'); update(); break;
+      case 'edit': stopDoor(); edit = true; cur = null; D.sfx('tap'); update(); break;
       case 'done': edit = false; cur = null; D.sfx('win'); update(); break;
       case 'ok': D.sfx('tap'); choose(null); break;
       case 'put': putAway(); break;
@@ -388,8 +413,8 @@ export function initRoom(D) {
     load(); view = 'room'; book.clear(); edit = false; pickLight = false; broken.clear(); scene();
     el.classList.add('on'); update();
   }
-  function close() { if (drag) endDrag(); el.classList.remove('on'); }
+  function close() { if (drag) endDrag(); stopDoor(); el.classList.remove('on'); }
   // 時計が すすんだら 光も かわる
-  setInterval(() => { if (el.classList.contains('on') && view !== 'book' && !edit && light() !== lit) { shine(); lightButton(); } }, 30000);
+  setInterval(() => { if (el.classList.contains('on') && view !== 'book' && !edit && light() !== lit) { stopDoor(); paint(); lightButton(); } }, 30000);
   return { show, close, isOpen: () => el.classList.contains('on') };
 }

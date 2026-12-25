@@ -19,12 +19,13 @@ let card = false;
 const day = s => card ? '' : `<g class="rDay">${s}</g>`, night = s => card ? s : `<g class="rNight">${s}</g>`;
 
 // ---- からくり かいてんとびら（3x1）。まん中の じくで くるっと 回る。t = 回した かくど ----
+export const SHUT = 8, OPEN = 52; // とびらの かくど（ひる、よる）
 const PW = 1.12, PH = 100, FT = 122, AX = -.4, F = -.3; // とびらの はばの 半分・高さ、わくの 高さ、じくの 場所、わくの 前
 const leaf = (t, gold) => { // とびらの 板
   const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180), h = PW - .03, th = .045, q = (u, v, z) => [u * c - v * s, AX + u * s + v * c, z];
-  // u = 板の 上の 場所、v = 前（+）と うしろ（-）。見える 面は 45° を こえると うらに かわる
-  const v = gold ? -th : th, on = (u, z) => I(...q(u, v, z)), face = (l, f, e = O) => pa('M' + l.map(p => on(...p)).join('L') + 'z', f, e), rect = (a, b, z0, z1, f, e) => face([[a, z0], [b, z0], [b, z1], [a, z1]], f, e), line = (l, k, w) => li('M' + l.map(p => on(...p)).join('L'), k, w);
-  const top = pa('M' + [[-h, -th], [h, -th], [h, th], [-h, th]].map(([a, b]) => I(...q(a, b, PH - 4))).join('L') + 'z', W0, O), edge = pa('M' + [[h, -th, 1], [h, th, 1], [h, th, PH - 4], [h, -th, PH - 4]].map(p => I(...q(...p))).join('L') + 'z', W2, O);
+  // u = 板の 上の 場所、v = 前（+）と うしろ（-）。gold = 金色の うらが 見える 向き、e1 = こちらを 向いて いる はし
+  const v = gold ? -th : th, e1 = c + s > 0 ? h : -h, on = (u, z) => I(...q(u, v, z)), face = (l, f, e = O) => pa('M' + l.map(p => on(...p)).join('L') + 'z', f, e), rect = (a, b, z0, z1, f, e) => face([[a, z0], [b, z0], [b, z1], [a, z1]], f, e), line = (l, k, w) => li('M' + l.map(p => on(...p)).join('L'), k, w);
+  const top = pa('M' + [[-h, -th], [h, -th], [h, th], [-h, th]].map(([a, b]) => I(...q(a, b, PH - 4))).join('L') + 'z', W0, O), edge = pa('M' + [[e1, -th, 1], [e1, th, 1], [e1, th, PH - 4], [e1, -th, PH - 4]].map(p => I(...q(...p))).join('L') + 'z', W2, O);
   if (gold) { // うらは 金色。まん中に しゅりけんの かざり
     const m = X(...q(0, v, 58)), ux = X(...q(1, v, 58)), k = [(ux[0] - m[0]), (ux[1] - m[1])];
     return top + rect(-h, h, 1, PH - 4, G2) + rect(-h + .12, h - .12, 7, PH - 7, G1, `stroke="${G3}" stroke-width=".8"`) + `<g transform="matrix(${f1(k[0]) / 34},${f1(k[1]) / 34},0,1,${m})"><circle r="22" fill="${SH}" stroke="${SD}" stroke-width="1.500"/><g transform="rotate(20)">${star4(16, G0, G3)}</g></g>` + edge;
@@ -39,16 +40,19 @@ const secret = () => `<linearGradient id="rZg" x2="0" y2="1"><stop offset="0" st
   poly([[-3.200, -1.700, 0], [1.500, -1.700, 0], [1.500, -1.700, 160], [-3.200, -1.700, 160]], 'url(#rZg)', '') + [-2.500, -1.900, -1.300, -.7, -.1].map(i => li(`M${I(i, -1.700, 0)}V${X(i, -1.700, 130)[1]}`, '#f0a52a', 1.600)).join('') + li(`M${I(-3, -1.700, 62)}L${I(.6, -1.700, 62)}`, '#f0a52a', 2) +
   poly([[-3.200, -1.700], [1.500, -1.700], [1.500, -.3], [-3.200, -.3]], '#ffd766', `stroke="${G2}" stroke-width="1"`) + [-1.200, -.7].map(j => li(`M${I(-3.200, j)}L${I(1.500, j)}`, '#efb030', 1)).join('') +
   gl(-8, -46, 40, 48, .9) + block(-1.560, -1.280, -.98, -.7, 0, 8, '#e2553a', SH, SD) + crystalPile(-7, -40, .86) + chest(30, -8) + [[17, -3], [22, 3], [37, 4], [-16, -21], [5, -20]].map(([x, y]) => el(x, y, 3.200, 1.900, G1, `stroke="${G3}" stroke-width=".7"`)).join('');
-const door = () => {
-  const hole = `M${I(-PW, F, 0)}L${I(PW, F, 0)}L${I(PW, F, PH)}L${I(-PW, F, PH)}z`, id = card ? 'rZd' : 'rZc';
+let clips = 0; // 切りぬきの 名前が 重ならない ように する 番号
+const door = t => {
+  const hole = `M${I(-PW, F, 0)}L${I(PW, F, 0)}L${I(PW, F, PH)}L${I(-PW, F, PH)}z`, id = 'rZ' + clips++ % 200 + '_', gold = t => Math.sin((t - 45) * Math.PI / 180) > 0;
   const wall = (i0, i1, z0, z1, c = PL) => poly([[i0, F, z0], [i1, F, z0], [i1, F, z1], [i0, F, z1]], c), jamb = poly([[-PW, F, 0], [-PW, -.5, 0], [-PW, -.5, PH], [-PW, F, PH]], W2);
   const post = i => block(i - .09, -.5, i + .09, F + .05, 0, FT, W0, W1, W2);
   // わくの むこう側（ひみつの へや）→ とびらの おくの 半分 → わく → とびらの 手前の 半分
-  const inner = (t, gold) => `<clipPath id="${id}h${+gold}"><path d="${hole}"/></clipPath><g clip-path="url(#${id}h${+gold})">${secret()}${jamb}${leaf(t, gold)}</g>`;
-  const front = (t, gold) => { const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180), h = PW - .02, q = (u, v, z) => I(u * c - v * .05 * s, AX + u * s + v * .05 * c, z), side = l => `<path d="M${l.map(p => q(...p)).join('L')}z"/>`; // じくより 手前の 半分だけ
-    return `<clipPath id="${id}${+gold}">${side([[.2, 1, -1], [h, 1, -1], [h, 1, PH - 3], [.2, 1, PH - 3]]) + side([[.2, -1, -1], [h, -1, -1], [h, -1, PH - 3], [.2, -1, PH - 3]]) + side([[h, -1, -1], [h, 1, -1], [h, 1, PH - 3], [h, -1, PH - 3]]) + side([[.2, -1, PH - 4], [h, -1, PH - 4], [h, 1, PH - 4], [.2, 1, PH - 4]])}</clipPath><g clip-path="url(#${id}${+gold})">${leaf(t, gold)}</g>`; };
+  const inner = t => `<clipPath id="${id}h"><path d="${hole}"/></clipPath><g clip-path="url(#${id}h)">${secret()}${jamb}${leaf(t, gold(t))}</g>`;
+  const front = t => { // わくより 手前へ 出た ところだけ、わくの 上に 描く
+    const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180), h = PW - .02, near = .17 / Math.abs(s); if (near >= h) return '';
+    const k = Math.sign(s), a = near * k, b = h * k, q = (u, v, z) => I(u * c - v * .05 * s, AX + u * s + v * .05 * c, z), side = l => `<path d="M${l.map(p => q(...p)).join('L')}z"/>`, T = PH - 3;
+    return `<clipPath id="${id}f">${side([[a, 1, -1], [b, 1, -1], [b, 1, T], [a, 1, T]]) + side([[a, -1, -1], [b, -1, -1], [b, -1, T], [a, -1, T]]) + side([[b, -1, -1], [b, 1, -1], [b, 1, T], [b, -1, T]]) + side([[a, -1, T], [b, -1, T], [b, 1, T], [a, 1, T]])}</clipPath><g clip-path="url(#${id}f)">${leaf(t, gold(t))}</g>`; };
   const frame = block(-1.500, -.5, -PW, F, 0, FT, PL, PL, PS) + block(PW, -.5, 1.500, F, 0, FT, PL, PL, PS) + [[-1.500, -PW], [PW, 1.500]].map(([a, b]) => wall(a, b, 0, 27, W1) + wall(a, b, 26, 30, W0)).join('') + block(-1.500, -.5, 1.500, F + .03, PH, FT, W0, PL, W2) + block(-1.560, -.5, 1.560, F + .08, FT - 8, FT, W0, W1, W2) + block(-1.500, -.5, 1.500, F + .06, PH - 2, PH + 6, W0, W1, W2) + [-1.450, -PW - .06, PW + .06, 1.450].map(post).join('') + block(-1.560, -.5, 1.560, F + .08, FT - 8, FT, W0, W1, W2);
-  return poly([[-1.500, -.5], [1.560, -.5], [1.560, -.1], [-1.500, -.1]], '#2a1438', 'opacity=".18"') + day(inner(8, false)) + night(inner(52, true)) + frame + night(front(52, true)) + night(gl(-6, -48, 34, 52, .28));
+  return poly([[-1.500, -.5], [1.560, -.5], [1.560, -.1], [-1.500, -.1]], '#2a1438', 'opacity=".18"') + (t == null ? day(inner(SHUT)) + night(inner(OPEN)) + frame + night(front(OPEN)) + night(gl(-6, -48, 34, 52, .28)) : inner(t) + frame + front(t));
 };
 
 // ---- ひかる まきもの：黒い うるしの かざり台に かけて ある。中は 世界の 地図と 宝の 道 ----
@@ -107,4 +111,4 @@ const mizu = () => { const one = (x, y) => `<g transform="translate(${x},${y}) s
 
 export const NINJA = { karakuri: door, makimono: scroll, gama: toad, nawabashigo: ladder, dougu: rack, andon, shurimato: target, dango, maruta: logg, mizugumo: mizu };
 export const NINJA_UP = { karakuri: 118, makimono: 62, gama: 64, nawabashigo: 126, dougu: 50, andon: 62, dango: 26, maruta: 46, mizugumo: 18, shurimato: 0 };
-export const ninja = (k, bare) => { card = !!bare; const s = NINJA[k](); card = false; return s; };
+export const ninja = (k, bare, t) => { card = !!bare; const s = NINJA[k](t); card = false; return s; };
