@@ -7,7 +7,7 @@ import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, 
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, lightLayer, sceneNight, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
 const NEON = ['furn_47', 'furn_66'];
 const NEON_COLOR = { furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
@@ -15,6 +15,8 @@ const GLOW_AT = { furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81:
 const GLOW_X = { furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 const GLOW_COLOR = { furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_68: 74, furn_77: 78 };
 
+// よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
+const KIRA = { furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -100,13 +102,18 @@ export function initRoom(D) {
       return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => sprite(q)).join('') + bar + front.slice(n).map(q => sprite(q)).join(''), NEON_COLOR[p.id]]];
     });
   }
+  // キラキラは、手前の 物に かくれる 場所には 出さない
+  function sparkles() {
+    const l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; };
+    return l.flatMap((p, i) => !KIRA[p.id] ? [] : KIRA[p.id].map(([u, v, r], n) => { const b = box(p); return [b[0] + (b[2] - b[0]) * (p.f ? 1 - u : u), b[1] + (b[3] - b[1]) * v, r, n]; }).filter(([x, y]) => !l.slice(i + 1).some(q => { const c = box(q); return x > c[0] && x < c[2] && y > c[1] && y < c[3]; })));
+  }
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k))) el.style.setProperty('--' + n, c);
     const open = !inGarden() && isOpen(skin('wall')), night = open && k === 'yoru';
     if (night) $('#rObjs').setAttribute('filter', 'url(#rNt)'); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
-    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night);
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) ? twinkle(sparkles()) : '');
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
   function lightButton() {

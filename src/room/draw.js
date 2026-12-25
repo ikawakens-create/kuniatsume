@@ -1,4 +1,5 @@
 // へやの 絵（SVG）。本物の絵が なければ、国旗の ついた 仮の絵を その場で 描く
+import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 
@@ -250,6 +251,9 @@ export function beamBar() {
 const HOT = { furn_77: [[.35, .67, .13, .2], [.82, .78, .07, .11]], furn_81: [[.5, .2, .42, .09]], furn_79: [[.775, .435, .085, .085]] };
 // よるに 石だたみへ こぼれる 光 [左から, 上から, 横, たて, こさ]。物の うしろに 描く
 const POOL = { furn_77: [[.2, .98, .46, .17, .5]], furn_81: [[.5, .985, 1.15, .13, .5]] };
+// 屋根の 上の はと（景品では ない おまけ。へやと にわだけで、ずかんと ガチャには 出さない）[左から, 上から, 右向きか]。足もとの 場所。物と いっしょに 動く
+const HATO = { furn_77: [[.13, .175, 1], [.3, .228, 0]], furn_80: [[.5, .085, 0]] };
+const hato = (l, W, h, down) => l.map(([u, t, right]) => `<g transform="translate(${f1((u - .5) * W)},${f1(down - h + h * t)})${right ? ' scale(-1,1)' : ''}"><image href="${HATO_ART}" x="${f1(-HATO_SIZE[2])}" y="${f1(-HATO_SIZE[3])}" width="${f1(HATO_SIZE[0])}" height="${HATO_SIZE[1]}"/></g>`).join('');
 const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o = 1]) => `<ellipse cx="${f1((u - .5) * W)}" cy="${f1(down - h + h * t)}" rx="${f1(rx * W)}" ry="${f1(ry * h)}" fill="url(#rGh)" opacity="${o}"/>`).join('')}</g>`;
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
@@ -262,6 +266,7 @@ export function figure(it, m, flag, opt = {}) {
     const box = `x="${f1(-(x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = cord + sh + `<image data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (night ? `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>` : '');
     if (HOT[it.id]) s += glowSvg(HOT[it.id], W, h, down);
+    if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [-W / 2, down - h, W / 2, down];
   } else if (m[4] === 'jelly') { // くらげの ランプ
