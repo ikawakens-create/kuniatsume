@@ -473,15 +473,15 @@ FURNITURE = [
  ('星の旗','floor','1x1','N','a white flag with one orange star on a silver pole standing in moon dust'),
  ('光る星のかけら','floor','1x1','N','a low pile of glowing yellow star shaped crystal pieces'),
  # こおりの ホテル（はじめの 1つは テーマの スペシャル）
- ('オーロラのすべり台','floor','3x2','DM','a tall curving slide carved from clear ice with a glowing green and purple aurora colored sliding lane, flowing ice handrails on both sides and a pointed ice arch at the top'),
+ ('オーロラのすべり台','floor','3x2','DM','a grand S-curved slide like a palace staircase, standing on clusters of ice crystals, with lace-like ice handrails, an aurora colored sliding lane and a pointed ice arch gate at the top'),
  ('結晶のシャンデリア','hang','1x1','RB','a chandelier made of ice shaped like a six-armed snowflake with small candles and hanging ice drops'),
- ('毛皮の氷のベッド','floor','2x2','UR','a big bed made of ice blocks with a tall crystal headboard, a beige fur blanket, a red knitted throw and white pillows'),
- ('氷の受付カウンター','floor','2x1','SR','a hotel front desk made of ice with a snowflake on the front, a golden bell and a red guest book'),
- ('オーロラの暖炉','floor','1x1','SR','a small fireplace made of ice blocks with green and purple flames'),
- ('氷のトナカイ','floor','1x1','R','an ice sculpture of a sitting reindeer on a round ice base'),
- ('ベリーのジュースタワー','floor','1x1','R','a small tower of clear ice cups filled with red and purple berry juice on a round ice stand'),
- ('あったか帽子かけ','floor','1x1','N','an ice hat stand with a red and an orange knitted hat, a red scarf and a blue mitten'),
- ('ふわふわの毛皮ラグ','floor','2x2','N','a small fluffy white fur rug with a wavy edge and soft lavender shading'),
+ ('毛皮の氷のベッド','floor','2x2','UR','a palace bed with a large snowflake shaped ice headboard, slim ice columns with sheer frosty curtains, a blue violet velvet cover with silver embroidery and white fur trim'),
+ ('氷の受付カウンター','floor','2x1','SR','a palace reception counter made of ice with pointed arches and slim columns on the front, a silver bell and a blue book'),
+ ('オーロラの暖炉','floor','1x1','SR','a pointed arch ice fireplace crowned with a row of crystals, with green and purple flames'),
+ ('氷のトナカイ','floor','1x1','R','a slender standing reindeer ice sculpture with crystal antlers on a low round ice base'),
+ ('ベリーのジュースタワー','floor','1x1','R','a three-tier silver stand of thin-stemmed crystal glasses filled with pink, purple and aqua juice, topped with a crystal'),
+ ('雪のマントかけ','floor','1x1','N','an ice branch shaped coat stand with a blue cape trimmed with white fur and white ear muffs'),
+ ('ふわふわの毛皮ラグ','floor','2x2','N','a small fluffy white fur rug shaped like a six-armed snowflake with soft lavender shading'),
 ]
 
 SEASONAL = [
