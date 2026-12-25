@@ -52,6 +52,27 @@ function slide() {
   const [ax, ay] = g(0, 166).split(' ').map(Number);
   return s + [-.49, .49].map(j => { const [x, y] = g(j, 118).split(' ').map(Number); return gem(x, y + 4, 4, 15, C0, '#9fb4ee'); }).join('') + `<g transform="translate(${ax},${ay + 3})">${crystal(13, C5, 3.200, C5)}${crystal(13, C0, 1.500, '#fff')}</g>`;
 }
+// らせん階段：まん中の 水晶の 柱を 1まわり半して、かべの 門へ のぼる。段は オーロラ色
+const spiral = () => {
+  const N = 27, R = 1.06, TOP = 112, rad = Math.PI / 180, mix = t => { const c = [[235, 150, 225], [170, 150, 250], [110, 214, 240], [126, 240, 200]], q = Math.min(2.999, t * 3), i = Math.floor(q); return `rgb(${c[i].map((v, m) => Math.round(v + (c[i + 1][m] - v) * (q - i))).join(',')})`; };
+  const pt = (d, r, z) => [f1(Math.cos(d * rad) * r * 39.600), f1(Math.sin(d * rad) * r * 19.800 - z)], M = l => 'M' + l.map(p => p.join(' ')).join('L');
+  const steps = Array.from({ length: N }, (_, k) => {
+    const a = 140 - k * 20, b = a - 20, z = 5 + (TOP - 5) * k / (N - 1), r = k < 2 ? 1.200 - k * .07 : R, mid = Math.sin((a - 10) * rad), arc = (h, q = r) => [0, 1, 2, 3, 4].map(m => pt(a - m * 5, q, h)), t = k / (N - 1), low = k ? 7 : 5;
+    const tread = pa(M([pt(a, .1, z), ...arc(z), pt(b, .1, z)]) + 'z', mix(t), `stroke="#fff" stroke-width="1.100" stroke-linejoin="round"`) + li(M(arc(z, r * .8)), '#ffffffb0', 1);
+    const face = mid > -.15 ? pa(M([...arc(z), ...arc(z - low).reverse()]) + 'z', C0, `stroke="${C4}" stroke-width=".8" stroke-linejoin="round"`) : '', under = mid <= -.15 ? pa(M([pt(a, .1, z - 5), ...arc(z - 5), pt(b, .1, z - 5)]) + 'z', '#8fa4e4') : '';
+    const riser = pa(M([pt(a, .1, z), pt(a, r, z), pt(a, r, z - 4.500), pt(a, .1, z - 4.500)]) + 'z', '#a9b6ee');
+    const [x0, y0] = pt(a, r * .98, z), [x1, y1] = pt(b, r * .98, z + 4), [xm, ym] = pt(a - 10, r * .98, z + 2), H = 17, d = `M${x0} ${y0}V${f1(y0 - H)}M${x0} ${y0}Q${x0} ${f1(y0 - 11)} ${xm} ${f1(ym - H + 2)}Q${x1} ${f1(y1 - 11)} ${x1} ${y1}`, top = `M${x0} ${f1(y0 - H)}L${x1} ${f1(y1 - H)}`;
+    const rail = k ? li(d, C4, 2) + li(d, '#fff', 1.050) + li(top, C5, 3.600) + li(top, C0, 2) : '';
+    return { mid, z, s: mid > 0 ? riser + face + tread + rail : rail + under + riser + tread + face };
+  });
+  const col = pa(`M-4.500 0V-126L0-134L4.500-126V0L0 3z`, C1, O) + pa('M0-134L4.500-126V0L0 3z', '#a9b6ee') + li('M-2-4V-122', '#fff', 1.300);
+  // かべの 門と おどりば
+  const g = (i, z) => I(i, -.84, z), gate = (w, y, t) => `M${g(.02 - w, TOP - 6)}L${g(.02 - w, y)}Q${g(.02 - w * .9, y + (t - y) * .62)} ${g(.02, t)}Q${g(.02 + w * .9, y + (t - y) * .62)} ${g(.02 + w, y)}L${g(.02 + w, TOP - 6)}`, [fx, fy] = g(.02, 158).split(' ').map(Number);
+  const door = pa(gate(.42, 134, 156) + 'z', '#6f7fd6', `stroke="${C5}" stroke-width="5"`) + pa(gate(.42, 134, 156) + 'z', '#7f8fe0', 'stroke="#f6fcff" stroke-width="3"') + `<g transform="translate(${fx},${fy + 1})">${crystal(10, C5, 2.800, C5)}${crystal(10, C0, 1.300, '#fff')}</g>`;
+  const by = s => s.sort((p, q) => p.z - q.z).map(p => p.s).join('');
+  const base = [[-34, 13, 5, 17], [36, 9, 5, 24], [27, 16, 4, 15], [43, 3, 4, 17]].map(([x, y, w, h]) => gem(x, y, w, h, '#f4fbff', '#9fb4ee')).join('');
+  return el(2, 2, 49, 24.500, '#1c2a5a', 'opacity=".16"') + el(0, 0, 44, 22, '#8fa4e4', O) + el(0, -3, 44, 22, C0, O) + `<g transform="translate(0,-3) scale(1,.5)">${crystal(40, '#a9c0ee', 2)}</g>` + door + by(steps.filter(p => p.mid <= 0)) + col + by(steps.filter(p => p.mid > 0)) + base;
+};
 const bed = () => {
   const post = j => { const [x, y] = I(-.86, j).split(' ').map(Number); return pa(`M${x - 2.200} ${y}V${y - 80}h4.400V${y}z`, C1, O) + li(`M${x - .8} ${y - 6}V${y - 77}`, '#fff', 1) + el(x, y - 26, 3.600, 1.800, SV, O) + el(x, y - 78, 4, 2, SV, O) + gem(x, y - 78, 4, 15, C0, '#9fb4ee'); };
   // 霜の ような うすい カーテン（柱から ななめに たれる）
@@ -112,7 +133,7 @@ const rug = () => { // 雪の 結晶の 形の 白い 毛皮
   return pa(ring(37, 9, 4), '#5b6fb8', 'opacity=".5"') + pa(ring(36, 9, 1.500), FS, `stroke="${FE}" stroke-width="1.300" stroke-linejoin="round"`) + pa(ring(34.500, 9, -.8), '#fff') + `<g transform="scale(1,.5)">${crystal(33, '#cfc6ea', 2.400)}</g>` + li('M-31 0q3-2 5 0M26 2q3-2 5 0M-12-13q3-2 5 0M9 13q3-2 5 0', FS, 1.200);
 };
 export const HOTEL = {
-  iceslide: slide,
+  iceslide: slide, icespiral: spiral,
   icechandelier: () => { // 雪の 結晶の 形（ななめ 上から 見た 向き）。はりの 下に つるす
     const tip = Array.from({ length: 6 }, (_, k) => { const a = Math.PI * (k / 3 + 1 / 6); return [f1(Math.cos(a) * 30), f1(36 + Math.sin(a) * 16.500)]; });
     const drop = ([x, y], l, c) => pa(`M${x} ${y}l2.800 5L${x} ${f1(y + l)}l-2.800 ${f1(5 - l)}z`, c, `stroke="${LN}" stroke-width=".7"`), flake = (c, w, f, y = 36) => `<g transform="translate(0,${y}) scale(1,.55) rotate(30)">${crystal(34, c, w, f)}</g>`;
@@ -121,4 +142,4 @@ export const HOTEL = {
   },
   furbed: bed, icedesk: desk, aurorafire: fire, icedeer: deer, juicetower: juice, hatstand: cloak, furrug: rug,
 };
-export const HOTEL_UP = { iceslide: 134, furbed: 70, icedesk: 41, aurorafire: 70, icedeer: 92, juicetower: 62, hatstand: 98, furrug: 0 };
+export const HOTEL_UP = { iceslide: 134, icespiral: 150, furbed: 70, icedesk: 41, aurorafire: 70, icedeer: 92, juicetower: 62, hatstand: 98, furrug: 0 };

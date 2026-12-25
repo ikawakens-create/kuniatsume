@@ -7824,12 +7824,12 @@
 "file": "furn_95.png",
 "kind": "家具",
 "country": "（共通）",
-"name": "オーロラのすべり台",
+"name": "オーロラのらせん階段",
 "place": "床",
-"size": "3x2",
+"size": "2x2",
 "rarity": "ダイヤモンド",
 "note": "",
-"prompt": "a grand S-curved slide like a palace staircase, standing on clusters of ice crystals, with lace-like ice handrails, an aurora colored sliding lane and a pointed ice arch gate at the top. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"prompt": "a tall spiral staircase made of ice winding around a crystal column, with aurora colored steps, lace-like ice handrails and a pointed ice arch door at the top. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
 "a2": "",
 "can": false,
 "small": false,
@@ -7837,7 +7837,7 @@
 "noflip": false,
 "lamp": true,
 "artsize": 1,
-"shape": "iceslide"
+"shape": "icespiral"
 },
 {
 "id": "furn_96",

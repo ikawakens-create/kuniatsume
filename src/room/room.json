@@ -390,7 +390,7 @@
 "furn_92":["f",1,1,"","telescope",null,0.95],
 "furn_93":["f",1,1,"","flag",null,0.88],
 "furn_94":["f",1,1,"b","shards",null,0.58],
-"furn_95":["f",3,2,"b","iceslide"],
+"furn_95":["f",2,2,"b","icespiral"],
 "furn_96":["c",1,1,"b","icechandelier"],
 "furn_97":["f",2,2,"","furbed"],
 "furn_98":["f",2,1,"t","icedesk"],
