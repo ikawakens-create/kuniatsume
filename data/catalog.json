@@ -7696,7 +7696,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.22,
 "shape": "ufo"
 },
 {
@@ -7716,7 +7716,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.93,
 "shape": "nekonaut"
 },
 {
@@ -7736,7 +7736,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.93,
 "shape": "alien"
 },
 {
