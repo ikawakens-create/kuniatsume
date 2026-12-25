@@ -7756,7 +7756,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.92,
 "shape": "antenna"
 },
 {
@@ -7776,7 +7776,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.95,
 "shape": "telescope"
 },
 {
@@ -7796,7 +7796,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.88,
 "shape": "flag"
 },
 {
@@ -7816,7 +7816,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.58,
 "shape": "shards"
 },
 {
