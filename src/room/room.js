@@ -5,18 +5,22 @@ import CSS from './style.css';
 import { initBook } from './book.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
-import { HOME, pattern } from './pattern.js';
+import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, beam, pageColors } from './light.js';
 import { beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, artScale, icon, glow } from './draw.js';
-const NEON = ['furn_47', 'furn_66'];
-const NEON_COLOR = { furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
-const GLOW_AT = { furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
-const GLOW_X = { furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
-const GLOW_COLOR = { furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
+const NEON = ['furn_47', 'furn_66', 'furn_95']; // 自分で 光る もの（よるも 暗く しない）
+const NEON_COLOR = { furn_95: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
+const GLOW_AT = { furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
+const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
+// よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
+const CORE = { furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const LIT = { furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
+const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
-const KIRA = { furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const SKY = { wall_45: shooting, wall_46: aurora }; // よるの けしきで 動く もの
+const KIRA = { furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -70,7 +74,7 @@ export function initRoom(D) {
     const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k;
     return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
   }
-  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}" transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}"${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${fig(p).s}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
@@ -89,17 +93,18 @@ export function initRoom(D) {
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
     if (inGarden()) { const p = GARDEN_G.P(1.5, 2.6); return [[p[0] - 14, p[1] - 14, 62]]; }
-    return drawList().filter(p => has(meta(p.id), 'b') && !NEON.includes(p.id)).flatMap(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; const gx = p.f ? 1 - (GLOW_X[p.id] || .5) : GLOW_X[p.id] || .5; return [[a[0] + bx[0] + (bx[2] - bx[0]) * gx, a[1] + bx[1] + tall * (GLOW_AT[p.id] || (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35)), GLOW_SIZE[p.id] || (p.at === 'c' ? 92 : tall > 50 ? 84 : 58), GLOW_COLOR[p.id]]]; });
+    return drawList().filter(p => CORE[p.id] || has(meta(p.id), 'b') && !NEON.includes(p.id)).flatMap(p => { const a = at(p), { bx } = fig(p), tall = bx[3] - bx[1]; const gx = p.f ? 1 - (GLOW_X[p.id] || .5) : GLOW_X[p.id] || .5; return [...(NEON.includes(p.id) ? [] : [[a[0] + bx[0] + (bx[2] - bx[0]) * gx, a[1] + bx[1] + tall * (GLOW_AT[p.id] || (p.at === 'c' ? .75 : p.at === 'w' ? .5 : .35)), GLOW_SIZE[p.id] || (p.at === 'c' ? 92 : tall > 50 ? 84 : 58), GLOW_COLOR[p.id]]]), ...(CORE[p.id] || []).map(([u, v, r, c]) => [a[0] + bx[0] + (bx[2] - bx[0]) * (p.f ? 1 - u : u), a[1] + bx[1] + tall * v, r, c])]; });
   }
   // ネオンは 黄色く てらさず、自分の 色で 光らせる
   function neon() {
     if (inGarden()) return [];
     const l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; };
+    const lit1 = (q, s) => { const t = q ? sprite(q) : s; return dark() === 'rNi' ? `<g filter="url(#rNi)">${t}</g>` : t; };
     return l.flatMap((p, i) => {
       if (!NEON.includes(p.id)) return [];
       const b = box(p), front = l.slice(i + 1).filter(q => { const c = box(q); return !NEON.includes(q.id) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]; });
-      const bar = l.some(q => q.at === 'c') ? beamBar() : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
-      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => sprite(q)).join('') + bar + front.slice(n).map(q => sprite(q)).join(''), NEON_COLOR[p.id]]];
+      const bar = l.some(q => q.at === 'c') ? beamBar(skin('wall')) : '', c1 = front.findIndex(q => q.at === 'c'), n = c1 < 0 ? front.length : c1;
+      return [[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], p.s === 'L', sprite(p), front.slice(0, n).map(q => lit1(q)).join('') + lit1(null, bar) + front.slice(n).map(q => lit1(q)).join(''), NEON_COLOR[p.id], dark() === 'rNi' ? '' : dark()]];
     });
   }
   // キラキラは、手前の 物に かくれる 場所には 出さない
@@ -107,14 +112,28 @@ export function initRoom(D) {
     const l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; };
     return l.flatMap((p, i) => !KIRA[p.id] ? [] : KIRA[p.id].map(([u, v, r], n) => { const b = box(p); return [b[0] + (b[2] - b[0]) * (p.f ? 1 - u : u), b[1] + (b[3] - b[1]) * v, r, n]; }).filter(([x, y]) => !l.slice(i + 1).some(q => { const c = box(q); return x > c[0] && x < c[2] && y > c[1] && y < c[3]; })));
   }
+  // だんろの 口の 中は、よるも 暗く しないで 描き直す（手前の 物に かくれる ときは 出さない）
+  function flame() {
+    const l = drawList(), i = l.findIndex(p => p.id === 'furn_99'), p = l[i]; if (!p) return '';
+    const box = q => { const a = at(q), { bx } = fig(q); return [a[0] + bx[0], a[1] + bx[1], a[0] + bx[2], a[1] + bx[3]]; }, b = box(p), W = b[2] - b[0], H = b[3] - b[1], t = (u, v) => `${(b[0] + W * (p.f ? 1 - u : u)).toFixed(1)} ${(b[1] + H * v).toFixed(1)}`;
+    const m = [b[0] + W * (p.f ? .45 : .32), b[1] + H * .51, b[0] + W * (p.f ? .68 : .55), b[1] + H * .81];
+    if (l.slice(i + 1).some(q => { const c = box(q); return c[0] < m[2] && c[2] > m[0] && c[1] < m[3] && c[3] > m[1]; })) return '';
+    return `<clipPath id="rFm"><path d="M${t(.324, .75)}L${t(.324, .6)}Q${t(.345, .53)} ${t(.433, .508)}Q${t(.53, .56)} ${t(.55, .62)}L${t(.55, .813)}z"/></clipPath><g clip-path="url(#rFm)">${sprite(p)}</g>`;
+  }
+  const dark = () => skin('wall') === 'wall_46' ? 'rNi' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k))) el.style.setProperty('--' + n, c);
     const open = !inGarden() && isOpen(skin('wall')), night = open && k === 'yoru';
-    if (night) $('#rObjs').setAttribute('filter', 'url(#rNt)'); else $('#rObjs').removeAttribute('filter');
+    // こおりの ホテルは、物を 1つずつ 光らせる（ふちに オーロラの 色が つく）
+    const each = night && dark() === 'rNi';
+    for (const g of $('#rObjs').children) if (each && g.dataset.lit !== '') g.setAttribute('filter', `url(#${g.dataset.lit || 'rNi'})`); else g.removeAttribute('filter');
+    if (night && !each) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
-    if (!inGarden() && isNight(k) && skin('wall') === 'wall_45') $('#rBeam').innerHTML += shooting();
-    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (isNight(k) ? twinkle(sparkles()) : '');
+    if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
+    if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night) + (each ? flame() : '');
+    $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : '') + (isNight(k) ? twinkle(sparkles()) : ''); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
     if (inGarden() && isNight(was) !== isNight(k)) paper();
   }
   function lightButton() {
@@ -131,6 +150,7 @@ export function initRoom(D) {
       const id = skin('house'), h = houseFigure(id, ITEMS.has(id) ? item(id).art : null, light() === 'yoru'), p = GARDEN_G.P(1.5, 1.5);
       $('#rHouse').innerHTML = `<g transform="translate(${p}) scale(${GARDEN_G.k.toFixed(4)})">${h.s}</g>`; return;
     }
+    el.style.setProperty('--hook', skin('wall') === 'wall_46' ? '#8ea6cf' : '#8a6f5c'); // つるす ひもの 色
     $('#rHouse').innerHTML = ''; $('#rShell').innerHTML = shell(skin('wall'), skin('floor')); $('#rPat').innerHTML = pat('rWp', skin('wall')) + pat('rFl', skin('floor'));
   }
   function paint() {
@@ -139,7 +159,7 @@ export function initRoom(D) {
     // 外の けしきでは、たなと まどべは 使う ときだけ 出す
     const need = at => l.some(p => p.at === at) || !!cur && cur.spots.some(p => p.at === at), hide = !inGarden() && isOpen(skin('wall'));
     el.classList.toggle('noShelf', hide && !need('s')); el.classList.toggle('noSill', hide && !need('m'));
-    $('#rObjs').innerHTML = l.map((p, i) => (i === c1 ? beamBar() : '') + sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
+    $('#rObjs').innerHTML = l.map((p, i) => (i === c1 ? beamBar(skin('wall')) : '') + sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
     shine(); paintSpots();
   }
   function paintSpots() {
@@ -149,7 +169,7 @@ export function initRoom(D) {
     for (const p of sp) if (p.at === 'f') { const [w, d] = foot(meta(p.id), p.f); for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) cells.set((p.i + i) + ',' + (p.j + j), { ...p, i: p.i + i, j: p.j + j }); }
     $('#rFloor').innerHTML = [...cells.values()].map(p => glow(p, null, null, [1, 1], G())).join('');
     // まだ 何も つるして いない ときも、つるす 場所を えらぶ あいだは はりを 見せる
-    const bar = sp.some(p => p.at === 'c') && !L().some(p => p.at === 'c') ? beamBar() : '';
+    const bar = sp.some(p => p.at === 'c') && !L().some(p => p.at === 'c') ? beamBar(skin('wall')) : '';
     $('#rTop').innerHTML = bar + sp.filter(p => p.at !== 'f').map(g).join('');
   }
   function card(i, n) {
@@ -223,7 +243,7 @@ export function initRoom(D) {
     load(); D.save(); D.sfx('ok'); D.toast('もとの へやに もどしたよ'); update();
   }
   function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else { book.clear(); scene(); } update(); }
-  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); $('#rSvg').setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(skin('wall'), skin('floor')); }
+  function scene() { cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); for (const s of ['#rSvg', '#rAir']) $(s).setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(skin('wall'), skin('floor')); }
 
   // ---- えらぶ・置く ----
   function choose(p, placed) {
@@ -354,7 +374,7 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rBeam"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rLight" pointer-events="none"></g><g id="rTop"></g><g id="rGhost"></g></svg><div id="rLamp"></div></div><div id="rFoot"></div><div id="rBook"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rHouse"></g><g id="rBeam"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rLight" pointer-events="none"></g><g id="rTop"></g><g id="rGhost"></g></svg><svg id="rAir" viewBox="0 0 1 1" aria-hidden="true"></svg><div id="rLamp"></div></div><div id="rFoot"></div><div id="rBook"></div>`;
     book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     el.addEventListener('click', click);

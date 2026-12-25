@@ -1,5 +1,6 @@
 // 壁紙と 床の もよう。本物の絵（items/）が あれば それを、なければ ここの 仮の もようを くりかえす
 // 1まい = 40x40。[もよう, 地の色, 色1, 色2, 色3]
+import { crystal } from './crystal.js';
 import { SCENE_W, SCENE_H, SCENES, OVER } from './scene.js';
 const T = {
   wall_00: ['dotstripe', '#fdf0dc', '#fbe7cb', '#f3c9a2'],
@@ -18,7 +19,7 @@ const T = {
   wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
   wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
   wall_41: ['fruit', '#fff8e6', '#f0605f', '#ffd34d', '#5fae5a'], wall_42: ['neon', '#2c2352', '#ff6fc4', '#5fe0f0', '#ffe27a'], wall_43: ['volcano', '#ffe6c4', '#b9785a', '#f2643c', '#6fb06a'],
-  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'],
+  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#b4dcf1'],
   floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
   floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
   floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
@@ -29,7 +30,7 @@ const T = {
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
   floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
   floor_23: ['cobble', '#cdbfaa', '#e9dfcd', '#e0d4bf', '#f1e9da'],
-  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'],
+  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['one', '#cfe8f5'],
 };
 const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
 const TWO = [[10, 10], [30, 30]];
@@ -93,6 +94,11 @@ const M = {
   cobble: (a, b, c) => { const fan = (x, y) => [17, 11.5, 6].map((r, k) => { const n = [7, 5, 3][k], o = r + 2.4, i = r - 2.4; return Array.from({ length: n }, (_, q) => { const u = Math.PI * (1 + (q + .06) / n), v = Math.PI * (1 + (q + .94) / n), e = (w, d) => `${(x + Math.cos(w) * d).toFixed(1)} ${(y + Math.sin(w) * d).toFixed(1)}`; return `<path d="M${e(u, i)}L${e(u, o)}A${o} ${o} 0 0 1 ${e(v, o)}L${e(v, i)}A${i} ${i} 0 0 0 ${e(u, i)}" fill="${[a, b, c][(q + k) % 3]}"/>`; }).join(''); }).join('') + `<circle cx="${x}" cy="${y - 1.2}" r="2" fill="${c}"/>`, bed = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#cdbfaa"/>` + fan(x, y); return [[0, 0], [40, 0], [20, 10], [0, 20], [40, 20], [20, 30], [0, 40], [40, 40], [20, 50], [0, 60], [40, 60]].map(p => bed(...p)).join(''); },
   hex: (a, b) => `<path d="M10 0L20 7V20L10 27L0 20V7zM30 0L40 7V20L30 27L20 20V7z" fill="none" stroke="${a}" stroke-width="1.8"/><path d="M20 20V7M10 27V40M30 27V40" stroke="${a}" stroke-width="1.8"/><circle cx="10" cy="13" r="3" fill="${b}"/><circle cx="30" cy="13" r="3" fill="${b}"/><circle cx="20" cy="33" r="3" fill="${b}"/>`,
 };
+// くりかえさない ゆか（へや ぜんたいで 1まい。240 = 6マス）。まん中に 大きな 雪の 結晶
+M.one = () => '';
+const ONE = { floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
+export const isOne = id => !!ONE[id]; // 絵は 768x768（ゆか ぜんたいに 広げるので、大きい まま）
+export const FLOOR_GLOW = { floor_25: () => `<g opacity=".65" transform="translate(120,120)">${crystal(96, '#7ff5e6', 6.500)}${crystal(96, '#f0fffc', 2.200, '#c79bff50')}</g>` }; // よるに うっすら 光る もよう
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
 export const hasPattern = id => !!(T[id] && M[T[id][0]]);
 // 1まいの 大きさが ちがう 絵。月の じめんは クレーターが ななめから 見た だ円なので、たてに 1.4倍 のばして まるく する
@@ -105,6 +111,7 @@ export function pattern(pid, id, art) {
     const img = (v, f, c = '') => `<image${c} data-art="${id}" href="items/${f}.webp?v=${v}" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMax slice"/>`;
     return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(-157 4) scale(.56)' : 'translate(-86 1) scale(.31)'}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') + (OVER[id] ? OVER[id](pid === 'rWp') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
   }
+  if (ONE[id]) return `<pattern id="${pid}" width="240" height="240" patternUnits="userSpaceOnUse"${pid === 'rFl' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(4 4) scale(.383)' : 'translate(3 -9) scale(.29)'}"`}>${art ? `<image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="240" height="240" preserveAspectRatio="none"/>` : ONE[id]()}</pattern>`;
   if (art) { const s = TILE[id] || (id.startsWith('floor') ? 80 : 64), h = TILE_H[id] || s; return `<pattern id="${pid}" width="${s}" height="${h}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${h}" preserveAspectRatio="none"/></pattern>`; }
   const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
   return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;
