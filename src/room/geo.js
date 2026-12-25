@@ -21,7 +21,7 @@ const HANG = [[.15, 1.85], [1, 1], [1.85, .15]]; // i+j は どれも BEAM。だ
 // 木の はりの 場所（左の かべの j、右の かべの i）と、はりの 下の 高さ。かべの 絵や まどに かからない ように、おくの 角に 近く、かべの 上の ふちより 少し 下に わたす
 export const BEAM = 2, BEAM_Z = H - 9;
 // 仮の絵の 家具で、上が 何pxの 高さか
-export const TOPZ = { table: 27, chest: 38, shelf: 74, counter: 42, turtle: 26 };
+export const TOPZ = { table: 27, chest: 38, shelf: 74, counter: 42, turtle: 26, stump: 20 };
 
 export const has = (m, c) => m[3].includes(c);
 export const isSmall = m => has(m, 's') || has(m, 'l');

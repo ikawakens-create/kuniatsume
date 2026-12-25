@@ -1,6 +1,7 @@
 // じかんの ひかり：あさ・ひる・ゆう・よる・おやすみ（でんきを けした よる）
 // S.light が なければ 本当の 時計に あわせる（おやすみは 自分で えらんだ ときだけ）
-import { P, N, H, SILL } from './geo.js';
+import { P, N, H, HW, HH, SILL } from './geo.js';
+import { RIBBONS, ribbon, AURORA_DEFS } from './scene.js';
 export const LIGHTS = [['auto', '🕒', 'とけい'], ['asa', '🌅', 'あさ'], ['hiru', '☀️', 'ひる'], ['yuu', '🌇', 'ゆう'], ['yoru', '🌙', 'よる'], ['oyasumi', '💤', 'おやすみ']];
 export const byClock = h => h >= 5 && h < 10 ? 'asa' : h >= 10 && h < 16 ? 'hiru' : h >= 16 && h < 19 ? 'yuu' : 'yoru';
 export const isLight = k => LIGHTS.some(l => l[0] === k && k !== 'auto');
@@ -12,7 +13,7 @@ export const LIGHT_DEFS = '<radialGradient id="rGh"><stop offset="0" stop-color=
   '<radialGradient id="rGl"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85"/><stop offset=".3" stop-color="#ffd97a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient>' +
   [['rNp', '#ff4fa8'], ['rNc', '#2fd8ff'], ['rNo', '#ff9a3c']].map(([i, c]) => `<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".45" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') +
   `<clipPath id="rNw"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0), P(0, 0), P(0, N)])}"/></clipPath>` +
-  '<radialGradient id="rGj"><stop offset="0" stop-color="#ffe6c8" stop-opacity=".5"/><stop offset=".35" stop-color="#f59ae6" stop-opacity=".42"/><stop offset="1" stop-color="#c77af0" stop-opacity="0"/></radialGradient><radialGradient id="rGg"><stop offset="0" stop-color="#fff0a0" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc42e" stop-opacity=".42"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient><radialGradient id="rGo"><stop offset="0" stop-color="#ffc070" stop-opacity=".8"/><stop offset=".3" stop-color="#ff8a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="rGj"><stop offset="0" stop-color="#ffe6c8" stop-opacity=".5"/><stop offset=".35" stop-color="#f59ae6" stop-opacity=".42"/><stop offset="1" stop-color="#c77af0" stop-opacity="0"/></radialGradient><radialGradient id="rGb"><stop offset="0" stop-color="#eafcff" stop-opacity=".8"/><stop offset=".4" stop-color="#8fdcff" stop-opacity=".42"/><stop offset="1" stop-color="#5aa8ff" stop-opacity="0"/></radialGradient><radialGradient id="rGg"><stop offset="0" stop-color="#fff0a0" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc42e" stop-opacity=".42"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient><radialGradient id="rGo"><stop offset="0" stop-color="#ffc070" stop-opacity=".8"/><stop offset=".3" stop-color="#ff8a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>' +
   `<clipPath id="rNr"><polygon points="${pts([P(0, N, H), P(0, 0, H), P(N, 0, H), P(N, 0, -18), P(N, N, -18), P(0, N, -18)])}"/></clipPath>` +
   `<filter id="rNt" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="linear" slope="${(1 - TINT.yoru[1] + TINT.yoru[1] * parseInt(TINT.yoru[0].slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)}"/>`).join('')}</feComponentTransfer></filter>`;
 
@@ -24,6 +25,12 @@ export function sceneNight() {
   const [c, o] = TINT.yoru, dn = p => [p[0], p[1] + 18], A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
   const ring = [[[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]], [A, B, C, d, P(0, 0), a]].map(q => 'M' + pts(q).split(' ').join('L') + 'z').join('');
   return `<path d="${ring}" fill-rule="evenodd" fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"/>`;
+}
+// 雪の もりの よる：ゆれる オーロラ。かべの けしき（480x165、まん中が 角）の 場所に、細い 光の すじを 6組に 分けて ならべ、組ごとに 明るさを かえる
+export function aurora() {
+  const wall = (o, y, x0) => { const g = Array.from({ length: 6 }, () => ''); for (const [k, r] of RIBBONS.entries()) for (let x = x0, i = 0; x < x0 + 240; x += 6, i++) { const h = r[4] * (1 + .35 * Math.sin(x / 9 + k * 2)), b = ribbon(r, x + 3); g[(Math.floor(i / 2) + k * 3) % 6] += `<rect x="${x - x0}" y="${Math.max(0, b - h).toFixed(1)}" width="7" height="${Math.min(b, h).toFixed(1)}" fill="url(#${r[0]})"/>`; }
+    return `<g transform="matrix(${HW / 40},${y},0,1,${o[0]},${o[1]})">${g.map((s, n) => `<g class="rAu" style="animation-delay:${(-n * 1.700).toFixed(1)}s">${s}</g>`).join('')}</g>`; };
+  return AURORA_DEFS + wall(P(0, N, H), -HH / 40, 0) + wall(P(0, 0, H), HH / 40, 240);
 }
 // 宇宙の けしきの よる：ときどき 流れ星 [どちらの かべ, 角から どこまで（はじめ, おわり）, 高さ（はじめ, おわり）, 何秒目]。物の うしろに 描く
 const SHOOT = [['L', 1.6, 4.2, .93, .8, 1.5], ['R', 1.5, 3.7, .95, .86, 5], ['L', 2.8, 5.2, .9, .72, 8.5]];

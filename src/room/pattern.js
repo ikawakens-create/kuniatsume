@@ -18,7 +18,7 @@ const T = {
   wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
   wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
   wall_41: ['fruit', '#fff8e6', '#f0605f', '#ffd34d', '#5fae5a'], wall_42: ['neon', '#2c2352', '#ff6fc4', '#5fe0f0', '#ffe27a'], wall_43: ['volcano', '#ffe6c4', '#b9785a', '#f2643c', '#6fb06a'],
-  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'],
+  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#a9cdec'],
   floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
   floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
   floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
@@ -29,7 +29,7 @@ const T = {
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
   floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
   floor_23: ['cobble', '#cdbfaa', '#e9dfcd', '#e0d4bf', '#f1e9da'],
-  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'],
+  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['snowy', '#eaf1fa', '#d3e1f2', '#ffffff'],
 };
 const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
 const TWO = [[10, 10], [30, 30]];
@@ -88,6 +88,8 @@ const M = {
   foot: (a, b) => { const f = `<path d="M0 6Q-4 5-3 1L-7-4L-2-2L0-8L2-2L7-4L3 1Q4 5 0 6z" fill="${a}"/>`; return `<path d="M22 6q6 3 12 0M4 26q5 3 10 0" stroke="${b}" stroke-width="1.4" fill="none" stroke-linecap="round"/><g transform="translate(11,11) rotate(-15)">${f}</g><g transform="translate(29,30) rotate(15)">${f}</g>`; },
   // 月の クレーター
   crater: (a, b, c) => [[13, 12, 8.500], [32, 29, 5], [30, 7, 2.500], [9, 32, 3], [20, 24, 1.500]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${b}"/><circle cx="${x + r * .12}" cy="${y + r * .12}" r="${r * .78}" fill="${c}"/><path d="M${x - r * .8} ${y}A${r * .8} ${r * .8} 0 0 1 ${x} ${y - r * .8}" fill="none" stroke="${a}" stroke-width="${r * .28}" stroke-linecap="round"/>`).join(''),
+  // ふかふかの 雪
+  snowy: (a, b) => `<path d="M2 9q8-5 17 0q-9 3-17 0zM22 21q7-4 15 0q-8 3-15 0zM5 31q6-3 13 0q-7 3-13 0z" fill="${a}"/><path d="M3 7.500q7-4 15 0M23 19.500q6-3 13 0M6 29.800q5-2 11 0" stroke="${b}" stroke-width="1.200" fill="none" stroke-linecap="round"/>` + at([[30, 6], [12, 20], [32, 34], [24, 28]], `<path d="${star(1.6, .5, 4)}" fill="${b}"/>`),
   scene: () => '', // けしきの かべがみは scene.js
   // おうぎの 形に ならべた 石（パリの 石だたみ）
   cobble: (a, b, c) => { const fan = (x, y) => [17, 11.5, 6].map((r, k) => { const n = [7, 5, 3][k], o = r + 2.4, i = r - 2.4; return Array.from({ length: n }, (_, q) => { const u = Math.PI * (1 + (q + .06) / n), v = Math.PI * (1 + (q + .94) / n), e = (w, d) => `${(x + Math.cos(w) * d).toFixed(1)} ${(y + Math.sin(w) * d).toFixed(1)}`; return `<path d="M${e(u, i)}L${e(u, o)}A${o} ${o} 0 0 1 ${e(v, o)}L${e(v, i)}A${i} ${i} 0 0 0 ${e(u, i)}" fill="${[a, b, c][(q + k) % 3]}"/>`; }).join(''); }).join('') + `<circle cx="${x}" cy="${y - 1.2}" r="2" fill="${c}"/>`, bed = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#cdbfaa"/>` + fan(x, y); return [[0, 0], [40, 0], [20, 10], [0, 20], [40, 20], [20, 30], [0, 40], [40, 40], [20, 50], [0, 60], [40, 60]].map(p => bed(...p)).join(''); },
@@ -107,5 +109,5 @@ export function pattern(pid, id, art) {
   }
   if (art) { const s = TILE[id] || (id.startsWith('floor') ? 80 : 64), h = TILE_H[id] || s; return `<pattern id="${pid}" width="${s}" height="${h}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${h}" preserveAspectRatio="none"/></pattern>`; }
   const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
-  return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;
+  return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' || k === 'snowy' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;
 }
