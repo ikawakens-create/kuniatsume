@@ -25,6 +25,8 @@ export const THEMES = [
     { more: [['furn_54', { f: [0, 4, 1] }], ['furn_44', { f: [4, 0] }], ['furn_43', { f: [0, 0] }], ['furn_56', { f: [0, 0] }], ['furn_46', { f: [1, 4] }], ['furn_55', { f: [5, 4] }], ['furn_47', { w: ['L', 0, 1] }]], prize: [[12, 500]] }],
   ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 4] }], ['furn_49', { f: [0, 3, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { m: 0 }], ['furn_06', { f: [0, 1] }], ['furn_61', { f: [1, 0] }], ['furn_58', { f: [5, 0] }], ['furn_60', { f: [2, 5] }], ['furn_59', { f: [5, 2] }]],
     { more: [['furn_59', { f: [0, 5] }], ['furn_60', { f: [3, 5] }]], prize: [[12, 500]] }],
+  ['safari', 'サバンナの サファリ', '🦁', 'wall_50', 'floor_29', [['furn_bw_1', { f: [1, 2] }], ['furn_tz_1', { f: [0, 4, 1] }], ['furn_ke_2', { c: 2 }], ['item_za_2', { f: [0, 0] }], ['item_zw_2', { f: [3, 0] }], ['item_ug_2', { f: [5, 0] }], ['item_ke_1', { f: [5, 2] }], ['item_zm_2', { f: [3, 5] }], ['item_na_2', { f: [5, 4] }]],
+    { prize: [[11, 500]] }],
 ].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 

@@ -39,6 +39,7 @@ for i,(n,r,sub) in enumerate(FLOORS,1):
     rows.append(dict(id=f'floor_{i:02d}',file=f'floor_{i:02d}.png',kind='床',country='',name=n,place='床全体',size='',rarity=RAR[r],note='',prompt=f"{sub}. {FLOORSTYLE}."))
 for i,(n,r,sub) in enumerate(EXTERIORS,1):
     rows.append(dict(id=f'house_{i:02d}',file=f'house_{i:02d}.png',kind='外装',country='',name=n,place='家',size='',rarity=RAR[r],note='',prompt=f"{sub}. {EXTSTYLE}."))
+for id_,(kind,a2,n,pl,sz,r,sub) in COUNTRY_MORE.items(): add(kind,id_,names[a2],n,pl,sz,r,sub)
 # 国（a2。共通は空）・家具として あつかう置物・のせられる印
 can={f'furn_{a}_1' for a,v in COUNTRY_FURN.items() if v[4]}|set(CAN_PUT)
 SHAPE_OF={i:k for k,v in SHAPES.items() for i in v.split()}
@@ -54,7 +55,7 @@ for r in rows:
     r['noflip']=r['id'] in NO_FLIP
     r['lamp']=r['id'] in LAMPS
     r['artsize']=ART_SIZE.get(r['id'],1)
-    r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' and (not r['small'] or r['id'] in SHAPE_OF) else ''
+    r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' and (not r['small'] or r['id'] in SHAPE_OF) else SHAPE_OF.get(r['id'],'')
 # checks
 assert len({r['id'] for r in rows})==len(rows)
 assert all(SHAPE_OF.get(i) in ('table','chest','shelf','counter','turtle','icedesk','dougu','kirikabu') for i in can)  # 物をのせられる家具は、上が平らな形

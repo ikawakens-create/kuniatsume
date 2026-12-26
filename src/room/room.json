@@ -54,7 +54,7 @@
 "item_ar_2":["w",1,1,"",""],
 "item_ar_3":["f",1,1,"s",""],
 "item_za_1":["g",2,2,"l",""],
-"item_za_2":["f",1,1,"",""],
+"item_za_2":["f",1,1,"","kirin"],
 "item_za_3":["w",1,1,"",""],
 "item_es_1":["g",2,2,"l",""],
 "item_es_2":["w",1,1,"",""],
@@ -98,7 +98,7 @@
 "item_eg_1":["g",2,2,"l",""],
 "item_eg_2":["w",1,1,"",""],
 "item_eg_3":["f",1,1,"s",""],
-"item_ke_1":["f",1,1,"s",""],
+"item_ke_1":["f",1,1,"","lion"],
 "item_ke_2":["w",1,1,"",""],
 "item_ke_3":["g",2,2,"l",""],
 "item_ma_1":["c",1,1,"b",""],
@@ -473,5 +473,12 @@
 "furn_cl_1":["f",1,1,"b","lamp"],
 "furn_co_1":["f",2,1,"t","table"],
 "furn_cu_1":["f",2,1,"","sofa"],
-"furn_nz_1":["f",2,1,"","sofa"]
+"furn_nz_1":["f",2,1,"","sofa"],
+"furn_bw_1":["f",3,2,"b","mizube"],
+"furn_tz_1":["f",2,1,"b","safaricar"],
+"furn_ke_2":["c",1,1,"b","beadlamp"],
+"item_ug_2":["f",1,1,"","tsuru"],
+"item_zm_2":["f",1,1,"","kaba"],
+"item_zw_2":["f",1,1,"","iwa"],
+"item_na_2":["f",1,1,"","meerkat"]
 }
