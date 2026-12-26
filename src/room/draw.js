@@ -4,7 +4,7 @@ import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
-import { leafEdge, branch, soil } from './mori.js';
+import { leafEdge, branch, soil, kawa } from './mori.js';
 import { PANYA, panya, hariBall } from './kari_panya.js';
 
 const f1 = v => Math.round(v * 10) / 10;
@@ -53,7 +53,7 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_49: { open: true, sill: '#a87346', shelf: '#a87346', top: ['#6db95c', '#5fae58'], side: ['#8a9f6a', '#75895a'], leaves: true },
+const WALL_SKIN = { wall_49: { open: true, sill: '#a87346', shelf: '#a87346', top: ['#6db95c', '#5fae58'], side: ['#8a6847', '#74553a'], leaves: true },
    wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
    wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', top: ['#7d5233', '#6d4529'], side: ['#5f3c24', '#4f301c'], beam: ['#a06c42', '#7a4c2c', '#4f301c', '#6d4529', '#5f3c24'], kawara: true },
    wall_46: { open: true, sill: '#d3ecf8', shelf: '#d3ecf8', top: ['#f2fbff', '#dff2fb'], side: ['#b9dbec', '#9cc7df'], beam: ['#eefaff', '#b4dcf1', '#86bfe2', '#a5d3ea', '#8cc4e2'] },
@@ -133,7 +133,7 @@ export function shell(wall, floor) {
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
-  if (k.leaves) s += `<g class="rDay">${leafEdge()}</g>`;
+  if (k.leaves) s += kawa([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]]) + kawa([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c]) + `<g class="rDay">${leafEdge()}</g>`;
   if (k.kawara) s += kawara(A, B) + kawara(B, C);
   if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${k.grass[(u + L + 1) % 2]}"/>`; }
   const sill = box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill), shelf = box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);

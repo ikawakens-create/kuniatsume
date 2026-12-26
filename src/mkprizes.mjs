@@ -59,7 +59,7 @@ export async function makePrizes() {
     const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
   const ids = new Set(out.map(r => r[0]));
-  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
+  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');

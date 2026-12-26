@@ -106,10 +106,12 @@ export function spots(id, n, f, meta, list, G = ROOM_G) {
 }
 
 // おくの ものから 順に ならべる（ゆかの もの だけ。しくものが いちばん 先）
+// どちらが 手前でも よい ならび（ななめ どうし）の ときは、いつも 手前に 描く もの。くまの ぼうしに、うしろの 木の 葉が かぶらない ように
+const FRONT = ['furn_123'];
 export function order(list, meta) {
   const fl = list.filter(p => p.at === 'f'), rug = fl.filter(p => has(meta(p.id), 'r')), rest = fl.filter(p => !has(meta(p.id), 'r'));
   const R = new Map(rest.map(p => [p, rect(p, meta(p.id))]));
-  const behind = (a, b) => { const x = R.get(a), y = R.get(b); return x.i + x.w <= y.i || x.j + x.d <= y.j ? !(y.i + y.w <= x.i || y.j + y.d <= x.j) || x.i + x.j + (x.w + x.d) / 2 < y.i + y.j + (y.w + y.d) / 2 : false; };
+  const behind = (a, b) => { const x = R.get(a), y = R.get(b); return x.i + x.w <= y.i || x.j + x.d <= y.j ? !(y.i + y.w <= x.i || y.j + y.d <= x.j) || (FRONT.includes(b.id) !== FRONT.includes(a.id) ? FRONT.includes(b.id) : x.i + x.j + (x.w + x.d) / 2 < y.i + y.j + (y.w + y.d) / 2) : false; };
   const out = [], left = rest.slice();
   while (left.length) {
     let k = left.findIndex(a => !left.some(b => b !== a && behind(b, a)));

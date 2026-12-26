@@ -104,15 +104,47 @@ def ha(im):
 def mori_kabe(im):
     """ふかい もりの かべがみ（wall_49）。地面が 広いと、角で 折れて 坂に 見えるので、下を 切って 木を 少し のばす。主役の 木が 目立つ ように、幹の こい 茶色を うすい もやで やわらげる。夜の 絵（月）も ここで 作る"""
     a = np.array(im.convert('RGB').crop((0, 0, 1493, 455)).resize((1440, 495), Image.LANCZOS)).astype(float)
-    lum = a @ np.array([.3, .59, .11]); dark = np.clip((150 - lum) / 110, 0, 1)[..., None]
-    day = a * (1 - .25 - .24 * dark) + np.array([222, 240, 200.]) * (.25 + .24 * dark)
+    lum = a @ np.array([.3, .59, .11]); dark = np.clip((150 - lum) / 110, 0, 1)[..., None]; y, x = np.mgrid[0:495, 0:1440]
+    b = 255 * (a / 255) ** .72; g = b.mean(-1, keepdims=True); b = g + (b - g) * 1.22  # 明るい 朝の 森
+    asa = (np.exp(-((x - 720) / 420) ** 2 - ((y - 190) / 300) ** 2) * .2)[..., None]  # まん中から さす 朝の 光
+    day = b * (1 - .06 - .26 * dark) + np.array([214, 238, 178.]) * (.06 + .26 * dark); day = day * (1 - asa) + np.array([255, 250, 214.]) * asa
     t = lum[..., None] / 255; n = np.array([14, 26, 58.]) * (1 - t) + np.array([92, 140, 178.]) * t ** 1.15 + a * np.array([.04, .1, .08])
-    y, x = np.mgrid[0:495, 0:1440]; d = np.hypot((x - 290) * .7, y - 205 - (x - 290) * .35)  # ななめの かべに はったとき まるく 見える ように
-    sora = np.clip((np.array(Image.fromarray(lum.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(float) - 88) / 14, 0, 1)  # 木の すきま
-    n += (np.exp(-(d / 95) ** 2) * (.25 + .5 * sora))[..., None] * np.array([80, 84, 62.])
-    m = (np.clip(37 - d, 0, 1.5) / 1.5 * sora)[..., None]; ana = sum(np.clip((r - np.hypot((x - 290) * .7 - u, y - 205 - (x - 290) * .35 - v)) / 2, 0, 1) for u, v, r in ((-10, -9, 8), (12, 6, 10), (-6, 16, 6)))[..., None]
+    # 月は 左の 大きな 木の えだの 下。ななめの かべに はったとき まるく 見える 形で、木の うしろに かくす
+    u, v = (x - 300) * .7, y - 160 - (x - 300) * .35; d = np.hypot(u, v); k = Image.new('L', (1440, 495)); p = ImageDraw.Draw(k)
+    p.polygon([(120, 495), (150, 240), (180, 0), (265, 0), (258, 133), (322, 100), (333, 0), (440, 0), (440, 72), (375, 101), (330, 107), (300, 128), (258, 175), (244, 210), (228, 330), (215, 495)], fill=255)  # 大きな 木
+    sora = 1 - np.array(k.filter(ImageFilter.GaussianBlur(1))) / 255.
+    n += (np.exp(-(d / 90) ** 2) * (.2 + .5 * sora))[..., None] * np.array([84, 86, 60.])
+    m = (np.clip(31 - d, 0, 1.5) / 1.5 * sora)[..., None]; ana = sum(np.clip((r - np.hypot(u - p0, v - q0)) / 2, 0, 1) for p0, q0, r in ((-7, -7, 6), (11, 4, 8), (-4, 14, 5)))[..., None]
     n = n * (1 - m) + (np.array([255, 246, 204.]) - ana * np.array([22, 22, 26.])) * m
     return [Image.fromarray(v.clip(0, 255).astype(np.uint8)) for v in (day, n)]
+
+def tsuchi(im):
+    """ゆかの 手前の 土の ふち（floor_28_tsuchi.webp）。草は こみちの 絵から とり、土は 絵の 色に あわせて ぬる"""
+    W, H = 1200, 90; r = np.random.default_rng(8); S = 3
+    noise = lambda w, h: np.array(Image.fromarray((r.random((h, w)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(float) / 255 - .5
+    y = np.linspace(0, 1, H)[:, None, None]; a = np.array([170, 122, 80.]) * (1 - y) + np.array([112, 76, 50.]) * y
+    a = a * (1 + (noise(40, 5) * .22 + noise(120, 9) * .16 + noise(400, 30) * .1)[..., None])
+    e = Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.LANCZOS); d = ImageDraw.Draw(e)
+    for _ in range(26):  # 小石
+        x, v, w = r.random() * W, 48 + r.random() * 34, 5 + r.random() * 8; h = w * (.6 + r.random() * .2); c = np.array([176, 158, 136]) * (.85 + r.random() * .25); q = lambda k, dx=0, dy=0: tuple(S * z for z in (x - w * k + dx, v - h * k + dy, x + w * k + dx, v + h * k + dy))
+        d.ellipse(q(1), fill=tuple(int(z * .72) for z in c), outline=(78, 54, 38), width=3); d.ellipse(q(.72, -w * .12, -h * .16), fill=tuple(int(z) for z in c))
+    for _ in range(12):  # ほそい 根
+        x, v = r.random() * W, 30 + r.random() * 14; l = [(x * S, v * S)]
+        for _ in range(6):
+            x += 7 + r.random() * 6; v += r.random() * 7 - 1; l.append((x * S, v * S))
+        d.line(l, fill=(126, 88, 58), width=5, joint='curve')
+    e = e.filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.LANCZOS)
+    g = im.convert('RGB').crop((620, 90, 1000, 180)); kusa = Image.new('RGB', (W, H))
+    for n in range(4):
+        kusa.paste(g if n % 2 == 0 else g.transpose(Image.FLIP_LEFT_RIGHT), (n * 380, 0))
+    m, o = Image.new('L', (W * S, H * S)), Image.new('L', (W * S, H * S))
+    for x in range(-6, W + 6, 5):  # 草の 先が たれる
+        b = 21 + 5 * np.sin(x / 47) + 4 * np.sin(x / 19 + 1); l, s, w = 9 + r.random() * 15, (r.random() - .5) * 12, 3 + r.random() * 2.5
+        for k, t in ((o, 1), (m, 0)):
+            ImageDraw.Draw(k).polygon([(z * S, q * S) for z, q in ((x - w - t, 0), (x + w + t, 0), (x + w + t, b), (x + s + w * .4, b + l * .6), (x + s, b + l + t * 1.5), (x + s - w * .5 - t, b + l * .55), (x - w - t, b))], fill=255)
+    m, o = (k.resize((W, H), Image.LANCZOS) for k in (m, o)); kage = Image.fromarray((np.roll(np.array(o.filter(ImageFilter.GaussianBlur(4))), 5, 0) * .45).astype(np.uint8))
+    e.paste((70, 46, 32), (0, 0), kage); e.paste((74, 98, 50), (0, 0), o); e.paste(kusa, (0, 0), m)
+    return e
 
 def main(src):
     os.makedirs(OUT, exist_ok=True)
@@ -135,6 +167,7 @@ def main(src):
             if pid == 'floor_27':  # まわりに うつった となりの マットを 切り、3まいx3まいだけに する
                 im = ImageEnhance.Color(im.convert('RGB').crop((47, 47, 978, 978))).enhance(1.45)
             if pid == 'floor_28':
+                tsuchi(im).save(os.path.join(OUT, 'floor_28_tsuchi.webp'), quality=88, method=6)
                 im = im.crop((8, 8, 1016, 1016))
             im = im.convert('RGB').resize((768, 768), Image.LANCZOS)
         elif size == 'T':
