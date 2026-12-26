@@ -298,9 +298,10 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
+const STAND = { furn_123: [.42, 15, 1], furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
 const LIFT = { furn_116: 3, furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
-const ROUND = ['furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
+const PAN = 'furn_121'; // 葉は 広いが 根もとは せまいので、かげを 小さく
+const ROUND = [PAN, 'furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 // はりから 2本の ひもで つるす もの [上の はしの 高さ, ひもの 左右, ひもの 下]。DAY_ONLY = よるは ひるの 絵を かくす もの（形が 大きく かわる）
 const HANG = { furn_107: [-14.5, 21.7, 12.500] }, DAY_ONLY = ['furn_107', 'furn_117'];
 // 箱から とびだす もの。箱の 口の 手前の ふち [左から, 上から] より 上だけ ばねで のびちぢみ（.rBoing）する
@@ -311,6 +312,10 @@ const popSvg = (id, img, x0, y0, W, h) => {
   const clip = (k, y, d) => `<clipPath id="rPu${n}${k}"><path d="M${-far} ${y}V${f1(a[1] + d)}${line(d)}L${far} ${f1(b[1] + d)}V${y}z"/></clipPath>`;
   return `<g class="rNight">${clip('a', far, -.6)}${clip('b', -far, .6)}<g clip-path="url(#rPu${n}a)">${img}</g><g class="rBoing" style="transform-origin:${f1(l[1][0])}px ${f1(l[1][1])}px"><g clip-path="url(#rPu${n}b)">${img}</g></g></g>`;
 };
+// もりの パンがま：さわると、だいに ならんだ パンが 3つ とびだす。[まん中の x, y, はば, 高さ]（絵の よこはばを 1と して）
+const TOBU = { furn_121: [[.289, .8, .046, .034], [.429, .833, .034, .026], [.487, .858, .036, .029]] };
+let toNo = 0;
+const tobuSvg = (id, img, x, y, W) => TOBU[id].map(([u, v, rx, ry], i) => { const n = toNo++, X = f1(x + u * W), Y = f1(y + v * W); return `<clipPath id="rTo${n}"><ellipse cx="${X}" cy="${Y}" rx="${f1(rx * W)}" ry="${f1(ry * W)}"/></clipPath><g class="rPan rTobu" style="transform-origin:${X}px ${Y}px;animation-delay:${i * .13}s"><g clip-path="url(#rTo${n})">${img}</g></g>`; }).join('');
 export function figure(it, m, flag, opt = {}) {
   const flip = !!opt.flip && !has(m, 'n'), small = isSmall(m), [w, d] = [m[1], m[2]];
   let s, bx;
@@ -318,10 +323,11 @@ export function figure(it, m, flag, opt = {}) {
     const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k, up = opt.bare ? 0 : FLOAT[it.id] || 0, st = STAND[it.id], dx = st ? (.5 - st[0]) * W : 0;
     const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + (HANG[it.id] ? HANG[it.id][0] : CORD) : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1) - up - (LIFT[it.id] || 0);
     const hang = HANG[it.id], cord = m[0] === 'c' && !hang ? hook(CORD + 1) : '';
-    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * .2)}" rx="${f1(W * (LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', it.id === 'furn_116' ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
+    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * (it.id === PAN ? .13 : .2))}" rx="${f1(W * (it.id === PAN ? .3 : LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (it.id === PAN ? .11 : LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', it.id === 'furn_116' ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
     if (it.id === MERRY && !opt.bare) s = `<image href="items/${MERRY}_kara.webp?v=${v}" ${box}/>` + s.replace('<image', '<image class="rHorse"'); // 馬は 回る ときだけ canvas に 描く
+    if (TOBU[it.id] && !opt.bare) s += tobuSvg(it.id, s, dx - W / 2, down - h, W);
     if (hang) s += [-1, 1].map(k => `<path d="M${k * hang[1]}-2V${hang[2]}" stroke="#4a2f20" stroke-width="2.600"/><path d="M${k * hang[1]}-2V${hang[2]}" stroke="#c9a063" stroke-width="1.400"/><circle cx="${k * hang[1]}" cy="${hang[2]}" r="1.900" fill="#3d3a40"/>`).join('');
     if (HOT[it.id]) s += `<g transform="translate(${f1(dx)},0)">${glowSvg(HOT[it.id], W, h, down)}</g>`;
     if (it.id === CASTLE) s += `<g class="rPark">${parked('rPk' + popNo++)}</g>`; // 門で とまって いる きしゃ
@@ -357,8 +363,13 @@ export function figure(it, m, flag, opt = {}) {
 // よるに 明るく なる まど（絵の中の 場所。1024x1024 の 絵で [まん中の x, 下の y, はば, 高さ, かたむき]。art = 絵の 左上と 大きさ）
 const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [239, 672, 27, 38, .5], [489, 790, 28, 40, .5], [562, 738, 25, 48, .5], [623, 738, 25, 48, -.5], [690, 787, 27, 34, -.5], [866, 633, 27, 44, -.5]] },
   furn_116: { art: [72, 334, 880], bars: 1, l: [[511, 520, 35, 52, .33], [663, 625, 34, 57, -.4], [654, 490, 26, 42, -.4]] } };
+const HIKARI = ['furn_121', 'furn_122'];
 export function madoSvg(it, m) {
   if (PANYA[m[4]] && !it.art) return m[0] === 'c' ? `<g transform="translate(0,${CORD})">${panya(m[4], 1, 1)}</g>` : panya(m[4], 1, 1);
+  if (HIKARI.includes(it.id)) { // 光る 所だけの 絵（id_hikari.webp）を 重ねる
+    const [x, y, aw, , v] = it.art, { bx } = figure(it, m, null, { bare: true }), k = (bx[2] - bx[0]) / aw, box = `x="${f1(bx[0] - x * k)}" y="${f1(bx[1] - y * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
+    return `<image href="items/${it.id}_hikari.webp?v=${v}" ${box}/>` + (TOBU[it.id] ? tobuSvg(it.id, `<image href="items/${it.id}.webp?v=${v}" ${box}/>`, bx[0], bx[1], bx[2] - bx[0]) : '');
+  }
   const { art: [ax, ay, aw], l, bars } = WINDOWS[it.id], { bx } = figure(it, m, null), k = (bx[2] - bx[0]) / aw;
   return l.map(([x, y, w, h, t]) => `<path transform="translate(${f1(bx[0] + (x - ax) * k)},${f1(bx[1] + (y - ay) * k)}) scale(${k.toFixed(4)}) matrix(1,${t},0,1,0,0)" d="M${-w / 2} 0V${-h + w / 2}A${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h + w / 2}V0z" fill="#ffe27a" stroke="#8a5a2c" stroke-width="3"/>${bars ? `<path transform="translate(${f1(bx[0] + (x - ax) * k)},${f1(bx[1] + (y - ay) * k)}) scale(${k.toFixed(4)}) matrix(1,${t},0,1,0,0)" d="M0 0V${-h}M${-w / 2} ${-h * .45}H${w / 2}" stroke="#a9743f" stroke-width="3.500"/>` : ''}`).join('');
 }

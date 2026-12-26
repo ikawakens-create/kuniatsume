@@ -14,7 +14,7 @@
 import csv, os, sys
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(D, '..', 'prototypes', 'nano'))
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 import numpy as np
 import finish_items as F
 
@@ -50,6 +50,38 @@ def kodomo_wall(im):
     out[-82:-76] *= np.linspace(1, .93, 6)[:, None, None]
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
+WEAK = {'furn_%d' % n: .12 for n in range(121, 129)}  # もりの パンやさん：もとの 絵の 色を のこす（ふつうは .5）
+
+def kinoko_ten(im):
+    """きのこの パンやさん（furn_122）。かさの 白っぽい 点は 毒きのこに 見えるので、まわりの 色で うめる"""
+    a = np.array(im.convert('RGBA')).astype(float); rng = np.random.default_rng(1)
+    for x, y, rx, ry, t in ((514, 194, 84, 54, -35), (622, 129, 20, 16, 0), (403, 226, 19, 16, 0), (413, 269, 19, 17, 0), (612, 258, 30, 25, -30), (966, 208, 68, 50, 32), (891, 302, 39, 37, 0), (1057, 235, 19, 19, 0), (1119, 343, 20, 18, 0), (246, 387, 53, 38, -20), (597, 533, 37, 25, 20), (1084, 507, 43, 43, 0), (1137, 481, 18, 23, 0)):
+        cx, cy, rx, ry, t = 150 + x / 2, 130 + y / 2, rx / 2, ry / 2, np.radians(t); R = int(max(rx, ry)) + 8
+        x0, y0 = int(cx) - R, int(cy) - R; q = a[y0:y0 + 2 * R, x0:x0 + 2 * R, :3]
+        Y, X = np.mgrid[0:2 * R, 0:2 * R]; X = X + x0 - cx; Y = Y + y0 - cy
+        d = np.hypot((X * np.cos(t) + Y * np.sin(t)) / rx, (Y * np.cos(t) - X * np.sin(t)) / ry); m = d < 1.05; f = q.copy(); f[m] = q[(d > 1.05) & (d < 1.3)].mean(0)
+        for _ in range(900):  # ふちの 色を なめらかに 中へ のばす
+            g = (np.roll(f, 1, 0) + np.roll(f, -1, 0) + np.roll(f, 1, 1) + np.roll(f, -1, 1)) / 4; f[m] = g[m]
+        f[m] += rng.normal(0, 2.2, m.sum())[:, None]  # 紙の ざらつき
+        w = np.clip((1.12 - d) / .1, 0, 1)[..., None]; q[:] = q * (1 - w) + f * w
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+KAMADO_KUCHI = [(0.362, 0.784), (0.362, 0.729), (0.374, 0.704), (0.397, 0.686), (0.426, 0.680), (0.455, 0.688), (0.477, 0.710), (0.494, 0.742), (0.498, 0.833), (0.461, 0.831), (0.452, 0.812), (0.426, 0.807), (0.407, 0.812), (0.390, 0.797)]  # 絵の 左上から、よこはばを 1と した 場所
+MAME = [(.324, .465), (.047, .483), (.958, .487), (.408, .507), (.114, .51), (.502, .523), (.902, .535), (.732, .565), (.823, .566)]
+def hikari(im, pid):
+    """よるも 暗く しない 所（水晶・かまどの 火・豆電球）だけの 絵。id_hikari.webp に する"""
+    a = np.array(im).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]; H, W = r.shape; m = Image.new('L', (W, H)); d = ImageDraw.Draw(m)
+    ys, xs = np.where(a[..., 3] > 10); x0, y0, k = xs.min(), ys.min(), xs.max() + 1 - xs.min()
+    if pid == 'furn_121':
+        blue = (b > 125) & (b - r > 28) & (b - g > -6); blue[y0 + int(k * .68):] = False
+        d.polygon([(x0 + u * k, y0 + v * k) for u, v in KAMADO_KUCHI], fill=255); m = np.array(m) | np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)))
+    else:
+        m = np.array(m)
+        for u, v in MAME:
+            Y, X = np.ogrid[0:H, 0:W]; m |= ((np.hypot(X - x0 - u * k, Y - y0 - v * k) < k * .021) * 255).astype(np.uint8)
+    out = a.astype(np.uint8).copy(); out[..., 3] = np.minimum(out[..., 3], np.array(Image.fromarray(m).filter(ImageFilter.GaussianBlur(.8))))
+    return Image.fromarray(out)
+
 def main(src):
     os.makedirs(OUT, exist_ok=True)
     rows = list(csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')))[1:]
@@ -72,11 +104,15 @@ def main(src):
         elif size == 'T':
             im = im.convert('RGB').resize((512, 512), Image.LANCZOS)
         else:
+            if pid == 'furn_122':
+                im = kinoko_ten(im)
             c, foot = F.trim(F.remove_bg(im))
             if center == '全体' or size == 'L':
                 foot = (c.width / 2, foot[1])
-            im = F.place(F.normalize_color(c, TARGET), foot, size)
+            im = F.place(F.normalize_color(c, TARGET, WEAK.get(pid, .5)), foot, size)
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
+        if pid in ('furn_121', 'furn_122'):
+            hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):
         print('art_list.csv に ありません:', files[s])

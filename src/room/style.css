@@ -65,7 +65,7 @@
 .rFl{animation:rFl 4s steps(12) infinite alternate}
 @keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}
 /* もりの パンやさん：かまどから とびだす パン、ころがる ハリネズミ、ホタル、もりの 目 */
-.panPon .rPan{animation:rPon .95s cubic-bezier(.3,0,.6,1) backwards;transform-box:fill-box;transform-origin:50% 60%}@keyframes rPon{0%{transform:none}8%{transform:scale(1.12,.75)}48%{transform:translateY(-50px) rotate(190deg) scale(1.25)}86%{transform:rotate(360deg)}92%{transform:rotate(360deg) scale(1.15,.8)}100%{transform:rotate(360deg)}}
+.panPon .rPan{animation:rPon .95s cubic-bezier(.3,0,.6,1) backwards;transform-box:fill-box;transform-origin:50% 60%}.rTobu{display:none}.panPon .rTobu{display:inline;transform-box:view-box}@keyframes rPon{0%{transform:none}8%{transform:scale(1.12,.75)}48%{transform:translateY(-50px) rotate(190deg) scale(1.25)}86%{transform:rotate(360deg)}92%{transform:rotate(360deg) scale(1.15,.8)}100%{transform:rotate(360deg)}}
 .panPon .rHi{animation:rHi .3s ease-in-out 4 alternate}@keyframes rHi{to{transform:scale(1.08,1.25)}}
 .hB{display:none}.rKoro .hB{display:inline;animation:rKoro 2.6s ease-in-out}.rKoro .hN{display:none}.rKoro .hK{animation:rKuru 2.6s ease-in-out;transform-box:fill-box;transform-origin:center}
 @keyframes rKoro{0%,8%{transform:none}46%,54%{transform:translate(var(--x),var(--y))}92%,100%{transform:none}}@keyframes rKuru{0%,8%{transform:none}46%,54%{transform:rotate(var(--r))}92%,100%{transform:none}}

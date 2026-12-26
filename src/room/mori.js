@@ -38,7 +38,7 @@ export function leafEdge(night) {
   l.push([B[0], B[1] + 1, 2]); // てっぺんの すきまを うめる
   return l.map(([x, y, i]) => pa(puff(x, y + 3, 13.500, 9 + i % 3 * 2.500, 9), c[i % 2], `stroke="${c[3]}" stroke-width="1.500" stroke-linejoin="round"`)).join('') + l.map(([x, y, i]) => `<path d="${puff(x - 1, y, 9, 5 + i % 3, 8, 1.2)}" fill="${c[2]}"/>`).join('');
 }
-export const branch = (x0, x1, y) => pa(`M${x0 - 2} ${y - 7}Q${(x0 + x1) / 2} ${y - 13} ${x1 + 2} ${y - 7}L${x1 + 2} ${y - 1}Q${(x0 + x1) / 2} ${y - 1} ${x0 - 2} ${y}z`, '#a87346') + `<path d="M${x0 + 12} ${y - 6}Q${(x0 + x1) / 2} ${y - 10} ${x1 - 20} ${y - 6}" fill="none" stroke="#c99566" stroke-width="1.300" stroke-linecap="round"/>` + [[x0 - 1, 9], [x1 + 1, 9]].map(([x, r]) => ['rDay', 'rNight'].map((k, n) => `<g class="${k}">${pa(puff(x, y - 4, r, r * .7, 8), n ? '#4fa08e' : '#7fc563', `stroke="${O}" stroke-width="1.200"`)}</g>`).join('')).join('');
+export const branch = (x0, x1, y) => pa(`M${x0 - 2} ${y - 7}Q${(x0 + x1) / 2} ${y - 13} ${x1 + 2} ${y - 7}L${x1 + 2} ${y - 1}Q${(x0 + x1) / 2} ${y - 1} ${x0 - 2} ${y}z`, '#a87346') + `<path d="M${x0 + 12} ${y - 6}Q${(x0 + x1) / 2} ${y - 10} ${x1 - 20} ${y - 6}" fill="none" stroke="#c99566" stroke-width="1.300" stroke-linecap="round"/>` + [[x0 - 1, 9], [x1 + 1, 9]].map(([x, r]) => ['rDay', 'rNight'].map((k, n) => `<g class="${k}">${pa(puff(x, y - 4, r, r * .7, 8), n ? '#6fbf74' : '#7fc563', `stroke="${O}" stroke-width="1.200"`)}</g>`).join('')).join('');
 // 草と 土の ふち（どんぐり・ミミズ・小石）
 export function soil(a, b, mat, shade) {
   const L = N * 40, face = (o, y, k) => { let d = `M0 0H${L}V7`; for (let i = 0; i < 20; i++) d += `q-3 ${3 + i % 3 * 2}-6 ${i % 2 ? 1 : 0}t-6 ${i % 2 ? -1 : 0}`; const c = h => shade(h, k);

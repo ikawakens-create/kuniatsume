@@ -8356,7 +8356,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.52,
 "shape": "kamado"
 },
 {
@@ -8376,7 +8376,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.06,
 "shape": "kinoko"
 },
 {
