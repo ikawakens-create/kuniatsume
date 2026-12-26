@@ -64,7 +64,22 @@ def hoshi(im):  # ペンギンの 街灯：はなれた 星と ぼんやりし�
     A = np.array(im); l, _ = nd.label(A[..., 3] > 200); n = np.bincount(l.ravel()); n[0] = 0; big = np.isin(l, np.where(n > 20000)[0])
     z = np.zeros(big.shape, bool); z[90:470, 470:760] = True; keep = nd.gaussian_filter(nd.binary_dilation(big, iterations=1).astype(float), .7)
     A[..., 3] = np.where(z, A[..., 3] * np.where(big, 1, keep * (A[..., 3] > 60)), A[..., 3]).astype('uint8'); return Image.fromarray(A)
-for n, fix, tsuku in (('capy', None, [(640, 228, 235, 0)]), ('llama', None, [(318, 222, 200, 0)]), ('frog', fukuro, [(600, 446, 180, 0)]), ('penguin', hoshi, [(362, 420, 190, 1), (655, 462, 150, 0)])):
+def rope(im):  # ナマケモノ：ロープが 通る 所で 手足が 切れて いるので、みじかい ロープを うしろに 入れる（色と 太さは 庭の ロープと 同じ）
+    b = Image.new('RGBA', (2048, 2048)); d = ImageDraw.Draw(b)
+    for c, w in (((90, 60, 46, 255), 68), ((138, 98, 72, 255), 34)):
+        p = [(800, 370), (1770, 312)]; d.line(p, fill=c, width=w); [d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c) for x, y in p]
+    b = b.resize((1024, 1024), Image.LANCZOS); b.alpha_composite(im); return b
+def shikaku(im): b = Image.new('RGBA', (1152, 1152)); b.alpha_composite(im, (0, 144)); return b
+def mizu(cx, cy, rx, ry):  # 水に つかる 物：下の はしを 水の 色に なじませ、まわりに 波の わを 足す
+    def f(im):
+        A = np.array(im).astype(np.float32); yy, xx = np.mgrid[0:1024, 0:1024]; r = np.hypot((xx - cx) / rx, (yy - cy) / ry)
+        t = np.clip((r - .86) / .14, 0, 1) * (yy > cy) * .55; A[..., :3] = A[..., :3] * (1 - t[..., None]) + np.array([38, 160, 172]) * t[..., None]
+        b = Image.new('RGBA', (1024, 1024)); d = ImageDraw.Draw(b); d.ellipse((cx - rx * 1.05, cy - ry * 1.02, cx + rx * 1.05, cy + ry * 1.16), fill=(12, 98, 116, 105)); b = b.filter(ImageFilter.GaussianBlur(9)); l = Image.new('RGBA', (1024, 1024)); d = ImageDraw.Draw(l)
+        for k, a0, a1, o in ((1.06, 15, 165, 215), (1.17, 28, 100, 150), (1.17, 112, 150, 150)): d.arc((cx - rx * k, cy - ry * k, cx + rx * k, cy + ry * k * 1.03), a0, a1, fill=(226, 255, 250, o), width=8)
+        b.alpha_composite(l.filter(ImageFilter.GaussianBlur(1.2))); b.alpha_composite(Image.fromarray(A.astype('uint8'))); return b
+    return f
+for n, fix, tsuku in (('jaguar', None, [(512, 470, 210, 0)]), ('sloth', rope, [(212, 385, 210, 1)]), ('hachi', shikaku, [(306, 385, 115, 1), (868, 385, 115, 0)]), ('gondola', None, [(556, 432, 135, 0)]), ('flamingo', mizu(512, 735, 360, 160), [(436, 200, 170, 1), (585, 248, 170, 0)]), ('booby', mizu(512, 765, 226, 108), [(612, 238, 205, 0)]),
+    ('capy', None, [(640, 228, 235, 0)]), ('llama', None, [(318, 222, 200, 0)]), ('frog', fukuro, [(600, 446, 180, 0)]), ('penguin', hoshi, [(362, 420, 190, 1), (655, 462, 150, 0)])):
     im = Image.open(M + n + '.png').convert('RGBA'); im = fix(im) if fix else im; h = im.copy()
     for x, y, t, hidari in tsuku:
         k = t / hane.height; p = hane.resize((round(hane.width * k), t), Image.LANCZOS); hx = HX * k

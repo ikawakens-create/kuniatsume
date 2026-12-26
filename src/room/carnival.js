@@ -1,23 +1,22 @@
-// カーニバルの にわ「アマゾンの カーニバル」。島・家・インコは 本物の 絵（作り方は data/carnival_art.py）。カピバラ・リャマ・カエル・ペンギンも 本物。**ほかの 動物6こ・頭の 羽・けしきは 仮**（three.js の 見本から 作った。本物の 絵が 届いたら かえる）
+// カーニバルの にわ「アマゾンの カーニバル」。島・家・インコは 本物の 絵（作り方は data/carnival_art.py）。動物10こも 本物。**頭の 羽と けしきは 仮**（three.js の 見本から 作った。本物の 絵が 届いたら かえる）
 // 景品（KARI）も 仮の id。公開の 前に data/assets_catalog.py へ うつす
 import { GARDEN_G } from './geo.js';
 import { DEFS } from './nanbei.js';
-const V = 'k2';
 export const KARI = [
   ['carni_ie', 'コンゴウインコの カーニバルの いえ', 'br', 6, 'house', [98, 95, 316, 354, 'k4']],
-  ['carni_gondola', 'メガネグマの ロープウェイ', 'bo', 5, 'item', [98, 26, 317, 460, V]],
-  ['carni_hachi', 'ハチドリの はなかざり', 'co', 4, 'item', [26, 159, 460, 327, V]],
-  ['carni_sloth', 'ロープに ぶらさがる ナマケモノ', 've', 3, 'item', [97, 180, 389, 306, V]],
+  ['carni_gondola', 'メガネグマの ロープウェイ', 'bo', 5, 'item', [108, 69, 296, 373, 'k6']],
+  ['carni_hachi', 'ハチドリの はなかざり', 'co', 4, 'item', [23, 146, 466, 233, 'k6']],
+  ['carni_sloth', 'ロープに ぶらさがる ナマケモノ', 've', 3, 'item', [67, 67, 385, 376, 'k6']],
   ['carni_capy', 'カピバラの たいこ', 'uy', 3, 'item', [111, 73, 290, 367, 'k5']],
   ['carni_llama', 'リャマの おりもの ぐるま', 'pe', 3, 'item', [61, 81, 391, 369, 'k5']],
   ['carni_frog', 'カエルの ハープ', 'py', 2, 'item', [94, 69, 324, 382, 'k5']],
-  ['carni_jaguar', 'ジャガーの まるい こや', 'gy', 2, 'item', [96, 26, 320, 460, V]],
+  ['carni_jaguar', 'ジャガーの まるい こや', 'gy', 2, 'item', [85, 67, 342, 378, 'k6']],
   ['carni_penguin', 'ペンギンの タンゴ', 'ar', 2, 'item', [143, 50, 228, 420, 'k5']],
-  ['carni_flamingo', 'フラミンゴの しおの みずうみ', 'cl', 2, 'item', [94, 99, 322, 387, V]],
-  ['carni_booby', 'アオアシカツオドリの ダンス', 'ec', 2, 'item', [111, 99, 290, 387, V]],
+  ['carni_flamingo', 'フラミンゴの しおの みずうみ', 'cl', 2, 'item', [64, 94, 385, 371, 'k6']],
+  ['carni_booby', 'アオアシカツオドリの ダンス', 'ec', 2, 'item', [120, 83, 277, 366, 'k6']],
 ];
 const g = (w, d, k) => ['g', w, d, '', 'box', null, k], o = ['o', 1, 1, '', ''];
-export const KARI_ROOM = { carni_capy: g(2, 2, .76), carni_llama: g(1, 2, 1.12), carni_frog: g(2, 2, .93), carni_jaguar: g(2, 2, 1.157), carni_penguin: ['g', 1, 1, 'b', 'box', null, 1.75], carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
+export const KARI_ROOM = { carni_capy: g(2, 2, .69), carni_llama: g(1, 2, 1.12), carni_frog: g(2, 2, .93), carni_jaguar: g(2, 2, 1.18), carni_penguin: ['g', 1, 1, 'b', 'box', null, 1.75], carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
 
 // あつめた 数で 少しずつ 豪華に: 4 旗と あかり・道の 色、7 頭の 羽と 島の 花、9 インコが つばさを 広げる・川の 花、ぜんぶ にじと 紙ふぶき・おどる
 const dan = (n, all) => n >= all ? 4 : n >= 9 ? 3 : n >= 7 ? 2 : n >= 4 ? 1 : 0;
@@ -39,7 +38,7 @@ function shell(night, sky, n, all) {
   return s + rope(night) + img(`shima${Math.min(2, d)}${y}`, -20, 90, 400, 350);
 }
 // 外の 景品 [id, まん中の x, 下の はしの y, はば]
-const SOTO = [['carni_hachi', 179, 63, 73], ['carni_gondola', 52, 157, 60], ['carni_sloth', 330, 143, 75], ['carni_booby', 27, 471, 73], ['carni_flamingo', 278, 482, 82]];
+const SOTO = [['carni_hachi', 179, 62, 96], ['carni_gondola', 36, 189, 54], ['carni_sloth', 346, 209, 82], ['carni_booby', 27, 471, 78], ['carni_flamingo', 278, 482, 104]];
 
 // ---- えらべる 庭 ---- G: マスと 見える はんい。edit: もようがえの あいだの はんい（マスを 大きく 見せる）
 export const NIWA = [
