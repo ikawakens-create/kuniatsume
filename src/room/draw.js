@@ -5,7 +5,7 @@ import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G,
 import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
 import { leafEdge, branch, soil, kawa } from './mori.js';
-import { KARI, savannaEdge, savannaGrass, acaciaBeam } from './savanna.js';
+import { KARI, savannaEdge, acaciaBeam } from './savanna.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -136,7 +136,6 @@ export function shell(wall, floor) {
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
   if (k.leaves) s += kawa([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]]) + kawa([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c]) + `<g class="rDay">${leafEdge()}</g>`;
-  if (WALL_SKIN[wall] && WALL_SKIN[wall].savanna) s += savannaGrass();
   if (k.kawara) s += kawara(A, B) + kawara(B, C);
   if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${k.grass[(u + L + 1) % 2]}"/>`; }
   const sill = box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill), shelf = box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
@@ -332,7 +331,7 @@ export function figure(it, m, flag, opt = {}) {
     const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k, up = opt.bare ? 0 : FLOAT[it.id] || 0, st = STAND[it.id], dx = st ? (.5 - st[0]) * W : 0;
     const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + (HANG[it.id] ? HANG[it.id][0] : CORD) : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1) - up - (LIFT[it.id] || 0);
     const hang = HANG[it.id], cord = m[0] === 'c' && !hang ? hook(CORD + 1) : '';
-    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') || it.id === 'furn_bw_1' ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * (it.id === PAN ? .13 : .2))}" rx="${f1(W * (it.id === PAN ? .3 : LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (it.id === PAN ? .11 : LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', it.id === 'furn_116' ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
+    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') || it.id === 'furn_bw_1' ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * (it.id === PAN ? .13 : .2))}" rx="${f1(W * (it.id === PAN ? .3 : LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (it.id === PAN ? .11 : LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', ['furn_116', 'furn_tz_1'].includes(it.id) ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
     if (it.id === MERRY && !opt.bare) s = `<image href="items/${MERRY}_kara.webp?v=${v}" ${box}/>` + s.replace('<image', '<image class="rHorse"'); // 馬は 回る ときだけ canvas に 描く

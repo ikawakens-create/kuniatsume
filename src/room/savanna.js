@@ -1,5 +1,5 @@
 // 「サバンナの サファリ」の 仮の絵：けしき（wall_50）・ゆか（floor_29）・草と 土の ふち・アカシアの はり・景品（KARI）
-// 本物の絵（items/）が 入ると、けしき・ゆか・KARI の 絵は つかわれなく なる。ぜんぶ そろったら その 部分は 消して よい（ふち・草・はり・鼻の 水は のこす）
+// 本物の絵（items/）が 入ると、けしき・ゆか・KARI の 絵は つかわれなく なる。ぜんぶ そろったら その 部分は 消して よい（ふち・はり・鼻の 水は のこす）
 import { P, HW, HH, H, N } from './geo.js';
 import { puff } from './mori.js';
 const O = '#5a3722', f = v => Math.round(v * 10) / 10;
@@ -173,8 +173,5 @@ export function savannaEdge(a, b, mat, shade) {
     return `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><rect width="${L}" height="18" fill="${shade('#cf7d45', k)}"/><path d="M0 11q30-3 60 0t60 0t60 0t60 0V18H0z" fill="${shade('#a95c34', k)}"/><path d="${d}z" fill="${shade('#dcb254', k)}"/>${[[40, 13], [110, 14], [180, 12]].map(([x, q]) => `<ellipse cx="${x}" cy="${q}" rx="5" ry="2.6" fill="${shade('#e8b48a', k)}"/>`).join('')}</g>`; };
   return face(a, HH / 40, 1) + face(b, -HH / 40, .86);
 }
-// かべの 下の 草
-const grass = c => Array.from({ length: 13 }, (_, i) => [P(0, .25 + i * .46), P(.25 + i * .46, 0)].map(([x, y], k) => tuft(x, y + 2, .62 + (i + k) % 3 * .1, c[(i + k) % 2])).join('')).join('');
-export const savannaGrass = () => `<g class="rDay">${grass(['#c99c3c', '#d9b04c'])}</g><g class="rNight">${grass(['#77693f', '#857448'])}</g>`;
 // アカシアの えだの はり
 export const acaciaBeam = (a, b, y) => { const m = (a + b) / 2; return pa(`M${a - 2} ${y - 5}Q${a + 26} ${y - 10} ${m} ${y - 8}T${b + 2} ${y - 6}L${b + 1} ${y}Q${m + 40} ${y - 1.5} ${m} ${y - 1}T${a - 1} ${y + 1}z`, '#9a6a40') + [[a + 8, y - 8, 22, 6.5], [b - 8, y - 9, 24, 6.5]].map(([x, v, rx, ry]) => pa(puff(x, v, rx, ry, 9, 1.2), '#8fb04a', st(1.3)) + `<path d="${puff(x - 2, v - 2, rx * .7, ry * .5, 8, 1.2)}" fill="#aeca62"/>`).join(''); };

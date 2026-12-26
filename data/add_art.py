@@ -60,21 +60,13 @@ def mizube(im):
     im = im.convert('RGBA'); a = np.minimum(np.array(im)[..., 3], np.array(m.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1)))); im.putalpha(Image.fromarray(a)); return im
 
 def safari_kabe(im):
-    """キリマンジャロの かべがみ（wall_50）。地面が 広いと 角で 折れて 坂に 見えるので、下を 切る。夜の 絵が 届くまでは、昼の 絵を 青く 暗く して 星を 足した ものを 夜に つかう"""
+    """キリマンジャロの かべがみ（wall_50。昼も 夜も 同じ 切りかた）。地面が 広いと 角で 折れて 坂に 見えるので、下を 切る。
+    右の かべは ななめに はるので、太陽と 月を ぎゃくに ゆがめて、部屋で まんまるに 見せる（ふちは なめらかに 元の 絵へ）"""
     w, h = im.size; im = im.convert('RGB').crop((0, round(h * .062), w, round(h * .062) + round(w * 495 / 1440))).resize((1440, 495), Image.LANCZOS)
-    # 右の かべは ななめに はるので、太陽を ぎゃくに ゆがめて、部屋で まんまるに 見せる（ふちは なめらかに 元の 絵へ）
     X, Y = np.meshgrid(np.arange(1440.), np.arange(495.)); dx, dy = X - 1090, Y - 223; t = np.clip((130 - np.hypot(dx, dy)) / 60, 0, 1); t = t * t * (3 - 2 * t)
     sx, sy = X + (dx * .82 - dx) * t, Y + (dy * 1.18 + dx * .41 - dy) * t; o = np.array(im).astype(float); x0, y0 = sx.astype(int).clip(0, 1438), sy.astype(int).clip(0, 493); fx, fy = (sx - x0)[..., None], (sy - y0)[..., None]
     a = (o[y0, x0] * (1 - fx) + o[y0, x0 + 1] * fx) * (1 - fy) + (o[y0 + 1, x0] * (1 - fx) + o[y0 + 1, x0 + 1] * fx) * fy
-    im = Image.fromarray(a.clip(0, 255).astype(np.uint8)); a /= 255; lum = a.mean(-1, keepdims=True)
-    sun = np.clip((lum - .86) / .1, 0, 1) * np.clip(1.6 - np.hypot(np.arange(1440)[None] - 1090, np.arange(495)[:, None] - 223)[..., None] / 62, 0, 1)  # 太陽の 所は 月に 見せる
-    n = (a * .35 + lum * .65) ** 1.25 * np.array([.27, .33, .68]); n = n * (1 - sun) + np.array([1, .96, .80]) * sun
-    m = Image.new('L', (1440, 495)); d = ImageDraw.Draw(m); r = np.random.default_rng(9)
-    for _ in range(110):
-        x, y, q = r.uniform(0, 1440), r.uniform(0, 210) ** 1.0, r.uniform(1, 2.6)
-        if np.hypot(x - 1090, y - 223) > 95: d.ellipse((x - q * 1.4, y - q, x + q * 1.4, y + q), fill=int(r.uniform(110, 255)))
-    s = np.array(m)[..., None] / 255.; n = n * (1 - s) + s
-    return im, Image.fromarray((n * 255).clip(0, 255).astype(np.uint8))
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 def kinoko_ten(im):
     """きのこの パンやさん（furn_122）。かさの 白っぽい 点は 毒きのこに 見えるので、まわりの 色で うめる"""
@@ -100,6 +92,9 @@ def hikari(im, pid):
     ys, xs = np.where(a[..., 3] > 10); x0, y0, k = xs.min(), ys.min(), xs.max() + 1 - xs.min()
     if pid == 'furn_bw_1':  # 水晶と 水
         blue = (b > 95) & (b - r > 22) & (b - g > -8); m = np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(3)))
+    elif pid == 'furn_tz_1':  # ヘッドライト
+        for u, v in ((.75, .709), (.924, .629)): d.ellipse((x0 + (u - .021) * k, y0 + (v - .026) * k, x0 + (u + .021) * k, y0 + (v + .026) * k), fill=255)
+        m = np.array(m)
     elif pid == 'furn_121':
         blue = (b > 125) & (b - r > 28) & (b - g > -6); blue[y0 + int(k * .68):] = False
         d.polygon([(x0 + u * k, y0 + v * k) for u, v in KAMADO_KUCHI], fill=255); m = np.array(m) | np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)))
@@ -222,7 +217,7 @@ def main(src):
             if pid == 'wall_49':
                 im, yoru = mori_kabe(im, src); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
             if pid == 'wall_50':
-                im, yoru = safari_kabe(im); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
+                im = safari_kabe(im); safari_kabe(Image.open(os.path.join(src, 'safari_kabe_yoru.jpg'))).save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
             if pid == 'wall_48':
                 im = kodomo_wall(im)
             im = im.convert('RGB'); h = round(im.width * 495 / 1440)
@@ -252,11 +247,11 @@ def main(src):
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
         if pid == 'furn_121':
             ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)
-        if pid in ('furn_121', 'furn_122', 'furn_124', 'furn_bw_1'):
+        if pid in ('furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1'):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):
-        if s not in ('panya_ana', 'panya_fukuro'): print('art_list.csv に ありません:', files[s])  # この 2まいは かべの 絵に 重ねる
+        if s not in ('panya_ana', 'panya_fukuro', 'safari_kabe_yoru'): print('art_list.csv に ありません:', files[s])  # これらは かべの 絵に 重ねる
 
 if __name__ == '__main__':
     main(sys.argv[1])
