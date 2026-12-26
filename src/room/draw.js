@@ -5,7 +5,6 @@ import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G,
 import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
 import { leafEdge, branch, soil, kawa } from './mori.js';
-import { PANYA, panya, hariBall } from './kari_panya.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -125,6 +124,7 @@ export function shell(wall, floor) {
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
   let s = k.soil ? soil(a, b, mat, shade) : k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
+  if (k.leaves) { const [x, y] = P(0, 0, H); s += ['rDay" stroke="#c9d9a8', 'rNight" stroke="#3a6b8e'].map(c => `<path class="${c}" d="M${f1(x)} ${f1(y)}v${H}" stroke-width="1.5"/>`).join(''); } // 角の つぎ目から うしろの 色が 見えない ように
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}">${k.open ? `<rect x="${W}" width="${W}" height="${H}" fill="url(#rWp)" transform="translate(${-W})"/>` : `<rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`}`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
@@ -314,6 +314,11 @@ const popSvg = (id, img, x0, y0, W, h) => {
 };
 // もりの パンがま：さわると、だいに ならんだ パンが 3つ とびだす。[まん中の x, y, はば, 高さ]（絵の よこはばを 1と して）
 const TOBU = { furn_121: [[.289, .8, .046, .034], [.429, .833, .034, .026], [.487, .858, .036, .029]] };
+// おつかいの ハリネズミ：さわると 立つ 絵 → すわる 絵（_suwaru）→ まんまるの 絵（_maru）と かわって ころがる。顔の 大きさが 3まいで 同じに なる ように、はばを きめる。絵を かえたら HARI_V を ふやす。down = 足もとの 高さ
+const MARU = 38, SUWARU = [40, 45], HARI_V = 1;
+const hariSvg = (tatsu, down) => { const r = MARU / 2, d = down - 1.5, o = `style="transform-origin:0 ${f1(d)}px"`, img = (n, w, h) => `<image href="items/furn_125_${n}.webp?v=${HARI_V}" x="${-w / 2}" y="${f1(d - h)}" width="${w}" height="${h}"/>`;
+  const kemuri = [[-19, -2, 5], [-13, 1, 4], [19, -2, 5], [13, 1, 4], [-24, 0, 3], [24, 0, 3]].map(([x, y, k]) => `<ellipse cx="${x}" cy="${f1(d + y)}" rx="${k}" ry="${f1(k * .72)}"/>`).join('');
+  return `<g class="hN" ${o}>${tatsu}</g><g class="hM">${shadow(0, down - 6, 15)}<g class="hT" ${o}>${img('suwaru', ...SUWARU)}</g></g><g class="hB">${shadow(0, down - 6, 14)}<g class="hS" ${o}><g class="hK" style="transform-origin:0 ${f1(d - r)}px">${img('maru', MARU, MARU)}</g></g></g><g class="hD" ${o} fill="#f3e8cf">${kemuri}</g>`; };
 let toNo = 0;
 const tobuSvg = (id, img, x, y, W) => TOBU[id].map(([u, v, rx, ry], i) => { const n = toNo++, X = f1(x + u * W), Y = f1(y + v * W); return `<clipPath id="rTo${n}"><ellipse cx="${X}" cy="${Y}" rx="${f1(rx * W)}" ry="${f1(ry * W)}"/></clipPath><g class="rPan rTobu" style="transform-origin:${X}px ${Y}px;animation-delay:${i * .13}s"><g clip-path="url(#rTo${n})">${img}</g></g>`; }).join('');
 export function figure(it, m, flag, opt = {}) {
@@ -334,12 +339,9 @@ export function figure(it, m, flag, opt = {}) {
     if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
     if (up) s = `<g class="rFl">${s}</g>`; // ふわふわ（かげと 光は 動かさない）
     s = cord + sh + s;
-    if (it.id === 'furn_125' && !opt.bare) s = `<g class="hN">${s}</g>` + hariBall(); // さわると 丸く なる
+    if (it.id === 'furn_125' && !opt.bare) s = hariSvg(s, down); // さわると 丸く なる
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
-  } else if (PANYA[m[4]]) { // もりの パンやさんの 仮の絵
-    const [, x0, y0, x1, y1, dx = 0] = PANYA[m[4]], q = [x0 + dx, y0, x1 + dx, y1]; s = panya(m[4], opt.bare);
-    if (m[0] === 'c') { s = hook(CORD + 1) + `<g transform="translate(0,${CORD})">${s}</g>`; bx = [q[0], q[1] + CORD, q[2], q[3] + CORD]; } else { if (dx) s = `<g transform="translate(${dx},0)">${s}</g>`; bx = q; }
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -366,8 +368,7 @@ const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [
   furn_116: { art: [72, 334, 880], bars: 1, l: [[511, 520, 35, 52, .33], [663, 625, 34, 57, -.4], [654, 490, 26, 42, -.4]] } };
 const HIKARI = ['furn_121', 'furn_122', 'furn_124'];
 export function madoSvg(it, m) {
-  if (PANYA[m[4]] && !it.art) return m[0] === 'c' ? `<g transform="translate(0,${CORD})">${panya(m[4], 1, 1)}</g>` : panya(m[4], 1, 1);
-  if (HIKARI.includes(it.id)) { // 光る 所だけの 絵（id_hikari.webp）を 重ねる
+  if (HIKARI.includes(it.id)) { if (!it.art) return ''; // 光る 所だけの 絵（id_hikari.webp）を 重ねる
     const [x, y, aw, , v] = it.art, { bx } = figure(it, m, null, { bare: true }), k = (bx[2] - bx[0]) / aw, box = `x="${f1(bx[0] - x * k)}" y="${f1(bx[1] - y * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     return `<image href="items/${it.id}_hikari.webp?v=${v}" ${box}/>` + (TOBU[it.id] ? tobuSvg(it.id, `<image href="items/${it.id}.webp?v=${v}" ${box}/>`, bx[0], bx[1], bx[2] - bx[0]) : '');
   }

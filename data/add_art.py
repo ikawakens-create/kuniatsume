@@ -146,6 +146,10 @@ def tsuchi(im):
     e.paste((70, 46, 32), (0, 0), kage); e.paste((74, 98, 50), (0, 0), o); e.paste(kusa, (0, 0), m)
     return e
 
+def maru(im):
+    """丸まった ハリネズミ（furn_125_maru.webp）。ころがしても 地面から うかない ように、まんまるに そろえて いっぱいに 入れる"""
+    c, _ = F.trim(F.remove_bg(im)); return F.normalize_color(c.resize((250, 250), Image.LANCZOS), TARGET, WEAK['furn_125'])
+
 def main(src):
     os.makedirs(OUT, exist_ok=True)
     rows = list(csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')))[1:]
@@ -155,7 +159,7 @@ def main(src):
         if not r or r[0] not in files:
             continue
         stem, pid, size, center = (x.strip() for x in (r + [''])[:4])
-        im = Image.open(os.path.join(src, files[stem]))
+        im = moto = Image.open(os.path.join(src, files[stem]))
         if size == 'K':  # けしきの かべがみ。よこ いっぱいで、上の あまりを 切る
             if pid == 'wall_49':
                 im, yoru = mori_kabe(im); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
@@ -179,6 +183,10 @@ def main(src):
             if center == '全体' or size == 'L':
                 foot = (c.width / 2, foot[1])
             im = F.place(F.normalize_color(c, TARGET, WEAK.get(pid, .5)), foot, size)
+        if stem == 'panya_hari_maru':  # さわったときだけ 出る 絵
+            maru(moto).save(os.path.join(OUT, 'furn_125_maru.webp'), quality=90, method=6); print('ok', files[stem], '-> furn_125_maru'); continue
+        if stem == 'panya_hari_suwaru':  # 立つ 絵と 丸い 絵の 間に 出る、すわった 絵
+            c, _ = F.trim(F.remove_bg(moto)); F.normalize_color(c.resize((round(c.width * 250 / c.height), 250), Image.LANCZOS), TARGET, WEAK[pid]).save(os.path.join(OUT, 'furn_125_suwaru.webp'), quality=90, method=6); print('ok', files[stem], '-> furn_125_suwaru'); continue
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
         if pid == 'furn_121':
             ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)

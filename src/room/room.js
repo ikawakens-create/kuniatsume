@@ -144,11 +144,12 @@ export function initRoom(D) {
   // ハリネズミは 丸く なって、あいて いる となりの マスまで ころがって もどる。どこも あいて いなければ、その場で くるくる 回る
   function roll(p) {
     const g = $(`#rObjs [data-hari="${p.n}"]`); if (!g || g.classList.contains('rKoro')) return;
-    const [i, j] = [[1, 0], [0, -1], [0, 1], [-1, 0]].find(([a, b]) => canPut({ ...p, i: p.i + a, j: p.j + b }, meta, L(), G())) || [0, 0], x = (i - j) * 28;
+    // 2マス あいて いれば 2マス、だめなら 1マス
+    const go = [[1, 0], [0, -1], [0, 1], [-1, 0]], open = (a, b) => canPut({ ...p, i: p.i + a, j: p.j + b }, meta, L(), G()), one = go.filter(([a, b]) => open(a, b)), two = one.find(([a, b]) => open(a * 2, b * 2)), [i, j] = two ? two.map(v => v * 2) : one[0] || [0, 0], x = (i - j) * 28;
     // よるは、うしろの 光る 物の 上にも おなじ 絵が 重なって いる ので、ぜんぶ いっしょに 動かす
     const all = el.querySelectorAll(`[data-hari="${p.n}"]`), X = x * (p.f ? -1 : 1);
-    all.forEach(e => { e.style.setProperty('--x', X + 'px'); e.style.setProperty('--y', (i + j) * 14 + 'px'); e.style.setProperty('--r', (X < 0 ? -720 : 720) + 'deg'); e.classList.add('rKoro'); });
-    D.sfx('ok'); setTimeout(() => all.forEach(e => e.classList.remove('rKoro')), 2600);
+    all.forEach(e => { e.style.setProperty('--x', X + 'px'); e.style.setProperty('--y', (i + j) * 14 + 'px'); e.style.setProperty('--r', (X < 0 ? -360 : 360) + 'deg'); e.classList.add('rKoro'); });
+    D.sfx('ok'); setTimeout(() => all.forEach(e => e.classList.remove('rKoro')), 3800);
   }
   function tapDoor(e) {
     if (edit || inGarden() || spin || pickLight) return;
