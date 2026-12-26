@@ -13,7 +13,7 @@ import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, sho
 import { initKisha, onRail, TRACK, CASTLE, MERRY } from './kisha.js';
 import { moriNight, hotaru } from './mori.js';
 import { HANA, mizuSvg } from './savanna.js';
-import { isJimen, sotoSvg, inSoto, NIWA_CORE, JIKO } from './nanbei.js';
+import { sotoSvg, inSoto, NIWA_CORE } from './carnival.js';
 import { NIWA, niwaOf, inkoOpen } from './carnival.js';
 import { HOT, beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
@@ -25,8 +25,8 @@ const JACK = 'furn_117'; // さわると とびだす びっくりばこ
 const MADO = { furn_114: 'tsumikishiro', furn_116: 'ehon', furn_121: 'kamado', furn_122: 'kinoko', furn_124: 'hachi', furn_bw_1: 'mizube', furn_tz_1: 'safaricar', furn_ke_2: 'beadlamp' }; // よるも まどだけ 明るい もの
 const NEON = ['furn_bw_1', 'furn_tz_1', 'furn_ke_2', 'furn_121', 'furn_122', 'furn_124', 'furn_114', 'furn_116', 'furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
 const NEON_COLOR = { furn_bw_1: [], furn_tz_1: [], furn_ke_2: [], furn_121: [], furn_122: [], furn_124: [], furn_114: [], furn_116: [], furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
-const GLOW_AT = { furn_115: .66, furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21, carni_penguin: .24 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
-const GLOW_X = { carni_penguin: .66, furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
+const GLOW_AT = { furn_115: .66, furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
+const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
 const CORE = { furn_bw_1: [[.43, .7, 72, 'rNc'], [.13, .58, 28, 'rNc'], [.6, .84, 28, 'rNc']], furn_ke_2: [[.5, .55, 44, 'rGl']], furn_tz_1: [[.75, .74, 13, 'rGl'], [.924, .656, 13, 'rGl']], furn_121: [[.44, .7, 56, 'rGa'], [0.585, 0.225, 17, 'rNc'], [0.797, 0.319, 17, 'rNc'], [0.351, 0.371, 17, 'rNc'], [0.572, 0.492, 17, 'rNc'], [0.206, 0.525, 17, 'rNc'], [0.806, 0.577, 17, 'rNc']], furn_122: [[.42, .66, 56, 'rGa'], [0.324, 0.425, 13, 'rGa'], [0.047, 0.441, 13, 'rGa'], [0.958, 0.445, 13, 'rGa'], [0.408, 0.463, 13, 'rGa'], [0.114, 0.466, 13, 'rGa'], [0.502, 0.478, 13, 'rGa'], [0.902, 0.489, 13, 'rGa'], [0.732, 0.516, 13, 'rGa'], [0.823, 0.517, 13, 'rGa']], furn_124: [[.31, .66, 40, 'rGa']], furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.5, .27, 13, 'rGa'], [.67, .43, 13, 'rGa'], [.66, .22, 10, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
 const EACH = { wall_46: 'rNi', wall_49: 'rNk' }; // よるに 物を 1つずつ 暗く する かべがみ（LIT の 物は ちがう 色に できる）
@@ -44,8 +44,7 @@ const CATS = {
 };
 const SKIN = { paper: 'wall', floor: 'floor', house: 'house' }; // かえる もの：タブ → 保存の なまえ（景品の kind と 同じ）
 const FIRST = { ...HOME, house: HOME_HOUSE };
-const FIRST_NAME = { wall: 'はじめの かべがみ', floor: 'はじめの ゆか', house: 'はじめの おうち', niwa: 'はじめの しばふ' };
-const SHIBAFU = 'niwa_00'; // はじめの じめん（景品では ない）
+const FIRST_NAME = { wall: 'はじめの かべがみ', floor: 'はじめの ゆか', house: 'はじめの おうち' };
 const LIFT = 34; // ひっぱっている あいだ、足もとを 指より どれだけ 上に するか（画面の px）
 
 export function initRoom(D) {
@@ -57,7 +56,7 @@ export function initRoom(D) {
   const roomMeta = id => (Object.prototype.hasOwnProperty.call(ROOM, id) && ITEMS.has(id) ? ROOM[id] : null);
   // にわでは、名所が 本当の 大きさ（2x2）に なる。にわに 置けない ものは null
   const GM = new Map();
-  for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && (m[0] === 'g' || has(m, 'G'))) GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4], null, m[6]]); }
+  for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && (m[0] === 'g')) GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4], null, m[6]]); }
   const gardenMeta = id => GM.get(id) || null;
   const inGarden = () => view === 'garden';
   const meta = id => inGarden() ? gardenMeta(id) : roomMeta(id);
@@ -78,7 +77,7 @@ export function initRoom(D) {
     for (const o of [r, g]) if (o.back && !(typeof o.back === 'object' && Array.isArray(o.back.list))) delete o.back;
     // 同じ ものを へやと にわの 両方には 置けない（持っている 数まで）
     g.list = clean(g.list, gardenMeta, id => count(id) - r.list.filter(p => p.id === id).length, GARDEN_G);
-    for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0 && (k !== 'floor' || !isJimen(o[k])))) delete o[k];
+    for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0)) delete o[k];
     if (g.off && !Array.isArray(g.off)) delete g.off;
     if (g.hoka && (typeof g.hoka !== 'object' || Array.isArray(g.hoka))) delete g.hoka;
   }
@@ -231,8 +230,8 @@ export function initRoom(D) {
     if (night && !each) $('#rObjs').setAttribute('filter', `url(#${dark()})`); else $('#rObjs').removeAttribute('filter');
     if (inGarden()) {
       if ((was === 'yoru') !== (k === 'yoru') || isNight(was) !== isNight(k)) paper(); // まどの あかりと けしき
-      // 物は 1つずつ 暗く する。水に うつる 星空（JIKO）は 暗く しない
-      for (const e of el.querySelectorAll('#rObjs>g,#rHouse>g,#rSoto>g')) { const own = plain && JIKO.some(id => e.querySelector(`[data-art="${id}"]`)), t = own ? e.querySelector('[data-art]') : e; if (plain) { if (!t.dataset.kage) t.setAttribute('filter', 'url(#nYr)'); } else if (t.getAttribute('filter') === 'url(#nYr)') t.removeAttribute('filter'); }
+      // 物は 1つずつ 暗く する。まだ ない 景品の 影は そのまま
+      for (const e of el.querySelectorAll('#rObjs>g,#rHouse>g,#rSoto>g')) { if (plain) { if (!e.dataset.kage) e.setAttribute('filter', 'url(#nYr)'); } else if (e.getAttribute('filter') === 'url(#nYr)') e.removeAttribute('filter'); }
     }
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
     if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
@@ -263,7 +262,7 @@ export function initRoom(D) {
   function setLight(k) { const S = D.S(); if (k === 'auto') delete S.light; else S.light = k; pickLight = false; stopDoor(); D.save(); D.sfx('ok'); paint(); lightButton(); }
 
   // 壁紙と 床（なければ はじめの もの）
-  const first = k => inGarden() && k === 'floor' ? SHIBAFU : FIRST[k];
+  const first = k => FIRST[k];
   const skin = k => store()[k] || first(k);
   const jimen = () => niwa().shell ? niwa() : null; // しばふで ない 庭
   const got = () => { const t = THEMES.find(x => x.id === niwa().theme); return t ? [gotOf(t, count), t.list.length] : [0, 1]; };
@@ -323,13 +322,13 @@ export function initRoom(D) {
   function flipSoto(id) { const g = D.S().garden, off = (g.off || []).filter(x => x !== id); edited(); if (!hidden(id)) off.push(id); if (off.length) g.off = off; else delete g.off; D.save(); D.sfx('ok'); paint(); tray(true); }
   function swatch(id) {
     const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
-    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri">${cat === 'house' ? houseIcon(id, i ? item(id).art : null) : `<svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg>`}</span><span class="rn">${i ? i.name : FIRST_NAME[id === SHIBAFU ? 'niwa' : SKIN[cat]]}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
+    return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri">${cat === 'house' ? houseIcon(id, i ? item(id).art : null) : `<svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg>`}</span><span class="rn">${i ? i.name : FIRST_NAME[SKIN[cat]]}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
   }
   function reskin(id) { const k = SKIN[cat], r = store(); edited(); if (id === first(k)) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); paint(); tray(true); }
   // いま 見ている ところの、どの タブに 入るか（置けない ものは null）
   function catOf(i) {
-    if (inGarden()) return i.kind === 'house' ? 'house' : isJimen(i.id) ? 'floor' : gardenMeta(i.id) || sotoOf(i.id) ? i.kind : null;
-    if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return isJimen(i.id) ? null : 'floor';
+    if (inGarden()) return i.kind === 'house' ? 'house' : gardenMeta(i.id) || sotoOf(i.id) ? i.kind : null;
+    if (i.kind === 'wall') return 'paper'; if (i.kind === 'floor') return 'floor';
     const m = roomMeta(i.id); return !m || m[0] === 'o' || (m[0] === 'g' && !has(m, 'l')) ? null : m[0] === 'w' || m[0] === 'c' ? 'wall' : isSmall(m) ? 'item' : i.kind; // 共通の 小さい 置物（トースターなど）も「おきもの」に 入れる
   }
   function tray(keep) {

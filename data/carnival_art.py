@@ -61,11 +61,11 @@ for st in(0,1,2):
             o=over(o,f(tall(f'i_hata1{y}.png')))
             if st==2: h=kakudai(saki); o=over(o,(night(h)+h)/2 if y else h)
             if y: o=scr(o,np.array(tall('g_hata1y.png').convert('RGB')).astype(np.float32)/255)
-        save(o,f'kari/shima{st}{y}.webp',84)
+        save(o,f'carnival/shima{st}{y}.webp',84)
 # ---- 家 ---- とまり木の 上の 皿を よこに 広げる
 ie=Image.open(M+'ie.png').convert('RGBA'); cap=ie.crop((452,146,572,199)); A=np.array(ie); A[146:199,452:572]=0
 A[199:228,440:584]=0; ie=Image.fromarray(A); wide=cap.resize((300,53),Image.LANCZOS); ie.alpha_composite(wide,(512-150,190)); 
-I=ie.resize((512,512),Image.LANCZOS); I.save(R+'carni_ie.webp',quality=90)
+I=ie.resize((512,512),Image.LANCZOS); I=Image.fromarray(np.where(np.array(I)[...,3:]>24,np.array(I),0).astype('uint8')); I.save(R+'house_21.webp',quality=90)
 # まどの あかり
 e=f(ie); gl=np.zeros((1024,1024),bool)
 for x0,y0,x1,y1 in((286,584,340,704),(688,584,742,704)):
@@ -74,12 +74,14 @@ gm=Image.fromarray(gl.astype('uint8')*255).filter(ImageFilter.MedianFilter(5))
 G=np.array(gm).astype(np.float32)/255; hal=np.array(gm.filter(ImageFilter.GaussianBlur(22))).astype(np.float32)/255
 dr=Image.new('L',(1024,1024)); ImageDraw.Draw(dr).ellipse((400,700,624,960),fill=150); dr=np.array(dr.filter(ImageFilter.GaussianBlur(40))).astype(np.float32)/255
 al=np.maximum(G*.96,np.maximum(hal*.75,dr*.45)); H=np.zeros((1024,1024,4),np.float32); H[...,:3]=np.where(G[...,None]>.4,[1,.85,.42],[1,.72,.3]); H[...,3]=al
-Image.fromarray((H*255).astype('uint8'),'RGBA').resize((512,512),Image.LANCZOS).save(R+'carni_ie_hikari.webp',quality=86)
-for k in(0,1): Image.open(M+f'inko{k}.png').convert('RGBA').resize((512,512),Image.LANCZOS).save(R+f'carni_ie_inko{k}.webp',quality=90)
+Image.fromarray((H*255).astype('uint8'),'RGBA').resize((512,512),Image.LANCZOS).save(R+'house_21_hikari.webp',quality=86)
+for k in(0,1): Image.open(M+f'inko{k}.png').convert('RGBA').resize((512,512),Image.LANCZOS).save(R+f'house_21_inko{k}.webp',quality=90)
 # インコの ずれ（頭と 足が 同じ 場所か）
 p,q=f(Image.open(M+'inko0.png')),f(Image.open(M+'inko1.png')); d=np.abs(p-q).max(2)
 for n,(x0,y0,x1,y1) in dict(kao=(330,120,600,430),ashi=(330,740,640,870),o=(650,850,830,1000)).items(): print(n,'ちがい',round(float(d[y0:y1,x0:x1].mean()),4))
 bb=np.array(ie)[:,:,3]>24; ys=np.where(bb.any(1))[0]; xs=np.where(bb.any(0))[0]; print('ie/2',xs[0]/2,ys[0]/2,(xs[-1]+1-xs[0])/2,(ys[-1]+1-ys[0])/2)
+ID = {'gondola': 'item_bo_2', 'hachi': 'item_co_4', 'sloth': 'item_ve_2', 'capy': 'furn_uy_1', 'llama': 'furn_pe_2', 'frog': 'furn_py_1', 'jaguar': 'furn_gy_1', 'penguin': 'furn_ar_2', 'flamingo': 'item_cl_4', 'booby': 'item_ec_2'}
+KESU = lambda i: Image.fromarray(np.where(np.array(i)[..., 3:] > 24, np.array(i), 0).astype('uint8'))  # うすい よごれを けす
 # ---- 動物 ---- 512x512 に そろえる。羽つき（_hane）は、羽の 絵を 頭に かさねる。[x, y, 大きさ, 0 右むきの 羽・1 左むきの 羽・2 羽かんむり]
 def fukuro(im):  # カエルの うしろの レース：小さい 画面でも 見えるように、うすい 布を 下に しく
     A = np.array(im); q = nd.binary_fill_holes(nd.binary_closing(np.pad(A[..., 3] > 30, 40), iterations=9))[40:-40, 40:-40]
@@ -112,5 +114,5 @@ for n, fix, tsuku in (('jaguar', None, [(512, 500, 270, 2)]), ('sloth', rope, [(
         k = t / bou.height; p = bou.resize((round(bou.width * k), t), Image.LANCZOS); hx = BX * k
         if hidari: p = p.transpose(Image.FLIP_LEFT_RIGHT); hx = p.width - hx
         h.alpha_composite(p, (max(0, round(x - hx)), max(0, round(y - BY * k))))
-    for i, s in ((im, ''), (h, '_hane')): i.resize((512, 512), Image.LANCZOS).save(R + f'carni_{n}{s}.webp', quality=90)
+    for i, s in ((im, ''), (h, '_hane')): KESU(i.resize((512, 512), Image.LANCZOS)).save(R + f'{ID[n]}{s}.webp', quality=90)
     q = np.array(im.resize((512, 512), Image.LANCZOS))[..., 3] > 24; ys = np.where(q.sum(1) > 1)[0]; xs = np.where(q.sum(0) > 1)[0]; print(n, [int(v) for v in (xs[0], ys[0], xs[-1] + 1 - xs[0], ys[-1] + 1 - ys[0])])

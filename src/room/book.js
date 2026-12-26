@@ -1,7 +1,7 @@
 // ずかん：国ごと・テーマごとの 枠が 最初から あり、ガチャで 当てると うまる
 import { PRICE, canSwap, ownedCountries } from '../gacha/atsume.js';
 import { KANA } from '../gacha/kana.js';
-import { jimenOf } from './nanbei.js';
+import { sotoNiwa } from './carnival.js';
 import { THEMES, CAN_SET, taken, gotOf, reached, ready } from './themes.js';
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf'];
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド']; // ガチャと 同じ
@@ -37,7 +37,7 @@ export function initBook(D, box, { items, count, pic }) {
     return `<button type="button" class="bc sil" data-kou="${i.id}"><span class="ri" data-pic="${i.id}"></span>${flat ? '<b class="q">?</b>' : ''}<span class="kk ${s}">${s === 'kuni' ? `<img src="${D.FLAGS[i.a2]}" alt="">かうと でる` : s === 'short' ? `あと ${PRICE[i.r] - wallet()}こ` : `かけら ${PRICE[i.r]}`}</span></button>`;
   }
   const kinfo = () => `<span>かけらで こうかん できるよ</span><b>かけら ${wallet().toLocaleString()}</b>`;
-  const where = id => { const j = jimenOf(id); return j ? `<p class="bask">「${j.where}」の にわで、<br>かわに でるよ。</p>` : ''; }; // 庭の 外の 景品
+  const where = id => { const j = sotoNiwa(id); return j ? `<p class="bask">「${j.name}」に でるよ。</p>` : ''; }; // 庭の 外の 景品
   let openAt = 0;
   function koukan(id) {
     const i = items.get(id), s = swapOf(i), [cls, st] = rar(i), d = document.createElement('div'); if (s === 'have') return;

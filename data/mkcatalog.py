@@ -51,7 +51,6 @@ for r in rows:
     r['can']=r['id'] in can
     # 箱庭の印
     r['small']=r['id'] in SMALL_FURN or r['kind']=='置物' and r['place']=='床' and r['size']=='1x1' and r['id'] not in FLOOR_ONLY
-    r['niwa']=r['id'] in NIWA_MO
     r['rug']=r['id'] in RUGS
     r['noflip']=r['id'] in NO_FLIP
     r['lamp']=r['id'] in LAMPS
@@ -60,7 +59,7 @@ for r in rows:
 # checks
 assert len({r['id'] for r in rows})==len(rows)
 assert all(SHAPE_OF.get(i) in ('table','chest','shelf','counter','turtle','icedesk','dougu','kirikabu') for i in can)  # 物をのせられる家具は、上が平らな形
-assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NIWA_MO)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
+assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}
 missing=[n for a,n in names.items() if a not in covered and a not in ('kp','ps','eh','gl','gf','pr','nc','fk')]
 print('rows',len(rows),'missing countries',missing)

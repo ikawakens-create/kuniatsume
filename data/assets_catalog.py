@@ -239,8 +239,8 @@ OTHER = {
  'dm':('ドミニカのシロスジアカオウム','floor','1x1','R','a green and purple Sisserou parrot figurine'),
  'ag':('ビーチチェア','floor','2x1','N','a striped beach lounge chair with an umbrella'),
  'kn':('サトウキビ列車の模型','floor','2x1','R','a toy model of a little sugar cane railway train'),
- 've':('エンジェルフォール','garden','2x2','RB','a miniature model of Angel Falls waterfall on a flat mountain'),
- 'ec':('ガラパゴスゾウガメ','floor','1x1','UR','a giant Galapagos tortoise'),
+ 've':('エンジェルフォールの模型','garden','2x2','RB','a miniature model of Angel Falls waterfall on a flat mountain'),
+ 'ec':('ガラパゴスゾウガメのぬいぐるみ','floor','1x1','UR','a plush giant Galapagos tortoise'),
  'bo':('ウユニ塩湖の鏡','wall','2x1','RB','a mirror framed like the Uyuni salt flat reflecting the sky'),
  'py':('ニャンドゥティのレース','wall','1x1','R','a colorful spiderweb-like Nanduti lace circle'),
  'uy':('マテ茶のポット','floor','1x1','N','a thermos and mate gourd set'),
@@ -375,16 +375,17 @@ COUNTRY_MORE = {
  'item_zm_2': ('置物','zm','口をあけたカバ','floor','1x1','SR','a round hippo with its mouth wide open, two small round teeth (Zambia)'),
  'item_zw_2': ('置物','zw','積み重なった岩とにじ色トカゲ','floor','1x1','R','three balancing rocks with one big rainbow colored lizard resting on the flat top (Zimbabwe)'),
  'item_na_2': ('置物','na','ミーアキャットの家族','floor','1x1','R','a family of three small meerkats standing up on a low sand mound (Namibia)'),
- # なんべいの だいちずえ（庭の テーマ）。置き場所 soto = 庭の 外の きまった 場所（じめんの けしきの 川。src/room/nanbei.js）
- 'furn_bo_1': ('家具','bo','空をうつす塩の湖','garden','2x2','SR','a flat square salt lake mirroring the blue sky, small white salt mounds on the corners (Bolivia)'),
- 'furn_cl_2': ('家具','cl','星を見る天文台','garden','2x2','SR','a round white observatory dome with a big telescope (Chile)'),
- 'furn_co_2': ('家具','co','コーヒーと花のジープ','garden','2x1','UR','a small yellow truck loaded with coffee sacks and flowers, no text (Colombia)'),
- 'furn_py_1': ('家具','py','レースのパラソル','garden','1x1','N','a garden parasol made of colorful round lace flowers (Paraguay)'),
- 'item_br_4': ('置物','br','オオハシのとまる木','garden','1x1','SR','a toco toucan sitting on a small tree branch (Brazil)'),
- 'item_ar_4': ('置物','ar','ペンギンの家族','garden','1x1','R','a family of Magellanic penguins with one chick (Argentina)'),
- 'item_uy_2': ('置物','uy','カピバラ','garden','1x1','N','a calm capybara with a small orange on its head (Uruguay)'),
- 'item_gy_2': ('置物','gy','オオオニバス','soto','1x1','SR','giant water lily pads with one pink flower floating on water (Guyana)'),
- 'item_sr_2': ('置物','sr','木の舟','soto','1x1','R','a long wooden river boat with a small colorful roof (Suriname)'),
+ # アマゾンの カーニバル（庭の テーマ）。置き場所 soto = 庭の 外の きまった 場所（src/room/carnival.js の SOTO）
+ 'furn_uy_1': ('家具','uy','カピバラのたいこ','garden','2x2','UR','a capybara in a wide-brimmed hat playing three candombe drums (Uruguay)'),
+ 'furn_pe_2': ('家具','pe','リャマの織物ぐるま','garden','1x2','UR','a llama in a knitted hat pulling a cart of colorful textiles (Peru)'),
+ 'furn_py_1': ('家具','py','カエルのハープ','garden','2x2','SR','a tree frog playing a golden harp in front of colorful round lace (Paraguay)'),
+ 'furn_gy_1': ('家具','gy','ジャガーの丸い小屋','garden','2x2','SR','a jaguar cub in front of a round thatched shelter (Guyana)'),
+ 'furn_ar_2': ('家具','ar','ペンギンのタンゴ','garden','1x1','SR','two penguins dancing tango under a street lamp (Argentina)'),
+ 'item_bo_2': ('置物','bo','メガネグマのロープウェイ','soto','1x1','LG','a spectacled bear waving from a red cable car (Bolivia)'),
+ 'item_co_4': ('置物','co','ハチドリの花かざり','soto','1x1','RB','two hummingbirds holding a flower wreath with a pink orchid (Colombia)'),
+ 'item_ve_2': ('置物','ve','ロープにぶらさがるナマケモノ','soto','1x1','UR','a sloth in a felt hat hanging from a rope with a maraca (Venezuela)'),
+ 'item_cl_4': ('置物','cl','フラミンゴの塩の湖','soto','1x1','SR','two flamingos in a small salt lake (Chile)'),
+ 'item_ec_2': ('置物','ec','アオアシカツオドリのダンス','soto','1x1','SR','a blue-footed booby dancing on a lava rock (Ecuador)'),
 }
 FURN_ITEMS = ['item_us_2', 'item_fr_2', 'item_se_2', 'item_fi_1', 'item_cl_2', 'item_cm_1', 'item_at_1', 'item_ag_1', 'item_cu_3', 'item_ca_2', 'item_tr_3', 'item_ir_1', 'item_nz_3']
 
@@ -622,7 +623,6 @@ FLOORS = [
  ('線路の床','R','soft cream and mint puzzle play mats with one closed loop of wooden toy railway track'),
  ('切りかぶの小道','R','soft green forest grass with small flowers and a sandy path of round tree stump slices'),
  ('サバンナの地面','R','golden savanna grass ground with a soft red-earth path and a few big animal paw prints'),
- ('ナスカの地面','R','top-down view of a plain red-brown desert ground, for the garden (Peru)'),
 ]
 EXTERIORS = [
  ('ふつうのおうち','N','a cute small house with a red roof and white walls'),
@@ -645,14 +645,14 @@ EXTERIORS = [
  ('イヌイットのイグルー','UR','a snowy igloo with a warm glowing entrance'),
  ('ツリーハウス','RB','a magical treehouse in a big tree'),
  ('おかしの家','LG','a gingerbread candy house'),
- ('マチュピチュのおうち','DM','stone terraces with thatched stone houses and a pointed green mountain behind, small blue crystals (Peru)'),
+ ('コンゴウインコのカーニバルの家','DM','a round yellow house with a green tiled roof and a scarlet macaw on top (Brazil)'),
 ]
 
 # 国の壁紙・床・外装（ここに ないものは 共通）
 COUNTRY_OF = {
  'wall_07':'jp', 'wall_08':'se', 'wall_09':'pt', 'wall_10':'ma', 'wall_11':'fr', 'wall_12':'cn', 'wall_21':'gb', 'wall_22':'ca', 'wall_23':'kr', 'wall_24':'us', 'wall_25':'de', 'wall_26':'ru', 'wall_27':'mx', 'wall_28':'in', 'wall_29':'br', 'wall_30':'id', 'wall_31':'es', 'wall_32':'it', 'wall_33':'tr', 'wall_34':'nl', 'wall_35':'gr', 'wall_36':'pe', 'wall_37':'no', 'wall_38':'jp', 'wall_39':'eg', 'wall_40':'ae', 'wall_50':'tz',
- 'floor_02':'jp', 'floor_04':'ir', 'floor_11':'br', 'floor_12':'es', 'floor_13':'it', 'floor_14':'cn', 'floor_15':'ma', 'floor_16':'tr', 'floor_17':'fr', 'floor_18':'in', 'floor_19':'eg', 'floor_20':'sg', 'floor_30':'pe',
- 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'pe',
+ 'floor_02':'jp', 'floor_04':'ir', 'floor_11':'br', 'floor_12':'es', 'floor_13':'it', 'floor_14':'cn', 'floor_15':'ma', 'floor_16':'tr', 'floor_17':'fr', 'floor_18':'in', 'floor_19':'eg', 'floor_20':'sg',
+ 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'br',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
 CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98', 'furn_108', 'furn_126']
@@ -669,8 +669,6 @@ FLOOR_ONLY = ['item_' + x for x in (
     'ke_1 ug_2 zm_2 zw_2 na_2').split()]                                       # 水そう
 # 共通の「小さい置物」。種類は 家具の まま（共通の景品を 置物に すると、ガチャの えらびかた〈pick.js〉では 出なくなる）
 SMALL_FURN = ['furn_42', 'furn_52', 'furn_64', 'furn_101', 'furn_111', 'furn_127']  # トースター、はっくつセット、ミルクシェイク
-# 部屋でも 庭でも 置ける 床の 置物
-NIWA_MO = ['item_ec_1']
 # しくもの（上に ほかの物を置ける）
 RUGS = ['item_tr_3', 'item_ir_1', 'item_nz_3', 'furn_10', 'furn_103']
 # 左右を反対にすると おかしいもの（地図・時計・地球儀）。かべのものは右のかべだけに かける
@@ -679,7 +677,7 @@ NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08', 'furn_105']
 LAMPS = 'furn_bw_1 furn_tz_1 furn_ke_2 furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_99 furn_104 furn_105 furn_109 furn_115 furn_121 furn_122 furn_124 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
-ART_SIZE = {'furn_bo_1': .98, 'furn_cl_2': .72, 'furn_co_2': .92, 'furn_py_1': 1.07, 'item_br_4': 1.21, 'item_ec_1': .89, 'item_ar_4': .92, 'item_uy_2': .78, 'furn_bw_1': 1.24, 'item_za_2': 1.62, 'furn_ke_2': .92, 'item_na_2': .7, 'item_zm_2': 1.15, 'item_ke_1': .7, 'item_ug_2': .86, 'furn_124': 1.12, 'furn_125': .64, 'furn_126': 1.12, 'furn_127': 1.12, 'furn_128': .68, 'furn_121': 1.52, 'furn_122': 1.06, 'furn_123': 1, 'furn_119': .84, 'furn_120': 1.5, 'furn_116': .97, 'furn_118': 1.12, 'furn_114': 1.305, 'furn_115': .9, 'furn_117': 1, 'furn_109': .78, 'furn_110': 1.32, 'furn_111': .85, 'furn_112': .79, 'furn_113': .98, 'furn_107': 2.165, 'furn_104': 1.309, 'furn_106': .816, 'furn_108': .956, 'furn_96': 1.25, 'furn_99': 1.03, 'furn_100': 1.12, 'furn_102': .88, 'furn_103': .74, 'furn_95': 1.28, 'furn_97': 1.12, 'furn_98': 1.08, 'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
+ART_SIZE = {'furn_uy_1': .69, 'furn_pe_2': 1.04, 'furn_py_1': .93, 'furn_gy_1': 1.08, 'furn_ar_2': 1.62, 'furn_bw_1': 1.24, 'item_za_2': 1.62, 'furn_ke_2': .92, 'item_na_2': .7, 'item_zm_2': 1.15, 'item_ke_1': .7, 'item_ug_2': .86, 'furn_124': 1.12, 'furn_125': .64, 'furn_126': 1.12, 'furn_127': 1.12, 'furn_128': .68, 'furn_121': 1.52, 'furn_122': 1.06, 'furn_123': 1, 'furn_119': .84, 'furn_120': 1.5, 'furn_116': .97, 'furn_118': 1.12, 'furn_114': 1.305, 'furn_115': .9, 'furn_117': 1, 'furn_109': .78, 'furn_110': 1.32, 'furn_111': .85, 'furn_112': .79, 'furn_113': .98, 'furn_107': 2.165, 'furn_104': 1.309, 'furn_106': .816, 'furn_108': .956, 'furn_96': 1.25, 'furn_99': 1.03, 'furn_100': 1.12, 'furn_102': .88, 'furn_103': .74, 'furn_95': 1.28, 'furn_97': 1.12, 'furn_98': 1.08, 'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
 SHAPES = {
     'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
     'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_50 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',

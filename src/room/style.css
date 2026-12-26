@@ -164,6 +164,6 @@
 
 /* カーニバル：ぜんぶ そろうと みんな おどる */
 #room.matsuri #rObjs>g>g>image,#room.matsuri #rObjs>g>image,#room.matsuri #rSoto image,#room.matsuri .rInko{animation:rOdo 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 94%}
-#room.matsuri #rObjs>g:nth-child(2n) image,#room.matsuri #rSoto>g:nth-child(2n) image{animation-delay:-.55s}#room.matsuri #rSoto [data-soto=carni_sloth] image,#room.matsuri #rSoto [data-soto=carni_gondola] image{transform-origin:50% 6%}
+#room.matsuri #rObjs>g:nth-child(2n) image,#room.matsuri #rSoto>g:nth-child(2n) image{animation-delay:-.55s}#room.matsuri #rSoto [data-soto=item_ve_2] image,#room.matsuri #rSoto [data-soto=item_bo_2] image{transform-origin:50% 6%}
 @keyframes rOdo{0%,100%{transform:rotate(-2.5deg)}25%{transform:translateY(-2.5%)}50%{transform:rotate(2.5deg)}75%{transform:translateY(-2.5%)}}
 @media (prefers-reduced-motion:reduce){#room.matsuri image{animation:none!important}}

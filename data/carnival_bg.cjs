@@ -35,5 +35,5 @@ const IMG = [['aka', 'soza/h_aka.png'], ['ki', 'soza/h_ki.png'], ['ao', 'soza/h_
 (async () => {
   const b = await chromium.launch(), out = fs.mkdtempSync('/tmp/bg'), jobs = [0, 3, 4].flatMap(d => [0, 1].map(n => [d, n]));
   await Promise.all(jobs.map(async ([d, n]) => { const p = await b.newPage({ viewport: { width: 420, height: 630 }, deviceScaleFactor: 2.5 }); await p.setContent(`<body style="margin:0">${make(n, d)}</body>`, { waitUntil: 'load' }); await p.screenshot({ path: `${out}/bg${d}${n ? 'y' : ''}.png` }); }));
-  await b.close(); execFileSync('python3', ['-c', `from PIL import Image\nfor n in ('0','0y','3','3y','4','4y'): Image.open('${out}/bg'+n+'.png').convert('RGB').save('items/kari/bg'+n+'.webp', quality=82)`]);
+  await b.close(); execFileSync('python3', ['-c', `from PIL import Image\nfor n in ('0','0y','3','3y','4','4y'): Image.open('${out}/bg'+n+'.png').convert('RGB').save('items/carnival/bg'+n+'.webp', quality=82)`]);
 })();
