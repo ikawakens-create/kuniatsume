@@ -1996,7 +1996,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.7,
 "shape": "lion"
 },
 {
@@ -11936,7 +11936,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 0.92,
 "shape": "beadlamp"
 },
 {
@@ -11956,7 +11956,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.86,
 "shape": "tsuru"
 },
 {

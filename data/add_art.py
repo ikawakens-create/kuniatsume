@@ -95,6 +95,8 @@ def hikari(im, pid):
     elif pid == 'furn_tz_1':  # ヘッドライト
         for u, v in ((.75, .709), (.924, .629)): d.ellipse((x0 + (u - .021) * k, y0 + (v - .026) * k, x0 + (u + .021) * k, y0 + (v + .026) * k), fill=255)
         m = np.array(m)
+    elif pid == 'furn_ke_2':  # 電球の まわりの ビーズほど 明るく
+        Y, X = np.mgrid[0:H, 0:W]; m = (np.clip(1.15 - np.hypot((X - x0) / k - .5, ((Y - y0) / k - 1.04) * .8) / .62, 0, 1) * 255).astype(np.uint8)
     elif pid == 'furn_121':
         blue = (b > 125) & (b - r > 28) & (b - g > -6); blue[y0 + int(k * .68):] = False
         d.polygon([(x0 + u * k, y0 + v * k) for u, v in KAMADO_KUCHI], fill=255); m = np.array(m) | np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)))
@@ -247,7 +249,7 @@ def main(src):
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
         if pid == 'furn_121':
             ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)
-        if pid in ('furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1'):
+        if pid in ('furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1', 'furn_ke_2'):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):
