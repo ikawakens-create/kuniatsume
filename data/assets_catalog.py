@@ -509,7 +509,7 @@ FURNITURE = [
  ('おつかいのハリネズミ','floor','1x1','SR','a small hedgehog with a red scarf carrying a basket with two long breads'),
  ('切りかぶのテーブル','floor','1x1','N','a low tree stump table with an empty flat top and a little moss'),
  ('焼きたてパンのかご','floor','1x1','R','a wicker basket full of freshly baked colorful bread with a pink cloth'),
- ('小麦粉のふくろ','floor','1x1','N','two plump cloth flour sacks tied with red string, with a wheat ear picture'),
+ ('はちみつのつぼ','floor','1x1','N','a round ceramic honey pot, golden honey dripping over the rim, with a wooden honey dipper'),
 ]
 
 SEASONAL = [
@@ -666,7 +666,7 @@ SHAPES = {
     'fridge': 'furn_37', 'stove': 'furn_38', 'sink': 'furn_39',
     'arcade': 'furn_43 furn_44 furn_45', 'hockey': 'furn_46', 'dance': 'furn_53', 'taiko': 'furn_54', 'mole': 'furn_55', 'medal': 'furn_56', 'photo': 'furn_57', 'volcano': 'furn_58', 'fern': 'furn_59', 'babyegg': 'furn_60', 'stego': 'furn_61', 'counter': 'furn_62', 'stool': 'furn_63', 'shake': 'furn_64', 'car': 'furn_65', 'burger': 'furn_66', 'pump': 'furn_67', 'ship': 'furn_68', 'shellbed': 'furn_69', 'sub': 'furn_70', 'octopus': 'furn_71', 'jelly': 'furn_72', 'turtle': 'furn_73', 'porthole': 'furn_74', 'coral': 'furn_75', 'kelp': 'furn_76', 'arch': 'furn_77', 'parkbench': 'furn_78', 'bicycle': 'furn_79', 'wagon': 'furn_80', 'street': 'furn_81', 'poodle': 'furn_82', 'easel': 'furn_83', 'adtower': 'furn_84', 'rocket': 'furn_85', 'dome': 'furn_86', 'rover': 'furn_87', 'ufo': 'furn_88', 'nekonaut': 'furn_89', 'alien': 'furn_90', 'antenna': 'furn_91', 'telescope': 'furn_92', 'flag': 'furn_93', 'shards': 'furn_94', 'icespiral': 'furn_95', 'icechandelier': 'furn_96', 'furbed': 'furn_97', 'icedesk': 'furn_98', 'aurorafire': 'furn_99', 'icedeer': 'furn_100', 'juicetower': 'furn_101', 'hatstand': 'furn_102', 'furrug': 'furn_103', 'karakuri': 'furn_104', 'makimono': 'furn_105', 'gama': 'furn_106', 'nawabashigo': 'furn_107', 'dougu': 'furn_108', 'andon': 'furn_109', 'shurimato': 'furn_110', 'dango': 'furn_111', 'maruta': 'furn_112', 'katanakake': 'furn_113', 'bones': 'furn_48',
     'tsumikishiro': 'furn_114', 'merry': 'furn_115', 'ehon': 'furn_116', 'bikkuri': 'furn_117', 'fukiyu': 'furn_118', 'ahiru': 'furn_119', 'enpitsu': 'furn_120',
-    'kamado': 'furn_121', 'kinoko': 'furn_122', 'kuma': 'furn_123', 'hachi': 'furn_124', 'hari': 'furn_125', 'kirikabu': 'furn_126', 'pankago': 'furn_127', 'komugiko': 'furn_128',
+    'kamado': 'furn_121', 'kinoko': 'furn_122', 'kuma': 'furn_123', 'hachi': 'furn_124', 'hari': 'furn_125', 'kirikabu': 'furn_126', 'pankago': 'furn_127', 'hachimitsu': 'furn_128',
     # 庭の家具
     'doghouse': 'furn_14', 'fountain': 'furn_25', 'flowers': 'furn_26', 'gbench': 'furn_27', 'slide': 'furn_28', 'swing': 'furn_29', 'tree': 'furn_30',
 }

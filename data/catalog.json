@@ -8484,12 +8484,12 @@
 "file": "furn_128.png",
 "kind": "家具",
 "country": "（共通）",
-"name": "小麦粉のふくろ",
+"name": "はちみつのつぼ",
 "place": "床",
 "size": "1x1",
 "rarity": "ノーマル",
 "note": "",
-"prompt": "two plump cloth flour sacks tied with red string, with a wheat ear picture. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"prompt": "a round ceramic honey pot, golden honey dripping over the rim, with a wooden honey dipper. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
 "a2": "",
 "can": false,
 "small": false,
@@ -8497,7 +8497,7 @@
 "noflip": false,
 "lamp": false,
 "artsize": 1,
-"shape": "komugiko"
+"shape": "hachimitsu"
 },
 {
 "id": "furn_jp_1",

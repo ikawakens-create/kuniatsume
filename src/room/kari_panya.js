@@ -119,11 +119,13 @@ function kirikabu(){
   return s;}
 // ---- やきたて パンの かご（小物） ----
 const pankago = () => `<g transform="scale(1.1)">${g(-7,-10,bag(.7),1,-24)+g(7,-10,bag(.7),1,16)+g(0,-12,shoku(.75))+g(-7,-8,jam(ichigo,.62))+g(8,-8,jam(berry,.62))+pa('M-16-10Q0-4 16-10L12 3Q0 8-12 3z','#d9a868')+`<path d="M-14-5Q0 1 14-5M-13-1Q0 5 13-1M-6-6L-5 5M6-6L5 5" fill="none" stroke="#8a5a33" stroke-width="1.100"/>`+pa('M-16-10Q0-4 16-10L14-5L9-3L6-5L1-3L-4-5L-9-4L-14-5z','#f2756a',st(1))}</g>`;
-// ---- こむぎこの ふくろ（1x1） ----
-function komugiko(){
-  const wheat=(k)=>`<g transform="scale(${k})"><path d="M0 9V-8" stroke="#c98f2e" stroke-width="1.500"/>${[-7,-3,1].map(y=>`<ellipse cx="-3" cy="${y}" rx="1.900" ry="3.200" transform="rotate(-30 -3 ${y})" fill="#e9b13e"/><ellipse cx="3" cy="${y}" rx="1.900" ry="3.200" transform="rotate(30 3 ${y})" fill="#e9b13e"/>`).join('')}<ellipse cy="-10" rx="1.900" ry="3.300" fill="#e9b13e"/></g>`;
-  const sack=(k)=>`<g transform="scale(${k})">${pa('M-17 0Q-21-18-13-32Q0-28 13-32Q21-18 17 0Q0 8-17 0z','#fbf0d9')}${pa('M-13-32Q-17-41-9-43Q0-39 9-43Q17-41 13-32Q0-28-13-32z','#fbf0d9')}<path d="M-13-32Q0-27 13-32" fill="none" stroke="#c2574b" stroke-width="2.600"/><path d="M-12-6Q-14-14-11-22" fill="none" stroke="#e0cca6" stroke-width="1.600"/>${g(1,-12,wheat(1.05))}</g>`;
-  return shadow(27)+g(9,-5,sack(.86))+g(-7,3,sack(.92));}
+// ---- はちみつの つぼ（1x1） ----
+function hachimitsu(){
+  let s=shadow(25)+pa('M-15-33Q-27-22-24-8Q-21 5 0 6Q21 5 24-8Q27-22 15-33z','#c9824a')+`<path d="M-19-9Q-20-19-14-26" fill="none" stroke="#eab37c" stroke-width="3" stroke-linecap="round"/>`;
+  s+=el(0,-34,17,6.500,'#dc9a5e')+el(0,-34.500,13.500,4.600,'#f7b52c','');
+  s+=g(5,-37,`<path d="M0 2L11-21" stroke="#5a3722" stroke-width="4.600" stroke-linecap="round"/><path d="M0 2L11-21" stroke="#d9a868" stroke-width="2.400" stroke-linecap="round"/>`);
+  s+=pa('M-16-34Q-8-29 2-29Q12-29 16.500-34Q18-29 14-27Q13-18 10-18Q7-18 7-24Q4-26 1-24Q1-9-3-9Q-7-9-7-23Q-10-26-12-24Q-17-27-16-34z','#f9bd36',st(1.2))+`<path d="M-4-22V-14" stroke="#ffe59a" stroke-width="1.600" stroke-linecap="round"/>`;
+  return `<g transform="scale(.85)">${s}</g>`;}
 // ---- みつばちの おうちの ランプ（天井） ----
 function hachi(lit){
   const ys=[[0,10,0],[9,17,1],[19,22,2],[30,22,3],[40,17,4],[49,9,5]];
@@ -136,5 +138,5 @@ function hachi(lit){
   return s;}
 
 // [絵, 左, 上, 右, 下, 右へ ずらす 大きさ]（だいたいの はんい）
-export const PANYA = { kamado: [kamado, -86, -186, 88, 28], kinoko: [kinoko, -62, -132, 62, 26], kuma: [kuma, -39, -89, 29, 6, 7], hachi: [hachi, -38, -4, 35, 68], hari: [hari, -28, -45, 32, 5], kirikabu: [kirikabu, -30, -36, 30, 12], pankago: [pankago, -18, -36, 18, 7], komugiko: [komugiko, -25, -44, 27, 10] };
+export const PANYA = { kamado: [kamado, -86, -186, 88, 28], kinoko: [kinoko, -62, -132, 62, 26], kuma: [kuma, -39, -89, 29, 6, 7], hachi: [hachi, -38, -4, 35, 68], hari: [hari, -28, -45, 32, 5], kirikabu: [kirikabu, -30, -36, 30, 12], pankago: [pankago, -18, -36, 18, 7], hachimitsu: [hachimitsu, -22, -51, 22, 7] };
 export function panya(k, card, lit) { bare = !!card; const s = PANYA[k][0](lit).replace(/url\(#(bark|wood|cap|pan|oven2?)\)/g, 'url(#$1§)'); bare = false; return `${defs(s) && `<defs>${defs(s)}</defs>`}${s}`.replace(/§/g, 'P' + no++); }
