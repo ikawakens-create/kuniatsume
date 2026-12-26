@@ -61,7 +61,7 @@ export async function makePrizes() {
   }
   for (const r of KARI) out.push(r); Object.assign(room, KARI_ROOM); // カーニバルの 庭の 仮の 景品（公開の 前に catalog へ うつす）
   const ids = new Set(out.map(r => r[0]));
-  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_soto_yoru|_soto|_hei|_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi|_eda|_maru|_suwaru|_hane|_inko0|_inko1)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
+  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_soto_yoru|_soto|_hei|_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi|_eda|_maru|_suwaru|_hane|_inko0|_inko1|_hikari)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
