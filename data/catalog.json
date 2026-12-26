@@ -8456,7 +8456,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.12,
 "shape": "kirikabu"
 },
 {
@@ -8476,7 +8476,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.12,
 "shape": "pankago"
 },
 {
@@ -8496,7 +8496,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.68,
 "shape": "hachimitsu"
 },
 {
