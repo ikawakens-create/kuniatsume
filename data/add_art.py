@@ -50,7 +50,39 @@ def kodomo_wall(im):
     out[-82:-76] *= np.linspace(1, .93, 6)[:, None, None]
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
-WEAK = {'furn_%d' % n: .12 for n in range(121, 129)}  # もりの パンやさん：もとの 絵の 色を のこす（ふつうは .5）
+WEAK = {**{'furn_%d' % n: .12 for n in range(121, 129)}, **{i: .12 for i in 'furn_bw_1 furn_tz_1 furn_ke_2 item_ke_1 item_za_2 item_ug_2 item_zm_2 item_zw_2 item_na_2'.split()}}  # もりの パンやさんと サファリ：もとの 絵の 色を のこす（ふつうは .5）
+
+# みずべの 地面の 手前の ふち（1024x1024 の 絵の 中の 場所。左の はしから 右の はしへ）
+MIZUBE_FUCHI = [(60, 606), (98, 625), (130, 633), (150, 645), (163, 662), (172, 680), (190, 704), (212, 718), (238, 730), (262, 752), (308, 773), (340, 789), (372, 793), (408, 791), (440, 811), (470, 829), (512, 845), (560, 834), (602, 816), (647, 791), (688, 763), (762, 736), (803, 706), (858, 681), (870, 661), (912, 641), (965, 606)]
+def mizube(im):
+    """すいしょうの みずべ（furn_bw_1）。土の 台の よこの 面を 切る（ゆかの 上に 板が のって 見えない ように、地面に そのまま つなげる）"""
+    S = 4; m = Image.new('L', (1024 * S, 1024 * S)); ImageDraw.Draw(m).polygon([(x * S, y * S) for x, y in [(0, 0), (0, 606), *MIZUBE_FUCHI, (1024, 606), (1024, 0)]], fill=255)
+    im = im.convert('RGBA'); a = np.minimum(np.array(im)[..., 3], np.array(m.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1)))); im.putalpha(Image.fromarray(a)); return im
+
+MEERKAT_KARADA = [(0, 0), (1024, 0), (1024, 610), (731, 610), (730, 650), (739, 680), (761, 704), (791, 734), (810, 765), (807, 800), (752, 836), (700, 830), (420, 830), (294, 742), (296, 733), (330, 710), (343, 690), (330, 668), (312, 650), (302, 625), (302, 610), (0, 610)]  # 3びきの からだ（1024x1024 の 絵の 中）
+def meerkat(im):
+    """ミーアキャットの かぞく（item_na_2）。砂の 山が 広くて 体が 小さく なるので、足もとの まわりだけ のこして、ゆかへ なめらかに ぼかす"""
+    Y, X = np.mgrid[0:1024, 0:1024]; u, v = (X - 556) / 312, (Y - 772) / 100; t = np.arctan2(v, u)
+    suna = np.clip((1 - np.hypot(u, v) / (1 + .03 * np.sin(5 * t) + .02 * np.sin(8 * t + 1))) / .3, 0, 1)
+    m = Image.new('L', (1024, 1024)); ImageDraw.Draw(m).polygon(MEERKAT_KARADA, fill=255); karada = np.array(m.filter(ImageFilter.GaussianBlur(1))) / 255
+    a = np.array(im.convert('RGBA')); a[..., 3] = (a[..., 3] * np.maximum(suna, karada)).astype(np.uint8); return Image.fromarray(a)
+
+def safari_eda(im):
+    """サファリの 天井の アカシアの えだ（wall_50_eda.webp）。どこに つるしても ひもが えだに 付く ように、えだの 下の 線を まっすぐに そろえる"""
+    a = np.array(im.convert('RGBA')).astype(float); a[..., :3] *= a[..., 3:] / 255; h, w = a.shape[:2]; xs = np.arange(w)
+    s = np.interp(xs, [250, 400, 600, 700, 850, 950, 1030, 1200], [382, 382, 388, 387, 378, 371, 377, 379]); s = np.convolve(np.pad(s, 40, 'edge'), np.ones(81) / 81, 'valid')
+    Y = (np.arange(h)[:, None] + (s - 380)[None]).clip(0, h - 1.001); y = Y.astype(int); f = (Y - y)[..., None]; a = a[y, xs[None]] * (1 - f) + a[y + 1, xs[None]] * f
+    a[..., :3] /= np.maximum(a[..., 3:], 1) / 255; a[a[..., 3] < 8] = 0
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8)).crop((40, 196, 1456, 408)).resize((944, 141), Image.LANCZOS)
+
+def safari_kabe(im):
+    """キリマンジャロの かべがみ（wall_50。昼も 夜も 同じ 切りかた）。地面が 広いと 角で 折れて 坂に 見えるので、下を 切る。
+    右の かべは ななめに はるので、太陽と 月を ぎゃくに ゆがめて、部屋で まんまるに 見せる（ふちは なめらかに 元の 絵へ）"""
+    w, h = im.size; im = im.convert('RGB').crop((0, round(h * .062), w, round(h * .062) + round(w * 495 / 1440))).resize((1440, 495), Image.LANCZOS)
+    X, Y = np.meshgrid(np.arange(1440.), np.arange(495.)); dx, dy = X - 1090, Y - 223; t = np.clip((130 - np.hypot(dx, dy)) / 60, 0, 1); t = t * t * (3 - 2 * t)
+    sx, sy = X + (dx * .82 - dx) * t, Y + (dy * 1.18 + dx * .41 - dy) * t; o = np.array(im).astype(float); x0, y0 = sx.astype(int).clip(0, 1438), sy.astype(int).clip(0, 493); fx, fy = (sx - x0)[..., None], (sy - y0)[..., None]
+    a = (o[y0, x0] * (1 - fx) + o[y0, x0 + 1] * fx) * (1 - fy) + (o[y0 + 1, x0] * (1 - fx) + o[y0 + 1, x0 + 1] * fx) * fy
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 def kinoko_ten(im):
     """きのこの パンやさん（furn_122）。かさの 白っぽい 点は 毒きのこに 見えるので、まわりの 色で うめる"""
@@ -69,11 +101,19 @@ def kinoko_ten(im):
 KAMADO_KUCHI = [(0.362, 0.784), (0.362, 0.729), (0.374, 0.704), (0.397, 0.686), (0.426, 0.680), (0.455, 0.688), (0.477, 0.710), (0.494, 0.742), (0.498, 0.833), (0.461, 0.831), (0.452, 0.812), (0.426, 0.807), (0.407, 0.812), (0.390, 0.797)]  # 絵の 左上から、よこはばを 1と した 場所
 MAME = [(.324, .465), (.047, .483), (.958, .487), (.408, .507), (.114, .51), (.502, .523), (.902, .535), (.732, .565), (.823, .566)]
 HACHI_KUCHI = [(0.143, 0.951), (0.143, 0.838), (0.180, 0.762), (0.253, 0.720), (0.335, 0.720), (0.412, 0.768), (0.460, 0.869), (0.473, 0.991), (0.460, 1.122), (0.366, 1.204), (0.107, 1.143), (0.076, 1.037)]
+SUISHOU = [[(531, 762), (529, 737), (541, 733), (560, 750), (566, 712), (596, 695), (614, 722), (611, 746), (633, 736), (636, 758), (612, 780), (586, 797), (558, 782)], [(150, 578), (165, 568), (174, 572), (173, 540), (190, 517), (216, 545), (217, 568), (237, 556), (243, 575), (228, 598), (208, 602), (182, 610), (160, 604)]]  # みずべの 水晶（1024x1024 の 絵の 中）
 def hikari(im, pid):
     """よるも 暗く しない 所（水晶・かまどの 火・豆電球）だけの 絵。id_hikari.webp に する"""
     a = np.array(im).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]; H, W = r.shape; m = Image.new('L', (W, H)); d = ImageDraw.Draw(m)
     ys, xs = np.where(a[..., 3] > 10); x0, y0, k = xs.min(), ys.min(), xs.max() + 1 - xs.min()
-    if pid == 'furn_121':
+    if pid == 'furn_bw_1':  # 水晶と 水
+        blue = (b > 95) & (b - r > 22) & (b - g > -8); m = np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(3)))
+    elif pid == 'furn_tz_1':  # ヘッドライト
+        for u, v in ((.75, .709), (.924, .629)): d.ellipse((x0 + (u - .021) * k, y0 + (v - .026) * k, x0 + (u + .021) * k, y0 + (v + .026) * k), fill=255)
+        m = np.array(m)
+    elif pid == 'furn_ke_2':  # 電球の まわりの ビーズほど 明るく
+        Y, X = np.mgrid[0:H, 0:W]; m = (np.clip(1.15 - np.hypot((X - x0) / k - .5, ((Y - y0) / k - 1.04) * .8) / .62, 0, 1) * 255).astype(np.uint8)
+    elif pid == 'furn_121':
         blue = (b > 125) & (b - r > 28) & (b - g > -6); blue[y0 + int(k * .68):] = False
         d.polygon([(x0 + u * k, y0 + v * k) for u, v in KAMADO_KUCHI], fill=255); m = np.array(m) | np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)))
     elif pid == 'furn_124':
@@ -83,6 +123,13 @@ def hikari(im, pid):
         for u, v in MAME:
             Y, X = np.ogrid[0:H, 0:W]; m |= ((np.hypot(X - x0 - u * k, Y - y0 - v * k) < k * .021) * 255).astype(np.uint8)
     out = a.astype(np.uint8).copy(); out[..., 3] = np.minimum(out[..., 3], np.array(Image.fromarray(m).filter(ImageFilter.GaussianBlur(.8))))
+    if pid == 'furn_bw_1':  # 水は 水晶より 少し 暗く して、月を うつす
+        Y, X = np.mgrid[0:H, 0:W]; u, v = (X - x0) / k, (Y - y0) / k; s = Image.new('L', (W, H)); e = ImageDraw.Draw(s)
+        for l in SUISHOU: e.polygon([(x0 + (x - 75) / 875 * k, y0 + (y - 203) / 875 * k) for x, y in l], fill=255)
+        suishou = np.array(s.filter(ImageFilter.GaussianBlur(1)))[..., None] / 255.; q = out[..., :3].astype(float); q *= suishou + (1 - suishou) * np.array([.62, .74, .9])
+        t = np.zeros((H, W))
+        for cu, cv, rx, ry, o in ((.4, .535, .075, .027, 1), (.395, .578, .062, .0055, .75), (.405, .6, .04, .0045, .55)): t = np.maximum(t, o * np.clip((1.08 - np.hypot((u - cu) / rx, (v - cv) / ry)) / .16, 0, 1))
+        out[..., :3] = (q * (1 - t[..., None]) + np.array([255, 246, 210]) * t[..., None]).clip(0, 255).astype(np.uint8)
     return Image.fromarray(out)
 
 def ha(im):
@@ -142,11 +189,11 @@ def mori_kabe(im, src):
     k = fuku[..., 3:] / 255; n = n * (1 - k) + (fuku[..., :3] * np.array([.74, .78, .92]) + 6) * k  # 夜だけ 顔を 出す フクロウ
     return [Image.fromarray(v.clip(0, 255).astype(np.uint8)) for v in (day, n)]
 
-def tsuchi(im):
-    """ゆかの 手前の 土の ふち（floor_28_tsuchi.webp）。草は こみちの 絵から とり、土は 絵の 色に あわせて ぬる"""
+def tsuchi(im, ue=(170, 122, 80), shita=(112, 76, 50), koko=(620, 90)):
+    """ゆかの 手前の 土の ふち（floor_28_tsuchi.webp・floor_29_tsuchi.webp）。ue・shita = 土の 上と 下の 色、koko = 草を とる 所。草は こみちの 絵から とり、土は 絵の 色に あわせて ぬる"""
     W, H = 1200, 90; r = np.random.default_rng(8); S = 3
     noise = lambda w, h: np.array(Image.fromarray((r.random((h, w)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(float) / 255 - .5
-    y = np.linspace(0, 1, H)[:, None, None]; a = np.array([170, 122, 80.]) * (1 - y) + np.array([112, 76, 50.]) * y
+    y = np.linspace(0, 1, H)[:, None, None]; a = np.array(ue, float) * (1 - y) + np.array(shita, float) * y
     a = a * (1 + (noise(40, 5) * .22 + noise(120, 9) * .16 + noise(400, 30) * .1)[..., None])
     e = Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.LANCZOS); d = ImageDraw.Draw(e)
     for _ in range(26):  # 小石
@@ -158,7 +205,7 @@ def tsuchi(im):
             x += 7 + r.random() * 6; v += r.random() * 7 - 1; l.append((x * S, v * S))
         d.line(l, fill=(126, 88, 58), width=5, joint='curve')
     e = e.filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.LANCZOS)
-    g = im.convert('RGB').crop((620, 90, 1000, 180)); kusa = Image.new('RGB', (W, H))
+    g = im.convert('RGB').crop((koko[0], koko[1], koko[0] + 380, koko[1] + 90)); kusa = Image.new('RGB', (W, H))
     for n in range(4):
         kusa.paste(g if n % 2 == 0 else g.transpose(Image.FLIP_LEFT_RIGHT), (n * 380, 0))
     m, o = Image.new('L', (W * S, H * S)), Image.new('L', (W * S, H * S))
@@ -187,6 +234,8 @@ def main(src):
         if size == 'K':  # けしきの かべがみ。よこ いっぱいで、上の あまりを 切る
             if pid == 'wall_49':
                 im, yoru = mori_kabe(im, src); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
+            if pid == 'wall_50':
+                im = safari_kabe(im); safari_kabe(Image.open(os.path.join(src, 'safari_kabe_yoru.jpg'))).save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
             if pid == 'wall_48':
                 im = kodomo_wall(im)
             im = im.convert('RGB'); h = round(im.width * 495 / 1440)
@@ -197,16 +246,24 @@ def main(src):
             if pid == 'floor_28':
                 tsuchi(im).save(os.path.join(OUT, 'floor_28_tsuchi.webp'), quality=88, method=6)
                 im = im.crop((8, 8, 1016, 1016))
+            if pid == 'floor_29':  # 赤い 土と 金色の 草
+                tsuchi(im.convert('RGB').resize((1024, 1024), Image.LANCZOS), (196, 118, 78), (134, 74, 48), (420, 340)).save(os.path.join(OUT, 'floor_29_tsuchi.webp'), quality=88, method=6)
             im = im.convert('RGB').resize((768, 768), Image.LANCZOS)
         elif size == 'T':
             im = im.convert('RGB').resize((512, 512), Image.LANCZOS)
         else:
+            if pid == 'furn_bw_1':
+                im = mizube(im)
+            if pid == 'item_na_2':
+                im = meerkat(im)
             if pid == 'furn_122':
                 im = kinoko_ten(im)
             c, foot = F.trim(F.remove_bg(im))
             if center == '全体' or size == 'L':
                 foot = (c.width / 2, foot[1])
             im = F.place(F.normalize_color(c, TARGET, WEAK.get(pid, .5)), foot, size)
+        if stem == 'safari_eda':  # 天井の はり
+            safari_eda(moto).save(os.path.join(OUT, 'wall_50_eda.webp'), quality=90, method=6); print('ok', files[stem], '-> wall_50_eda'); continue
         if stem == 'panya_hari_maru':  # さわったときだけ 出る 絵
             maru(moto).save(os.path.join(OUT, 'furn_125_maru.webp'), quality=90, method=6); print('ok', files[stem], '-> furn_125_maru'); continue
         if stem == 'panya_hari_suwaru':  # 立つ 絵と 丸い 絵の 間に 出る、すわった 絵
@@ -214,11 +271,11 @@ def main(src):
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
         if pid == 'furn_121':
             ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)
-        if pid in ('furn_121', 'furn_122', 'furn_124'):
+        if pid in ('furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1', 'furn_ke_2'):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):
-        if s not in ('panya_ana', 'panya_fukuro'): print('art_list.csv に ありません:', files[s])  # この 2まいは かべの 絵に 重ねる
+        if s not in ('panya_ana', 'panya_fukuro', 'safari_kabe_yoru'): print('art_list.csv に ありません:', files[s])  # これらは かべの 絵に 重ねる
 
 if __name__ == '__main__':
     main(sys.argv[1])

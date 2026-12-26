@@ -3,6 +3,7 @@
 import { crystal } from './crystal.js';
 import { railPath, railAt, LAP } from './kisha.js';
 import { moriFloor } from './mori.js';
+import { savannaFloor } from './savanna.js';
 import { SCENE_W, SCENE_H, SCENES, OVER } from './scene.js';
 const T = {
   wall_00: ['dotstripe', '#fdf0dc', '#fbe7cb', '#f3c9a2'],
@@ -21,7 +22,7 @@ const T = {
   wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
   wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
   wall_41: ['fruit', '#fff8e6', '#f0605f', '#ffd34d', '#5fae5a'], wall_42: ['neon', '#2c2352', '#ff6fc4', '#5fe0f0', '#ffe27a'], wall_43: ['volcano', '#ffe6c4', '#b9785a', '#f2643c', '#6fb06a'],
-  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#b4dcf1'], wall_47: ['scene', '#f4e6c8'], wall_48: ['scene', '#cfe9f6'], wall_49: ['scene', '#d9efc4'],
+  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#b4dcf1'], wall_47: ['scene', '#f4e6c8'], wall_48: ['scene', '#cfe9f6'], wall_49: ['scene', '#d9efc4'], wall_50: ['scene', '#ffe3a6'],
   floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
   floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
   floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
@@ -32,7 +33,7 @@ const T = {
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
   floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
   floor_23: ['cobble', '#cdbfaa', '#e9dfcd', '#e0d4bf', '#f1e9da'],
-  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['one', '#cfe8f5'], floor_26: ['one', '#9a673f'], floor_27: ['one', '#fff1cc'], floor_28: ['one', '#a9d57c'],
+  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['one', '#cfe8f5'], floor_26: ['one', '#9a673f'], floor_27: ['one', '#fff1cc'], floor_28: ['one', '#a9d57c'], floor_29: ['one', '#e8c26e'],
 };
 const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
 const TWO = [[10, 10], [30, 30]];
@@ -114,7 +115,7 @@ export const rails = () => {
   // やわらかい 影 → まくらぎ → 木の レール 2本（影・ふち・木の 色・つや）
   return line(0, 30, '#8a6a48', .07) + line(0, 27, '#8a6a48', .1) + line(0, 24, '#8a6a48', .1) + ties + [-.21, .21].map(o => line(o + .02, 3.600, '#4a2c20', .22) + line(o, 2.800, '#5b3829') + line(o, 1.900, '#d39a5e') + line(o - .012, .6, '#ffe6b8', .85)).join('');
 };
-const ONE = { floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
+const ONE = { floor_29: savannaFloor, floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
 export const isOne = id => !!ONE[id]; // 絵は 768x768（ゆか ぜんたいに 広げるので、大きい まま）
 export const FLOOR_GLOW = { floor_26: open, floor_25: () => `<g opacity=".65" transform="translate(120,120)">${crystal(96, '#7ff5e6', 6.500)}${crystal(96, '#f0fffc', 2.200, '#c79bff50')}</g>` }; // よるに うっすら 光る もよう
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
@@ -123,7 +124,7 @@ export const hasPattern = id => !!(T[id] && M[T[id][0]]);
 const TILE = { floor_24: 150 }, TILE_H = { floor_24: 210 };
 export const hasOver = id => !!OVER[id];
 export const isScene = id => !!T[id] && T[id][0] === 'scene'; // けしきの かべがみ（絵は 横長 1440x495）
-const CARD_X = { wall_48: [2, 2] }; // カードで 見せる 場所（ふつうは まん中。こどもべやは 左の らくがき）
+const CARD_X = { wall_50: [2, -6], wall_48: [2, 2] }; // カードで 見せる 場所（ふつうは まん中。こどもべやは 左の らくがき、サファリは キリマンジャロ）
 // <pattern>。pid は 画面の 中で ほかと 重ならない 名前
 export function pattern(pid, id, art) {
   if (isScene(id)) { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
