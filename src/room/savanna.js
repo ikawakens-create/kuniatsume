@@ -1,6 +1,6 @@
 // 「サバンナの サファリ」の 仮の絵：けしき（wall_50）・ゆか（floor_29）・草と 土の ふち・アカシアの はり・景品（KARI）
 // 本物の絵（items/）が 入ると、けしき・ゆか・KARI の 絵は つかわれなく なる。ぜんぶ そろったら その 部分は 消して よい（ふち・はり・鼻の 水は のこす）
-import { P, HW, HH, H, N } from './geo.js';
+import { P, HW, HH, H } from './geo.js';
 import { puff } from './mori.js';
 const O = '#5a3722', f = v => Math.round(v * 10) / 10;
 const st = (w = 1.5, c = O) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -22,9 +22,9 @@ const tuft = (x, y, k = 1, c = '#c9a03f') => g(x, y, `<path d="M-7 2q0-9-5-12q8 
 
 // 鼻から とびだす 水（さわった ときだけ、部屋と べつの まい #rAir に 描く。部屋を 描き直さないので 軽い）。x, y = 鼻の 先、k = 大きさ。HANA = 鼻の 先の 場所 [左から, 上から]（みずべの 絵を 1と して）。本物の絵が 来たら 合わせる
 export const HANA = [.295, .02];
-export const mizuSvg = (x, y, k = 1) => `<g class="rMizu" fill="none" stroke-linecap="round">${[-3, -2, -1, 0, 1, 2, 3].map((i, n) => {
-  const a = i * 7.5 * k, up = (46 - Math.abs(i) * 5) * k, d = `M${f(x)} ${f(y)}C${f(x + a * .4)} ${f(y - up)} ${f(x + a * 1.1)} ${f(y - up)} ${f(x + a * 1.7)} ${f(y + (8 + Math.abs(i) * 5) * k)}`;
-  return ['#5cc3e6', 4.6, '#eafaff', 2.4].map((c, j, l) => j % 2 ? '' : `<path pathLength="1" style="animation-delay:${(n * 3 % 7) * .045}s" d="${d}" stroke="${c}" stroke-width="${f(l[j + 1] * k)}"/>`).join('');
+export const mizuSvg = (x, y, k = 1) => `<g class="rMizu" fill="none" stroke-linecap="round">${Array.from({ length: 15 }, (_, n) => {
+  const i = (n - 7) * .43 + (n * 7 % 5 - 2) * .06, a = i * 8 * k, up = (47 - Math.abs(i) * 6 - n * 5 % 3 * 5) * k, d = `M${f(x)} ${f(y)}C${f(x + a * .4)} ${f(y - up)} ${f(x + a * 1.1)} ${f(y - up)} ${f(x + a * 1.7)} ${f(y + (8 + Math.abs(i) * 5) * k)}`, w = 1.5 + n * 4 % 5 * .35;
+  return [['#3fa9d6', w + .9, .55], ['#c9f0fc', w, .95], ['#fff', w * .4, 1]].map(([c, v, o]) => `<path class="d${n % 3}" pathLength="1" style="animation-delay:${f(n * 4 % 9 * .3) / 10}s" d="${d}" stroke="${c}" stroke-width="${f(v * k)}" opacity="${o}"/>`).join('');
 }).join('')}</g>`;
 // ゾウ（左むき）。up = はなを あげる
 function eleph(k,up,c=['#a9b4c4','#8f9bb0','#f2b8b4']){
@@ -167,11 +167,7 @@ export function savannaFloor(){
   const gr=(x,y,k)=>`<path transform="translate(${x},${y}) scale(${k})" d="M-6 3L-9-4M-2 3L-2-6M2 3L4-6M5 3L9-3" stroke="#a98a30" stroke-width="2" stroke-linecap="round"/>`;
   s+=[[20,30],[222,60],[228,130],[150,226],[100,222],[30,232],[14,120],[206,24]].map(([x,y],i)=>gr(x,y,1+i%3*.15)).join('');
   return s;}
-// 草と 赤い土の ふち
-export function savannaEdge(a, b, mat, shade) {
-  const L = N * 40, face = (o, y, k) => { let d = `M0 0H${L}V6`; for (let i = 0; i < 20; i++) d += `q-3 ${2 + i % 3 * 1.5}-6 ${i % 2 ? 1 : 0}t-6 ${i % 2 ? -1 : 0}`;
-    return `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><rect width="${L}" height="18" fill="${shade('#cf7d45', k)}"/><path d="M0 11q30-3 60 0t60 0t60 0t60 0V18H0z" fill="${shade('#a95c34', k)}"/><path d="${d}z" fill="${shade('#dcb254', k)}"/>${[[40, 13], [110, 14], [180, 12]].map(([x, q]) => `<ellipse cx="${x}" cy="${q}" rx="5" ry="2.6" fill="${shade('#e8b48a', k)}"/>`).join('')}</g>`; };
-  return face(a, HH / 40, 1) + face(b, -HH / 40, .86);
-}
-// アカシアの えだの はり
-export const acaciaBeam = (a, b, y) => { const m = (a + b) / 2; return pa(`M${a - 2} ${y - 5}Q${a + 26} ${y - 10} ${m} ${y - 8}T${b + 2} ${y - 6}L${b + 1} ${y}Q${m + 40} ${y - 1.5} ${m} ${y - 1}T${a - 1} ${y + 1}z`, '#9a6a40') + [[a + 8, y - 8, 22, 6.5], [b - 8, y - 9, 24, 6.5]].map(([x, v, rx, ry]) => pa(puff(x, v, rx, ry, 9, 1.2), '#8fb04a', st(1.3)) + `<path d="${puff(x - 2, v - 2, rx * .7, ry * .5, 8, 1.2)}" fill="#aeca62"/>`).join(''); };
+// アカシアの えだの はり（items/wall_50_eda.webp。data/add_art.py の safari_eda が、下の 線を まっすぐに して 作る）。a, b = 左右の かべに 付く 所、y = えだの 下。
+// 左の 切り口は、かべの 上の ふちの うしろに かくす（葉と 葉の 付け根は ふちの 手前に 出す）
+export const acaciaBeam = (a, b, y) => { const k = (b - a + 30) / 1140, h = 212 * k * 1.15, x = a - 20 - 110 * k, t = y - 8, L = v => P(0, 0, H)[0] - (v - P(0, 0, H)[1]) * HW / HH; // L = 高さ v での 左の かべの ふち
+  return `<clipPath id="rEda"><path d="M0 0H360V${y + 9}H${L(y + 9)}L${a - 11} ${P(0, 0, H)[1] + (P(0, 0, H)[0] - a + 11) * HH / HW}V${t}H0z"/></clipPath><image clip-path="url(#rEda)" href="items/wall_50_eda.webp?v=1" x="${x.toFixed(1)}" y="${(y - h * .868).toFixed(1)}" width="${(1416 * k).toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>`; };
