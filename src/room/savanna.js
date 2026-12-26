@@ -21,7 +21,7 @@ const GND = `matrix(${HW / 40},${HH / 40},${-HW / 40},${HH / 40},0,0)`;
 const tuft = (x, y, k = 1, c = '#c9a03f') => g(x, y, `<path d="M-7 2q0-9-5-12q8 0 8 9q0-13 3-18q4 7 2 18q2-10 8-11q-4 5-4 14z" fill="${c}" ${st(.9, '#8a6426')}/>`, k);
 
 // 鼻から とびだす 水（さわった ときだけ、部屋と べつの まい #rAir に 描く。部屋を 描き直さないので 軽い）。x, y = 鼻の 先、k = 大きさ。HANA = 鼻の 先の 場所 [左から, 上から]（みずべの 絵を 1と して）。本物の絵が 来たら 合わせる
-export const HANA = [.14, .05];
+export const HANA = [.295, .02];
 export const mizuSvg = (x, y, k = 1) => `<g class="rMizu" fill="none" stroke-linecap="round">${[-3, -2, -1, 0, 1, 2, 3].map((i, n) => {
   const a = i * 7.5 * k, up = (46 - Math.abs(i) * 5) * k, d = `M${f(x)} ${f(y)}C${f(x + a * .4)} ${f(y - up)} ${f(x + a * 1.1)} ${f(y - up)} ${f(x + a * 1.7)} ${f(y + (8 + Math.abs(i) * 5) * k)}`;
   return ['#5cc3e6', 4.6, '#eafaff', 2.4].map((c, j, l) => j % 2 ? '' : `<path pathLength="1" style="animation-delay:${(n * 3 % 7) * .045}s" d="${d}" stroke="${c}" stroke-width="${f(l[j + 1] * k)}"/>`).join('');

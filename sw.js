@@ -1,5 +1,5 @@
 // くにあつめ の サービスワーカー：一度ひらけば 電波がなくても あそべるように する
-const VERSION = '14b2727629';
+const VERSION = '71ed49d117';
 const CACHE = 'kuniatsume-' + VERSION;
 const ART = 'kuniatsume-art'; // 景品の絵。ゲームが 新しくなっても 消さない
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];

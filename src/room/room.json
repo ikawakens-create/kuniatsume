@@ -474,7 +474,7 @@
 "furn_co_1":["f",2,1,"t","table"],
 "furn_cu_1":["f",2,1,"","sofa"],
 "furn_nz_1":["f",2,1,"","sofa"],
-"furn_bw_1":["f",3,2,"b","mizube"],
+"furn_bw_1":["f",3,2,"b","mizube",null,1.24],
 "furn_tz_1":["f",2,1,"b","safaricar"],
 "furn_ke_2":["c",1,1,"b","beadlamp"],
 "item_ug_2":["f",1,1,"","tsuru"],
