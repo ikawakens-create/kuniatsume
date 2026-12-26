@@ -101,8 +101,30 @@ def ha(im):
         t = Image.new('RGBA', (W, H), (38, 58, 34, 255)); t.paste(c, (0, 0), m); t.putalpha(e); out.paste(t, (W * n, 0))
     return out
 
-def mori_kabe(im):
+def ki_no_ana(im, src):
+    """左の 太い 木に、フクロウの 木の 穴を うつす。絵（panya_ana・panya_fukuro.jpg）の 穴は きのこに かくれる 高さなので、同じ 幹の 上へ 動かす。
+    まわりの 色の ちがいを 中へ なめらかに 広げて、つぎ目を けす。返すのは 空の 穴の 絵、フクロウだけの 絵（色・こさ）、穴の 中の はんい"""
+    k, (sx, sy), (tx, ty), (rx, ry) = .86, (197, 288), (211, 148), (34, 55)  # 大きさ、もとの 中心、うつす 中心、切りぬく はんい（うつした あと）
+    yomu = lambda n: Image.open(os.path.join(src, n + '.jpg')).convert('RGB'); w, h = im.size
+    utsusu = lambda p, z, cx, cy, x, y: np.array(p.transform((w, h), Image.AFFINE, (1 / z, 0, cx - x / z, 0, 1 / z, cy - y / z), Image.BICUBIC)).astype(float)
+    a = np.array(im.convert('RGB')).astype(float); ana = utsusu(yomu('panya_ana'), k, sx, sy, tx, ty)
+    y, x = np.mgrid[0:h, 0:w]; d = (np.abs((x - tx + (y - ty) * .08) / rx) ** 2.3 + np.abs((y - ty) / ry) ** 2.3) ** (1 / 2.3); m = d < 1
+    s = (slice(ty - 80, ty + 80), slice(tx - 60, tx + 60))
+    boke = lambda v: np.stack([np.array(Image.fromarray(v[..., c].clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(float) for c in range(3)], -1)
+    q = (boke(a) - boke(ana))[s]; q = np.clip(q.mean(-1, keepdims=True) + (q - q.mean(-1, keepdims=True)) * .7, -20, 20)  # 色むらに ならないよう、直しは ひかえめ
+    f = q.copy(); n = m[s]; f[n] = q[~n & (d[s] < 1.12)].mean(0)
+    for _ in range(2500):
+        g = (np.roll(f, 1, 0) + np.roll(f, -1, 0) + np.roll(f, 1, 1) + np.roll(f, -1, 1)) / 4; f[n] = g[n]
+    kage = np.clip((ana[s].mean(-1, keepdims=True) - 45) / 50, .15, 1)  # 穴の 中の 暗い 所は、色を かえない
+    t = np.clip((1.04 - d[s]) / .16, 0, 1)[..., None]; a[s] = a[s] * (1 - t) + (ana[s] + f * kage) * t
+    fz = 1.02; fuku = utsusu(yomu('panya_fukuro'), fz, 195, 304, tx - 2, ty + 11)  # フクロウは 小さく 見えるので、穴の 中で 少し 大きく
+    o = np.clip((1 - np.hypot((x - tx + 2) / 27, (y - ty - 12) / 41)) / .1, 0, 1); hada = np.clip((fuku.max(-1) - 62) / 26, 0, 1) * np.clip((ty + 47 - y) / 3, 0, 1)  # 足の 下の 木の 皮は うつさない
+    kurai = np.zeros((h, w)); kurai[s] = np.clip((75 - boke(ana)[s].mean(-1)) / 25, 0, 1) * t[..., 0]  # 穴の 中（昼に 白っぽく ならないよう、あとで 暗くする）
+    return tuple(Image.fromarray(v.clip(0, 255).astype(np.uint8)) for v in (a, np.dstack([fuku, o * hada * 255]), kurai * 255))
+
+def mori_kabe(im, src):
     """ふかい もりの かべがみ（wall_49）。地面が 広いと、角で 折れて 坂に 見えるので、下を 切って 木を 少し のばす。主役の 木が 目立つ ように、幹の こい 茶色を うすい もやで やわらげる。夜の 絵（月）も ここで 作る"""
+    im, fuku, kurai = ki_no_ana(im, src); fuku, kurai = (np.array(v.crop((0, 0, 1493, 455)).resize((1440, 495), Image.LANCZOS)).astype(float) for v in (fuku, kurai))
     a = np.array(im.convert('RGB').crop((0, 0, 1493, 455)).resize((1440, 495), Image.LANCZOS)).astype(float)
     lum = a @ np.array([.3, .59, .11]); dark = np.clip((150 - lum) / 110, 0, 1)[..., None]; y, x = np.mgrid[0:495, 0:1440]
     b = 255 * (a / 255) ** .72; g = b.mean(-1, keepdims=True); b = g + (b - g) * 1.22  # 明るい 朝の 森
@@ -116,6 +138,8 @@ def mori_kabe(im):
     n += (np.exp(-(d / 90) ** 2) * (.2 + .5 * sora))[..., None] * np.array([84, 86, 60.])
     m = (np.clip(31 - d, 0, 1.5) / 1.5 * sora)[..., None]; ana = sum(np.clip((r - np.hypot(u - p0, v - q0)) / 2, 0, 1) for p0, q0, r in ((-7, -7, 6), (11, 4, 8), (-4, 14, 5)))[..., None]
     n = n * (1 - m) + (np.array([255, 246, 204.]) - ana * np.array([22, 22, 26.])) * m
+    day = day * (1 - .36 * kurai[..., None] / 255)
+    k = fuku[..., 3:] / 255; n = n * (1 - k) + (fuku[..., :3] * np.array([.74, .78, .92]) + 6) * k  # 夜だけ 顔を 出す フクロウ
     return [Image.fromarray(v.clip(0, 255).astype(np.uint8)) for v in (day, n)]
 
 def tsuchi(im):
@@ -162,7 +186,7 @@ def main(src):
         im = moto = Image.open(os.path.join(src, files[stem]))
         if size == 'K':  # けしきの かべがみ。よこ いっぱいで、上の あまりを 切る
             if pid == 'wall_49':
-                im, yoru = mori_kabe(im); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
+                im, yoru = mori_kabe(im, src); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
             if pid == 'wall_48':
                 im = kodomo_wall(im)
             im = im.convert('RGB'); h = round(im.width * 495 / 1440)
@@ -194,7 +218,7 @@ def main(src):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):
-        print('art_list.csv に ありません:', files[s])
+        if s not in ('panya_ana', 'panya_fukuro'): print('art_list.csv に ありません:', files[s])  # この 2まいは かべの 絵に 重ねる
 
 if __name__ == '__main__':
     main(sys.argv[1])

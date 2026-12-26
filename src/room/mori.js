@@ -50,7 +50,7 @@ export function soil(a, b, mat) {
 // 左右の かべの はし：木の 皮
 export const kawa = q => { const [[x0, y0], [x1, y1], [, y2], [, y3]] = q, w = x1 - x0, at = (u, v) => `${f(x0 + w * u)} ${f(y0 + (y1 - y0) * u + (y3 - y0 + (y2 - y1 - y3 + y0) * u) * v)}`;
   return [[.3, 0, .22, .3], [.62, .05, .7, .42], [.35, .36, .28, .7], [.7, .5, .58, .86], [.3, .76, .4, 1]].map(([a, b, c, d]) => `<path d="M${at(a, b)}Q${at((a + c) / 2 + .16, (b + d) / 2)} ${at(c, d)}" fill="none" stroke="#4a3222" stroke-width=".7" stroke-linecap="round" opacity=".7"/>`).join('') + `<path d="M${at(.16, .02)}Q${at(.1, .5)} ${at(.18, .98)}" fill="none" stroke="#c39a6c" stroke-width="1" opacity=".5"/>`; };
-// よる：ゆかの 暗さと 葉の ふち（月は けしきの 絵の 中。フクロウも、木の 穴の 絵が 届いたら 絵の 中に 入れる）
+// よる：ゆかの 暗さと 葉の ふち（月は けしきの 絵の 中。フクロウも 絵の 中：data/add_art.py の ki_no_ana）
 export function moriNight() {
   const e = [P(0, 0), P(N, 0), P(N, 0, -18), P(N, N, -18), P(0, N, -18), P(0, N)];
   return `<path d="M${e.map(p => p.join(' ')).join('L')}z" fill="#0d2a5c" opacity=".34"/>` + leafEdge(true);
