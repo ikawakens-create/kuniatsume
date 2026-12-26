@@ -32,23 +32,26 @@ export function moriFloor(){
   s+=[[30,150],[60,226],[150,226],[226,170],[205,150],[226,96],[14,90],[128,206],[186,232]].map(([x,y],i)=>fl(x,y,['#fff','#ffd0dc','#fff'][i%3])).join('');
   return s;}
 // かべの 上の 葉（よるの 絵は 夜の うごきで かさねる。部屋の 暗さが 外まで とどかない ため）
+// 葉の ふさ。パンがまの 木の 絵から 切りぬいた 2しゅるい（items/wall_49_ha.webp、よこに 2つ。data/add_art.py の ha が 作る）
+let haNo = 0;
+const fusa = (x, y, w, n, turn = 0) => { const h = w * .72, id = 'rHa' + haNo++; return `<g transform="translate(${f(x)},${f(y)}) rotate(${turn}) scale(${n & 2 ? -1 : 1},1)"><clipPath id="${id}"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"/></clipPath><g clip-path="url(#${id})"><image href="items/wall_49_ha.webp?v=1" x="${f(-w / 2 - n % 2 * w)}" y="${f(-h / 2)}" width="${f(w * 2)}" height="${f(h)}" preserveAspectRatio="none"/></g></g>`; };
 export function leafEdge(night) {
-  const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), c = night ? ['#35706a', '#3b7a6c', '#4d8f78', '#33253f'] : ['#5fae58', '#6db95c', '#8fd06b', O];
-  const l = [[A, B], [B, C]].flatMap(([p, q]) => Array.from({ length: 9 }, (_, i) => { const u = (i + .5) / 9; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, i]; }));
-  l.push([B[0], B[1] + 1, 2]); // てっぺんの すきまを うめる
-  return l.map(([x, y, i]) => pa(puff(x, y + 3, 13.500, 9 + i % 3 * 2.500, 9), c[i % 2], `stroke="${c[3]}" stroke-width="1.500" stroke-linejoin="round"`)).join('') + l.map(([x, y, i]) => `<path d="${puff(x - 1, y, 9, 5 + i % 3, 8, 1.2)}" fill="${c[2]}"/>`).join('');
+  const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
+  const l = [[A, B], [B, C]].flatMap(([p, q], s) => Array.from({ length: 8 }, (_, i) => { const u = (i + .5) / 8; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, i + s * 8, s ? 14 : -14]; }));
+  l.push([B[0], B[1] + 3, 17, 0]); // てっぺんの すきまを うめる
+  return `<g${night ? ' filter="url(#rNk)"' : ''}>${l.map(([x, y, i, t]) => fusa(x, y + 2, 37 + i * 5 % 3 * 3, i, t)).join('')}</g>`;
 }
-export const branch = (x0, x1, y) => pa(`M${x0 - 2} ${y - 7}Q${(x0 + x1) / 2} ${y - 13} ${x1 + 2} ${y - 7}L${x1 + 2} ${y - 1}Q${(x0 + x1) / 2} ${y - 1} ${x0 - 2} ${y}z`, '#a87346') + `<path d="M${x0 + 12} ${y - 6}Q${(x0 + x1) / 2} ${y - 10} ${x1 - 20} ${y - 6}" fill="none" stroke="#c99566" stroke-width="1.300" stroke-linecap="round"/>` + [[x0 - 1, 9], [x1 + 1, 9]].map(([x, r]) => ['rDay', 'rNight'].map((k, n) => `<g class="${k}">${pa(puff(x, y - 4, r, r * .7, 8), n ? '#6fbf74' : '#7fc563', `stroke="${O}" stroke-width="1.200"`)}</g>`).join('')).join('');
+export const branch = (x0, x1, y) => { const m = (x0 + x1) / 2; return `<path d="M${x0 - 2} ${y - 7}Q${x0 + 24} ${y - 11} ${m} ${y - 9.5}T${x1 + 2} ${y - 7}L${x1 + 2} ${y - 1}Q${m + 20} ${y + .6} ${m} ${y - 1.2}T${x0 - 2} ${y}z" fill="#7c5737" stroke="#4a2f1c" stroke-width=".8"/><path d="M${x0 + 8} ${y - 7.4}Q${m} ${y - 9.6} ${x1 - 12} ${y - 7}" fill="none" stroke="#a88055" stroke-width="1.6" stroke-linecap="round"/><path d="M${x0 + 14} ${y - 4.6}q20-2 38-.6M${m - 6} ${y - 3}q20 1.400 44-.8M${m + 14} ${y - 5.8}q12-1 22 .4M${x0 + 22} ${y - 2.200}h16" fill="none" stroke="#523621" stroke-width=".6" stroke-linecap="round"/>` + fusa(x0 - 2, y - 4, 24, 1) + fusa(x1 + 2, y - 4, 24, 2); };
 // 草と 土の ふち（どんぐり・ミミズ・小石）
 export function soil(a, b, mat, shade) {
   const L = N * 40, face = (o, y, k) => { let d = `M0 0H${L}V7`; for (let i = 0; i < 20; i++) d += `q-3 ${3 + i % 3 * 2}-6 ${i % 2 ? 1 : 0}t-6 ${i % 2 ? -1 : 0}`; const c = h => shade(h, k);
     return `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><rect width="${L}" height="18" fill="${c('#a8744a')}"/><path d="M0 12q30-3 60 0t60 0t60 0t60 0V18H0z" fill="${c('#8a5a38')}"/><path d="${d}z" fill="${c('#7fbf5c')}"/><path d="M95 14q5-4 9 0t9-1" fill="none" stroke="${c('#e2bd8c')}" stroke-width="1.800" stroke-linecap="round"/><circle cx="214" cy="14" r="2.600" fill="${c('#cbb9a4')}"/>${[40, 168].map(x => `<g transform="translate(${x},13.500) rotate(24)"><ellipse rx="4.500" ry="3" fill="${c('#e0a050')}"/><path d="M-5-3.200q-3 3.200 0 6.400l2.500-.4v-5.600z" fill="${c('#6b4329')}"/></g>`).join('')}</g>`; };
   return face(a, HH / 40, 1) + face(b, -HH / 40, .86);
 }
-// よる：葉の ふちと、もりの おくで ときどき まばたき する 目 [左から（まん中が 角）, 高さ, 大きさ]
-const EYES = [[158, 107, .9], [112, 66, .75], [466, 112, .9]];
+// よる：葉の ふちと、もりの おくで ときどき まばたき する どうぶつ（かげと 目） [左から（まん中が 角）, 高さ, 大きさ]
+const EYES = [[158, 107, .9], [112, 66, .75], [459, 116, .85]];
 export function moriNight() {
-  const eye = ([x, y, k], n) => { const L = x < 240, o = L ? P(0, N, H) : P(0, 0, H); return `<g transform="matrix(${HW / 40},${(L ? -1 : 1) * HH / 40},0,1,${o[0]},${o[1]}) translate(${L ? x : x - 240},${y}) scale(${k})"><g class="rMe" style="animation-delay:${-n * 1.700}s" fill="#ffe27a"><ellipse cx="-5" rx="3.800" ry="4"/><ellipse cx="5" rx="3.800" ry="4"/><g fill="#22395a"><ellipse cx="-4.600" rx="1.600" ry="2.500"/><ellipse cx="5.400" rx="1.600" ry="2.500"/></g></g></g>`; };
+  const eye = ([x, y, k], n) => { const L = x < 240, o = L ? P(0, N, H) : P(0, 0, H); return `<g transform="matrix(${HW / 40},${(L ? -1 : 1) * HH / 40},0,1,${o[0]},${o[1]}) translate(${L ? x : x - 240},${y}) scale(${k})"><path d="M-13-7Q-16-17-12-18Q-7-13 0-13Q7-13 12-18Q16-17 13-7Q17 8 9 15Q0 20-9 15Q-17 8-13-7z" fill="#1a2f5c" opacity=".85"/><g class="rMe" style="animation-delay:${-n * 1.700}s"><g fill="#ffe08a"><ellipse cx="-6.300" rx="5.400" ry="4.300"/><ellipse cx="6.300" rx="5.400" ry="4.300"/></g><g fill="#1b1f3a"><ellipse cx="-5.600" cy=".2" rx="3.400" ry="2.900"/><ellipse cx="5.600" cy=".2" rx="3.400" ry="2.900"/></g><g fill="#fff"><circle cx="-6.800" cy="-1.100" r="1"/><circle cx="4.400" cy="-1.100" r="1"/></g></g></g>`; };
   const e = [P(0, 0), P(N, 0), P(N, 0, -18), P(N, N, -18), P(0, N, -18), P(0, N)];
   return `<path d="M${e.map(p => p.join(' ')).join('L')}z" fill="#0d2a5c" opacity=".34"/>` + EYES.map(eye).join('') + leafEdge(true);
 }

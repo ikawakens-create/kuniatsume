@@ -82,6 +82,22 @@ def hikari(im, pid):
     out = a.astype(np.uint8).copy(); out[..., 3] = np.minimum(out[..., 3], np.array(Image.fromarray(m).filter(ImageFilter.GaussianBlur(.8))))
     return Image.fromarray(out)
 
+def ha(im):
+    """かべの 上の ふちに ならべる 葉の ふさ（wall_49_ha.webp）。パンがまの 木（furn_121）の 葉を、葉の 形の ふちで 2か所 切りぬく"""
+    W, H, S = 124, 90, 4; out = Image.new('RGBA', (W * 2, H))
+    for n, (cx, cy) in enumerate(((303, 185), (201, 132))):
+        m = Image.new('L', (W * S, H * S)); e = Image.new('L', m.size); X, Y = W * S / 2, H * S / 2
+        for img, g in ((e, 0), (m, 5)):  # e = 線の 外がわ、m = 葉の 内がわ
+            r = np.random.default_rng(n + 4); d = ImageDraw.Draw(img); d.ellipse((X - 200, Y - 128, X + 200, Y + 128), fill=255)
+            for i in range(24):
+                a = (i + r.random() * .7) / 26 * 2 * np.pi; b = a + (r.random() - .5) * 1.1; l, w = 44 + r.random() * 16 - g, 19 - g * .8; x, y = X + np.cos(a) * 186, Y + np.sin(a) * 114
+                q = [(-20 + (l + 20) * k, s * w * np.sin(np.pi * k ** .8) ** .7) for s, ks in ((-1, np.linspace(0, 1, 12)), (1, np.linspace(1, 0, 12))) for k in ks]  # 先の まるい 葉
+                d.polygon([(x + u * np.cos(b) - v * np.sin(b), y + u * np.sin(b) + v * np.cos(b)) for u, v in q], fill=255)
+        c = im.crop((cx - W // 2, cy - H // 2, cx - W // 2 + W, cy - H // 2 + H)); m, e = (k.resize((W, H), Image.LANCZOS) for k in (m, e))
+        q = np.array(c.convert('RGB')).astype(int); q[q[..., 0] > q[..., 1] - 4] = (52, 96, 56); c = Image.fromarray(q.astype(np.uint8))  # えだの 茶色は 葉の 色に
+        t = Image.new('RGBA', (W, H), (38, 58, 34, 255)); t.paste(c, (0, 0), m); t.putalpha(e); out.paste(t, (W * n, 0))
+    return out
+
 def main(src):
     os.makedirs(OUT, exist_ok=True)
     rows = list(csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')))[1:]
@@ -111,6 +127,8 @@ def main(src):
                 foot = (c.width / 2, foot[1])
             im = F.place(F.normalize_color(c, TARGET, WEAK.get(pid, .5)), foot, size)
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
+        if pid == 'furn_121':
+            ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)
         if pid in ('furn_121', 'furn_122'):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
