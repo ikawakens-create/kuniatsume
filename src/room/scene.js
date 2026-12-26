@@ -1,5 +1,6 @@
 import { crystal } from './crystal.js';
 import { EARTH_ART } from './chikyuu.js';
+import { moriScene } from './mori.js';
 // けしきの かべがみ（くりかえさない 1まいの 絵）。左の かべと 右の かべを つづけて 480x165。まん中（x=240）が へやの 角
 // パリの 町なみ：空・とおくの エッフェルとう・クリーム色の たてもの・なみ木。よるは まどと とうが 光る
 export const SCENE_W = 480, SCENE_H = 165;
@@ -119,4 +120,4 @@ const kodomobeya = () => `<linearGradient id="rKw" x2="0" y2="1"><stop offset="0
   outlet() +
   kodomoOver();
 OVER.wall_48 = () => outlet() + kodomoOver();
-export const SCENES = { wall_44: paris, wall_45: moonbase, wall_46: icehotel, wall_47: washitsu, wall_48: kodomobeya };
+export const SCENES = { wall_44: paris, wall_45: moonbase, wall_46: icehotel, wall_47: washitsu, wall_48: kodomobeya, wall_49: moriScene };

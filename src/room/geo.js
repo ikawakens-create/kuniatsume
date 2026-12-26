@@ -21,7 +21,7 @@ const HANG = [[.15, 1.85], [1, 1], [1.85, .15]]; // i+j は どれも BEAM。だ
 // 木の はりの 場所（左の かべの j、右の かべの i）と、はりの 下の 高さ。かべの 絵や まどに かからない ように、おくの 角に 近く、かべの 上の ふちより 少し 下に わたす
 export const BEAM = 2, BEAM_Z = H - 9;
 // 仮の絵の 家具で、上が 何pxの 高さか
-export const TOPZ = { table: 27, chest: 38, shelf: 74, counter: 42, turtle: 26, icedesk: 43, dougu: 52 };
+export const TOPZ = { table: 27, chest: 38, shelf: 74, counter: 42, turtle: 26, icedesk: 43, dougu: 52, kirikabu: 23 };
 
 export const has = (m, c) => m[3].includes(c);
 export const isSmall = m => has(m, 's') || has(m, 'l');
@@ -106,10 +106,12 @@ export function spots(id, n, f, meta, list, G = ROOM_G) {
 }
 
 // おくの ものから 順に ならべる（ゆかの もの だけ。しくものが いちばん 先）
+// どちらが 手前でも よい ならび（ななめ どうし）の ときは、いつも 手前に 描く もの。くまの ぼうしに、うしろの 木の 葉が かぶらない ように
+const FRONT = ['furn_123'];
 export function order(list, meta) {
   const fl = list.filter(p => p.at === 'f'), rug = fl.filter(p => has(meta(p.id), 'r')), rest = fl.filter(p => !has(meta(p.id), 'r'));
   const R = new Map(rest.map(p => [p, rect(p, meta(p.id))]));
-  const behind = (a, b) => { const x = R.get(a), y = R.get(b); return x.i + x.w <= y.i || x.j + x.d <= y.j ? !(y.i + y.w <= x.i || y.j + y.d <= x.j) || x.i + x.j + (x.w + x.d) / 2 < y.i + y.j + (y.w + y.d) / 2 : false; };
+  const behind = (a, b) => { const x = R.get(a), y = R.get(b); return x.i + x.w <= y.i || x.j + x.d <= y.j ? !(y.i + y.w <= x.i || y.j + y.d <= x.j) || (FRONT.includes(b.id) !== FRONT.includes(a.id) ? FRONT.includes(b.id) : x.i + x.j + (x.w + x.d) / 2 < y.i + y.j + (y.w + y.d) / 2) : false; };
   const out = [], left = rest.slice();
   while (left.length) {
     let k = left.findIndex(a => !left.some(b => b !== a && behind(b, a)));

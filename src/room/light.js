@@ -21,6 +21,8 @@ export const LIGHT_DEFS = '<radialGradient id="rGn">' + [[0, '#fff3b8', .85], [.
   // 足の 細い 赤い ウマは、ふちの 光が ギザギザに 見えるので 暗く する だけ
   // 明かりを けした こどもべや。ふつうの よるより 少し 暗く して、光る ものを 目立たせる
   '<filter id="rNk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".96"/></feComponentTransfer></filter>' +
+  // もりの パンやさんの よる：明かりの そばの 物は、あたたかい 色を のこす
+  '<filter id="rNy" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".93"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".76"/></feComponentTransfer></filter>' +
   '<filter id="rNj" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".88"/><feFuncG type="linear" slope=".7"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>' +
   `<filter id="rNt" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="linear" slope="${(1 - TINT.yoru[1] + TINT.yoru[1] * parseInt(TINT.yoru[0].slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3)}"/>`).join('')}</feComponentTransfer></filter>`;
 
