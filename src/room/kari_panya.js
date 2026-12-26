@@ -97,10 +97,13 @@ function kuma(){
   return s;
 }
 // ---- おつかいの ハリネズミ（1x1）。さわると 丸く なって ころがる ----
-function hari(){
+export function hariBall(){
   const d=Array.from({length:36},(_,i)=>{const a=i/36*Math.PI*2,q=i%2?16.500:21;return`${f(Math.cos(a)*q)} ${f(Math.sin(a)*q)}`;}).join('L');
   // 丸く なった すがた（さわった ときだけ 見せる）
-  const ball=bare?'':`<g class="hB">${shadow(20,10,2,0)}<g transform="translate(0,-19)"><g class="hK"><circle r="21" fill="none"/>${pa('M'+d+'z','#8a5d3f')}<path d="M-8-8l4 2M2-11l1 4M9-3l-4 1M-11 3l4 0M-2 1l3 3M6 8l-3-3M-6 10l2-3" ${st(1.300,'#5f3c26')} fill="none"/>${pa('M-4 6Q0-2 7 2Q9 9 2 11Q-4 11-4 6z','#f6dcb6',st(1))}</g></g></g>`;
+  return `<g class="hB">${shadow(20,10,2,0)}<g transform="translate(0,-19)"><g class="hK"><circle r="21" fill="none"/>${pa('M'+d+'z','#8a5d3f')}<path d="M-8-8l4 2M2-11l1 4M9-3l-4 1M-11 3l4 0M-2 1l3 3M6 8l-3-3M-6 10l2-3" ${st(1.300,'#5f3c26')} fill="none"/>${pa('M-4 6Q0-2 7 2Q9 9 2 11Q-4 11-4 6z','#f6dcb6',st(1))}</g></g></g>`;
+}
+function hari(){
+  const ball=bare?'':hariBall();
   let s=shadow(24);
   const sp=Array.from({length:27},(_,i)=>{const a=-Math.PI*.98+i/26*Math.PI*1.36,q=i%2?20:25;return`${f(6+Math.cos(a)*q)} ${f(-18+Math.sin(a)*q*.98)}`;});
   s+=pa('M-6 0L'+sp.join('L')+'L8 2z','#8a5d3f')+`<path d="M4-36l2 4M13-34l0 4M21-27l-3 3M24-17l-4 1M22-8l-4-2M12-26l1 4M17-18l-3 2M14-8l-3-2" ${st(1.300,'#5f3c26')} fill="none"/>`;

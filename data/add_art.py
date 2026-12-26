@@ -68,6 +68,7 @@ def kinoko_ten(im):
 
 KAMADO_KUCHI = [(0.362, 0.784), (0.362, 0.729), (0.374, 0.704), (0.397, 0.686), (0.426, 0.680), (0.455, 0.688), (0.477, 0.710), (0.494, 0.742), (0.498, 0.833), (0.461, 0.831), (0.452, 0.812), (0.426, 0.807), (0.407, 0.812), (0.390, 0.797)]  # 絵の 左上から、よこはばを 1と した 場所
 MAME = [(.324, .465), (.047, .483), (.958, .487), (.408, .507), (.114, .51), (.502, .523), (.902, .535), (.732, .565), (.823, .566)]
+HACHI_KUCHI = [(0.143, 0.951), (0.143, 0.838), (0.180, 0.762), (0.253, 0.720), (0.335, 0.720), (0.412, 0.768), (0.460, 0.869), (0.473, 0.991), (0.460, 1.122), (0.366, 1.204), (0.107, 1.143), (0.076, 1.037)]
 def hikari(im, pid):
     """よるも 暗く しない 所（水晶・かまどの 火・豆電球）だけの 絵。id_hikari.webp に する"""
     a = np.array(im).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]; H, W = r.shape; m = Image.new('L', (W, H)); d = ImageDraw.Draw(m)
@@ -75,6 +76,8 @@ def hikari(im, pid):
     if pid == 'furn_121':
         blue = (b > 125) & (b - r > 28) & (b - g > -6); blue[y0 + int(k * .68):] = False
         d.polygon([(x0 + u * k, y0 + v * k) for u, v in KAMADO_KUCHI], fill=255); m = np.array(m) | np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)))
+    elif pid == 'furn_124':
+        d.polygon([(x0 + u * k, y0 + v * k) for u, v in HACHI_KUCHI], fill=255); m = np.array(m)
     else:
         m = np.array(m)
         for u, v in MAME:
@@ -98,6 +101,19 @@ def ha(im):
         t = Image.new('RGBA', (W, H), (38, 58, 34, 255)); t.paste(c, (0, 0), m); t.putalpha(e); out.paste(t, (W * n, 0))
     return out
 
+def mori_kabe(im):
+    """ふかい もりの かべがみ（wall_49）。地面が 広いと、角で 折れて 坂に 見えるので、下を 切って 木を 少し のばす。主役の 木が 目立つ ように、幹の こい 茶色を うすい もやで やわらげる。夜の 絵（月）も ここで 作る"""
+    a = np.array(im.convert('RGB').crop((0, 0, 1493, 455)).resize((1440, 495), Image.LANCZOS)).astype(float)
+    lum = a @ np.array([.3, .59, .11]); dark = np.clip((150 - lum) / 110, 0, 1)[..., None]
+    day = a * (1 - .25 - .24 * dark) + np.array([222, 240, 200.]) * (.25 + .24 * dark)
+    t = lum[..., None] / 255; n = np.array([14, 26, 58.]) * (1 - t) + np.array([92, 140, 178.]) * t ** 1.15 + a * np.array([.04, .1, .08])
+    y, x = np.mgrid[0:495, 0:1440]; d = np.hypot((x - 290) * .7, y - 205 - (x - 290) * .35)  # ななめの かべに はったとき まるく 見える ように
+    sora = np.clip((np.array(Image.fromarray(lum.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(float) - 88) / 14, 0, 1)  # 木の すきま
+    n += (np.exp(-(d / 95) ** 2) * (.25 + .5 * sora))[..., None] * np.array([80, 84, 62.])
+    m = (np.clip(37 - d, 0, 1.5) / 1.5 * sora)[..., None]; ana = sum(np.clip((r - np.hypot((x - 290) * .7 - u, y - 205 - (x - 290) * .35 - v)) / 2, 0, 1) for u, v, r in ((-10, -9, 8), (12, 6, 10), (-6, 16, 6)))[..., None]
+    n = n * (1 - m) + (np.array([255, 246, 204.]) - ana * np.array([22, 22, 26.])) * m
+    return [Image.fromarray(v.clip(0, 255).astype(np.uint8)) for v in (day, n)]
+
 def main(src):
     os.makedirs(OUT, exist_ok=True)
     rows = list(csv.reader(open(os.path.join(D, 'art_list.csv'), encoding='utf-8')))[1:]
@@ -109,6 +125,8 @@ def main(src):
         stem, pid, size, center = (x.strip() for x in (r + [''])[:4])
         im = Image.open(os.path.join(src, files[stem]))
         if size == 'K':  # けしきの かべがみ。よこ いっぱいで、上の あまりを 切る
+            if pid == 'wall_49':
+                im, yoru = mori_kabe(im); yoru.save(os.path.join(OUT, pid + '_yoru.webp'), quality=88, method=6)
             if pid == 'wall_48':
                 im = kodomo_wall(im)
             im = im.convert('RGB'); h = round(im.width * 495 / 1440)
@@ -116,6 +134,8 @@ def main(src):
         elif size == 'O':  # ゆか ぜんたいの 1まい絵
             if pid == 'floor_27':  # まわりに うつった となりの マットを 切り、3まいx3まいだけに する
                 im = ImageEnhance.Color(im.convert('RGB').crop((47, 47, 978, 978))).enhance(1.45)
+            if pid == 'floor_28':
+                im = im.crop((8, 8, 1016, 1016))
             im = im.convert('RGB').resize((768, 768), Image.LANCZOS)
         elif size == 'T':
             im = im.convert('RGB').resize((512, 512), Image.LANCZOS)
@@ -129,7 +149,7 @@ def main(src):
         im.save(os.path.join(OUT, pid + '.webp'), quality=88, method=6)
         if pid == 'furn_121':
             ha(im).save(os.path.join(OUT, 'wall_49_ha.webp'), quality=90, method=6)
-        if pid in ('furn_121', 'furn_122'):
+        if pid in ('furn_121', 'furn_122', 'furn_124'):
             hikari(im, pid).save(os.path.join(OUT, pid + '_hikari.webp'), quality=88, method=6)
         print('ok', files[stem], '->', pid)
     for s in sorted(set(files) - known):

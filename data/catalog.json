@@ -8416,7 +8416,7 @@
 "rug": false,
 "noflip": false,
 "lamp": true,
-"artsize": 1,
+"artsize": 1.12,
 "shape": "hachi"
 },
 {
@@ -8436,7 +8436,7 @@
 "rug": false,
 "noflip": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 0.64,
 "shape": "hari"
 },
 {

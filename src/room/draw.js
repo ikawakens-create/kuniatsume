@@ -5,7 +5,7 @@ import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G,
 import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
 import { leafEdge, branch, soil } from './mori.js';
-import { PANYA, panya } from './kari_panya.js';
+import { PANYA, panya, hariBall } from './kari_panya.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -334,6 +334,7 @@ export function figure(it, m, flag, opt = {}) {
     if (HATO[it.id] && !opt.bare) s += hato(HATO[it.id], W, h, down);
     if (up) s = `<g class="rFl">${s}</g>`; // ふわふわ（かげと 光は 動かさない）
     s = cord + sh + s;
+    if (it.id === 'furn_125' && !opt.bare) s = `<g class="hN">${s}</g>` + hariBall(); // さわると 丸く なる
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
   } else if (PANYA[m[4]]) { // もりの パンやさんの 仮の絵
@@ -363,7 +364,7 @@ export function figure(it, m, flag, opt = {}) {
 // よるに 明るく なる まど（絵の中の 場所。1024x1024 の 絵で [まん中の x, 下の y, はば, 高さ, かたむき]。art = 絵の 左上と 大きさ）
 const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [239, 672, 27, 38, .5], [489, 790, 28, 40, .5], [562, 738, 25, 48, .5], [623, 738, 25, 48, -.5], [690, 787, 27, 34, -.5], [866, 633, 27, 44, -.5]] },
   furn_116: { art: [72, 334, 880], bars: 1, l: [[511, 520, 35, 52, .33], [663, 625, 34, 57, -.4], [654, 490, 26, 42, -.4]] } };
-const HIKARI = ['furn_121', 'furn_122'];
+const HIKARI = ['furn_121', 'furn_122', 'furn_124'];
 export function madoSvg(it, m) {
   if (PANYA[m[4]] && !it.art) return m[0] === 'c' ? `<g transform="translate(0,${CORD})">${panya(m[4], 1, 1)}</g>` : panya(m[4], 1, 1);
   if (HIKARI.includes(it.id)) { // 光る 所だけの 絵（id_hikari.webp）を 重ねる
