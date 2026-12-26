@@ -86,7 +86,7 @@
 #room.book #rBook{display:flex}#room.book #rStage,#room.book #rFoot{display:none}
 .bchips{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;scrollbar-width:none;flex:none}.bchips::-webkit-scrollbar{display:none}
 .bchips button{flex:none;height:36px;padding:0 13px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 1px 3px #0002}
-.bchips .on{background:var(--ink);color:#fff}
+.bchips.two button{flex:1}.bchips .on{background:var(--ink);color:#fff}
 .bsum{display:flex;justify-content:space-between;padding:2px 14px 6px;font-size:14px;font-weight:900;flex:none}
 .blist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 10px calc(env(safe-area-inset-bottom) + 24px)}
 .bp{background:#fff;border-radius:18px;padding:10px 8px;margin-bottom:10px;box-shadow:0 2px 0 #e8d9c6;content-visibility:auto;contain-intrinsic-size:auto 150px}

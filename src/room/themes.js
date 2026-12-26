@@ -1,5 +1,6 @@
 // テーマ（ふつうは 8こずつ）と「このセットで かざる」の 置きかた。景品の id は data/ に あるもの だけ
 // [しるし（保存に つかう。かえない）, なまえ, 絵文字か 国, 壁紙, 床, [[景品, 置きかた]...]]
+// にわの テーマは 壁紙と 床を '' に して、さいごの { } に garden: おうちの 景品 を 書く（置きかたは f だけ。8x8マスで、おくの 3x3は おうち）
 // さいごに { more: 2こめを もっている とき だけ 置く もの, prize: 足す ごほうび, was: 作り直す 前の 中身（前に とどいて いた ごほうびを なくさない ため） } を 書ける
 //   置きかた: f = ゆか [i, j, 反対]、w = かべ [L か R, 段, 列]、c = てんじょう、s = たな、m = まどべ、t = 家具の 上 [家具の id, 番号]
 export const PRIZE = [[3, 100], [5, 300], [8, 1000]]; // [あつめた 数, コイン]。それぞれ 1回だけ
@@ -25,7 +26,9 @@ export const THEMES = [
     { more: [['furn_54', { f: [0, 4, 1] }], ['furn_44', { f: [4, 0] }], ['furn_43', { f: [0, 0] }], ['furn_56', { f: [0, 0] }], ['furn_46', { f: [1, 4] }], ['furn_55', { f: [5, 4] }], ['furn_47', { w: ['L', 0, 1] }]], prize: [[12, 500]] }],
   ['kyoryu', 'きょうりゅうの おへや', '🦖', 'wall_43', 'floor_22', [['furn_48', { f: [4, 4] }], ['furn_49', { f: [0, 3, 1] }], ['furn_50', { f: [3, 0] }], ['furn_51', { c: 1 }], ['furn_52', { m: 0 }], ['furn_06', { f: [0, 1] }], ['furn_61', { f: [1, 0] }], ['furn_58', { f: [5, 0] }], ['furn_60', { f: [2, 5] }], ['furn_59', { f: [5, 2] }]],
     { more: [['furn_59', { f: [0, 5] }], ['furn_60', { f: [3, 5] }]], prize: [[12, 500]] }],
-].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
+  // ---- にわ ----
+  ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
+].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '' } = {}]) => ({ id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
 // 保存データ S.theme = { しるし: [もらった 数...] }

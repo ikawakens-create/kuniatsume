@@ -14,7 +14,7 @@ export function initBook(D, box, { items, count, pic }) {
   for (const c of D.C.values()) if (by.has(c.a2)) pages.push({ key: c.a2, name: c.name, reg: c.reg, terr: c.terr, list: by.get(c.a2) });
   if (by.has('')) pages.push({ key: '', name: 'どこでも つかえる', reg: 'any', list: by.get('') });
   const got = p => p.list.reduce((n, i) => n + (count(i.id) > 0), 0);
-  let chip = 'all', io = null, tab = 'kuni';
+  let chip = 'all', io = null, tab = 'kuni', niwa = false; // niwa = テーマの「にわ」を 見て いる
 
   const rar = i => RC[i.r] === 'rainbow' ? ['rb', ''] : ['', ` style="border-color:${RC[i.r]}"`];
   function cell(i) {
@@ -30,7 +30,8 @@ export function initBook(D, box, { items, count, pic }) {
   // 絵は、画面に 近づいた 枠だけ 入れる（数が 多いので）
   const fill = s => s.querySelectorAll('[data-pic]:empty').forEach(e => { e.innerHTML = pic(e.dataset.pic, 'bk'); });
   // ---- テーマ ----
-  const gift = () => THEMES.some(t => ready(D.S(), t, count).length > 0); // もらえる ごほうびが あるか
+  const gift = g => THEMES.some(t => (g === undefined || t.garden === g) && ready(D.S(), t, count).length > 0); // もらえる ごほうびが あるか（g = にわ だけ／へや だけ）
+  const mine = () => THEMES.filter(t => t.garden === niwa);
   function theme(t) {
     const n = gotOf(t, count), all = t.list.length, done = taken(D.S(), t.id);
     const pr = t.prizes.map(([k, c]) => done.includes(k) ? `<span class="tg done"><b>${k}こ</b>✔ もらった</span>` : reached(t, k, count) ? `<button type="button" class="tg on" data-prize="${t.id}:${k}"><b>${k}こ</b>🎁 ${c.toLocaleString()} もらう</button>` : `<span class="tg"><b>${k}こ</b>${D.coin(c)}</span>`).join('');
@@ -40,7 +41,7 @@ export function initBook(D, box, { items, count, pic }) {
     if (tab === 'theme') {
       // もらえる ものが ある テーマを 上に
       const el = box.querySelector('.blist'), g = t => ready(D.S(), t, count).length > 0;
-      el.innerHTML = [...THEMES.filter(g), ...THEMES.filter(t => !g(t))].map(theme).join(''); el.scrollTop = 0; fill(el);
+      el.innerHTML = [...mine().filter(g), ...mine().filter(t => !g(t))].map(theme).join(''); el.scrollTop = 0; fill(el);
       return;
     }
     let ps = pages.filter(p => chip === 'all' || (chip === 'have' ? got(p) > 0 : p.reg === chip));
@@ -56,23 +57,25 @@ export function initBook(D, box, { items, count, pic }) {
   function show(keep) {
     chip = 'all'; if (!keep) tab = 'kuni';
     if (io) io.disconnect();
-    const n = [...items.keys()].filter(id => count(id) > 0).length, full = THEMES.filter(t => gotOf(t, count) === t.list.length).length;
+    const n = [...items.keys()].filter(id => count(id) > 0).length, full = mine().filter(t => gotOf(t, count) === t.list.length).length;
     box.innerHTML = `<div class="btabs">${[['kuni', 'くに'], ['theme', 'テーマ']].map(([k, t]) => `<button type="button" data-btab="${k}" class="${k === tab ? 'on' : ''}">${t}${k === 'theme' && gift() ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>` +
-      (tab === 'kuni' ? `<div class="bchips">${CHIPS.map(([k, t]) => `<button type="button" data-chip="${k}" class="${k === chip ? 'on' : ''}">${t}</button>`).join('')}</div><div class="bsum"><span>あつめた けいひん</span><b>${n} / ${items.size}</b></div>` : `<div class="bsum"><span>ぜんぶ そろった テーマ</span><b>${full} / ${THEMES.length}</b></div>`) + '<div class="blist"></div>';
+      (tab === 'kuni' ? `<div class="bchips">${CHIPS.map(([k, t]) => `<button type="button" data-chip="${k}" class="${k === chip ? 'on' : ''}">${t}</button>`).join('')}</div><div class="bsum"><span>あつめた けいひん</span><b>${n} / ${items.size}</b></div>` : `<div class="bchips two">${[['t-room', 'へや', false], ['t-garden', 'にわ', true]].map(([k, t, g]) => `<button type="button" data-chip="${k}" class="${g === niwa ? 'on' : ''}">${t}${gift(g) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div><div class="bsum"><span>ぜんぶ そろった テーマ</span><b>${full} / ${mine().length}</b></div>`) + '<div class="blist"></div>';
     list();
   }
   function setTab(k) { if (k !== tab) { tab = k; show(true); } }
   // ごほうびを もらった あと、その テーマだけ 描きなおす（ならびは うごかさない）
   function refresh(id) {
     const e = box.querySelector(`[data-theme="${id}"]`), d = document.createElement('div'); d.innerHTML = theme(THEMES.find(t => t.id === id)); fill(d); e.replaceWith(d.firstChild);
-    const dot = box.querySelector('.btabs .dot'); if (dot && !gift()) dot.remove();
+    for (const [s, g] of [['.btabs'], ['[data-chip=t-room]', false], ['[data-chip=t-garden]', true]]) { const dot = box.querySelector(s + ' .dot'); if (dot && !gift(g)) dot.remove(); }
   }
   function askSet(id) {
     const t = THEMES.find(x => x.id === id), d = document.createElement('div'); d.className = 'bpop';
-    d.innerHTML = `<div class="bcard" style="border-color:#12764f"><h3>「${t.name}」で かざる？</h3><p class="bask">いまの へやは しまっておくよ。<br>もっている ものだけ ならべるよ。<br>あとで もとに もどせるよ。</p><div class="byn"><button type="button" data-do="bclose">やめる</button><button type="button" class="ok" data-goset="${id}">かざる</button></div></div>`;
+    d.innerHTML = `<div class="bcard" style="border-color:#12764f"><h3>「${t.name}」で かざる？</h3><p class="bask">いまの ${t.garden ? 'にわ' : 'へや'}は しまっておくよ。<br>もっている ものだけ ならべるよ。<br>あとで もとに もどせるよ。</p><div class="byn"><button type="button" data-do="bclose">やめる</button><button type="button" class="ok" data-goset="${id}">かざる</button></div></div>`;
     box.append(d);
   }
-  function setChip(k) { chip = k; box.querySelectorAll('[data-chip]').forEach(b => b.classList.toggle('on', b.dataset.chip === k)); list(); }
+  function setChip(k) {
+    if (k.startsWith('t-')) { niwa = k === 't-garden'; return show(true); }
+    chip = k; box.querySelectorAll('[data-chip]').forEach(b => b.classList.toggle('on', b.dataset.chip === k)); list(); }
   function open(id) {
     const i = items.get(id), p = pages.find(q => q.key === (i.a2 || '')), [cls, st] = rar(i), d = document.createElement('div');
     d.className = 'bpop'; d.dataset.do = 'bclose';

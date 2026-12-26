@@ -67,7 +67,7 @@ export function initRoom(D) {
   function load() {
     const S = D.S(), get = k => S[k] && typeof S[k] === 'object' ? S[k] : (S[k] = {}), r = get('room'), g = get('garden');
     r.v = g.v = 1; r.list = clean(r.list, roomMeta, count);
-    if (r.back && !(typeof r.back === 'object' && Array.isArray(r.back.list))) delete r.back;
+    for (const o of [r, g]) if (o.back && !(typeof o.back === 'object' && Array.isArray(o.back.list))) delete o.back;
     // 同じ ものを へやと にわの 両方には 置けない（持っている 数まで）
     g.list = clean(g.list, gardenMeta, id => count(id) - r.list.filter(p => p.id === id).length, GARDEN_G);
     for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0)) delete o[k];
@@ -279,7 +279,7 @@ export function initRoom(D) {
     const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)));
     el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book');
     head();
-    $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? (view === 'room' && D.S().room.back ? '<div class="rback"><button type="button" data-do="undress">↩ もとに もどす</button><button type="button" data-do="keep">✔ これで いい</button></div>' : '') + '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
+    $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? (view !== 'book' && store().back ? '<div class="rback"><button type="button" data-do="undress">↩ もとに もどす</button><button type="button" data-do="keep">✔ これで いい</button></div>' : '') + '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
     if (edit) pickLight = false;
     lightButton();
     if (view === 'book') return stage();
@@ -295,21 +295,21 @@ export function initRoom(D) {
     S.theme[id] = [...taken(S, id), n]; S.coins += p[1]; D.save(); D.sfx('win');
     D.toast(`${p[1].toLocaleString()}コイン もらったよ！`); book.refresh(id); head();
   }
-  // へやを 入れかえる。前の へやは S.room.back に のこす（ed = その あと 自分で なおした）
-  const snap = r => ({ list: r.list, ...(r.wall && { wall: r.wall }), ...(r.floor && { floor: r.floor }) });
-  const forRoom = id => count(id) - used(D.S().garden, id); // にわに ある ものは つかわない
-  const edited = () => { const r = D.S().room; if (!inGarden() && r.back) r.back.ed = 1; };
+  // へや（にわ）を 入れかえる。前の ものは S.room.back（S.garden.back）に のこす（ed = その あと 自分で なおした）
+  const PARTS = ['wall', 'floor', 'house'], parts = (a, b) => { for (const k of PARTS) if (b[k]) a[k] = b[k]; return a; };
+  const free = g => id => count(id) - used(g ? D.S().room : D.S().garden, id); // もう片方に ある ものは つかわない
+  const edited = () => { const r = store(); if (r.back) r.back.ed = 1; };
   function dress(id) {
-    const r = D.S().room, t = THEMES.find(x => x.id === id);
-    if (!r.back || r.back.ed) r.back = snap(r);
-    r.list = arrange(t, forRoom, roomMeta, canPut, spots);
-    for (const k of ['wall', 'floor']) if (count(t[k]) > 0) r[k] = t[k];
-    D.save(); setView('room'); D.sfx('win');
+    const t = THEMES.find(x => x.id === id), g = t.garden, r = g ? D.S().garden : D.S().room, m = g ? gardenMeta : roomMeta, map = g ? GARDEN_G : ROOM_G;
+    if (!r.back || r.back.ed) r.back = parts({ list: r.list }, r);
+    r.list = arrange(t, free(g), m, (p, m, l) => canPut(p, m, l, map), (id, n, f, m, l) => spots(id, n, f, m, l, map));
+    for (const k of PARTS) if (t[k] && count(t[k]) > 0) r[k] = t[k];
+    D.save(); setView(g ? 'garden' : 'room'); D.sfx('win');
   }
   function undress() {
-    const r = D.S().room, b = r.back; delete r.back; delete r.wall; delete r.floor;
-    r.list = clean(b.list, roomMeta, forRoom); for (const k of ['wall', 'floor']) if (b[k]) r[k] = b[k];
-    load(); D.save(); D.sfx('ok'); D.toast('もとの へやに もどしたよ'); update();
+    const r = store(), b = r.back; delete r.back; for (const k of PARTS) delete r[k];
+    r.list = clean(b.list, meta, free(inGarden()), G()); parts(r, b);
+    load(); D.save(); D.sfx('ok'); D.toast(inGarden() ? 'もとの にわに もどしたよ' : 'もとの へやに もどしたよ'); update();
   }
   function setView(v) { if (v === view) return; view = v; D.sfx('tap'); if (v === 'book') book.show(); else { book.clear(); scene(); } update(); }
   function scene() { stopDoor(); cat = 'item'; cur = null; el.classList.toggle('garden', inGarden()); for (const s of ['#rSvg', '#rAir']) $(s).setAttribute('viewBox', G().view.join(' ')); $('#rShell').innerHTML = inGarden() ? garden() : shell(skin('wall'), skin('floor')); }
@@ -433,7 +433,7 @@ export function initRoom(D) {
     switch (b.dataset.do) {
       case 'light': pickLight = !pickLight; D.sfx('tap'); lightButton(); break;
       case 'undress': undress(); break;
-      case 'keep': delete D.S().room.back; D.save(); D.sfx('ok'); update(); break;
+      case 'keep': delete store().back; D.save(); D.sfx('ok'); update(); break;
       case 'edit': stopDoor(); edit = true; cur = null; D.sfx('tap'); update(); break;
       case 'done': edit = false; cur = null; D.sfx('win'); update(); break;
       case 'ok': D.sfx('tap'); choose(null); break;
