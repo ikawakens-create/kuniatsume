@@ -30,9 +30,8 @@ export const THEMES = [
     { prize: [[11, 500]] }],
   // ---- にわ ----
   ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
-  // まん中は 地上絵が 見える ように あける。o = 庭の 外の きまった 場所（じめんの 川）
-  ['nanbei', 'なんべいの だいちずえ', '🦙', '', 'floor_30', [['item_ve_1', { f: [5, 0] }], ['furn_bo_1', { f: [6, 2] }], ['furn_cl_2', { f: [0, 4] }], ['furn_co_2', { f: [2, 7] }], ['item_br_4', { f: [0, 7] }], ['item_ec_1', { f: [7, 7] }], ['item_ar_4', { f: [7, 5] }], ['furn_py_1', { f: [7, 0] }], ['item_uy_2', { f: [3, 0] }], ['item_gy_2', { o: 0 }], ['item_sr_2', { o: 1 }]], { garden: 'house_21', prize: [[13, 500]] }],
-].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '' } = {}]) => ({ id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
+  ['kame', 'カメの せなかの おうごんの みやこ', '🐢', '', '', [['kame_ride', { f: [6, 0] }], ['kame_llama', { f: [0, 4] }], ['kame_frog', { f: [4, 4] }], ['kame_capy', { f: [6, 3] }], ['kame_clock', { f: [0, 3] }], ['kame_penguin', { f: [2, 7] }], ['kame_jaguar', { f: [7, 7] }], ['kame_balloon', { o: 0 }], ['kame_booby', { o: 1 }], ['kame_flamingo', { o: 2 }]], { garden: 'kame_palace', niwa: 'kame', prize: [[11, 500]] }],
+].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '', niwa = 'niwa' } = {}]) => ({ niwa, id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
 // 保存データ S.theme = { しるし: [もらった 数...] }

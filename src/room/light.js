@@ -85,7 +85,7 @@ export function lightLayer(k, garden, lamps, neon = [], plain = false) {
     const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
     s += garden ? `<rect x="-400" y="-400" width="1160" height="1400" ${st}/>` : `<polygon points="${pts([[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]])}" ${st}/>`;
   }
-  if (garden && isNight(k)) s += '<path d="M322 34a20 20 0 1 0 20 27a18 18 0 0 1-20-27z" fill="#ffeeb0"/>';
+  if (garden && isNight(k) && !plain) s += '<path d="M322 34a20 20 0 1 0 20 27a18 18 0 0 1-20-27z" fill="#ffeeb0"/>';
   s += neon.map(([x, y, w, h, left, pic, front, colors = ['rNp', 'rNc'], dim = 'rNt'], i) => {
     const g = (id, dx) => `<ellipse cx="${dx * w}" rx="${w}" ry="${h * .85}" fill="url(#${id})"/>`;
     return `${colors.length ? `<g clip-path="url(#rNw)"><g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) skewY(${left ? -26.6 : 26.6})" style="mix-blend-mode:screen">${g(colors[0], -.42)}${g(colors[1], .42)}</g></g>` : ''}${pic}${front ? `<clipPath id="rNf${i}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#rNf${i})"><g${dim ? ` filter="url(#${dim})"` : ''}>${front}</g></g>` : ''}`;

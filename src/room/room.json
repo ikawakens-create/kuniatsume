@@ -489,5 +489,15 @@
 "item_ar_4":["g",1,1,"l","",null,0.92],
 "item_uy_2":["g",1,1,"l","",null,0.78],
 "item_gy_2":["o",1,1,"",""],
-"item_sr_2":["o",1,1,"",""]
+"item_sr_2":["o",1,1,"",""],
+"kame_balloon":["o",1,1,"",""],
+"kame_ride":["g",2,2,"","box",null,1.387],
+"kame_llama":["g",2,2,"","box",null,0.738],
+"kame_jaguar":["g",1,1,"","box",null,0.74],
+"kame_capy":["g",2,2,"","box",null,0.575],
+"kame_frog":["g",2,2,"","box",null,0.468],
+"kame_penguin":["g",1,1,"","box",null,0.671],
+"kame_clock":["g",1,1,"","box",null,1.178],
+"kame_booby":["o",1,1,"",""],
+"kame_flamingo":["o",1,1,"",""]
 }
