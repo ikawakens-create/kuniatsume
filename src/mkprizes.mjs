@@ -1,6 +1,6 @@
 // 景品の一覧を つくる：data/catalog.json（レア度・国・種類）＋ data/prize_names.tsv（ひらがなの名前）＋ items/（絵）→ src/gacha/prizes.json と src/room/room.json（箱庭の 置く場所）
 // npm run build の はじめに いつも うごく。絵を足すには data/add_art.py を 見てね
-import { KARI, KARI_ROOM } from './room/kame.js';
+import { KARI, KARI_ROOM } from './room/carnival.js';
 import fs from 'fs';
 import crypto from 'crypto';
 import sharp from 'sharp';
@@ -59,9 +59,9 @@ export async function makePrizes() {
     if (kind === 'house' && !hasHouse(x.id)) throw new Error('src/room/house.js に 仮の おうちを 足してね: ' + x.id);
     const rr = roomRow(x, row[5], surf); if (rr) room[x.id] = rr;
   }
-  for (const r of KARI) out.push(r); Object.assign(room, KARI_ROOM); // カメの 庭の 仮の 景品（公開の 前に catalog へ うつす）
+  for (const r of KARI) out.push(r); Object.assign(room, KARI_ROOM); // カーニバルの 庭の 仮の 景品（公開の 前に catalog へ うつす）
   const ids = new Set(out.map(r => r[0]));
-  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_soto_yoru|_soto|_hei|_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi|_eda|_maru|_suwaru)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
+  for (const f of fs.readdirSync('items')) if (!ids.has(f.replace(/(_soto_yoru|_soto|_hei|_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi|_eda|_maru|_suwaru|_hane|_inko0|_inko1)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');

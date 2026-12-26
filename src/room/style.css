@@ -161,3 +161,9 @@
 .nk{position:relative;background:#fff;border:4px solid #eadcc8;border-radius:18px;padding:0 0 8px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;overflow:hidden}.nk.on{border-color:#12a765}
 .np{display:block;width:100%;aspect-ratio:1/1.07;overflow:hidden}.np svg{display:block;width:100%;height:100%;pointer-events:none}.nk b{font-size:15px;font-weight:900;margin-top:6px}.nk small{font-size:12px;font-weight:800;color:#6b5d7b}.nk em{position:absolute;left:6px;top:6px;background:#0f8a53;color:#fff;border-radius:99px;font-size:11px;font-style:normal;font-weight:900;padding:3px 8px}
 .nn{grid-column:1/-1;text-align:center;font-size:12.5px;color:#6b5d7b}.nx{grid-column:1/-1;justify-self:center;height:48px;padding:0 38px;border-radius:99px;background:#f3e4d2;color:var(--ink);font-size:16px;font-weight:900}
+
+/* カーニバル：ぜんぶ そろうと みんな おどる */
+#room.matsuri #rObjs>g>g>image,#room.matsuri #rObjs>g>image,#room.matsuri #rSoto image,#room.matsuri .rInko{animation:rOdo 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 94%}
+#room.matsuri #rObjs>g:nth-child(2n) image,#room.matsuri #rSoto>g:nth-child(2n) image{animation-delay:-.55s}#room.matsuri #rSoto [data-soto=carni_sloth] image,#room.matsuri #rSoto [data-soto=carni_gondola] image{transform-origin:50% 6%}
+@keyframes rOdo{0%,100%{transform:rotate(-2.5deg)}25%{transform:translateY(-2.5%)}50%{transform:rotate(2.5deg)}75%{transform:translateY(-2.5%)}}
+@media (prefers-reduced-motion:reduce){#room.matsuri image{animation:none!important}}

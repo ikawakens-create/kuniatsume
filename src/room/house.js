@@ -2,6 +2,7 @@
 // 3x3マスの まん中が 0,0。正面の ドアは 左むき（てまえの 左がわ）
 import { HW, HH } from './geo.js';
 import { HOUSE_NIGHT } from './nanbei.js';
+import { INKO } from './carnival.js';
 const f = v => Math.round(v * 10) / 10;
 const at = (i, j, z = 0) => [(i - j) * HW, (i + j - 3) * HH - z];
 const pg = (ps, c, x = '') => `<polygon points="${ps.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${c}" ${x}/>`;
@@ -69,9 +70,15 @@ export const HOME_HOUSE = 'house_00'; // はじめの おうち（景品では �
 export const hasHouse = id => !!H[id];
 // もどり値は 絵と だいたいの はんい
 // night = まどに あかりが つく（仮の絵だけ）
-export function houseFigure(id, art, night) {
+// open = やねの インコが つばさを 広げる
+export function houseFigure(id, art, night, open) {
   const g = pg([at(.05, .1), at(3.1, .1), at(3.1, 3), at(.05, 3)], '#1f4a20', 'opacity=".16"');
-  if (art) { const [x, y, w, h, v] = art, k = Math.min(6 * HW * 1.02 / w, (id === 'kame_palace' ? 260 : 190) / h), dn = 3 * HH + (id === 'house_21' ? 3 : 0), hn = night && HOUSE_NIGHT[id]; return { s: (id === 'house_21' ? '' : g) + `<image data-art="${id}" href="items/${id}.webp?v=${v}" x="${f(-(x + w / 2) * k)}" y="${f(dn - (y + h) * k)}" width="${f(512 * k)}" height="${f(512 * k)}"/>`, mado: hn ? `<g transform="translate(${f(-(x + w / 2) * k)},${f(dn - (y + h) * k)}) scale(${k.toFixed(4)})">${hn.mado}</g>` : '', hikari: hn ? hn.hikari.map(([u, v, r, c]) => [u * k - (x + w / 2) * k, v * k + dn - (y + h) * k, r / HW * 22 * 1.6, c]) : null, bx: [-w * k / 2, dn - h * k, w * k / 2, dn] }; }
+  const ko = art && INKO[id];
+  if (ko) { // やねに インコが とまる 家
+    const [x, y, w, h, v] = art, k = ko.w / w, X = ko.x - (x + w / 2) * k, Y = ko.dn - (y + h) * k, [ix, iy, z] = open ? ko.open : ko.shut, im = (n, x, y, z, a = '') => `<image${a} href="items/${id}${n}.webp?v=${v}" x="${f(x)}" y="${f(y)}" width="${f(z)}" height="${f(z)}"/>`;
+    return { s: im('', X, Y, 512 * k, ` data-art="${id}"`) + im(open ? '_inko1' : '_inko0', X + ix * k, Y + iy * k, z * k, ' class="rInko"'), ie: [ko.x - w * k / 2, ko.dn - h * k, ko.x + w * k / 2, ko.dn], bx: [ko.x - w * k / 2, Y + iy * k, ko.x + w * k / 2, ko.dn] };
+  }
+  if (art) { const [x, y, w, h, v] = art, k = Math.min(6 * HW * 1.02 / w, 190 / h), dn = 3 * HH + (id === 'house_21' ? 3 : 0), hn = night && HOUSE_NIGHT[id]; return { s: (id === 'house_21' ? '' : g) + `<image data-art="${id}" href="items/${id}.webp?v=${v}" x="${f(-(x + w / 2) * k)}" y="${f(dn - (y + h) * k)}" width="${f(512 * k)}" height="${f(512 * k)}"/>`, mado: hn ? `<g transform="translate(${f(-(x + w / 2) * k)},${f(dn - (y + h) * k)}) scale(${k.toFixed(4)})">${hn.mado}</g>` : '', hikari: hn ? hn.hikari.map(([u, v, r, c]) => [u * k - (x + w / 2) * k, v * k + dn - (y + h) * k, r / HW * 22 * 1.6, c]) : null, bx: [-w * k / 2, dn - h * k, w * k / 2, dn] }; }
   const h = (H[id] || H[HOME_HOUSE])();
   return { s: g + (night ? h.replaceAll(W, '#ffe08a').replaceAll(sh(W, .94), '#ffd46a') : h), bx: [-86, { house_02: -132, house_03: -160, house_06: -96, house_07: -84, house_08: -92, house_13: -130, house_15: -148, house_16: -132, house_17: -142, house_18: -80, house_19: -162 }[id] || -122, 86, 44] };
 }
