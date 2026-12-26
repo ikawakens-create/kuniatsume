@@ -10,7 +10,7 @@ src=open('../src/countries.js', encoding='utf-8').read()
 names={}
 for m in re.finditer(r"\[(-?\d+),'(\w\w)','([^']+)'",src): names[m.group(2)]=m.group(3)
 RAR={'N':'ノーマル','R':'レア','SR':'スーパーレア','UR':'げきレア','RB':'にじいろ','LG':'超超超レア','DM':'ダイヤモンド'}
-PLACE={'floor':'床','wall':'かべ','hang':'天井','garden':'庭'}
+PLACE={'floor':'床','wall':'かべ','hang':'天井','garden':'庭','soto':'庭の外'}
 STYLE=("cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, "
        "soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, "
        "the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024")
@@ -51,6 +51,7 @@ for r in rows:
     r['can']=r['id'] in can
     # 箱庭の印
     r['small']=r['id'] in SMALL_FURN or r['kind']=='置物' and r['place']=='床' and r['size']=='1x1' and r['id'] not in FLOOR_ONLY
+    r['niwa']=r['id'] in NIWA_MO
     r['rug']=r['id'] in RUGS
     r['noflip']=r['id'] in NO_FLIP
     r['lamp']=r['id'] in LAMPS
@@ -59,7 +60,7 @@ for r in rows:
 # checks
 assert len({r['id'] for r in rows})==len(rows)
 assert all(SHAPE_OF.get(i) in ('table','chest','shelf','counter','turtle','icedesk','dougu','kirikabu') for i in can)  # 物をのせられる家具は、上が平らな形
-assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
+assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NIWA_MO)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}
 missing=[n for a,n in names.items() if a not in covered and a not in ('kp','ps','eh','gl','gf','pr','nc','fk')]
 print('rows',len(rows),'missing countries',missing)

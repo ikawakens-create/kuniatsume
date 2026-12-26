@@ -108,6 +108,8 @@
 .bcard p{margin:0 0 4px;font-size:15px;display:flex;gap:7px;align-items:center;justify-content:center}.bcard p img{width:27px;height:19px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #0002}.bcard .brar{font-size:13px;color:#6b5d7b}
 .bcard .rgo{display:inline-block;margin:12px auto 14px;font-size:17px;padding:11px 40px}
 #room.garden:not(.book){background:linear-gradient(var(--sky-page) 50%,var(--hill-page) 50%)}#room.garden:not(.book) #rStage{max-width:none}
+/* けしきを 上の ボタンと 下の ボタンの うしろまで 広げる（つぎめを 出さない） */
+#room.garden:not(.book) #rSvg{overflow:visible}#room.garden:not(.book) #rHead,#room.garden:not(.book) #rSeg,#room.garden:not(.book) #rFoot{position:relative;z-index:1}
 #room.garden:not(.book) #rFoot>.rhint{color:var(--ink)}
 /* じかんの ひかり */
 #room{--bg:#fff7ec}

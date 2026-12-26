@@ -4,6 +4,7 @@ import { crystal } from './crystal.js';
 import { railPath, railAt, LAP } from './kisha.js';
 import { moriFloor } from './mori.js';
 import { savannaFloor } from './savanna.js';
+import { nazcaCard } from './nanbei.js';
 import { SCENE_W, SCENE_H, SCENES, OVER } from './scene.js';
 const T = {
   wall_00: ['dotstripe', '#fdf0dc', '#fbe7cb', '#f3c9a2'],
@@ -33,7 +34,7 @@ const T = {
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
   floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
   floor_23: ['cobble', '#cdbfaa', '#e9dfcd', '#e0d4bf', '#f1e9da'],
-  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['one', '#cfe8f5'], floor_26: ['one', '#9a673f'], floor_27: ['one', '#fff1cc'], floor_28: ['one', '#a9d57c'], floor_29: ['one', '#e8c26e'],
+  floor_24: ['crater', '#dfe1ea', '#c3c7d6', '#eff0f6', '#cfd2df'], floor_25: ['one', '#cfe8f5'], floor_26: ['one', '#9a673f'], floor_27: ['one', '#fff1cc'], floor_28: ['one', '#a9d57c'], floor_29: ['one', '#e8c26e'], floor_30: ['one', '#b5694a'], niwa_00: ['grass', '#a5d77f', '#7fbf5f'], // niwa_00 = はじめの しばふ（にわ）
 };
 const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x},${y})">${s}</g>`).join('');
 const TWO = [[10, 10], [30, 30]];
@@ -115,7 +116,7 @@ export const rails = () => {
   // やわらかい 影 → まくらぎ → 木の レール 2本（影・ふち・木の 色・つや）
   return line(0, 30, '#8a6a48', .07) + line(0, 27, '#8a6a48', .1) + line(0, 24, '#8a6a48', .1) + ties + [-.21, .21].map(o => line(o + .02, 3.600, '#4a2c20', .22) + line(o, 2.800, '#5b3829') + line(o, 1.900, '#d39a5e') + line(o - .012, .6, '#ffe6b8', .85)).join('');
 };
-const ONE = { floor_29: savannaFloor, floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
+const ONE = { floor_30: () => nazcaCard(), floor_29: savannaFloor, floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
 export const isOne = id => !!ONE[id]; // 絵は 768x768（ゆか ぜんたいに 広げるので、大きい まま）
 export const FLOOR_GLOW = { floor_26: open, floor_25: () => `<g opacity=".65" transform="translate(120,120)">${crystal(96, '#7ff5e6', 6.500)}${crystal(96, '#f0fffc', 2.200, '#c79bff50')}</g>` }; // よるに うっすら 光る もよう
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
@@ -131,7 +132,7 @@ export function pattern(pid, id, art) {
     const img = (v, f, c = '') => `<image${c} data-art="${id}" href="items/${f}.webp?v=${v}" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMax slice"/>`;
     return `<pattern id="${pid}" width="${SCENE_W}" height="${SCENE_H}" patternUnits="userSpaceOnUse"${pid === 'rWp' ? '' : ` patternTransform="${pid.startsWith('gp') ? `translate(${CARD_X[id] ? CARD_X[id][1] : -157} 4) scale(.56)` : `translate(${CARD_X[id] ? CARD_X[id][0] : -86} 1) scale(.31)`}"`}>${art ? img(art[4], id) + (art[5] ? img(art[5], id + '_yoru', ' class="rNight"') : '') + (OVER[id] ? OVER[id](pid === 'rWp') : '') : SCENES[id](pid === 'rWp')}</pattern>`;
   }
-  if (ONE[id]) return `<pattern id="${pid}" width="240" height="240" patternUnits="userSpaceOnUse"${pid === 'rFl' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(4 4) scale(.383)' : 'translate(3 -9) scale(.29)'}"`}>${art ? `<image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="240" height="240" preserveAspectRatio="none"/>${id === 'floor_27' ? rails() : ''}` : ONE[id](pid)}</pattern>`;
+  if (ONE[id]) return `<pattern id="${pid}" width="240" height="240" patternUnits="userSpaceOnUse"${pid === 'rFl' ? '' : ` patternTransform="${pid.startsWith('gp') ? 'translate(4 4) scale(.383)' : 'translate(3 -9) scale(.29)'}"`}>${art ? `<image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="240" height="240" preserveAspectRatio="none"/>${id === 'floor_27' ? rails() : id === 'floor_30' ? nazcaCard(1) : ''}` : ONE[id](pid)}</pattern>`;
   if (art) { const s = TILE[id] || (id.startsWith('floor') ? 80 : 64), h = TILE_H[id] || s; return `<pattern id="${pid}" width="${s}" height="${h}" patternUnits="userSpaceOnUse"><image data-art="${id}" href="items/${id}.webp?v=${art[4]}" width="${s}" height="${h}" preserveAspectRatio="none"/></pattern>`; }
   const [k, bg, ...c] = T[id] || T[id.startsWith('floor') ? 'floor_00' : 'wall_00'];
   return `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse"${k === 'crater' ? ' patternTransform="scale(2)"' : ''}><rect width="40" height="40" fill="${bg}"/>${M[k](...c)}</pattern>`;

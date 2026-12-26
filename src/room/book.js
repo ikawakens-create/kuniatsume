@@ -1,6 +1,7 @@
 // ずかん：国ごと・テーマごとの 枠が 最初から あり、ガチャで 当てると うまる
 import { PRICE, canSwap, ownedCountries } from '../gacha/atsume.js';
 import { KANA } from '../gacha/kana.js';
+import { jimenOf } from './nanbei.js';
 import { THEMES, CAN_SET, taken, gotOf, reached, ready } from './themes.js';
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf'];
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド']; // ガチャと 同じ
@@ -36,11 +37,12 @@ export function initBook(D, box, { items, count, pic }) {
     return `<button type="button" class="bc sil" data-kou="${i.id}"><span class="ri" data-pic="${i.id}"></span>${flat ? '<b class="q">?</b>' : ''}<span class="kk ${s}">${s === 'kuni' ? `<img src="${D.FLAGS[i.a2]}" alt="">かうと でる` : s === 'short' ? `あと ${PRICE[i.r] - wallet()}こ` : `かけら ${PRICE[i.r]}`}</span></button>`;
   }
   const kinfo = () => `<span>かけらで こうかん できるよ</span><b>かけら ${wallet().toLocaleString()}</b>`;
+  const where = id => { const j = jimenOf(id); return j ? `<p class="bask">「${j.where}」の にわで、<br>かわに でるよ。</p>` : ''; }; // 庭の 外の 景品
   let openAt = 0;
   function koukan(id) {
     const i = items.get(id), s = swapOf(i), [cls, st] = rar(i), d = document.createElement('div'); if (s === 'have') return;
     d.className = 'bpop';
-    d.innerHTML = `<div class="bcard ${cls}"${st}><div class="bpic" data-pic="${id}">${pic(id, 'bb')}</div><h3>${i.name}</h3><p class="brar">${RN[i.r]}</p>` +
+    d.innerHTML = `<div class="bcard ${cls}"${st}><div class="bpic" data-pic="${id}">${pic(id, 'bb')}</div><h3>${i.name}</h3><p class="brar">${RN[i.r]}</p>${where(id)}` +
       (s === 'kuni' ? `<p class="kmsg"><span>${kuni(i)}を かうと、<br>ガチャで でるよ。<br>かけらでも こうかん できるよ。</span></p>` : s === 'short' ? `<div class="kx"><span>かけら ${wallet()}</span><span>あと ${PRICE[i.r] - wallet()}こ</span></div><p class="kmsg"><span>ガチャの クイズに せいかいすると、<br>かけらが もらえるよ。</span></p>` : `<div class="kx"><span>かけら ${wallet()}</span><span>→</span><span>のこり ${wallet() - PRICE[i.r]}</span></div>`) +
       (s === 'ok' ? `<div class="byn"><button type="button" data-do="bclose">やめる</button><button type="button" class="ok kou" data-swap="${id}">こうかんする</button></div>` : '<button type="button" class="rgo" data-do="bclose">とじる</button>') + '</div>';
     box.append(d); openAt = Date.now();
@@ -111,7 +113,7 @@ export function initBook(D, box, { items, count, pic }) {
   function open(id) {
     const i = items.get(id), p = pages.find(q => q.key === (i.a2 || '')), [cls, st] = rar(i), d = document.createElement('div');
     d.className = 'bpop'; d.dataset.do = 'bclose';
-    d.innerHTML = `<div class="bcard ${cls}"${st}><div class="bpic" data-pic="${id}">${pic(id, 'bb')}</div><h3>${i.name}</h3><p>${p.key ? `<img src="${D.FLAGS[p.key]}" alt="">` : ''}${p.name}</p><p class="brar">${RN[i.r]}・${count(id)}こ もってる</p><span class="rgo">とじる</span></div>`;
+    d.innerHTML = `<div class="bcard ${cls}"${st}><div class="bpic" data-pic="${id}">${pic(id, 'bb')}</div><h3>${i.name}</h3><p>${p.key ? `<img src="${D.FLAGS[p.key]}" alt="">` : ''}${p.name}</p><p class="brar">${RN[i.r]}・${count(id)}こ もってる</p>${where(id)}<span class="rgo">とじる</span></div>`;
     box.append(d);
   }
   const shut = () => { const d = box.querySelector('.bpop'); if (d) d.remove(); };

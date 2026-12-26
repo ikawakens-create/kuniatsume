@@ -1,6 +1,7 @@
 // おうちの 外がわ（外装）。本物の絵（items/）が まだ ない ときの 仮の絵を 描く。
 // 3x3マスの まん中が 0,0。正面の ドアは 左むき（てまえの 左がわ）
 import { HW, HH } from './geo.js';
+import { HOUSE_NIGHT } from './nanbei.js';
 const f = v => Math.round(v * 10) / 10;
 const at = (i, j, z = 0) => [(i - j) * HW, (i + j - 3) * HH - z];
 const pg = (ps, c, x = '') => `<polygon points="${ps.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${c}" ${x}/>`;
@@ -62,6 +63,7 @@ const H = {
   house_18: () => dome(1.5, 1.5, 1.1, 0, '#eaf6ff', 1.35) + '<g fill="none" stroke="#b9d9ee" stroke-width="1.5"><path d="M-36-10Q0 12 36-10M-32-26Q0-6 32-26M-23-39Q0-26 23-39M-14 4V-14M14 4V-14M0-14V-30M-24-16V-30M24-16V-30M-9-31V-44M10-31V-44"/></g><g transform="translate(-19,17)"><path d="M-17 5V-10A15 16 0 0 1 13-13V13z" fill="#dff0fb"/><path d="M-12 8V-7A9.5 11 0 0 1 7-9V13z" fill="#5f86a8"/></g>',
   house_19: () => { const t = at(1.5, 1.5, 0), b = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`; return `<g transform="translate(${f(t[0])},${f(t[1])})">` + b(-34, -92, 26, '#4f9f58') + b(34, -96, 26, '#4a9653') + b(0, -122, 32, '#5bb064') + '<path d="M-13 14Q-8-20-12-60H14Q9-20 15 14Q0 22-13 14z" fill="#9a6a44"/><path d="M4 18Q6-20 6-60H14Q9-20 15 14z" fill="#7f5536"/></g>' + `<g transform="translate(0,-58) scale(.6)">${box(.1, .2, 2.8, 2.6, -5, 5, '#a9713f') + home('#e2ae72', '#e8705c', '#7a4a2f', { chim: '' })}</g><path d="M-26-30V22M-16-26V26M-26-18L-16-14M-26-6L-16-2M-26 6L-16 10M-26 17L-16 21" stroke="#c98d55" stroke-width="2.6" fill="none"/>` + b(-44, -70, 13, '#6cc274') + b(44, -72, 14, '#62b86b') + dots([[1.1, 1.9, 132], [2.4, .8, 90], [.4, 2.2, 84]], 3.5, ['#ffe28a', '#ff9bc4', '#9bdcff']); },
   house_20: () => home('#d9945a', '#fff3f5', '#7a4430', { fr: '#ffffff', chim: '#ff8fb0', deco: lines(.25, .4, 2.5, 2.2, [45], '#ffffff', 5) }) + dots([[.4, 2.7, 58], [.8, 2.3, 74], [1.3, 2.7, 58], [1.7, 2.3, 74], [2.2, 2.7, 58], [2.6, 2.3, 74], [.7, 1.8, 90], [1.5, 1.8, 92], [2.3, 1.8, 92]], 4.5, ['#ff5a6e', '#5ac8e0', '#ffd34d', '#8fd36a', '#b48af0']) + dots([[.35, 2.85, 6], [2.65, 2.85, 6]], 7, ['#ff8fb0', '#7fd8c0']),
+  house_21: () => [[.15, 2.7, 0], [.5, 2, 16], [.85, 1.3, 32]].map(([o, w, z]) => box(o, o, w, w, z, 11, '#c9bda6') + box(o, o, w, w, z + 11, 5, '#8cc665')).join('') + cone(1.2, 1.2, .5, 48, 74, '#6fae5c') + box(1, 1.4, 1, .6, 48, 14, '#e5dccb') + door(2, 1.3, '#6b5340', 10, .4).replace(/<circle.*/, '') + gable(1, 1.4, 1, .6, 62, 16, '#e8b95c', '#e5dccb', .1),
 };
 export const HOME_HOUSE = 'house_00'; // はじめの おうち（景品では ない）
 export const hasHouse = id => !!H[id];
@@ -69,7 +71,7 @@ export const hasHouse = id => !!H[id];
 // night = まどに あかりが つく（仮の絵だけ）
 export function houseFigure(id, art, night) {
   const g = pg([at(.05, .1), at(3.1, .1), at(3.1, 3), at(.05, 3)], '#1f4a20', 'opacity=".16"');
-  if (art) { const [x, y, w, h, v] = art, k = Math.min(6 * HW * 1.02 / w, 190 / h), dn = 3 * HH; return { s: g + `<image data-art="${id}" href="items/${id}.webp?v=${v}" x="${f(-(x + w / 2) * k)}" y="${f(dn - (y + h) * k)}" width="${f(512 * k)}" height="${f(512 * k)}"/>`, bx: [-w * k / 2, dn - h * k, w * k / 2, dn] }; }
+  if (art) { const [x, y, w, h, v] = art, k = Math.min(6 * HW * 1.02 / w, 190 / h), dn = 3 * HH + (id === 'house_21' ? 3 : 0), hn = night && HOUSE_NIGHT[id]; return { s: (id === 'house_21' ? '' : g) + `<image data-art="${id}" href="items/${id}.webp?v=${v}" x="${f(-(x + w / 2) * k)}" y="${f(dn - (y + h) * k)}" width="${f(512 * k)}" height="${f(512 * k)}"/>`, mado: hn ? `<g transform="translate(${f(-(x + w / 2) * k)},${f(dn - (y + h) * k)}) scale(${k.toFixed(4)})">${hn.mado}</g>` : '', hikari: hn ? hn.hikari.map(([u, v, r, c]) => [u * k - (x + w / 2) * k, v * k + dn - (y + h) * k, r / HW * 22 * 1.6, c]) : null, bx: [-w * k / 2, dn - h * k, w * k / 2, dn] }; }
   const h = (H[id] || H[HOME_HOUSE])();
   return { s: g + (night ? h.replaceAll(W, '#ffe08a').replaceAll(sh(W, .94), '#ffd46a') : h), bx: [-86, { house_02: -132, house_03: -160, house_06: -96, house_07: -84, house_08: -92, house_13: -130, house_15: -148, house_16: -132, house_17: -142, house_18: -80, house_19: -162 }[id] || -122, 86, 44] };
 }
