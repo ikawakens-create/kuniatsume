@@ -15,6 +15,8 @@ import { moriNight, hotaru } from './mori.js';
 import { HANA, mizuSvg } from './savanna.js';
 import { sotoSvg, inSoto, NIWA_CORE } from './carnival.js';
 import { NIWA, niwaOf, inkoOpen } from './carnival.js';
+import { tooiKuni, kuniNo } from './kikyu.js';
+import { KANA } from '../gacha/kana.js';
 import { HOT, beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
 const AHIRU = 'furn_119'; // さわると 歩く アヒル
@@ -57,7 +59,7 @@ export function initRoom(D) {
   // にわでは、名所が 本当の 大きさ（2x2）に なる。にわに 置けない ものは null
   const GM = new Map();
   for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && (m[0] === 'g')) GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4], null, m[6]]); }
-  const gardenMeta = id => GM.get(id) || null;
+  const gardenMeta = id => niwa().kimari ? null : GM.get(id) || null; // 物の 場所が きまって いる 庭には、ほかの 物は 置けない
   const inGarden = () => view === 'garden';
   const meta = id => inGarden() ? gardenMeta(id) : roomMeta(id);
   const G = () => inGarden() ? niwa().G : ROOM_G;
@@ -77,7 +79,7 @@ export function initRoom(D) {
     for (const o of [r, g]) if (o.back && !(typeof o.back === 'object' && Array.isArray(o.back.list))) delete o.back;
     // 同じ ものを へやと にわの 両方には 置けない（持っている 数まで）
     g.list = clean(g.list, gardenMeta, id => count(id) - r.list.filter(p => p.id === id).length, GARDEN_G);
-    for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0)) delete o[k];
+    for (const [o, k] of [[r, 'wall'], [r, 'floor'], [g, 'house']]) if (o[k] && !(ITEMS.has(o[k]) && ITEMS.get(o[k]).kind === k && count(o[k]) > 0) && !(o[k] === HOME_HOUSE && niwa().ie)) delete o[k];
     if (g.off && !Array.isArray(g.off)) delete g.off;
     if (g.hoka && (typeof g.hoka !== 'object' || Array.isArray(g.hoka))) delete g.hoka;
   }
@@ -125,6 +127,7 @@ export function initRoom(D) {
   let lit = '', pickLight = false, spin = 0; const turned = new Set(); // turned = さわって 回した とびらの 番号（保存は しない）
   const light = () => edit ? 'hiru' : isLight(D.S().light) ? D.S().light : byClock(new Date().getHours());
   function lamps() {
+    if (inGarden() && niwa().kimari) return []; // 夜の 光は 絵の 中
     if (inGarden()) {
       const p = GARDEN_G.P(1.5, 2.6), c = GARDEN_G.P(1.5, 1.5), h = houseNow().hikari, z = GARDEN_G.k;
       return [...(h ? h.map(([x, y, r, col]) => [c[0] + x * z, c[1] + y * z, r, col]) : [[p[0] - 14, p[1] - 14, 62]]), ...L().flatMap(q => (NIWA_CORE[q.id] || []).map(([u, v, r, col]) => { const a = at(q), { bx } = fig(q); return [a[0] + bx[0] + (bx[2] - bx[0]) * (q.f ? 1 - u : u), a[1] + bx[1] + (bx[3] - bx[1]) * v, r, col]; }))];
@@ -189,9 +192,23 @@ export function initRoom(D) {
     const h = houseNow(), b = h.ie || h.bx, k = GARDEN_G.k, [cx, cy] = GARDEN_G.P(1.5, 1.5), X = (x - cx) / k, Y = (y - cy) / k; if (X < b[0] || X > b[2] || Y < b[1] || Y > b[3]) return false;
     return !L().some(p => { if (p.at !== 'f') return false; const a = at(p), { bx } = fig(p), m = (bx[2] - bx[0]) * .12; return x > a[0] + bx[0] + m && x < a[0] + bx[2] - m && y > a[1] + bx[1] + m && y < a[1] + bx[3]; });
   }
+  // ききゅうまつり：お城（家）を おすと へやに 入る。旗か 気球を おすと、大きな 国旗と 国の 名前が 出る
+  function tapKuni(a) {
+    const t = niwa().tap(a, kimari()); if (!t) return;
+    if (t.ie) return hairu();
+    if (t.kage) { D.sfx('tap'); return D.toast('ガチャで あたると、ここに でるよ'); }
+    const c = [...D.C.values()].find(c => c.a2 === t.kuni), box = $('#rErabu'); D.sfx('ok');
+    box.innerHTML = `<div class="kc"><img src="${D.FLAGS[t.kuni]}" alt=""><h3>${KANA[t.kuni] || c.name}</h3><p>${item(kuniNo(t.kuni)).name}</p><button type="button" class="nx" data-do="nclose">とじる</button></div>`; box.classList.add('on');
+  }
+  // 物の 場所が きまって いる 庭に わたす もの
+  function kimari(w = niwa(), o = D.S().garden, night = isNight(light()), mini = false) {
+    const t = THEMES.find(x => x.id === w.theme), own = ownedCountries(D.S()), kuni = new Set([...D.C.values()].filter(c => own.has(+c.id)).map(c => c.a2)), g = D.S().gacha, id = houseOf(w, o), art = ITEMS.has(id) ? item(id).art : null;
+    return { night, n: gotOf(t, count), all: t.list.length, aru: k => count(kuniNo(k)) > 0, dete: k => !(o.off || []).includes(kuniNo(k)), kage: !mini && !!g && g.room === w.theme, art: i => item(i).art, flag: k => D.FLAGS[k], hoka: tooiKuni(k => kuni.has(k)), ie: id === w.ie ? null : houseFigure(id, art, night && light() === 'yoru').s, kurai: !!art };
+  }
   function hairu() { setView('room'); D.sfx('win'); }
   function tapDoor(e) {
     if (edit || spin || pickLight) return;
+    if (inGarden() && niwa().kimari) return tapKuni(pt(e));
     if (inGarden()) { const a = pt(e); return inIe(a) ? hairu() : tapSoto(a); }
     const [x, y] = pt(e), l = drawList(), box = p => { const a = at(p), { bx } = fig(p); return x > a[0] + bx[0] && x < a[0] + bx[2] && y > a[1] + bx[1] && y < a[1] + bx[3]; }, hits = l.filter(p => box(p) && p.at === 'f'), p = hits[hits.length - 1];
     if (p && p.id === JACK) { const out = turned.has(p.n) === isNight(light()); if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); const g = $(`#rObjs [data-jack="${p.n}"]`); if (g && out) g.classList.add('rPopNow'); D.sfx(out ? 'win' : 'tap'); return; }
@@ -231,7 +248,7 @@ export function initRoom(D) {
     if (inGarden()) {
       if ((was === 'yoru') !== (k === 'yoru') || isNight(was) !== isNight(k)) paper(); // まどの あかりと けしき
       // 物は 1つずつ 暗く する。まだ ない 景品の 影は そのまま
-      for (const e of el.querySelectorAll('#rObjs>g,#rHouse>g,#rSoto>g')) { if (plain) { if (!e.dataset.kage) e.setAttribute('filter', 'url(#nYr)'); } else if (e.getAttribute('filter') === 'url(#nYr)') e.removeAttribute('filter'); }
+      if (!niwa().kimari) for (const e of el.querySelectorAll('#rObjs>g,#rHouse>g,#rSoto>g')) { if (plain) { if (!e.dataset.kage) e.setAttribute('filter', 'url(#nYr)'); } else if (e.getAttribute('filter') === 'url(#nYr)') e.removeAttribute('filter'); }
     }
     $('#rBeam').innerHTML = night ? sceneNight() : inGarden() || alwaysNight(skin('wall')) || open ? '' : beam(k);
     if (!inGarden() && isNight(k) && SKY[skin('wall')]) $('#rBeam').innerHTML += SKY[skin('wall')]();
@@ -249,8 +266,10 @@ export function initRoom(D) {
   const niwaButton = () => { $('#rNiwa').innerHTML = !inGarden() || edit ? '' : `<button type="button" data-do="niwa"><i>🏡</i><span>にわを<br>えらぶ</span></button>`; };
   // その 庭の いまの ようすを 小さく 描く
   function mini(w) {
-    const g = D.S().garden, o = w.id === niwa().id ? g : (g.hoka || {})[w.id] || { list: [] }, l = clean(o.list || [], gardenMeta, id => count(id), GARDEN_G), t = THEMES.find(x => x.id === w.theme), n = t ? [gotOf(t, count), t.list.length] : [0, 1];
-    const s2 = (b, k) => { const m = gardenMeta(b.id), a = item(b.id).art; return surfacePoint(m, a, a ? artScale(m, a) : 1, k, b.f && !has(m, 'n')); }, k = GARDEN_G.k, hid = o.house && count(o.house) ? o.house : HOME_HOUSE;
+    const g = D.S().garden, o = w.id === niwa().id ? g : (g.hoka || {})[w.id] || { list: [] };
+    if (w.kimari) { const c = kimari(w, o, false, true); return `<svg viewBox="-30 34 420 450" preserveAspectRatio="xMidYMid slice">${w.shell(false, w.page(false), c.n, c.all, c)}${w.kimari(c)}</svg>`; }
+    const gardenMeta = id => GM.get(id) || null, l = clean(o.list || [], gardenMeta, id => count(id), GARDEN_G), t = THEMES.find(x => x.id === w.theme), n = t ? [gotOf(t, count), t.list.length] : [0, 1];
+    const s2 = (b, k) => { const m = gardenMeta(b.id), a = item(b.id).art; return surfacePoint(m, a, a ? artScale(m, a) : 1, k, b.f && !has(m, 'n')); }, k = GARDEN_G.k, hid = houseOf(w, o);
     const one = p => { const a = anchor(p, gardenMeta, l, s2, GARDEN_G), r = figure(item(p.id), gardenMeta(p.id), flagOf(item(p.id)), { flip: p.f }); return `<g transform="translate(${a.map(v => v.toFixed(1))}) scale(${k.toFixed(4)})">${haneOn(r.s, p.id, w, n[0])}</g>`; };
     return `<svg viewBox="${w.shell ? '-30 34 420 450' : '-28 14 416 446'}" preserveAspectRatio="xMidYMid slice">${w.shell ? w.shell(false, w.page(false), ...n) : garden()}${(w.soto || []).filter(s => count(s[0]) && !(o.off || []).includes(s[0])).map(s => haneOn(sotoSvg(s, item(s[0]).art), s[0], w, n[0])).join('')}<g transform="translate(${GARDEN_G.P(1.5, 1.5)}) scale(${k.toFixed(4)})">${houseFigure(hid, ITEMS.has(hid) ? item(hid).art : null, false, !!w.shell && inkoOpen(n[0])).s}</g>${order(l, gardenMeta).flatMap(p => [p, ...l.filter(q => q.at === 't' && q.on === p.n)]).map(one).join('')}${w.mae ? w.mae(false, ...n) : ''}</svg>`;
   }
@@ -263,13 +282,15 @@ export function initRoom(D) {
 
   // 壁紙と 床（なければ はじめの もの）
   const first = k => FIRST[k];
-  const skin = k => store()[k] || first(k);
+  const houseOf = (w, o) => o.house && (o.house === HOME_HOUSE || count(o.house) > 0) ? o.house : w.ie && count(w.ie) > 0 ? w.ie : HOME_HOUSE; // ie = 当てたら 自分で 出る 家（はじめの おうちに もどす ことも できる）
+  const skin = k => k === 'house' ? houseOf(niwa(), D.S().garden) : store()[k] || first(k);
   const jimen = () => niwa().shell ? niwa() : null; // しばふで ない 庭
   const got = () => { const t = THEMES.find(x => x.id === niwa().theme); return t ? [gotOf(t, count), t.list.length] : [0, 1]; };
   const pat = (pid, id) => pattern(pid, id, ITEMS.has(id) ? item(id).art : null);
   const houseNow = () => { const id = skin('house'); return houseFigure(id, ITEMS.has(id) ? item(id).art : null, light() === 'yoru', !!jimen() && inkoOpen(got()[0])); };
   function paper() {
     if (inGarden()) {
+      if (niwa().kimari) { const w = niwa(), c = kimari(); $('#rShell').innerHTML = w.shell(c.night, w.page(c.night), c.n, c.all, c); $('#rMae').innerHTML = $('#rHouse').innerHTML = ''; return; }
       const h = houseNow(), t = `transform="translate(${GARDEN_G.P(1.5, 1.5)}) scale(${GARDEN_G.k.toFixed(4)})"`, j = jimen(), n = isNight(light());
       $('#rShell').innerHTML = j ? j.shell(n, j.page(n), ...got()) : garden();
       $('#rMae').innerHTML = j && j.mae ? j.mae(n, ...got()) : '';
@@ -286,7 +307,7 @@ export function initRoom(D) {
     el.classList.toggle('noShelf', hide && !need('s')); el.classList.toggle('noSill', hide && !need('m'));
     $('#rObjs').innerHTML = l.map((p, i) => (i === c1 ? beamBar(skin('wall')) : '') + sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
     // 庭の 外の きまった 場所の 景品
-    const j = inGarden() && jimen(), g = D.S().gacha; $('#rSoto').innerHTML = !j ? '' : j.soto.map(s => { const a = item(s[0]).art; return !a ? '' : count(s[0]) ? (hidden(s[0]) ? '' : haneOn(sotoSvg(s, a), s[0])) : g && g.room === j.theme ? sotoSvg(s, a, true) : ''; }).join('');
+    const j = inGarden() && jimen(), g = D.S().gacha; $('#rSoto').innerHTML = !j ? '' : j.kimari ? j.kimari(kimari()) : j.soto.map(s => { const a = item(s[0]).art; return !a ? '' : count(s[0]) ? (hidden(s[0]) ? '' : haneOn(sotoSvg(s, a), s[0])) : g && g.room === j.theme ? sotoSvg(s, a, true) : ''; }).join('');
     shine(); paintSpots(); stage();
   }
   // きしゃと メリーゴーランドを うごかす（もようがえの あいだは とめる）。上に のって いる ものも、いっしょに 手前に ある ものとして わたす
@@ -324,7 +345,7 @@ export function initRoom(D) {
     const i = ITEMS.get(id), on = skin(SKIN[cat]) === id, rb = i && RC[i.r] === 'rainbow', fl = i && flagOf(i);
     return `<button type="button" class="rc sw${rb ? ' rb' : ''}${on ? ' sel' : ''}" data-skin="${id}"${i && !rb ? ` style="border-color:${RC[i.r]}"` : ''}><span class="ri">${cat === 'house' ? houseIcon(id, i ? item(id).art : null) : `<svg viewBox="0 0 76 46" preserveAspectRatio="xMidYMid slice"><defs>${pat('sw' + id, id)}</defs><rect width="76" height="46" rx="5" fill="url(#sw${id})"/>${flagOn(fl, 53, 30)}</svg>`}</span><span class="rn">${i ? i.name : FIRST_NAME[SKIN[cat]]}</span>${on ? '<em>✔ いま これ</em>' : ''}</button>`;
   }
-  function reskin(id) { const k = SKIN[cat], r = store(); edited(); if (id === first(k)) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); paint(); tray(true); }
+  function reskin(id) { const k = SKIN[cat], r = store(); edited(); if (id === first(k) && !(k === 'house' && niwa().ie)) delete r[k]; else r[k] = id; D.save(); D.sfx('ok'); paper(); paint(); tray(true); }
   // いま 見ている ところの、どの タブに 入るか（置けない ものは null）
   function catOf(i) {
     if (inGarden()) return i.kind === 'house' ? 'house' : gardenMeta(i.id) || sotoOf(i.id) ? i.kind : null;
@@ -341,8 +362,8 @@ export function initRoom(D) {
     const old = box.querySelector('.rcards'), x = keep && old ? old.scrollLeft : 0;
     const have = Object.keys(owned()).filter(id => ITEMS.has(id) && count(id) > 0).map(item);
     const list = have.filter(i => catOf(i) === cat).map(i => [i, left(i.id)]).sort((a, b) => (b[1] > 0) - (a[1] > 0) || b[0].r - a[0].r);
-    const sk = SKIN[cat], note = sk ? 'タップすると かわるよ' : cur ? 'みどりの ばしょに おけるよ' : `えらんで、${inGarden() ? 'にわ' : 'へや'}に ひっぱってね`;
-    box.innerHTML = `<div class="rcats">${CATS[view].map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
+    const sk = SKIN[cat], note = sk ? 'タップすると かわるよ' : inGarden() && niwa().kimari ? 'タップすると だす・しまう' : cur ? 'みどりの ばしょに おけるよ' : `えらんで、${inGarden() ? 'にわ' : 'へや'}に ひっぱってね`;
+    box.innerHTML = `<div class="rcats">${(inGarden() && niwa().kimari ? [['item', 'くにの もの'], CATS.garden[2]] : CATS[view]).map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div><div class="rhint">${note}</div>` +
       (sk ? `<div class="rcards">${[first(sk), ...list.map(([i]) => i.id)].map(swatch).join('')}</div>` : list.length ? `<div class="rcards">${list.map(([i, n]) => inGarden() && sotoOf(i.id) ? sotoCard(i) : card(i, n)).join('')}</div>` : '<div class="rnone">まだ ないよ。ガチャで あててね</div>');
     box.querySelector('.rcards') && (box.querySelector('.rcards').scrollLeft = x);
   }
@@ -352,7 +373,7 @@ export function initRoom(D) {
   }
   function update() {
     const any = Object.keys(owned()).some(id => ITEMS.has(id) && count(id) > 0 && catOf(ITEMS.get(id)));
-    el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book'); el.classList.toggle('kawa', inGarden() && !!jimen()); el.classList.toggle('matsuri', inGarden() && !edit && !!jimen() && jimen().matsuri(...got())); if (view !== 'book') hani();
+    el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book'); el.classList.toggle('kawa', inGarden() && !!jimen()); el.classList.toggle('kikyu', inGarden() && !edit && !!niwa().kimari); el.classList.toggle('matsuri', inGarden() && !edit && !!jimen() && jimen().matsuri(...got())); if (view !== 'book') hani();
     head();
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? (view !== 'book' && store().back ? '<div class="rback"><button type="button" data-do="undress">↩ もとに もどす</button><button type="button" data-do="keep">✔ これで いい</button></div>' : '') + '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
     if (edit) pickLight = false;
