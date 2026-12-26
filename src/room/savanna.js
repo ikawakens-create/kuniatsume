@@ -1,5 +1,5 @@
 // 「サバンナの サファリ」の 仮の絵：けしき（wall_50）・ゆか（floor_29）・草と 土の ふち・アカシアの はり・景品（KARI）
-// 景品の 本物の絵（items/）が 入ると、KARI の その 絵は つかわれなく なる。ぜんぶ そろったら 消して よい
+// 本物の絵（items/）が 入ると、けしき・ゆか・KARI の 絵は つかわれなく なる。ぜんぶ そろったら その 部分は 消して よい（ふち・草・はり・鼻の 水は のこす）
 import { P, HW, HH, H, N } from './geo.js';
 import { puff } from './mori.js';
 const O = '#5a3722', f = v => Math.round(v * 10) / 10;
@@ -20,6 +20,12 @@ const cry = (x, y, k, r = 0) => g(x, y, `<path d="M-6 2L-7-12L0-24L7-12L6 2z" fi
 const GND = `matrix(${HW / 40},${HH / 40},${-HW / 40},${HH / 40},0,0)`;
 const tuft = (x, y, k = 1, c = '#c9a03f') => g(x, y, `<path d="M-7 2q0-9-5-12q8 0 8 9q0-13 3-18q4 7 2 18q2-10 8-11q-4 5-4 14z" fill="${c}" ${st(.9, '#8a6426')}/>`, k);
 
+// 鼻から とびだす 水（さわった ときだけ、部屋と べつの まい #rAir に 描く。部屋を 描き直さないので 軽い）。x, y = 鼻の 先、k = 大きさ。HANA = 鼻の 先の 場所 [左から, 上から]（みずべの 絵を 1と して）。本物の絵が 来たら 合わせる
+export const HANA = [.14, .05];
+export const mizuSvg = (x, y, k = 1) => `<g class="rMizu" fill="none" stroke-linecap="round">${[-3, -2, -1, 0, 1, 2, 3].map((i, n) => {
+  const a = i * 7.5 * k, up = (46 - Math.abs(i) * 5) * k, d = `M${f(x)} ${f(y)}C${f(x + a * .4)} ${f(y - up)} ${f(x + a * 1.1)} ${f(y - up)} ${f(x + a * 1.7)} ${f(y + (8 + Math.abs(i) * 5) * k)}`;
+  return ['#5cc3e6', 4.6, '#eafaff', 2.4].map((c, j, l) => j % 2 ? '' : `<path pathLength="1" style="animation-delay:${(n * 3 % 7) * .045}s" d="${d}" stroke="${c}" stroke-width="${f(l[j + 1] * k)}"/>`).join('');
+}).join('')}</g>`;
 // ゾウ（左むき）。up = はなを あげる
 function eleph(k,up,c=['#a9b4c4','#8f9bb0','#f2b8b4']){
   let s=pa('M12-8V0H22V-14zM-12-8V0H-2V-14z',c[1]);
@@ -37,10 +43,8 @@ function water() {
   s += [[-30, 6, 11], [6, 22, 14], [36, 10, 9]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * .32)}" fill="none" stroke="#fff" stroke-width="1.3" opacity=".75"/>`).join('');
   const C = [[-74, -4, .85, -14], [-64, -10, 1.1, -4], [78, 8, .95, 10], [69, 15, .75, -6], [-30, 37, .6, -8], [-20, 41, .8, 8]];
   s += C.slice(0, 2).map(a => cry(...a)).join('') + '<ellipse cx="-4" cy="-8" rx="38" ry="9" fill="#2f7fa6" opacity=".35"/>' + g(-6, -11, eleph(1.14, 1));
-  // 鼻から ふきだす 水
-  const x = -60, y = -85, sp = [-2, -1, 0, 1, 2].map(i => { const a = Math.sin(i * .36), d = `M${x} ${y}Q${f(x + a * 22)} ${y - 24} ${f(x + a * 40)} ${y - 6 + Math.abs(i) * 3}`; return `<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6cc9e6" stroke-width="1.2" stroke-linecap="round"/>`; }).join('');
   s += '<ellipse cx="46" cy="1" rx="19" ry="5" fill="#2a1438" opacity=".2"/>' + g(46, 0, eleph(.6, 0)) + C.slice(2).map(a => cry(...a)).join('') + tuft(-44, 29, .7) + tuft(56, 26, .7);
-  return [s + sp, '<ellipse cx="2" cy="17" rx="17" ry="7" fill="#fff6cf" opacity=".95"/><path d="M-12 26h28M-6 31h17" stroke="#fff6cf" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>' + C.map(a => cry(...a)).join('') + sp];
+  return [s, '<ellipse cx="2" cy="17" rx="17" ry="7" fill="#fff6cf" opacity=".95"/><path d="M-12 26h28M-6 31h17" stroke="#fff6cf" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>' + C.map(a => cry(...a)).join('')];
 }
 // キリン
 function giraffe(){
@@ -134,7 +138,7 @@ function lamp(){
 // 景品の 仮の絵。形の 名前（data/assets_catalog.py の SHAPES）→ { s = 絵, hikari = よるも 明るい ところ, bx = はんい }。大きさは 動物どうしの せの高さに あわせる
 const kari = ([s, hikari = ''], k, bx, flip) => { const w = x => x && `<g transform="scale(${flip ? -k : k},${k})">${x}</g>`; return { s: w(s), hikari: w(hikari), bx }; };
 export const KARI = {
-  mizube: kari(water(), 1, [-84, -110, 88, 46]), safaricar: kari(car(), .94, [-44, -72, 44, 28], true), beadlamp: kari(lamp(), .8, [-29, -6, 29, 54]),
+  mizube: kari(water(), 1, [-84, -92, 88, 46]), safaricar: kari(car(), .94, [-44, -72, 44, 28], true), beadlamp: kari(lamp(), .8, [-29, -6, 29, 54]),
   lion: kari(lion(), .68, [-24, -52, 31, 9]), kirin: kari(giraffe(), 1, [-41, -133, 35, 14]), tsuru: kari(crane(), .78, [-26, -75, 25, 8]), kaba: kari(hippo(), .92, [-36, -49, 38, 17]),
   iwa: kari(rocks(), .92, [-37, -81, 36, 15]), meerkat: kari(meer(), .68, [-22, -38, 21, 11]),
 };
