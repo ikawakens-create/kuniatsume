@@ -16,20 +16,20 @@ export const KARI = [
   ['carni_booby', 'アオアシカツオドリの ダンス', 'ec', 2, 'item', [120, 83, 277, 366, 'k6']],
 ];
 const g = (w, d, k) => ['g', w, d, '', 'box', null, k], o = ['o', 1, 1, '', ''];
-export const KARI_ROOM = { carni_capy: g(2, 2, .69), carni_llama: g(1, 2, 1.12), carni_frog: g(2, 2, .93), carni_jaguar: g(2, 2, 1.18), carni_penguin: ['g', 1, 1, 'b', 'box', null, 1.62], carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
+export const KARI_ROOM = { carni_capy: g(2, 2, .69), carni_llama: g(1, 2, 1.04), carni_frog: g(2, 2, .93), carni_jaguar: g(2, 2, 1.08), carni_penguin: ['g', 1, 1, 'b', 'box', null, 1.62], carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
 
 // あつめた 数で 少しずつ 豪華に: 4 旗と あかり・道の 色、7 頭の 羽と 島の 花、9 インコが つばさを 広げる・川の 花、ぜんぶ にじと 紙ふぶき・おどる
 const dan = (n, all) => n >= all ? 4 : n >= 9 ? 3 : n >= 7 ? 2 : n >= 4 ? 1 : 0;
 export const hane = n => n >= 7;
 export const matsuri = (n, all) => dan(n, all) === 4;
 // 家の やねの インコ。家の 絵（512x512）の 中での [x, y, 大きさ]。w・x・dn = 家の 大きさと 場所
-export const INKO = { carni_ie: { w: 122.2, x: 0, dn: 50.9, shut: [82, -182, 365], open: [82, -182, 365] } };
+export const INKO = { carni_ie: { w: 122.2, x: 0, dn: 50.9, shut: [82, -182, 365], open: [82, -182, 365], hikari: [[-37, 2, 17, 'rGl'], [37, 2, 17, 'rGl'], [0, 28, 24, 'rGl']] } };
 export const inkoOpen = n => n >= 9;
 
 const X = -30, W = 420; // けしきの 場所
 const DAY = ['#67b1e4', '#54acb6'], NIGHT = ['#101749', '#15235b'];
 const img = (f, x, y, w, h) => `<image href="items/kari/${f}.webp?v=5" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
-const rope = n => `<path d="M-46 95Q30 126 120 138T260 143T400 131" fill="none" stroke="${n ? '#241a2c' : '#5a3c2e'}" stroke-width="3.600"/><path d="M-46 95Q30 126 120 138T260 143T400 131" fill="none" stroke="${n ? '#4a3a4a' : '#8a6248'}" stroke-width="1.600"/>`;
+const rope = n => `<path d="M-46 84Q30 116 120 135T260 143T400 122" fill="none" stroke="${n ? '#241a2c' : '#5a3c2e'}" stroke-width="3.600"/><path d="M-46 84Q30 116 120 135T260 143T400 122" fill="none" stroke="${n ? '#4a3a4a' : '#8a6248'}" stroke-width="1.600"/>`;
 function shell(night, sky, n, all) {
   const d = dan(n, all), y = night ? 'y' : '', bg = img((d === 4 ? 'bg4' : d === 3 ? 'bg3' : 'bg0') + y, X, -71, W, 630);
   let s = DEFS + `<rect x="-900" y="-700" width="2160" height="1000" fill="${sky[0]}"/><rect x="-900" y="250" width="2160" height="1100" fill="${sky[1]}"/>`;
@@ -38,7 +38,7 @@ function shell(night, sky, n, all) {
   return s + rope(night) + img(`shima${Math.min(2, d)}${y}`, -20, 90, 400, 350);
 }
 // 外の 景品 [id, まん中の x, 下の はしの y, はば]
-const SOTO = [['carni_hachi', 179, 62, 96], ['carni_gondola', 36, 189, 54], ['carni_sloth', 346, 209, 82], ['carni_booby', 27, 471, 78], ['carni_flamingo', 278, 482, 104]];
+const SOTO = [['carni_hachi', 179, 62, 96], ['carni_gondola', 32, 191, 64], ['carni_sloth', 351, 191, 67], ['carni_booby', 27, 471, 78], ['carni_flamingo', 278, 482, 104]];
 
 // ---- えらべる 庭 ---- G: マスと 見える はんい。edit: もようがえの あいだの はんい（マスを 大きく 見せる）
 export const NIWA = [

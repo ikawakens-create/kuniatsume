@@ -93,7 +93,7 @@ def hoshi(im):  # ペンギンの 街灯：はなれた 星と ぼんやりし�
 def rope(im):  # ナマケモノ：ロープが 通る 所で 手足が 切れて いるので、みじかい ロープを うしろに 入れる（色と 太さは 庭の ロープと 同じ）
     b = Image.new('RGBA', (2048, 2048)); d = ImageDraw.Draw(b)
     for c, w in (((90, 60, 46, 255), 68), ((138, 98, 72, 255), 34)):
-        p = [(800, 370), (1770, 312)]; d.line(p, fill=c, width=w); [d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c) for x, y in p]
+        p = [(800, 382), (1770, 302)]; d.line(p, fill=c, width=w); [d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c) for x, y in p]
     b = b.resize((1024, 1024), Image.LANCZOS); b.alpha_composite(im); return b
 def shikaku(im): b = Image.new('RGBA', (1152, 1152)); b.alpha_composite(im, (0, 144)); return b
 def mizu(cx, cy, rx, ry):  # 水に つかる 物：下の はしを 水の 色に なじませ、まわりに 波の わを 足す
