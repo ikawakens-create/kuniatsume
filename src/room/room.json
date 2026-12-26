@@ -480,5 +480,15 @@
 "item_ug_2":["f",1,1,"","tsuru",null,0.86],
 "item_zm_2":["f",1,1,"","kaba",null,1.15],
 "item_zw_2":["f",1,1,"","iwa"],
-"item_na_2":["f",1,1,"","meerkat",null,0.7]
+"item_na_2":["f",1,1,"","meerkat",null,0.7],
+"furn_uy_1":["g",2,2,"","box",null,0.69],
+"furn_pe_2":["g",1,2,"","box",null,1.04],
+"furn_py_1":["g",2,2,"","box",null,0.93],
+"furn_gy_1":["g",2,2,"","box",null,1.08],
+"furn_ar_2":["g",1,1,"","box",null,1.62],
+"item_bo_2":["o",1,1,"",""],
+"item_co_4":["o",1,1,"",""],
+"item_ve_2":["o",1,1,"",""],
+"item_cl_4":["o",1,1,"",""],
+"item_ec_2":["o",1,1,"",""]
 }

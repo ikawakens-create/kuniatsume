@@ -1,5 +1,6 @@
 // テーマ（ふつうは 8こずつ）と「このセットで かざる」の 置きかた。景品の id は data/ に あるもの だけ
 // [しるし（保存に つかう。かえない）, なまえ, 絵文字か 国, 壁紙, 床, [[景品, 置きかた]...]]
+// にわの テーマは 壁紙を ''、床を '' に して、さいごの { } に garden: おうちの 景品 を 書く（置きかたは f だけ。8x8マスで、おくの 3x3は おうち）
 // さいごに { more: 2こめを もっている とき だけ 置く もの, prize: 足す ごほうび, was: 作り直す 前の 中身（前に とどいて いた ごほうびを なくさない ため） } を 書ける
 //   置きかた: f = ゆか [i, j, 反対]、w = かべ [L か R, 段, 列]、c = てんじょう、s = たな、m = まどべ、t = 家具の 上 [家具の id, 番号]
 export const PRIZE = [[3, 100], [5, 300], [8, 1000]]; // [あつめた 数, コイン]。それぞれ 1回だけ
@@ -27,7 +28,10 @@ export const THEMES = [
     { more: [['furn_59', { f: [0, 5] }], ['furn_60', { f: [3, 5] }]], prize: [[12, 500]] }],
   ['safari', 'サバンナの サファリ', '🦁', 'wall_50', 'floor_29', [['furn_bw_1', { f: [1, 2] }], ['furn_tz_1', { f: [0, 4, 1] }], ['furn_ke_2', { c: 2 }], ['item_za_2', { f: [0, 0] }], ['item_zw_2', { f: [3, 0] }], ['item_ug_2', { f: [5, 0] }], ['item_ke_1', { f: [5, 2] }], ['item_zm_2', { f: [3, 5] }], ['item_na_2', { f: [5, 4] }]],
     { prize: [[11, 500]] }],
-].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [] } = {}]) => ({ id, name, mark, wall, floor, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, ...set.map(x => x[0])] }));
+  // ---- にわ ----
+  ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
+  ['carnival', 'アマゾンの カーニバル', '🦜', '', '', [['furn_py_1', { f: [0, 5] }], ['furn_gy_1', { f: [4, 0] }], ['furn_pe_2', { f: [7, 1] }], ['furn_ar_2', { f: [4, 7] }], ['furn_uy_1', { f: [6, 4] }], ['item_bo_2', { o: 0 }], ['item_co_4', { o: 1 }], ['item_ve_2', { o: 2 }], ['item_cl_4', { o: 3 }], ['item_ec_2', { o: 4 }]], { garden: 'house_21', niwa: 'carnival', prize: [[11, 500]] }],
+].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '', niwa = 'niwa' } = {}]) => ({ niwa, id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
 // 保存データ S.theme = { しるし: [もらった 数...] }
@@ -43,6 +47,7 @@ export function arrange(t, have, meta, canPut, spots) {
     const again = out.filter(q => q.id === id).length;
     if (have(id) <= again) continue;
     const n = out.length + 1, [at, v] = Object.entries(o)[0], p = { n, id, at };
+    if (at === 'o') continue; // 外の ものは じめんに ついて いる
     if (at === 'f') { [p.i, p.j] = v; if (v[2]) p.f = 1; }
     else if (at === 'w') [p.s, p.r, p.c] = v;
     else if (at === 't') { const b = out.find(q => q.id === v[0]); p.on = b ? b.n : 0; p.k = v[1]; }

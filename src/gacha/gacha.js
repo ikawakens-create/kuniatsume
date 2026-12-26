@@ -380,7 +380,7 @@ export function initGacha(D) {
   }
   function roomCard() {
     const t = focus(), full = t && gotOf(t, count) === t.list.length;
-    $('#gRoom').innerHTML = t ? roomRow(t, full ? 'ぜんぶ そろったよ！' : 'あつめたい へや', !full && stuck(t) ? needText(t) : '', full ? 'つぎへ' : 'かえる')
+    $('#gRoom').innerHTML = t ? roomRow(t, full ? 'ぜんぶ そろったよ！' : t.garden ? 'あつめたい にわ' : 'あつめたい へや', !full && stuck(t) ? needText(t) : '', full ? 'つぎへ' : 'かえる')
       : '<button type="button" class="groom"><i>🏠</i><span class="gm"><b>あつめたい へや</b><small>えらぶと、でやすく なるよ</small></span><span class="go">えらぶ</span></button>';
   }
   function roomSheet() {

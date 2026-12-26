@@ -79,13 +79,13 @@ export const shooting = () => `<linearGradient id="rSt"><stop offset="0" stop-co
 // よるに 水晶が キラッと 光る 星 [x, y, 大きさ, 何番目]。物の 絵とは べつに 描く（絵ごと 動かすと スマホで 重い）
 export const twinkle = l => l.map(([x, y, r, n]) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r})"><path class="rTw" style="animation-delay:${(-(n * 4 % 9) * 4.2 / 9).toFixed(2)}s" d="M0-10Q.9-.9 10 0Q.9.9 0 10Q-.9.9-10 0Q-.9-.9 0-10z" fill="#fff"/></g>`).join('');
 export function lightLayer(k, garden, lamps, neon = [], plain = false) {
-  let s = '';
+  let s = plain && garden && k === 'oyasumi' ? '<rect x="-600" y="-500" width="1560" height="1600" fill="#0a1038" opacity=".28"/>' : ''; // じめんの けしきは、はじめから 夜の 色
   if (TINT[k] && !plain) {
     const [c, o] = TINT[k], dn = p => [p[0], p[1] + 18], st = `fill="${c}" fill-opacity="${o}" style="mix-blend-mode:multiply"`;
     const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H), a = P(0, N), b = P(N, N), d = P(N, 0);
     s += garden ? `<rect x="-400" y="-400" width="1160" height="1400" ${st}/>` : `<polygon points="${pts([[A[0] - 7, A[1] - 3.5], [B[0], B[1] - 7], [C[0] + 7, C[1] - 3.5], [d[0] + 7, d[1] - 3.5], d, dn(d), dn(b), dn(a), a, [a[0] - 7, a[1] - 3.5]])}" ${st}/>`;
   }
-  if (garden && isNight(k)) s += '<path d="M322 34a20 20 0 1 0 20 27a18 18 0 0 1-20-27z" fill="#ffeeb0"/>';
+  if (garden && isNight(k) && !plain) s += '<path d="M322 34a20 20 0 1 0 20 27a18 18 0 0 1-20-27z" fill="#ffeeb0"/>';
   s += neon.map(([x, y, w, h, left, pic, front, colors = ['rNp', 'rNc'], dim = 'rNt'], i) => {
     const g = (id, dx) => `<ellipse cx="${dx * w}" rx="${w}" ry="${h * .85}" fill="url(#${id})"/>`;
     return `${colors.length ? `<g clip-path="url(#rNw)"><g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) skewY(${left ? -26.6 : 26.6})" style="mix-blend-mode:screen">${g(colors[0], -.42)}${g(colors[1], .42)}</g></g>` : ''}${pic}${front ? `<clipPath id="rNf${i}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#rNf${i})"><g${dim ? ` filter="url(#${dim})"` : ''}>${front}</g></g>` : ''}`;
@@ -103,4 +103,4 @@ export function beam(k) {
 const SKY = { asa: ['#ffe3c4', '#ffe9cf', '#ffb85c', '#c7e0a8'], hiru: ['#bfe3ff', '#cfeaff', '#ffe27a', '#bfe3b0'], yuu: ['#ffb27d', '#ffc79a', '#ff7f50', '#c5c583'], yoru: ['#3b4a94', '#5563ac', '', '#8fae9f'], oyasumi: ['#2b3778', '#5662a8', '', '#7f9c9e'] };
 const rgb = h => [1, 3, 5].map(a => parseInt(h.slice(a, a + 2), 16));
 const tinted = (h, k) => { if (!TINT[k]) return h; const t = rgb(TINT[k][0]), o = TINT[k][1]; return '#' + rgb(h).map((v, i) => Math.round(v * (1 - o + o * t[i] / 255)).toString(16).padStart(2, '0')).join(''); };
-export function pageColors(k) { const [sky, sky2, sun, hill] = SKY[k]; return { sky, sky2, sun: sun || '#fff', hill, 'sky-page': tinted(sky2, k), 'hill-page': tinted(hill, k) }; }
+export function pageColors(k, page) { const [sky, sky2, sun, hill] = SKY[k]; if (page) { const [a, b] = page(isNight(k)), t = isNight(k) ? h => h : h => tinted(h, k); return { ...pageColors(k), 'sky-page': t(a), 'hill-page': t(b) }; } return { sky, sky2, sun: sun || '#fff', hill, 'sky-page': tinted(sky2, k), 'hill-page': tinted(hill, k) }; }

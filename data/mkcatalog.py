@@ -10,7 +10,7 @@ src=open('../src/countries.js', encoding='utf-8').read()
 names={}
 for m in re.finditer(r"\[(-?\d+),'(\w\w)','([^']+)'",src): names[m.group(2)]=m.group(3)
 RAR={'N':'ノーマル','R':'レア','SR':'スーパーレア','UR':'げきレア','RB':'にじいろ','LG':'超超超レア','DM':'ダイヤモンド'}
-PLACE={'floor':'床','wall':'かべ','hang':'天井','garden':'庭'}
+PLACE={'floor':'床','wall':'かべ','hang':'天井','garden':'庭','soto':'庭の外'}
 STYLE=("cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, "
        "soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, "
        "the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024")

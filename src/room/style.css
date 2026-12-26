@@ -87,7 +87,7 @@
 #room.book #rBook{display:flex}#room.book #rStage,#room.book #rFoot{display:none}
 .bchips{display:flex;gap:6px;overflow-x:auto;padding:2px 10px 6px;scrollbar-width:none;flex:none}.bchips::-webkit-scrollbar{display:none}
 .bchips button{flex:none;height:36px;padding:0 13px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 1px 3px #0002}
-.bchips .on{background:var(--ink);color:#fff}
+.bchips.two button{flex:1}.bchips .on{background:var(--ink);color:#fff}
 .bsum{display:flex;justify-content:space-between;padding:2px 14px 6px;font-size:14px;font-weight:900;flex:none}
 .blist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 10px calc(env(safe-area-inset-bottom) + 24px)}
 .bp{background:#fff;border-radius:18px;padding:10px 8px;margin-bottom:10px;box-shadow:0 2px 0 #e8d9c6;content-visibility:auto;contain-intrinsic-size:auto 150px}
@@ -108,6 +108,8 @@
 .bcard p{margin:0 0 4px;font-size:15px;display:flex;gap:7px;align-items:center;justify-content:center}.bcard p img{width:27px;height:19px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #0002}.bcard .brar{font-size:13px;color:#6b5d7b}
 .bcard .rgo{display:inline-block;margin:12px auto 14px;font-size:17px;padding:11px 40px}
 #room.garden:not(.book){background:linear-gradient(var(--sky-page) 50%,var(--hill-page) 50%)}#room.garden:not(.book) #rStage{max-width:none}
+/* けしきを 上の ボタンと 下の ボタンの うしろまで 広げる（つぎめを 出さない） */
+#room.garden:not(.book) #rSvg{overflow:visible}#room.garden:not(.book) #rHead,#room.garden:not(.book) #rSeg,#room.garden:not(.book) #rFoot{position:relative;z-index:1}
 #room.garden:not(.book) #rFoot>.rhint{color:var(--ink)}
 /* じかんの ひかり */
 #room{--bg:#fff7ec}
@@ -151,3 +153,17 @@
 .kx{display:flex;justify-content:center;gap:12px;margin:12px 0;padding:11px;border-radius:14px;background:#ece3fb;color:#4a2a94;font-size:15px;font-weight:900}
 .byn .kou{background:#6b3fc4}.bcard .kmsg{margin:10px 0;font-size:13.5px;font-weight:700;line-height:1.6;word-break:keep-all}
 .bcard .kgot{font-size:19px;font-weight:900;color:#4a2a94;margin-bottom:8px}
+
+/* にわを えらぶ */
+#rNiwa{position:absolute;right:10px;top:6px}#rNiwa button{display:flex;align-items:center;gap:5px;height:44px;padding:0 13px 0 9px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0003;color:var(--ink);font-size:12px;font-weight:900;line-height:1.15;text-align:left}#rNiwa i{font-style:normal;font-size:22px}
+#rErabu{display:none;position:absolute;inset:0;z-index:5;background:#2b1d3a99;align-items:center;justify-content:center;padding:12px}#rErabu.on{display:flex}
+.ne{width:100%;max-width:420px;max-height:100%;overflow-y:auto;background:#fff7ec;border-radius:24px;padding:14px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ne h3{grid-column:1/-1;margin:0;text-align:center;font-size:19px;font-weight:900}
+.nk{position:relative;background:#fff;border:4px solid #eadcc8;border-radius:18px;padding:0 0 8px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;overflow:hidden}.nk.on{border-color:#12a765}
+.np{display:block;width:100%;aspect-ratio:1/1.07;overflow:hidden}.np svg{display:block;width:100%;height:100%;pointer-events:none}.nk b{font-size:15px;font-weight:900;margin-top:6px}.nk small{font-size:12px;font-weight:800;color:#6b5d7b}.nk em{position:absolute;left:6px;top:6px;background:#0f8a53;color:#fff;border-radius:99px;font-size:11px;font-style:normal;font-weight:900;padding:3px 8px}
+.nn{grid-column:1/-1;text-align:center;font-size:12.5px;color:#6b5d7b}.nx{grid-column:1/-1;justify-self:center;height:48px;padding:0 38px;border-radius:99px;background:#f3e4d2;color:var(--ink);font-size:16px;font-weight:900}
+
+/* カーニバル：ぜんぶ そろうと みんな おどる */
+#room.matsuri #rObjs>g>g>image,#room.matsuri #rObjs>g>image,#room.matsuri #rSoto image,#room.matsuri .rInko{animation:rOdo 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 94%}
+#room.matsuri #rObjs>g:nth-child(2n) image,#room.matsuri #rSoto>g:nth-child(2n) image{animation-delay:-.55s}#room.matsuri #rSoto [data-soto=item_ve_2] image,#room.matsuri #rSoto [data-soto=item_bo_2] image{transform-origin:50% 6%}
+@keyframes rOdo{0%,100%{transform:rotate(-2.5deg)}25%{transform:translateY(-2.5%)}50%{transform:rotate(2.5deg)}75%{transform:translateY(-2.5%)}}
+@media (prefers-reduced-motion:reduce){#room.matsuri image{animation:none!important}}
