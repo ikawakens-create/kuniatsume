@@ -4,6 +4,8 @@ import { HATO_ART, HATO_SIZE } from './hato.js';
 import { N, BEAM, BEAM_Z, HW, HH, H, P, SHELF, SILL, TOPZ, isSmall, has, ROOM_G, GARDEN_G } from './geo.js';
 import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
+import { leafEdge, branch, soil } from './mori.js';
+import { PANYA, panya } from './kari_panya.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -51,7 +53,8 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
+const WALL_SKIN = { wall_49: { open: true, sill: '#a87346', shelf: '#a87346', top: ['#6db95c', '#5fae58'], side: ['#8a9f6a', '#75895a'], leaves: true },
+   wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
    wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', top: ['#7d5233', '#6d4529'], side: ['#5f3c24', '#4f301c'], beam: ['#a06c42', '#7a4c2c', '#4f301c', '#6d4529', '#5f3c24'], kawara: true },
    wall_46: { open: true, sill: '#d3ecf8', shelf: '#d3ecf8', top: ['#f2fbff', '#dff2fb'], side: ['#b9dbec', '#9cc7df'], beam: ['#eefaff', '#b4dcf1', '#86bfe2', '#a5d3ea', '#8cc4e2'] },
    wall_45: { open: true, sill: '#c3c7d6', shelf: '#c3c7d6', top: ['#d8dbe8', '#c9cddd'], side: ['#b1b6cb', '#9ea3bd'] },
@@ -60,7 +63,7 @@ const WALL_SKIN = { wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', to
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_28: { soil: true }, floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
@@ -120,7 +123,7 @@ function kawara(p, q) {
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
+  let s = k.soil ? soil(a, b, mat, shade) : k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}">${k.open ? `<rect x="${W}" width="${W}" height="${H}" fill="url(#rWp)" transform="translate(${-W})"/>` : `<rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`}`;
@@ -130,6 +133,7 @@ export function shell(wall, floor) {
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
+  if (k.leaves) s += `<g class="rDay">${leafEdge()}</g>`;
   if (k.kawara) s += kawara(A, B) + kawara(B, C);
   if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${k.grass[(u + L + 1) % 2]}"/>`; }
   const sill = box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill), shelf = box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
@@ -266,6 +270,7 @@ export function beamBar(wall) {
   const c = (WALL_SKIN[wall] && WALL_SKIN[wall].beam) || ['#e0b98d', '#c08f61', '#9a6f48', '#a87a50', '#9a6f48'];
   const [x0, y] = P(0, BEAM, BEAM_Z), [x1] = P(BEAM, 0, BEAM_Z), r = .17, top = BEAM_Z + 7, low = BEAM_Z - 3;
   // かべに 付く 受けの 板（at = かべの 場所を 画面の 点に する 関数）
+  if (WALL_SKIN[wall] && WALL_SKIN[wall].leaves) return branch(x0, x1, y); // もりの パンやさん：えだの はり
   if (WALL_SKIN[wall] && WALL_SKIN[wall].pencil) { // おもちゃの せかい：長い えんぴつの はり
     // 六角の えんぴつ：上の 面は 明るく、下の 面は 暗く。けしゴム・金具・けずった 木・しん
     const E = '#5b3829', a = x0 - 2, m = x0 + 8, w = x0 + 15, e = x1 - 15, z = x1 + 3, t = y - 9.5, h = 9.5, X = f1, id = 'rPen', gr = (k, l) => `<linearGradient id="${id}${k}" x2="0" y2="1">${l.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
@@ -325,6 +330,9 @@ export function figure(it, m, flag, opt = {}) {
     s = cord + sh + s;
     if (POOL[it.id]) s = glowSvg(POOL[it.id], W, h, down) + s;
     bx = [dx - W / 2, down - h, dx + W / 2, down + up];
+  } else if (PANYA[m[4]]) { // もりの パンやさんの 仮の絵
+    const [, x0, y0, x1, y1, dx = 0] = PANYA[m[4]], q = [x0 + dx, y0, x1 + dx, y1]; s = panya(m[4], opt.bare);
+    if (m[0] === 'c') { s = hook(CORD + 1) + `<g transform="translate(0,${CORD})">${s}</g>`; bx = [q[0], q[1] + CORD, q[2], q[3] + CORD]; } else { if (dx) s = `<g transform="translate(${dx},0)">${s}</g>`; bx = q; }
   } else if (m[4] === 'jelly') { // くらげの ランプ
     s = hook(CORD + 4) + `<g transform="translate(0,${CORD})"><g fill="none" stroke="#a9e6ee" stroke-width="3.5" stroke-linecap="round"><path d="M-13 24q-5 9 0 16M-5 26q5 9 0 20M4 26q-5 9 0 18M13 24q5 8 0 15"/></g><path d="M-22 26Q-22 0 0 0T22 26Q16 31 11 26Q6 31 0 26Q-6 31-11 26Q-16 31-22 26z" fill="#c9f3f5"/><path d="M-13 14Q-10 5-2 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-6" cy="18" r="1.8" fill="#3a2a48"/><circle cx="6" cy="18" r="1.8" fill="#3a2a48"/></g>`; bx = [-22, CORD, 22, 46 + CORD];
   } else if (m[4] === 'porthole') { // ふねの まるい まど（右の かべの 向き）
@@ -350,6 +358,7 @@ export function figure(it, m, flag, opt = {}) {
 const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [239, 672, 27, 38, .5], [489, 790, 28, 40, .5], [562, 738, 25, 48, .5], [623, 738, 25, 48, -.5], [690, 787, 27, 34, -.5], [866, 633, 27, 44, -.5]] },
   furn_116: { art: [72, 334, 880], bars: 1, l: [[511, 520, 35, 52, .33], [663, 625, 34, 57, -.4], [654, 490, 26, 42, -.4]] } };
 export function madoSvg(it, m) {
+  if (PANYA[m[4]] && !it.art) return m[0] === 'c' ? `<g transform="translate(0,${CORD})">${panya(m[4], 1, 1)}</g>` : panya(m[4], 1, 1);
   const { art: [ax, ay, aw], l, bars } = WINDOWS[it.id], { bx } = figure(it, m, null), k = (bx[2] - bx[0]) / aw;
   return l.map(([x, y, w, h, t]) => `<path transform="translate(${f1(bx[0] + (x - ax) * k)},${f1(bx[1] + (y - ay) * k)}) scale(${k.toFixed(4)}) matrix(1,${t},0,1,0,0)" d="M${-w / 2} 0V${-h + w / 2}A${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h + w / 2}V0z" fill="#ffe27a" stroke="#8a5a2c" stroke-width="3"/>${bars ? `<path transform="translate(${f1(bx[0] + (x - ax) * k)},${f1(bx[1] + (y - ay) * k)}) scale(${k.toFixed(4)}) matrix(1,${t},0,1,0,0)" d="M0 0V${-h}M${-w / 2} ${-h * .45}H${w / 2}" stroke="#a9743f" stroke-width="3.500"/>` : ''}`).join('');
 }

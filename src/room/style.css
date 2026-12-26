@@ -64,7 +64,14 @@
 @keyframes rSn{0%{opacity:0;transform:translate(8px,-26px);animation-timing-function:steps(12)}12.5%{opacity:.95;transform:translate(3.5px,-17px);animation-timing-function:steps(36)}50%{opacity:.95;transform:translate(-5px,8px);animation-timing-function:steps(24)}75%{opacity:.95;transform:translate(0,25px);animation-timing-function:steps(24)}100%{opacity:0;transform:translate(6px,42px)}}
 .rFl{animation:rFl 4s steps(12) infinite alternate}
 @keyframes rFl{from{transform:translateY(2.5px)}to{transform:translateY(-3.5px)}}
-@media (prefers-reduced-motion:reduce){.rSh,.rFl,.rAu,.rSn,.rKa,.rNi2{animation:none}.rpop,.rPopNow .rBoing,.rGo .rAhi,.rGo .rAhi>g,.rGo image,.rYura image{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
+/* もりの パンやさん：かまどから とびだす パン、ころがる ハリネズミ、ホタル、もりの 目 */
+.panPon .rPan{animation:rPon .95s cubic-bezier(.3,0,.6,1) backwards;transform-box:fill-box;transform-origin:50% 60%}@keyframes rPon{0%{transform:none}8%{transform:scale(1.12,.75)}48%{transform:translateY(-50px) rotate(190deg) scale(1.25)}86%{transform:rotate(360deg)}92%{transform:rotate(360deg) scale(1.15,.8)}100%{transform:rotate(360deg)}}
+.panPon .rHi{animation:rHi .3s ease-in-out 4 alternate}@keyframes rHi{to{transform:scale(1.08,1.25)}}
+.hB{display:none}.rKoro .hB{display:inline;animation:rKoro 2.6s ease-in-out}.rKoro .hN{display:none}.rKoro .hK{animation:rKuru 2.6s ease-in-out;transform-box:fill-box;transform-origin:center}
+@keyframes rKoro{0%,8%{transform:none}46%,54%{transform:translate(var(--x),var(--y))}92%,100%{transform:none}}@keyframes rKuru{0%,8%{transform:none}46%,54%{transform:rotate(var(--r))}92%,100%{transform:none}}
+.rHt{animation:rHt 7s infinite}@keyframes rHt{0%,100%{opacity:.25;transform:translate(0,4px);animation-timing-function:steps(28)}50%{opacity:1;transform:translate(5px,-5px);animation-timing-function:steps(28)}}
+.rMe{animation:rMe 5.100s step-end infinite;transform-box:fill-box;transform-origin:center}@keyframes rMe{0%,96%{transform:none}94%{transform:scale(1,.08)}}
+@media (prefers-reduced-motion:reduce){.rHt,.rMe,.panPon .rPan,.panPon .rHi,.rKoro .hB,.rKoro .hK,.rSh,.rFl,.rAu,.rSn,.rKa,.rNi2{animation:none}.rpop,.rPopNow .rBoing,.rGo .rAhi,.rGo .rAhi>g,.rGo image,.rYura image{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
 @media (max-width:340px){.rhint{font-size:11.5px;padding-left:2px;padding-right:2px;white-space:nowrap}.rhint.rbig{white-space:normal}}
 .rc.sw{padding-top:4px}.rc.sw .ri{height:46px;padding:0 1px}.rc.sw em{position:absolute;top:7px;left:7px;right:auto;bottom:auto;padding:1px 6px;border-radius:9px;background:#0f8a53;color:#fff;font-size:10px;font-style:normal;line-height:1.5}
 @media (max-width:345px){.rcats{gap:3px;padding:0 6px}.rcats button{font-size:11.5px;padding:0 3px}}
