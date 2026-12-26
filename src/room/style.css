@@ -167,3 +167,12 @@
 #room.matsuri #rObjs>g:nth-child(2n) image,#room.matsuri #rSoto>g:nth-child(2n) image{animation-delay:-.55s}#room.matsuri #rSoto [data-soto=item_ve_2] image,#room.matsuri #rSoto [data-soto=item_bo_2] image{transform-origin:50% 6%}
 @keyframes rOdo{0%,100%{transform:rotate(-2.5deg)}25%{transform:translateY(-2.5%)}50%{transform:rotate(2.5deg)}75%{transform:translateY(-2.5%)}}
 @media (prefers-reduced-motion:reduce){#room.matsuri image{animation:none!important}}
+
+/* ききゅうまつり：気球が ゆっくり 上下に うごく。コマ数を へらして、ぜんぶ おなじ ときに 動かす（1つずつ 描き直すと スマホで 重い） */
+#room.kikyu #rSoto .rUki{animation:kUki 4s infinite}#room.kikyu #rSoto .rHimo{animation:kHimo 4s infinite}#room.kikyu #rSoto .rHanab{animation:kHana 6s infinite}
+@keyframes kUki{0%,100%{transform:none;animation-timing-function:steps(10)}50%{transform:translateY(-3px);animation-timing-function:steps(10)}}
+@keyframes kHimo{0%,100%{transform:none;animation-timing-function:steps(10)}50%{transform:scaleY(var(--k));animation-timing-function:steps(10)}}
+@keyframes kHana{0%,100%{transform:none;animation-timing-function:steps(15)}50%{transform:translate(7px,9px);animation-timing-function:steps(15)}}
+@media (prefers-reduced-motion:reduce){#room.kikyu #rSoto g{animation:none!important}}
+.kc{width:100%;max-width:300px;background:#fff7ec;border-radius:24px;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.kc img{width:210px;max-width:100%;border-radius:8px;box-shadow:0 0 0 2px #0002,0 4px 10px #0003}.kc h3{margin:10px 0 0;font-size:27px;font-weight:900;word-break:keep-all}.kc p{margin:0 0 8px;font-size:15px;font-weight:800;color:#6b5d7b}
+.nk b,.bp h3 span{word-break:keep-all;overflow-wrap:anywhere}.nk b{padding:0 6px;line-height:1.25}

@@ -31,6 +31,7 @@ export const THEMES = [
   // ---- にわ ----
   ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
   ['carnival', 'アマゾンの カーニバル', '🦜', '', '', [['furn_py_1', { f: [0, 5] }], ['furn_gy_1', { f: [4, 0] }], ['furn_pe_2', { f: [7, 1] }], ['furn_ar_2', { f: [4, 7] }], ['furn_uy_1', { f: [6, 4] }], ['item_bo_2', { o: 0 }], ['item_co_4', { o: 1 }], ['item_ve_2', { o: 2 }], ['item_cl_4', { o: 3 }], ['item_ec_2', { o: 4 }]], { garden: 'house_21', niwa: 'carnival', prize: [[11, 500]] }],
+  ['kikyu', 'ヨーロッパの ききゅうまつり', '🎈', '', '', [['item_it_4', { o: 0 }], ['item_es_4', { o: 1 }], ['item_nl_4', { o: 2 }], ['item_ch_4', { o: 3 }], ['item_mc_2', { o: 4 }], ['item_gb_4', { o: 5 }], ['item_be_4', { o: 6 }], ['item_at_4', { o: 7 }], ['item_pt_4', { o: 8 }], ['item_ie_4', { o: 9 }], ['item_de_4', { o: 10 }], ['item_lu_2', { o: 11 }], ['item_ad_2', { o: 12 }], ['item_sm_2', { o: 13 }]], { garden: 'house_22', niwa: 'kikyu', prize: [[15, 500]] }],
 ].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '', niwa = 'niwa' } = {}]) => ({ niwa, id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 
