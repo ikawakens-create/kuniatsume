@@ -1,6 +1,8 @@
 // くにあつめ ガチャ：画面と 演出（レア度と 演出は engine.js、景品の えらび方は pick.js。景品の一覧は prizes.json ← npm run build が作る）
 import { CFG, KAKUTEI_TYPES, newState, newDay, decide, decideTen10 } from './engine.js';
 import { pick } from './pick.js';
+import { DAY_KAKERA, ownedCountries, focusPick } from './atsume.js';
+import { KANA } from './kana.js';
 import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
 import { drawMap } from './quizmap.js';
 import { catSVG } from './cat.js';
@@ -12,14 +14,13 @@ import { placeholder } from './placeholder.js';
 import { hasOver } from '../room/pattern.js';
 import { cardArt, cardTrain } from '../room/draw.js';
 import ROOM from '../room/room.json';
+import { THEMES, gotOf } from '../room/themes.js';
 
 const COST1 = 110, COST10 = 1000, GASE_KAKERA = 3;
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド'];
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf'];
 const RAINBOW = 'linear-gradient(90deg,#ff5a5f,#ffb13d,#ffe14d,#45d07a,#4aa8ff,#9b6bff)', RAINBOW_SOLID = '#9b6bff';
 const DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".25" stop-color="#ffb13d"/><stop offset=".5" stop-color="#ffe14d"/><stop offset=".75" stop-color="#45d07a"/><stop offset="1" stop-color="#9b6bff"/></linearGradient><linearGradient id="dia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9feff"/><stop offset=".5" stop-color="#7fe9ef"/><stop offset="1" stop-color="#25c3cf"/></linearGradient></defs></svg>';
-// ガチャの文は ひらがな。漢字の 国名だけ よみがなに する
-const KANA = { jp: 'にほん', us: 'アメリカ', cn: 'ちゅうごく', kr: 'かんこく', za: 'みなみアフリカ', ae: 'アラブしゅちょうこくれんぽう', tl: 'ひがしティモール', mk: 'きたマケドニア', do: 'ドミニカきょうわこく', dm: 'ドミニカこく', ss: 'みなみスーダン', cf: 'ちゅうおうアフリカ', gq: 'せきどうギニア', cg: 'コンゴきょうわこく', cd: 'コンゴみんしゅきょうわこく', sb: 'ソロモンしょとう', mh: 'マーシャルしょとう', fm: 'ミクロネシアれんぽう', ck: 'クックしょとう', tw: 'たいわん' };
 
 export function initGacha(D) {
   const { C, FLAGS } = D;
@@ -43,13 +44,16 @@ export function initGacha(D) {
     return g;
   }
   // 国名・首都・国旗の どれか1つで 買った国は ぜんぶ 対象
-  function ownedSet() { const s = new Set(); for (const m of Object.values(D.S().modes)) for (const id in m.owned) s.add(+id); return s; }
+  const ownedSet = () => ownedCountries(D.S());
   const anyCountry = () => { const a = [...ownedSet()]; return a[Math.floor(Math.random() * a.length)]; };
-  // レア度 r の 景品を えらぶ（置物は 買った国だけ。えらび方は pick.js）
-  const pickPrize = r => pick(ITEMS, r, ownedSet());
+  const count = id => G().items[id] || 0;
+  // あつめたい へや（保存は S.gacha.room。知らない しるしの ときは えらんで いない ことに する）
+  const focus = () => THEMES.find(t => t.id === G().room);
+  // レア度 r の 景品を えらぶ（あつめたい へやの ものは atsume.js、いつもの えらび方は pick.js）
+  const pickPrize = r => { const t = focus(), own = ownedSet(); return (t && focusPick(ITEMS, r, own, t.list, count)) || pick(ITEMS, r, own); };
   // もらった 景品を かぞえる。はじめて なら true
   function gain(item) { const it = G().items; it[item.id] = (it[item.id] || 0) + 1; return it[item.id] === 1; }
-  const countNote = (item, isNew) => isNew ? '<b class="gnew">はじめて！</b>' : `<b class="gcnt">×${G().items[item.id]}</b>`;
+  const countNote = (item, isNew) => isNew ? '<b class="gnew">はじめて！</b>' + (focus() && focus().list.includes(item.id) ? '<b class="gnew gforroom">あつめたい へやの もの！</b>' : '') : `<b class="gcnt">×${G().items[item.id]}</b>`;
 
   // ---- 絵 ----
   const flagImg = (id, w) => `<img class="gflag" src="${FLAGS[C.get(id).a2]}" width="${w}" height="${Math.round(w * .75)}" alt="">`;
@@ -173,11 +177,11 @@ export function initGacha(D) {
     if (Q) await ask(Q, reward);
   }
   async function ask(Q, reward) {
-    const q = $('#gQuiz'), skip = $('#gSkip'), skipWas = skip.style.display;
+    const q = $('#gQuiz'), skip = $('#gSkip'), skipWas = skip.style.display, first = G().quizDay !== D.today(); // first = きょう まだ せいかいして いない
     skip.style.display = 'none';
     const ch = [Q.a, ...Q.w].map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const pic = Q.t === 'flag' ? `<img class="qflag" src="${FLAGS[Q.a2]}" alt="">` : Q.map ? `<div class="qmap">${drawMap(Z.maps[Q.a2])}</div>` : '';
-    q.innerHTML = `<div class="qk">${QT[Q.t]} クイズ　せいかいで かけら +${reward}</div><div class="q">${Q.q}</div>${pic}${ch.map(c => `<button type="button">${c}</button>`).join('')}`;
+    q.innerHTML = `<div class="qk">${QT[Q.t]} クイズ　せいかいで かけら +${reward}${first ? `<br>きょう はじめての せいかいは もっと +${DAY_KAKERA}` : ''}</div><div class="q">${Q.q}</div>${pic}${ch.map(c => `<button type="button">${c}</button>`).join('')}`;
     q.style.top = $('.tenjo').getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 + 'px';
     q.className = 'on'; fitMap(); addEventListener('resize', fitMap);
     const t0 = performance.now();
@@ -189,11 +193,11 @@ export function initGacha(D) {
         if (answered || performance.now() - t0 < 400) return;
         answered = true;
         const right = b.textContent === Q.a, g = G();
-        markQuiz(g.quiz, Q, right); if (right) g.kakera += reward;
+        markQuiz(g.quiz, Q, right); if (right) { g.kakera += reward + (first ? DAY_KAKERA : 0); g.quizDay = D.today(); }
         D.save(); D.sfx(right ? 'ok' : 'ng');
         $('#gKakera').textContent = 'かけら ' + g.kakera;
         for (const x of bs) { if (x.textContent === Q.a) x.className = 'ok'; else if (x === b) x.className = 'ng'; else x.remove(); }
-        q.querySelector('.q').textContent = right ? `せいかい！ かけら +${reward}` : `ざんねん！ こたえは 「${Q.a}」`;
+        q.querySelector('.q').textContent = right ? `せいかい！ かけら +${reward + (first ? DAY_KAKERA : 0)}` : `ざんねん！ こたえは 「${Q.a}」`;
         q.insertAdjacentHTML('beforeend', `<div class="qn">${Q.n}</div><button class="next" type="button">つぎへ ▶</button>`);
         q.querySelector('.next').onclick = done;
         q.classList.add('done'); fitMap();
@@ -350,8 +354,9 @@ export function initGacha(D) {
     // 結果は 演出の前に ぜんぶ 保存する（とちゅうで 閉じても 景品は のこる）
     S.coins -= cost;
     const plan = ten ? decideTen10(g.st, Math.random) : decide(g.st, Math.random);
-    const items = ten ? plan.items.map(pickPrize) : [pickPrize(plan.rarity)];
-    const news = items.map(gain);
+    // 1つ えらぶ たびに かぞえる（10連で、あつめたい へやの 同じ ものを 2回 先に 出さない ように）
+    const items = [], news = [];
+    for (const r of ten ? plan.items : [plan.rarity]) { const i = pickPrize(r); items.push(i); news.push(gain(i)); }
     if (plan.gase && !ten) g.kakera += GASE_KAKERA;
     D.save();
     reset(); update();
@@ -363,6 +368,34 @@ export function initGacha(D) {
     }
   }
 
+  // ---- あつめたい へや ----
+  const mark = t => FLAGS[t.mark] ? `<img src="${FLAGS[t.mark]}" alt="">` : `<i>${t.mark}</i>`;
+  // その へやの まだ ない もののうち、国を 買わないと 出ない ものの 国
+  function needs(t) { const own = ownedSet(); return [...new Set(ITEMS.filter(i => i.c != null && t.list.includes(i.id) && !count(i.id) && !own.has(i.c)).map(i => i.c))]; }
+  function needText(t) { const a = needs(t); if (!a.length) return ''; const i = ITEMS.find(x => x.c === a[0]); return a.length === 1 ? `${countryName(i)}を かうと そろうよ` : `あと ${a.length}かこく かうと そろうよ`; }
+  const stuck = t => { const own = ownedSet(); return !ITEMS.some(i => t.list.includes(i.id) && !count(i.id) && (i.c == null || own.has(i.c))); }; // いま ガチャで 出る ものが ない
+  function roomRow(t, top, hint, btn, cls = '') {
+    const n = gotOf(t, count), all = t.list.length;
+    return `<button type="button" class="groom ${cls}" data-room="${t.id}">${mark(t)}<span class="gm">${top ? `<small>${top}</small>` : ''}<b>${t.name}</b><span class="gbar"><u style="width:${100 * n / all}%"></u></span>${hint ? `<small class="ghint">${hint}</small>` : ''}</span><em>${n === all ? '👑 ' : ''}${n} / ${all}</em><span class="go">${btn}</span></button>`;
+  }
+  function roomCard() {
+    const t = focus(), full = t && gotOf(t, count) === t.list.length;
+    $('#gRoom').innerHTML = t ? roomRow(t, full ? 'ぜんぶ そろったよ！' : t.garden ? 'あつめたい にわ' : 'あつめたい へや', !full && stuck(t) ? needText(t) : '', full ? 'つぎへ' : 'かえる')
+      : '<button type="button" class="groom"><i>🏠</i><span class="gm"><b>あつめたい へや</b><small>えらぶと、でやすく なるよ</small></span><span class="go">えらぶ</span></button>';
+  }
+  function roomSheet() {
+    const now = focus(), full = t => gotOf(t, count) === t.list.length, row = t => roomRow(t, '', full(t) ? '' : needText(t), t === now ? 'えらんだ' : full(t) ? 'そろった' : 'えらぶ', t === now ? 'on' : full(t) ? 'full' : '');
+    const s = $('#gSheet');
+    s.innerHTML = `<div class="gsh"><div class="gshh"><h3>あつめたい へやを えらぼう</h3><button type="button" class="gx" aria-label="とじる">✕</button></div><p>えらんだ へやの ものが、でやすく なるよ。<br>いつでも かえられるよ。</p><div class="gshl">${[...THEMES.filter(t => t === now), ...THEMES.filter(t => t !== now && !full(t)), ...THEMES.filter(t => t !== now && full(t))].map(row).join('')}</div></div>`;
+    s.classList.add('on'); D.sfx('tap');
+  }
+  const sheetOff = () => { $('#gSheet').classList.remove('on'); $('#gSheet').innerHTML = ''; };
+  function sheetTap(e) {
+    const b = e.target.closest('[data-room]');
+    if (b) { const t = THEMES.find(x => x.id === b.dataset.room); if (!t || gotOf(t, count) === t.list.length) return; G().room = t.id; D.save(); D.sfx('ok'); sheetOff(); update(); }
+    else if (e.target === e.currentTarget || e.target.closest('.gx')) { D.sfx('tap'); sheetOff(); }
+  }
+
   // ---- 画面 ----
   function update() {
     const S = D.S(), g = G(), n = ownedSet().size, left = CFG.tenjo - g.st.sinceUltra;
@@ -371,6 +404,7 @@ export function initGacha(D) {
     $('#gTenjoTxt').innerHTML = `あと <b>${left}</b>かいで げきレア いじょう かくてい`;
     $('#gTenjoBar').style.width = 100 * g.st.sinceUltra / CFG.tenjo + '%';
     $('#gKakera').textContent = 'かけら ' + g.kakera;
+    if (!busy) roomCard(); // まわして いる あいだは かえない（あけるまえに 数が ふえると、中身が わかって しまう）
     $('#gInfo').innerHTML = n ? `かった <b>${n}</b>かこくと、おうちの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
     for (const [id, cost] of [['#gB1', COST1], ['#gB10', COST10]]) {
       const b = $(id), short = cost - S.coins;
@@ -380,12 +414,13 @@ export function initGacha(D) {
   }
   function show() {
     if (!el.firstChild) build();
-    el.classList.add('on'); reset(); update();
+    sheetOff(); el.classList.add('on'); reset(); update();
   }
   function close() { el.classList.remove('on'); }
   function build() {
     el.innerHTML = DEFS + `<div class="phead" id="gHead"></div><div class="gbody">
       <div class="tenjo"><div class="tl"><span id="gTenjoTxt"></span><span id="gKakera"></span></div><div class="bar"><i id="gTenjoBar"></i></div></div>
+      <div id="gRoom"></div>
       <div id="gStage">
         <div class="win"><div class="rain" id="gRain"><svg viewBox="0 0 100 60" width="100%" height="100%"><g fill="none" stroke-width="5"><path d="M10 60a40 40 0 0 1 80 0" stroke="#ff5a5f"/><path d="M16 60a34 34 0 0 1 68 0" stroke="#ffb13d"/><path d="M22 60a28 28 0 0 1 56 0" stroke="#ffe14d"/><path d="M28 60a22 22 0 0 1 44 0" stroke="#45d07a"/><path d="M34 60a16 16 0 0 1 32 0" stroke="#4aa8ff"/></g></svg></div></div>
         <div id="gMachine"><div class="face"><i></i><i class="w"></i></div>${MACHINE}</div>
@@ -399,7 +434,9 @@ export function initGacha(D) {
         <button id="gSkip" type="button">スキップ ▶▶</button>
       </div>
       <div class="row"><button class="btn" id="gB1" type="button">1かい まわす<small class="cost"></small></button><button class="btn main" id="gB10" type="button">10れん まわす<small class="cost"></small><small class="sr">スーパーレア↑1こ かくてい</small><span class="otoku">1かいぶん おとく！</span></button></div>
-      <div id="gInfo"></div></div><div id="gQuiz"></div>`;
+      <div id="gInfo"></div></div><div id="gQuiz"></div><div id="gSheet"></div>`;
+    $('#gRoom').onclick = () => { if (!busy) roomSheet(); };
+    $('#gSheet').onclick = sheetTap;
     $('#gB1').onclick = () => go(false);
     $('#gB10').onclick = () => go(true);
     $('#gSkip').onclick = e => { e.stopPropagation(); fast = true; $('#gTapme').style.display = 'none'; $('#gCutin').classList.remove('go'); [...pend].forEach(f => f()); };

@@ -42,9 +42,9 @@ export function leafEdge(night) {
   return `<g${night ? ' filter="url(#rNk)"' : ''}>${l.map(([x, y, i, t]) => fusa(x, y + 2, 37 + i * 5 % 3 * 3, i, t)).join('')}</g>`;
 }
 export const branch = (x0, x1, y) => { const m = (x0 + x1) / 2; return `<path d="M${x0 - 2} ${y - 7}Q${x0 + 24} ${y - 11} ${m} ${y - 9.5}T${x1 + 2} ${y - 7}L${x1 + 2} ${y - 1}Q${m + 20} ${y + .6} ${m} ${y - 1.2}T${x0 - 2} ${y}z" fill="#7c5737" stroke="#4a2f1c" stroke-width=".8"/><path d="M${x0 + 8} ${y - 7.4}Q${m} ${y - 9.6} ${x1 - 12} ${y - 7}" fill="none" stroke="#a88055" stroke-width="1.6" stroke-linecap="round"/><path d="M${x0 + 14} ${y - 4.6}q20-2 38-.6M${m - 6} ${y - 3}q20 1.400 44-.8M${m + 14} ${y - 5.8}q12-1 22 .4M${x0 + 22} ${y - 2.200}h16" fill="none" stroke="#523621" stroke-width=".6" stroke-linecap="round"/>` + fusa(x0 - 2, y - 4, 24, 1) + fusa(x1 + 2, y - 4, 24, 2); };
-// 草と 土の ふち（items/floor_28_tsuchi.webp。data/add_art.py の tsuchi が 作る）
-export function soil(a, b, mat) {
-  const L = N * 40, face = (o, y, x, k) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><image href="items/floor_28_tsuchi.webp?v=1" x="${x}" width="${L}" height="18" preserveAspectRatio="none"${x ? ' transform="scale(-1,1)"' : ''}/>${k ? `<rect width="${L}" height="18" fill="#2a1438" opacity="${k}"/>` : ''}</g>`;
+// 草と 土の ふち（items/floor_28_tsuchi.webp。サファリは floor_29。data/add_art.py の tsuchi が 作る）
+export function soil(a, b, mat, id = 'floor_28') {
+  const L = N * 40, face = (o, y, x, k) => `<g transform="${mat(o, [HW / 40, y], [0, 1])}"><image href="items/${id}_tsuchi.webp?v=1" x="${x}" width="${L}" height="18" preserveAspectRatio="none"${x ? ' transform="scale(-1,1)"' : ''}/>${k ? `<rect width="${L}" height="18" fill="#2a1438" opacity="${k}"/>` : ''}</g>`;
   return face(a, HH / 40, 0, 0) + face(b, -HH / 40, -L, .14);
 }
 // 左右の かべの はし：木の 皮
