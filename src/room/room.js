@@ -4,6 +4,7 @@ import ROOM from './room.json';
 import CSS from './style.css';
 import { SHUT, OPEN, hasParts, loadParts, turnTo } from './tobira.js';
 import { initBook } from './book.js';
+import { PRICE, canSwap, ownedCountries } from '../gacha/atsume.js';
 import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, ROOM_G, GARDEN_G } from './geo.js';
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
@@ -295,6 +296,14 @@ export function initRoom(D) {
     S.theme[id] = [...taken(S, id), n]; S.coins += p[1]; D.save(); D.sfx('win');
     D.toast(`${p[1].toLocaleString()}コイン もらったよ！`); book.refresh(id); head();
   }
+  // かけら こうかん。押した ときに もう一度 ぜんぶ 確かめる（二重に へらない・もらわない）
+  function swap(id) {
+    const g = D.S().gacha, i = ITEMS.get(id); if (!book.settled() || !g || !i || !THEMES.some(t => t.list.includes(id))) return;
+    let c = null; if (i.a2) for (const k of D.C.values()) if (k.a2 === i.a2) c = k.id;
+    if (canSwap({ r: i.r, c }, { count: count(id), own: ownedCountries(D.S()), kakera: g.kakera || 0 }) !== 'ok') return;
+    g.kakera -= PRICE[i.r]; (g.items || (g.items = {}))[id] = 1;
+    D.save(); D.sfx('win'); book.swapped(id); head();
+  }
   // へやを 入れかえる。前の へやは S.room.back に のこす（ed = その あと 自分で なおした）
   const snap = r => ({ list: r.list, ...(r.wall && { wall: r.wall }), ...(r.floor && { floor: r.floor }) });
   const forRoom = id => count(id) - used(D.S().garden, id); // にわに ある ものは つかわない
@@ -411,7 +420,7 @@ export function initRoom(D) {
     choose(null);
   }
   // ボタン。ひっぱった すぐ あとの タップでは click が 来ない ことが あるので、指を はなした ときに うごかす
-  const BTN = '[data-do],[data-cat],[data-skin],[data-view],[data-chip],[data-light-set],[data-btab],[data-prize],[data-set],[data-goset]';
+  const BTN = '[data-do],[data-cat],[data-skin],[data-view],[data-chip],[data-light-set],[data-btab],[data-prize],[data-set],[data-goset],[data-kou],[data-swap]';
   let press = null, pressedAt = null; // pressedAt = さいごに 指で おした ときと 場所。あとから 来る 同じ 場所の click は むしする
   function btnDown(e) { const b = e.target.closest(BTN); press = b && e.pointerType !== 'mouse' && !drag ? { b, id: e.pointerId, x: e.clientX, y: e.clientY } : null; }
   function btnUp(e) {
@@ -427,6 +436,8 @@ export function initRoom(D) {
     if (b.dataset.btab) { D.sfx('tap'); return book.setTab(b.dataset.btab); }
     if (b.dataset.prize) return prize(b.dataset.prize);
     if (b.dataset.set) { D.sfx('tap'); return book.askSet(b.dataset.set); }
+    if (b.dataset.kou) { D.sfx('tap'); return book.koukan(b.dataset.kou); }
+    if (b.dataset.swap) return swap(b.dataset.swap);
     if (b.dataset.goset) return dress(b.dataset.goset);
     if (b.dataset.skin) return reskin(b.dataset.skin);
     if (b.dataset.cat) { cat = b.dataset.cat; cur = null; paint(); tray(); D.sfx('tap'); return; }

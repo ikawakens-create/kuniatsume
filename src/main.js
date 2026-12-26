@@ -628,6 +628,7 @@ function showSettings() {
     <div class="sset">
       <button class="big" data-act="sound">音：${S.sound ? 'オン' : 'オフ'}</button>
       <button class="big" data-act="kuniquiz">ガチャの くにの クイズ：${S.kuniQuiz === false ? 'オフ' : 'オン'}</button>
+      ${S.kuniQuiz === false ? '<p>オフの ときは、クイズの かけらは もらえないよ。</p>' : ''}
       <button class="big" data-act="help">あそびかた</button>
       <button class="big" data-act="export">データを書き出す（バックアップ）</button>
       <button class="big" data-act="import">データを読み込む</button>
