@@ -2,6 +2,8 @@
 import fs from 'fs';
 import { CFG, simulate, simulate10, mulberry, newState, newDay, decide, decideTen10 } from './engine.js';
 import { pick } from './pick.js';
+import { PRICE, focusPick, canSwap } from './atsume.js';
+import { THEMES } from '../room/themes.js';
 import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
 const N = 200000, pc = x => (100 * x / N).toFixed(1) + '%';
 const eff = S => Object.entries(S.eff).map(([k, e]) => `  ${k.padEnd(10)}出る ${pc(e.c).padStart(6)}  あたり ${(100 * e.ok / e.c).toFixed(0)}%`).join('\n');
@@ -52,3 +54,24 @@ for (const [a, b] of [[0, 5], [1, 0], [2, 4], [6, 4], [6, 44]]) {
   if (max > QUIZ.tenMax) throw new Error('10連の クイズが 多い');
   console.log(`クイズ 6か国のうち${a}＋ほか${b}: 1回で 出る ${asked / 200}% ／ 10連 平均${asked ? (ten / asked).toFixed(1) : 0}問 最大${max}問 ／ 10問の中で 同じ ${asked ? (100 * same / asked).toFixed(0) : 0}% ／ ${Object.entries(src).map(([k, v]) => k + (asked ? (100 * v / asked).toFixed(0) : 0) + '%').join(' ')}`);
 }
+
+// あつめたい へや：レア度の 割合が かわらないか、買って いない 国の ものが 出ないか、そろった あとも 止まらないか
+if (PRICE.length !== CFG.weights.length) throw new Error('こうかんの 数が レア度の 数と ちがう');
+for (const t of THEMES) for (const id of t.list) if (!ITEMS.some(i => i.id === id)) throw new Error('景品が ない: ' + id);
+for (const t of THEMES) {
+  const rnd = mulberry(5), all = []; let hit = 0, tries = 0; const rar = Array(7).fill(0);
+  for (let k = 0; k < 60; k++) {
+    const own = new Set(ALL.slice().sort(() => rnd() - .5).slice(0, 10)), got = {}, st = newState(), can = t.list.filter(id => { const i = ITEMS.find(x => x.id === id); return !i.c || own.has(i.c); }); let done = 0;
+    for (let n = 1; n <= 600; n++) {
+      newDay(st, Math.floor(n / 3)); const r = decide(st, rnd).rarity, f = focusPick(ITEMS, r, own, t.list, id => got[id] || 0, rnd), p = f || pick(ITEMS, r, own, rnd);
+      if (!p || p.r !== r || (p.c && !own.has(p.c)) || (f && (got[f.id] || !t.list.includes(f.id)))) throw new Error('あつめたい へやの えらび方が おかしい');
+      got[p.id] = (got[p.id] || 0) + 1; rar[r]++; tries++; if (f) hit++;
+      if (!done && can.every(id => got[id])) done = n;
+    }
+    all.push(done || 9999);
+  }
+  all.sort((a, b) => a - b);
+  console.log(`${t.name}（${t.list.length}こ、10か国、かけらなし）出る ものが そろうまで まんなか ${all[30]}回 ／ 先に 出した ${(100 * hit / tries).toFixed(1)}% ／ レア度 ${rar.map(x => (100 * x / tries).toFixed(0)).join(' ')}`);
+}
+{ const o = { count: 0, own: new Set([1]), kakera: 20 }, is = (a, b) => { if (a !== b) throw new Error('こうかんの 決まりが おかしい'); };
+  is(canSwap({ r: 2, c: null }, o), 'ok'); is(canSwap({ r: 3, c: null }, o), 'short'); is(canSwap({ r: 0, c: 2 }, o), 'kuni'); is(canSwap({ r: 0, c: 1 }, { ...o, count: 1 }), 'have'); }
