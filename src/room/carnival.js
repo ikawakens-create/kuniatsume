@@ -1,4 +1,4 @@
-// カーニバルの にわ「アマゾンの カーニバル」。島・家・インコは 本物の 絵（作り方は data/carnival_art.py）。**動物10こと けしきは 仮**（three.js の 見本から 作った。本物の 絵が 届いたら かえる）
+// カーニバルの にわ「アマゾンの カーニバル」。島・家・インコは 本物の 絵（作り方は data/carnival_art.py）。カピバラ・リャマ・カエル・ペンギンも 本物。**ほかの 動物6こ・頭の 羽・けしきは 仮**（three.js の 見本から 作った。本物の 絵が 届いたら かえる）
 // 景品（KARI）も 仮の id。公開の 前に data/assets_catalog.py へ うつす
 import { GARDEN_G } from './geo.js';
 import { DEFS } from './nanbei.js';
@@ -8,16 +8,16 @@ export const KARI = [
   ['carni_gondola', 'メガネグマの ロープウェイ', 'bo', 5, 'item', [98, 26, 317, 460, V]],
   ['carni_hachi', 'ハチドリの はなかざり', 'co', 4, 'item', [26, 159, 460, 327, V]],
   ['carni_sloth', 'ロープに ぶらさがる ナマケモノ', 've', 3, 'item', [97, 180, 389, 306, V]],
-  ['carni_capy', 'カピバラの たいこ', 'uy', 3, 'item', [70, 119, 350, 367, V]],
-  ['carni_llama', 'リャマの おりもの ぐるま', 'pe', 3, 'item', [72, 26, 368, 460, V]],
-  ['carni_frog', 'カエルの ハープ', 'py', 2, 'item', [26, 78, 399, 408, V]],
+  ['carni_capy', 'カピバラの たいこ', 'uy', 3, 'item', [111, 73, 290, 367, 'k5']],
+  ['carni_llama', 'リャマの おりもの ぐるま', 'pe', 3, 'item', [61, 81, 391, 369, 'k5']],
+  ['carni_frog', 'カエルの ハープ', 'py', 2, 'item', [94, 69, 324, 382, 'k5']],
   ['carni_jaguar', 'ジャガーの まるい こや', 'gy', 2, 'item', [96, 26, 320, 460, V]],
-  ['carni_penguin', 'ペンギンの タンゴ', 'ar', 2, 'item', [97, 26, 333, 460, V]],
+  ['carni_penguin', 'ペンギンの タンゴ', 'ar', 2, 'item', [143, 50, 228, 420, 'k5']],
   ['carni_flamingo', 'フラミンゴの しおの みずうみ', 'cl', 2, 'item', [94, 99, 322, 387, V]],
   ['carni_booby', 'アオアシカツオドリの ダンス', 'ec', 2, 'item', [111, 99, 290, 387, V]],
 ];
 const g = (w, d, k) => ['g', w, d, '', 'box', null, k], o = ['o', 1, 1, '', ''];
-export const KARI_ROOM = { carni_capy: g(2, 2, .878), carni_llama: g(1, 1, 1.241), carni_frog: g(2, 2, 1.016), carni_jaguar: g(2, 2, 1.157), carni_penguin: g(1, 1, 1.585), carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
+export const KARI_ROOM = { carni_capy: g(2, 2, .76), carni_llama: g(1, 2, 1.12), carni_frog: g(2, 2, .93), carni_jaguar: g(2, 2, 1.157), carni_penguin: ['g', 1, 1, 'b', 'box', null, 1.75], carni_gondola: o, carni_hachi: o, carni_sloth: o, carni_flamingo: o, carni_booby: o };
 
 // あつめた 数で 少しずつ 豪華に: 4 旗と あかり・道の 色、7 頭の 羽と 島の 花、9 インコが つばさを 広げる・川の 花、ぜんぶ にじと 紙ふぶき・おどる
 const dan = (n, all) => n >= all ? 4 : n >= 9 ? 3 : n >= 7 ? 2 : n >= 4 ? 1 : 0;

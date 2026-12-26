@@ -30,7 +30,7 @@ export const THEMES = [
     { prize: [[11, 500]] }],
   // ---- にわ ----
   ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
-  ['carnival', 'アマゾンの カーニバル', '🦜', '', '', [['carni_frog', { f: [0, 4] }], ['carni_jaguar', { f: [4, 0] }], ['carni_llama', { f: [7, 2] }], ['carni_penguin', { f: [4, 7] }], ['carni_capy', { f: [6, 4] }], ['carni_gondola', { o: 0 }], ['carni_hachi', { o: 1 }], ['carni_sloth', { o: 2 }], ['carni_flamingo', { o: 3 }], ['carni_booby', { o: 4 }]], { garden: 'carni_ie', niwa: 'carnival', prize: [[11, 500]] }],
+  ['carnival', 'アマゾンの カーニバル', '🦜', '', '', [['carni_frog', { f: [0, 4] }], ['carni_jaguar', { f: [4, 0] }], ['carni_llama', { f: [7, 1] }], ['carni_penguin', { f: [4, 7] }], ['carni_capy', { f: [6, 4] }], ['carni_gondola', { o: 0 }], ['carni_hachi', { o: 1 }], ['carni_sloth', { o: 2 }], ['carni_flamingo', { o: 3 }], ['carni_booby', { o: 4 }]], { garden: 'carni_ie', niwa: 'carnival', prize: [[11, 500]] }],
 ].map(([id, name, mark, wall, floor, set, { more = [], prize = [], was = [], garden = '', niwa = 'niwa' } = {}]) => ({ niwa, id, name, mark, wall, floor, house: garden, garden: !!garden, set, more, was, prizes: [...PRIZE, ...prize], list: [wall, floor, garden].filter(Boolean).concat(set.map(x => x[0])) }));
 export const CAN_SET = 5; // 「このセットで かざる」が つかえる 数
 

@@ -52,3 +52,23 @@ for k in(0,1): Image.open(M+f'inko{k}.png').convert('RGBA').resize((512,512),Ima
 p,q=f(Image.open(M+'inko0.png')),f(Image.open(M+'inko1.png')); d=np.abs(p-q).max(2)
 for n,(x0,y0,x1,y1) in dict(kao=(330,120,600,430),ashi=(330,740,640,870),o=(650,850,830,1000)).items(): print(n,'ちがい',round(float(d[y0:y1,x0:x1].mean()),4))
 bb=np.array(ie)[:,:,3]>24; ys=np.where(bb.any(1))[0]; xs=np.where(bb.any(0))[0]; print('ie/2',xs[0]/2,ys[0]/2,(xs[-1]+1-xs[0])/2,(ys[-1]+1-ys[0])/2)
+# ---- 動物 ---- 512x512 に そろえる。羽つき（_hane）は、羽の 絵 soza/hane.png（ねもとは 下の まん中の しるし）を 頭に かさねる
+from scipy import ndimage as nd
+hane = Image.open(S + 'hane.png').convert('RGBA'); HX, HY = 25, 157  # いまは 仮の 羽。本物が 届いたら かえる
+def fukuro(im):  # カエルの うしろの レース：小さい 画面でも 見えるように、うすい 布を 下に しく
+    A = np.array(im); q = nd.binary_fill_holes(nd.binary_closing(np.pad(A[..., 3] > 30, 40), iterations=9))[40:-40, 40:-40]
+    q[640:] = False; q = nd.binary_erosion(q, iterations=2)
+    o = np.zeros_like(A); o[..., :3] = (255, 246, 226); o[..., 3] = nd.gaussian_filter(q * 200., 1.5).astype('uint8')
+    A[..., 3] = (255 * (A[..., 3] / 255.) ** .6).astype('uint8'); b = Image.fromarray(o); b.alpha_composite(Image.fromarray(A)); return b
+def hoshi(im):  # ペンギンの 街灯：はなれた 星と ぼんやりした 光を けす
+    A = np.array(im); l, _ = nd.label(A[..., 3] > 200); n = np.bincount(l.ravel()); n[0] = 0; big = np.isin(l, np.where(n > 20000)[0])
+    z = np.zeros(big.shape, bool); z[90:470, 470:760] = True; keep = nd.gaussian_filter(nd.binary_dilation(big, iterations=1).astype(float), .7)
+    A[..., 3] = np.where(z, A[..., 3] * np.where(big, 1, keep * (A[..., 3] > 60)), A[..., 3]).astype('uint8'); return Image.fromarray(A)
+for n, fix, tsuku in (('capy', None, [(640, 228, 235, 0)]), ('llama', None, [(318, 222, 200, 0)]), ('frog', fukuro, [(600, 446, 180, 0)]), ('penguin', hoshi, [(362, 420, 190, 1), (655, 462, 150, 0)])):
+    im = Image.open(M + n + '.png').convert('RGBA'); im = fix(im) if fix else im; h = im.copy()
+    for x, y, t, hidari in tsuku:
+        k = t / hane.height; p = hane.resize((round(hane.width * k), t), Image.LANCZOS); hx = HX * k
+        if hidari: p = p.transpose(Image.FLIP_LEFT_RIGHT); hx = p.width - hx
+        h.alpha_composite(p, (max(0, round(x - hx)), max(0, round(y - HY * k))))
+    for i, s in ((im, ''), (h, '_hane')): i.resize((512, 512), Image.LANCZOS).save(R + f'carni_{n}{s}.webp', quality=90)
+    q = np.array(im.resize((512, 512), Image.LANCZOS))[..., 3] > 24; ys = np.where(q.sum(1) > 1)[0]; xs = np.where(q.sum(0) > 1)[0]; print(n, [int(v) for v in (xs[0], ys[0], xs[-1] + 1 - xs[0], ys[-1] + 1 - ys[0])])
