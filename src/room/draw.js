@@ -6,6 +6,7 @@ import { LIGHT_DEFS } from './light.js';
 import { CASTLE, MERRY, parked } from './kisha.js';
 import { leafEdge, branch, soil, kawa } from './mori.js';
 import { KARI, acaciaBeam } from './savanna.js';
+import * as IN from './india.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -17,7 +18,7 @@ function box(at, i, j, w, d, z, h, c) {
 }
 export const DEFS = '<defs><radialGradient id="rSh"><stop offset="0" stop-color="#2a1438" stop-opacity=".34"/><stop offset=".55" stop-color="#2a1438" stop-opacity=".22"/><stop offset="1" stop-color="#2a1438" stop-opacity="0"/></radialGradient>' +
   '<linearGradient id="rWl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2a1438" stop-opacity=".15"/><stop offset="1" stop-color="#2a1438" stop-opacity=".04"/></linearGradient>' +
-  LIGHT_DEFS + '</defs>';
+  LIGHT_DEFS + IN.TAKI_DEFS + '</defs>';
 const shadow = (x, y, rx) => `<ellipse cx="${f1(x + 3)}" cy="${f1(y)}" rx="${f1(rx * 1.25)}" ry="${f1(rx * .56)}" fill="url(#rSh)"/>`;
 const mat = (o, x, y) => `matrix(${[...x, ...y, ...o].map(v => Math.round(v * 1e4) / 1e4).join(',')})`;
 
@@ -53,7 +54,8 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_50: { open: true, sill: '#b98552', shelf: '#b98552', top: ['#d79a5c', '#cb8d50'], side: ['#c9894f', '#b87c46'], savanna: true },
+const WALL_SKIN = { wall_51: { open: true, sill: '#e2a24a', shelf: '#e2a24a', top: ['#d13d84', '#bd3376'], side: ['#c23679', '#a92a66'], beam: ['#ffe08a', '#f1bd4c', '#b9782a', '#d99a35', '#c98a2a'], denkyuu: true },
+   wall_50: { open: true, sill: '#b98552', shelf: '#b98552', top: ['#d79a5c', '#cb8d50'], side: ['#c9894f', '#b87c46'], savanna: true },
    wall_49: { open: true, sill: '#a87346', shelf: '#a87346', top: ['#6db95c', '#5fae58'], side: ['#8a6847', '#74553a'], leaves: true },
    wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
    wall_47: { open: true, sill: '#8a5a38', shelf: '#8a5a38', top: ['#7d5233', '#6d4529'], side: ['#5f3c24', '#4f301c'], beam: ['#a06c42', '#7a4c2c', '#4f301c', '#6d4529', '#5f3c24'], kawara: true },
@@ -64,7 +66,7 @@ const WALL_SKIN = { wall_50: { open: true, sill: '#b98552', shelf: '#b98552', to
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_29: { savanna: true }, floor_28: { soil: true }, floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_18: { mizu: true }, floor_29: { savanna: true }, floor_28: { soil: true }, floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
@@ -124,18 +126,21 @@ function kawara(p, q) {
 export function shell(wall, floor) {
   const k = { ...PLAIN, ...WALL_SKIN[wall], ...FLOOR_SKIN[floor] }, sky = k.night ? 'fill="#2b2f7a"' : 'class="rSky"';
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
-  let s = FLOOR_SKIN[floor] && FLOOR_SKIN[floor].savanna ? soil(a, b, mat, 'floor_29') : k.soil ? soil(a, b, mat) : k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
+  let s = k.mizu ? IN.ishiFuchi(a, b, mat, shade) : FLOOR_SKIN[floor] && FLOOR_SKIN[floor].savanna ? soil(a, b, mat, 'floor_29') : k.soil ? soil(a, b, mat) : k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
-  if (k.leaves) { const [x, y] = P(0, 0, H); s += ['rDay" stroke="#c9d9a8', 'rNight" stroke="#3a6b8e'].map(c => `<path class="${c}" d="M${f1(x)} ${f1(y)}v${H}" stroke-width="1.5"/>`).join(''); } // 角の つぎ目から うしろの 色が 見えない ように
+  if (k.mizu) s += IN.nagare(mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])) + IN.ukabuHana() + IN.maeTaki();
+  if (k.leaves || k.denkyuu) { const [x, y] = P(0, 0, H); s += (k.leaves ? ['rDay" stroke="#c9d9a8', 'rNight" stroke="#3a6b8e'] : ['rDay" stroke="#f08c78', 'rNight" stroke="#3a2560']).map(c => `<path class="${c}" d="M${f1(x)} ${f1(y)}v${H}" stroke-width="1.5"/>`).join(''); } // 角の つぎ目から うしろの 色が 見えない ように
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
   s += `<g transform="${mat(P(0, 0, H), [HW / 40, HH / 40], [0, 1])}">${k.open ? `<rect x="${W}" width="${W}" height="${H}" fill="url(#rWp)" transform="translate(${-W})"/>` : `<rect width="${W}" height="${H}" fill="url(#rWp)"/><rect y="${H - 8}" width="${W}" height="8" fill="${k.base[1]}"/>`}`;
   const u0 = (SILL.u0 + .12) * 40, uw = (SILL.u1 - SILL.u0 - .24) * 40, y0 = H - 150, h = 150 - SILL.z - 4;
   if (!k.open) s += `<g transform="translate(${f1(u0)},${y0})"><rect x="-4" y="-4" width="${f1(uw + 8)}" height="${h + 8}" rx="2" fill="${k.frame}"/><rect width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/><rect x="${f1(uw / 2 + 1.5)}" width="${f1(uw / 2 - 1.5)}" height="${h}" ${sky}/>${k.view ? `<svg width="${f1(uw)}" height="${h}">${k.view(uw, h)}</svg>` + `<rect x="${f1(uw / 2 - 1.5)}" width="3" height="${h}" fill="${k.frame}"/>` : `${k.night ? '' : '<g class="rDay"><path d="M8 40a7 7 0 0 1 3-13a9 9 0 0 1 16 2a6 6 0 0 1-1 11zM50 22a5 5 0 0 1 2-9a7 7 0 0 1 12 2a4 4 0 0 1-1 7z" fill="#fff"/></g>'}<g${k.night ? '' : ' class="rNight"'}><path d="M22 15a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe9a0"/><path d="M52 22v5M49.5 24.5h5M62 42v4M60 44h4M12 52v4M10 54h4" stroke="#fff" stroke-width="1.3"/></g>`}</g>`;
   s += '</g>';
+  if (k.denkyuu) s += `<g clip-path="url(#rNw)">${IN.sora(180, 176)}</g>`;
   const A = P(0, N, H), B = P(0, 0, H), C = P(N, 0, H);
   s += pg([A, B, [B[0], B[1] - t], [A[0] - t, A[1] - t / 2]], k.top[0]) + pg([B, C, [C[0] + t, C[1] - t / 2], [B[0], B[1] - t]], k.top[1]) +
     pg([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]], k.side[0]) + pg([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c], k.side[1]);
   if (k.leaves) s += kawa([[A[0] - t, A[1] - t / 2], A, a, [A[0] - t, A[1] + H - t / 2]]) + kawa([C, [C[0] + t, C[1] - t / 2], [C[0] + t, C[1] + H - t / 2], c]) + `<g class="rDay">${leafEdge()}</g>`;
+  if (k.denkyuu) s += IN.denkyuu();
   if (k.kawara) s += kawara(A, B) + kawara(B, C);
   if (k.grass) for (const [u, z] of [.3, .95, 1.5, 2.2, 2.9, 3.6, 4.2, 4.9, 5.5].entries()) for (const L of [0, 1]) { const p = L ? P(0, z) : P(z + .2, 0); s += `<path d="M${f1(p[0] - 5)} ${f1(p[1])}q0-7-4-9q6 1 6 7q0-9 3-12q1 5 0 12q2-6 6-7q-4 4-3 9z" fill="${k.grass[(u + L + 1) % 2]}"/>`; }
   const sill = box(P, SILL.u0, 0, SILL.u1 - SILL.u0, SILL.d, SILL.z - 5, 5, k.sill), shelf = box(P, 0, SHELF.u0, SHELF.d, SHELF.u1 - SHELF.u0, SHELF.z - 5, 5, k.shelf);
@@ -301,8 +306,8 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_123: [.42, 15, 1], furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
-const LIFT = { furn_bw_1: -4, furn_116: 3, furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
+const STAND = { furn_in_2: [.599, 0], item_in_2: [.56, 24], item_in_4: [.5, 0], item_in_5: [.485, 14], item_in_6: [.51, 14], furn_123: [.42, 15, 1], furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
+const LIFT = { item_in_1: -7.9, item_in_2: 3, item_in_4: 4, furn_bw_1: -4, furn_116: 3, furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
 const PAN = 'furn_121'; // 葉は 広いが 根もとは せまいので、かげを 小さく
 const ROUND = [PAN, 'furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 // はりから 2本の ひもで つるす もの [上の はしの 高さ, ひもの 左右, ひもの 下]。DAY_ONLY = よるは ひるの 絵を かくす もの（形が 大きく かわる）
@@ -329,11 +334,14 @@ export function figure(it, m, flag, opt = {}) {
   let s, bx;
   if (it.art) {
     const k = artScale(m, it.art), [x, y, aw, ah, v, night] = it.art, W = aw * k, h = ah * k, up = opt.bare ? 0 : FLOAT[it.id] || 0, st = STAND[it.id], dx = st ? (.5 - st[0]) * W : 0;
-    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + (HANG[it.id] ? HANG[it.id][0] : CORD) : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1) - up - (LIFT[it.id] || 0);
+    const down = m[0] === 'w' ? h / 2 : m[0] === 'c' ? h + (HANG[it.id] ? HANG[it.id][0] : CORD) : small ? 3 : (w * d === 1 ? 9 : (w + d) / 2 * HH - 2) * Math.min(1, m[6] || 1) - up - (m[4] === 'gift' ? 0 : LIFT[it.id] || 0);
     const hang = HANG[it.id], cord = m[0] === 'c' && !hang ? hook(CORD + 1) : '';
-    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') || it.id === 'furn_bw_1' ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * (it.id === PAN ? .13 : .2))}" rx="${f1(W * (it.id === PAN ? .3 : LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (it.id === PAN ? .11 : LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', ['furn_116', 'furn_tz_1'].includes(it.id) ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
+    const sh = up ? floatBeam(W, down) : opt.bare || 'wc'.includes(m[0]) || has(m, 'r') || it.id === 'furn_bw_1' ? '' : small ? shadow(0, 0, 14) : w * d === 1 ? shadow(st && st[2] || 0, 3, st ? st[1] : W * .42) : ROUND.includes(it.id) ? `<ellipse cx="${LIFT[it.id] ? 0 : 3}" cy="${f1(down - W * (it.id === PAN ? .13 : .2))}" rx="${f1(W * (it.id === PAN ? .3 : LIFT[it.id] ? .48 : .52))}" ry="${f1(W * (it.id === PAN ? .11 : LIFT[it.id] ? .23 : .25))}" fill="#2a1438" opacity=".15"/>` : pg(footQuad(w, d), '#2a1438', ['furn_116', 'furn_tz_1', 'furn_in_2'].includes(it.id) ? 'opacity=".15" transform="translate(-3,-3) scale(.95)"' : 'opacity=".15"'); // 本は かべの はしに おくので、かげを 小さく
     const box = `x="${f1(dx - (x + aw / 2) * k)}" y="${f1(down - (y + ah) * k)}" width="${f1(512 * k)}" height="${f1(512 * k)}"`;
     s = opt.turn != null && hasParts(it) ? spinSvg(it, box) : `<image${night && DAY_ONLY.includes(it.id) ? ' class="rDay"' : ''} data-art="${it.id}" href="items/${it.id}.webp?v=${v}" ${box}/>` + (!night ? '' : POP[it.id] && !opt.bare ? popSvg(it.id, `<image href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`, dx - W / 2, down - h, W, h) : `<image class="rNight" href="items/${it.id}_yoru.webp?v=${night}" ${box}/>`);
+    if (it.id === IN.YATAI) { if (flip) s = s.replace(`items/${it.id}.webp`, `items/${it.id}_hantai.webp`); if (!opt.bare) s += IN.yuge(dx - W / 2 + W * .351, down - h * .8); } // 反対向きでも CURRY が 読める 絵に かえる
+    if (it.id === IN.KUJAKU && !opt.bare) s = IN.kujaku(s, box);
+    if ((it.id === IN.KUJAKU || it.id === IN.ZOU) && !opt.bare) s = `<g class="rOd" style="transform-origin:0 ${f1(down)}px">${s}</g>`; // おどる
     if (it.id === MERRY && !opt.bare) s = `<image href="items/${MERRY}_kara.webp?v=${v}" ${box}/>` + s.replace('<image', '<image class="rHorse"'); // 馬は 回る ときだけ canvas に 描く
     if (TOBU[it.id] && !opt.bare) s += tobuSvg(it.id, s, dx - W / 2, down - h, W);
     if (hang) s += [-1, 1].map(k => `<path d="M${k * hang[1]}-2V${hang[2]}" stroke="#4a2f20" stroke-width="2.600"/><path d="M${k * hang[1]}-2V${hang[2]}" stroke="#c9a063" stroke-width="1.400"/><circle cx="${k * hang[1]}" cy="${hang[2]}" r="1.900" fill="#3d3a40"/>`).join('');
@@ -372,7 +380,7 @@ export function figure(it, m, flag, opt = {}) {
 // よるに 明るく なる まど（絵の中の 場所。1024x1024 の 絵で [まん中の x, 下の y, はば, 高さ, かたむき]。art = 絵の 左上と 大きさ）
 const WINDOWS = { furn_114: { art: [113, 68, 807], l: [[154, 552, 25, 44, .5], [239, 672, 27, 38, .5], [489, 790, 28, 40, .5], [562, 738, 25, 48, .5], [623, 738, 25, 48, -.5], [690, 787, 27, 34, -.5], [866, 633, 27, 44, -.5]] },
   furn_116: { art: [72, 334, 880], bars: 1, l: [[511, 520, 35, 52, .33], [663, 625, 34, 57, -.4], [654, 490, 26, 42, -.4]] } };
-const HIKARI = ['furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1', 'furn_ke_2'];
+const HIKARI = ['item_in_1', 'furn_121', 'furn_122', 'furn_124', 'furn_bw_1', 'furn_tz_1', 'furn_ke_2'];
 export function madoSvg(it, m) {
   if (!it.art && KARI[m[4]]) return `<g transform="translate(0,${m[0] === 'c' ? CORD : 0})">${KARI[m[4]].hikari}</g>`;
   if (HIKARI.includes(it.id)) { if (!it.art) return ''; // 光る 所だけの 絵（id_hikari.webp）を 重ねる

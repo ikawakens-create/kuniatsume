@@ -7,7 +7,7 @@ export const byClock = h => h >= 5 && h < 10 ? 'asa' : h >= 10 && h < 16 ? 'hiru
 export const isLight = k => LIGHTS.some(l => l[0] === k && k !== 'auto');
 export const isNight = k => k === 'yoru' || k === 'oyasumi';
 // [ぜんたいに かける 色, こさ]。よるも 物が よく 見える 明るさに する
-const TINT = { asa: ['#ffb27a', .13], yuu: ['#ff7a3c', .24], yoru: ['#2b3a9c', .36], oyasumi: ['#141c5e', .46] };
+export const TINT = { asa: ['#ffb27a', .13], yuu: ['#ff7a3c', .24], yoru: ['#2b3a9c', .36], oyasumi: ['#141c5e', .46] };
 const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
 export const LIGHT_DEFS = '<radialGradient id="rGn">' + [[0, '#fff3b8', .85], [.36, '#ffe9a0', .7], [.5, '#ff9ec4', .62], [.6, '#ffc27a', .56], [.7, '#fff08a', .5], [.79, '#8df0b0', .44], [.88, '#7fc8ff', .36], [.95, '#b99aff', .22], [1, '#b99aff', 0]].map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('') + '</radialGradient>' +
   '<radialGradient id="rGh"><stop offset="0" stop-color="#fff3a0" stop-opacity="1"/><stop offset=".45" stop-color="#ffd24a" stop-opacity=".8"/><stop offset="1" stop-color="#ffae2e" stop-opacity="0"/></radialGradient>' +
@@ -21,6 +21,8 @@ export const LIGHT_DEFS = '<radialGradient id="rGn">' + [[0, '#fff3b8', .85], [.
   // 足の 細い 赤い ウマは、ふちの 光が ギザギザに 見えるので 暗く する だけ
   // 明かりを けした こどもべや。ふつうの よるより 少し 暗く して、光る ものを 目立たせる
   '<filter id="rNk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".96"/></feComponentTransfer></filter>' +
+  // えいがさつえいの よる：月と 花火で 明るい。タージは まどの 光が 目立つ ように 少し 暗く
+  '<filter id="rNq" color-interpolation-filters="sRGB"><feColorMatrix values=".84 0 0 0 .02 0 .84 .02 0 .04 0 .02 .94 0 .06 0 0 0 1 0"/></filter><filter id="rNu" color-interpolation-filters="sRGB"><feColorMatrix values=".72 0 0 0 .02 0 .72 .03 0 .03 0 .03 .9 0 .07 0 0 0 1 0"/></filter>' +
   // もりの パンやさんの よる：明かりの そばの 物は、あたたかい 色を のこす
   '<filter id="rNy" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".93"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".76"/></feComponentTransfer></filter>' +
   '<filter id="rNj" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".88"/><feFuncG type="linear" slope=".7"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>' +

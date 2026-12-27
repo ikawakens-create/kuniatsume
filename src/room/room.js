@@ -9,10 +9,11 @@ import { foot, has, isSmall, anchor, surfacePoint, spots, order, clean, canPut, 
 import { HOME_HOUSE, houseFigure, houseIcon } from './house.js';
 import { HOME, pattern, FLOOR_GLOW } from './pattern.js';
 import { THEMES, reached, taken, arrange, gotOf } from './themes.js';
-import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, floorGlow, snowfall, kage, moonlight, doorLight, niji, beam, pageColors } from './light.js';
+import { LIGHTS, byClock, isLight, isNight, twinkle, lightLayer, sceneNight, shooting, aurora, icetint, TINT, floorGlow, snowfall, kage, moonlight, doorLight, niji, beam, pageColors } from './light.js';
 import { initKisha, onRail, TRACK, CASTLE, MERRY } from './kisha.js';
 import { moriNight, hotaru } from './mori.js';
 import { HANA, mizuSvg } from './savanna.js';
+import { WALL as INDIA, FLOOR as MIZUMICHI, TAJ, KUJAKU, indiaNight, hanabi, kamifubuki, tajTaki, awaKage } from './india.js';
 import { sotoSvg, inSoto, NIWA_CORE } from './carnival.js';
 import { NIWA, niwaOf, inkoOpen } from './carnival.js';
 import { tooiKuni, kuniNo } from './kikyu.js';
@@ -24,20 +25,20 @@ const MIZU = 'furn_bw_1'; // さわると ゾウの 鼻から 水が とびだ�
 const PAN = 'furn_121'; // さわると パンが とびだす かまど
 const HARI = 'furn_125'; // さわると 丸く なって ころがる ハリネズミ
 const JACK = 'furn_117'; // さわると とびだす びっくりばこ
-const MADO = { furn_114: 'tsumikishiro', furn_116: 'ehon', furn_121: 'kamado', furn_122: 'kinoko', furn_124: 'hachi', furn_bw_1: 'mizube', furn_tz_1: 'safaricar', furn_ke_2: 'beadlamp' }; // よるも まどだけ 明るい もの
-const NEON = ['furn_bw_1', 'furn_tz_1', 'furn_ke_2', 'furn_121', 'furn_122', 'furn_124', 'furn_114', 'furn_116', 'furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
-const NEON_COLOR = { furn_bw_1: [], furn_tz_1: [], furn_ke_2: [], furn_121: [], furn_122: [], furn_124: [], furn_114: [], furn_116: [], furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
+const MADO = { item_in_1: 'taj', furn_114: 'tsumikishiro', furn_116: 'ehon', furn_121: 'kamado', furn_122: 'kinoko', furn_124: 'hachi', furn_bw_1: 'mizube', furn_tz_1: 'safaricar', furn_ke_2: 'beadlamp' }; // よるも まどだけ 明るい もの
+const NEON = ['item_in_1', 'furn_bw_1', 'furn_tz_1', 'furn_ke_2', 'furn_121', 'furn_122', 'furn_124', 'furn_114', 'furn_116', 'furn_47', 'furn_66', 'furn_95', 'furn_104', 'furn_105', 'furn_109']; // 自分で 光る もの（よるも 暗く しない）
+const NEON_COLOR = { item_in_1: [], furn_bw_1: [], furn_tz_1: [], furn_ke_2: [], furn_121: [], furn_122: [], furn_124: [], furn_114: [], furn_116: [], furn_95: [], furn_104: [], furn_105: [], furn_109: [], furn_66: ['rNo', 'rNp'] }; // ハンバーガーは オレンジと ピンク（書いて いない ものは ピンクと 水色）
 const GLOW_AT = { furn_115: .66, furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
-const CORE = { furn_bw_1: [[.43, .7, 72, 'rNc'], [.13, .58, 28, 'rNc'], [.6, .84, 28, 'rNc']], furn_ke_2: [[.5, .55, 44, 'rGl']], furn_tz_1: [[.75, .74, 13, 'rGl'], [.924, .656, 13, 'rGl']], furn_121: [[.44, .7, 56, 'rGa'], [0.585, 0.225, 17, 'rNc'], [0.797, 0.319, 17, 'rNc'], [0.351, 0.371, 17, 'rNc'], [0.572, 0.492, 17, 'rNc'], [0.206, 0.525, 17, 'rNc'], [0.806, 0.577, 17, 'rNc']], furn_122: [[.42, .66, 56, 'rGa'], [0.324, 0.425, 13, 'rGa'], [0.047, 0.441, 13, 'rGa'], [0.958, 0.445, 13, 'rGa'], [0.408, 0.463, 13, 'rGa'], [0.114, 0.466, 13, 'rGa'], [0.502, 0.478, 13, 'rGa'], [0.902, 0.489, 13, 'rGa'], [0.732, 0.516, 13, 'rGa'], [0.823, 0.517, 13, 'rGa']], furn_124: [[.31, .66, 40, 'rGa']], furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.5, .27, 13, 'rGa'], [.67, .43, 13, 'rGa'], [.66, .22, 10, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
-const EACH = { wall_46: 'rNi', wall_49: 'rNk' }; // よるに 物を 1つずつ 暗く する かべがみ（LIT の 物は ちがう 色に できる）
-const LIT = { furn_122: 'rNy', furn_123: 'rNy', furn_124: 'rNy', furn_125: 'rNy', furn_127: 'rNy', furn_128: 'rNy', furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
+const CORE = { item_in_1: [[.5, .703, 30, 'rGl'], [.305, .714, 20, 'rGl'], [.692, .714, 20, 'rGl'], [.5, .283, 46, 'rNc']], furn_in_2: [[.351, .33, 24, 'rGa']], furn_bw_1: [[.43, .7, 72, 'rNc'], [.13, .58, 28, 'rNc'], [.6, .84, 28, 'rNc']], furn_ke_2: [[.5, .55, 44, 'rGl']], furn_tz_1: [[.75, .74, 13, 'rGl'], [.924, .656, 13, 'rGl']], furn_121: [[.44, .7, 56, 'rGa'], [0.585, 0.225, 17, 'rNc'], [0.797, 0.319, 17, 'rNc'], [0.351, 0.371, 17, 'rNc'], [0.572, 0.492, 17, 'rNc'], [0.206, 0.525, 17, 'rNc'], [0.806, 0.577, 17, 'rNc']], furn_122: [[.42, .66, 56, 'rGa'], [0.324, 0.425, 13, 'rGa'], [0.047, 0.441, 13, 'rGa'], [0.958, 0.445, 13, 'rGa'], [0.408, 0.463, 13, 'rGa'], [0.114, 0.466, 13, 'rGa'], [0.502, 0.478, 13, 'rGa'], [0.902, 0.489, 13, 'rGa'], [0.732, 0.516, 13, 'rGa'], [0.823, 0.517, 13, 'rGa']], furn_124: [[.31, .66, 40, 'rGa']], furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.5, .27, 13, 'rGa'], [.67, .43, 13, 'rGa'], [.66, .22, 10, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const EACH = { wall_51: 'rNq', wall_46: 'rNi', wall_49: 'rNk' }; // よるに 物を 1つずつ 暗く する かべがみ（LIT の 物は ちがう 色に できる）
+const LIT = { item_in_1: 'rNu', furn_122: 'rNy', furn_123: 'rNy', furn_124: 'rNy', furn_125: 'rNy', furn_127: 'rNy', furn_128: 'rNy', furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
 const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_115: 52, furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
-const SKY = { wall_49: moriNight, wall_45: shooting, wall_46: aurora, wall_47: kage, wall_48: moonlight }; // よるの けしきで 動く もの
-const KIRA = { furn_bw_1: [[.13, .5, .8], [.09, .59, .5], [.6, .78, .8], [.65, .85, .5]], furn_114: [[.49, .04, .8], [.54, .12, .6], [.45, .13, .5], [.5, .17, .45]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const SKY = { wall_51: indiaNight, wall_49: moriNight, wall_45: shooting, wall_46: aurora, wall_47: kage, wall_48: moonlight }; // よるの けしきで 動く もの
+const KIRA = { item_in_1: [[.39, .2, .6], [.6, .21, .5], [.62, .3, .7], [.4, .33, .45]], furn_bw_1: [[.13, .5, .8], [.09, .59, .5], [.6, .78, .8], [.65, .85, .5]], furn_114: [[.49, .04, .8], [.54, .12, .6], [.45, .13, .5], [.5, .17, .45]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -59,6 +60,7 @@ export function initRoom(D) {
   // にわでは、名所が 本当の 大きさ（2x2）に なる。にわに 置けない ものは null
   const GM = new Map();
   for (const id of ITEMS.keys()) { const m = roomMeta(id); if (m && (m[0] === 'g')) GM.set(id, ['f', m[1], m[2], '', has(m, 'l') ? 'gift' : m[4], null, m[6]]); }
+  GM.set(TAJ, ['f', 2, 2, '', 'gift', null]); // タージ・マハルは、にわでは 2x2（へやでは 3x3 の スペシャル）
   const gardenMeta = id => niwa().kimari ? null : GM.get(id) || null; // 物の 場所が きまって いる 庭には、ほかの 物は 置けない
   const inGarden = () => view === 'garden';
   const meta = id => inGarden() ? gardenMeta(id) : roomMeta(id);
@@ -75,7 +77,10 @@ export function initRoom(D) {
   const L = () => store().list;
   function load() {
     const S = D.S(), get = k => S[k] && typeof S[k] === 'object' ? S[k] : (S[k] = {}), r = get('room'), g = get('garden');
-    r.v = g.v = 1; r.list = clean(r.list, roomMeta, count);
+    r.v = g.v = 1;
+    // 前は 小さい 置物だった タージ・マハルは、へやでは 3x3 に なった。まわりの 物を 消さない ように、さいごに 場所を 確かめる（あいて いなければ もちものに もどる）
+    if (Array.isArray(r.list)) r.list = [...r.list.filter(p => !p || p.id !== TAJ), ...r.list.filter(p => p && p.id === TAJ)];
+    r.list = clean(r.list, roomMeta, count);
     for (const o of [r, g]) if (o.back && !(typeof o.back === 'object' && Array.isArray(o.back.list))) delete o.back;
     // 同じ ものを へやと にわの 両方には 置けない（持っている 数まで）
     g.list = clean(g.list, gardenMeta, id => count(id) - r.list.filter(p => p.id === id).length, GARDEN_G);
@@ -109,7 +114,7 @@ export function initRoom(D) {
     const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k; if (inGarden()) r.s = haneOn(r.s, p.id);
     return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
   }
-  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : p.id === AHIRU ? ` data-ahiru="${p.n}"` : p.id === HARI ? ` data-hari="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${p.id === AHIRU ? `<g class="rAhi"><g>${fig(p).s}</g></g>` : fig(p).s}</g>`; }
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : p.id === AHIRU ? ` data-ahiru="${p.n}"` : p.id === HARI ? ` data-hari="${p.n}"` : p.id === KUJAKU ? ` data-kuja="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${p.id === AHIRU ? `<g class="rAhi"><g>${fig(p).s}</g></g>` : fig(p).s}${p.id === TAJ && p.at === 'f' && !p.i && !p.j && !inGarden() && skin('floor') === MIZUMICHI ? tajTaki() : ''}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
@@ -214,6 +219,7 @@ export function initRoom(D) {
     if (p && p.id === JACK) { const out = turned.has(p.n) === isNight(light()); if (turned.has(p.n)) turned.delete(p.n); else turned.add(p.n); paint(); const g = $(`#rObjs [data-jack="${p.n}"]`); if (g && out) g.classList.add('rPopNow'); D.sfx(out ? 'win' : 'tap'); return; }
     if (p && p.id === AHIRU) return walk(p);
     if (p && p.id === HARI) return roll(p);
+    if (p && p.id === KUJAKU) return tojiru(p);
     if (p && p.id === MIZU) { if (!$('.rMizu')) { const a = at(p), { bx } = fig(p), u = p.f ? 1 - HANA[0] : HANA[0]; D.sfx('win'); $('#rAir').insertAdjacentHTML('beforeend', mizuSvg(a[0] + bx[0] + (bx[2] - bx[0]) * u, a[1] + bx[1] + (bx[3] - bx[1]) * HANA[1])); const g = $('.rMizu'); setTimeout(() => g.remove(), 1800); } return; }
     if (p && p.id === PAN) { if (!el.classList.contains('panPon')) { D.sfx('win'); el.classList.add('panPon'); setTimeout(() => el.classList.remove('panPon'), 1300); } return; }
     if (p && p.id === CASTLE) { D.sfx('ok'); return kisha.whistle(); }
@@ -235,8 +241,19 @@ export function initRoom(D) {
     const me = spin = -Date.now(); // 絵を まって いる しるし（とちゅうで やめたら かわる）
     loadParts(i).then(go, () => { if (spin === me) end(); }); // 絵が 読めない ときは、回らずに ひらく
   }
+  // くじゃく：羽を とじて、また ひらく（よるは うしろの 光る 物の 上にも 同じ 絵が あるので、ぜんぶ いっしょに）
+  function tojiru(p) { const all = el.querySelectorAll(`[data-kuja="${p.n}"]`); if (!all.length || all[0].classList.contains('rToj')) return; D.sfx('ok'); all.forEach(e => e.classList.add('rToj')); setTimeout(() => all.forEach(e => e.classList.remove('rToj')), 2600); }
+  // 花火：1びょうに 8回 描きかえる。見えて いない ときと もようがえの あいだは とまる
+  let fire = 0;
+  function uchiage() {
+    const g = $('#rHanabi'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (!g) return;
+    g.innerHTML = hanabi(calm ? .2 : performance.now() / 2800); if (calm || fire) return;
+    fire = setInterval(() => { const q = $('#rHanabi'); if (!q || !el.classList.contains('on') || view !== 'room') { clearInterval(fire); fire = 0; } else if (!document.hidden) q.innerHTML = hanabi(performance.now() / 2800); }, 125);
+  }
+  // 同じ 絵が 2まい 重なって いても ずれない ように、おどりの はじまりを そろえる
+  function sorou() { if (el.getAnimations) for (const a of el.querySelectorAll('.rOd')) for (const m of a.getAnimations()) if (m.animationName === 'rOd') m.startTime = 0; }
   function stopDoor() { cancelAnimationFrame(spin); spin = 0; turned.clear(); }
-  const dark = () => skin('wall') === 'wall_46' ? 'rNi' : ['wall_48', 'wall_49'].includes(skin('wall')) ? 'rNk' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
+  const dark = () => skin('wall') === INDIA ? 'rNq' : skin('wall') === 'wall_46' ? 'rNi' : ['wall_48', 'wall_49'].includes(skin('wall')) ? 'rNk' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k, inGarden() && jimen() && jimen().page))) el.style.setProperty('--' + n, c);
@@ -255,8 +272,9 @@ export function initRoom(D) {
     if (!inGarden()) { const d = L().filter(p => p.id === DOOR && p.at === 'f' && isOpenDoor(p)); if (d.length) $('#rBeam').innerHTML += doorLight(d, isNight(k) ? 1 : .8); }
     if (!inGarden() && k === 'yoru') $('#rBeam').innerHTML += niji(L().filter(p => p.id === 'furn_105' && p.at === 'f').map(p => { const a = at(p), { bx } = fig(p); return [a[0] + (bx[0] + bx[2]) / 2, a[1] + (bx[1] + bx[3]) / 2, bx[2] - bx[0], bx[3] - bx[1]]; }));
     if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
-    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night || plain) + (night && skin('wall') === 'wall_46' ? flame() : '');
-    $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : isNight(k) && !inGarden() && skin('wall') === 'wall_49' ? hotaru() : '') + (isNight(k) ? twinkle(sparkles()) : edit || inGarden() ? '' : twinkle(gleam())); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
+    $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night || plain) + (night && skin('wall') === 'wall_46' ? flame() : '') + (!inGarden() && TINT[k] && skin('floor') === MIZUMICHI ? awaKage(...TINT[k]) : '');
+    $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : isNight(k) && !inGarden() && skin('wall') === 'wall_49' ? hotaru() : !edit && !inGarden() && skin('wall') === INDIA ? kamifubuki() : '') + (isNight(k) ? twinkle(sparkles()) : edit || inGarden() ? '' : twinkle(gleam())); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
+    uchiage(); sorou();
   }
   function lightButton() {
     const now = isLight(D.S().light) ? D.S().light : 'auto', l = LIGHTS.find(x => x[0] === light());

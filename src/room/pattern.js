@@ -22,14 +22,14 @@ const T = {
   wall_37: ['peak', '#2f3f73', '#7f9cd0', '#ffffff'], wall_38: ['flower', '#efcf7c', '#f7a9bd', '#fbd3dd', '#fff3c4'], wall_39: ['eye', '#ecc873', '#8a5a2b', '#3f8f9e'],
   wall_40: ['star8', '#eafaff', '#7fd3e6', '#e2bb5a', '#bfeaf5'],
   wall_41: ['fruit', '#fff8e6', '#f0605f', '#ffd34d', '#5fae5a'], wall_42: ['neon', '#2c2352', '#ff6fc4', '#5fe0f0', '#ffe27a'], wall_43: ['volcano', '#ffe6c4', '#b9785a', '#f2643c', '#6fb06a'],
-  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#b4dcf1'], wall_47: ['scene', '#f4e6c8'], wall_48: ['scene', '#cfe9f6'], wall_49: ['scene', '#d9efc4'], wall_50: ['scene', '#ffe3a6'],
+  wall_44: ['scene', '#a9d8f2'], wall_45: ['scene', '#4a4a9c'], wall_46: ['scene', '#b4dcf1'], wall_47: ['scene', '#f4e6c8'], wall_48: ['scene', '#cfe9f6'], wall_49: ['scene', '#d9efc4'], wall_50: ['scene', '#ffe3a6'], wall_51: ['scene', '#ffb07a'],
   floor_00: ['wood', '#eec592', '#e8bb84', '#cf9a5c'],
   floor_01: ['wood', '#e3b47c', '#d9a76c', '#b98249'], floor_02: ['tatami', '#cfd79a', '#bcc583', '#4f6b3c'], floor_03: ['checker', '#fbfaf7', '#4a4650'],
   floor_04: ['carpet', '#b8403c', '#f0c98a', '#2f4f7f'], floor_05: ['marble', '#f6f5f3', '#d5d3d2'], floor_06: ['grass', '#a5d77f', '#7fbf5f'],
   floor_07: ['plaster', '#bfd9f0', '#a9c8e6'], floor_08: ['tiles', '#d98a5f', '#e8d5c0'], floor_09: ['sand', '#f3deb0', '#e0c287', '#ffffff'],
   floor_10: ['puff', '#d9ecfb', '#ffffff'], floor_11: ['wave', '#fbfaf7', '#5a5660', '#8a8690'], floor_12: ['tile', '#d98f66', '#fff3df', '#3f78bd'],
   floor_13: ['mosaic', '#efe4d2', '#c9a88a', '#9fb0b8', '#b9705c'], floor_14: ['carpet', '#c22f34', '#f2c55c', '#a3242b'], floor_15: ['star8', '#eef5ee', '#3f9d94', '#d9a53b', '#3b6fb0'],
-  floor_16: ['tulip', '#eef8fa', '#d6413f', '#2f7fae'], floor_17: ['checker', '#fbf5e6', '#a9c9dc', '#d9b968'], floor_18: ['flower', '#fbfaf9', '#e07f8f', '#5fa8b8', '#e2b85a'],
+  floor_16: ['tulip', '#eef8fa', '#d6413f', '#2f7fae'], floor_17: ['checker', '#fbf5e6', '#a9c9dc', '#d9b968'], floor_18: ['one', '#f9dcd8'],
   floor_19: ['sand', '#ecc566', '#d3a43f', '#fff0b8'], floor_20: ['hex', '#cfeaf7', '#8fb8f0', '#ffffff'],
   floor_21: ['arcade', '#2b2f5e', '#ff6fa8', '#4fd0e0', '#ffd34d'], floor_22: ['foot', '#ecd6a4', '#c9a468', '#dcc088'],
   floor_23: ['cobble', '#cdbfaa', '#e9dfcd', '#e0d4bf', '#f1e9da'],
@@ -115,7 +115,7 @@ export const rails = () => {
   // やわらかい 影 → まくらぎ → 木の レール 2本（影・ふち・木の 色・つや）
   return line(0, 30, '#8a6a48', .07) + line(0, 27, '#8a6a48', .1) + line(0, 24, '#8a6a48', .1) + ties + [-.21, .21].map(o => line(o + .02, 3.600, '#4a2c20', .22) + line(o, 2.800, '#5b3829') + line(o, 1.900, '#d39a5e') + line(o - .012, .6, '#ffe6b8', .85)).join('');
 };
-const ONE = { floor_29: savannaFloor, floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
+const ONE = { floor_18: () => `<rect width="240" height="240" fill="#f9dcd8"/><path d="M6 6H234V234H6z" fill="none" stroke="#8f2a56" stroke-width="12"/><path d="M100 100L250 250" stroke="#e79aa4" stroke-width="32"/><path d="M100 100L250 250" stroke="#46b7d8" stroke-width="23"/>`, floor_29: savannaFloor, floor_28: moriFloor, floor_27: () => mats() + rails(), floor_26: () => boards() + lid(), floor_25: () => `<radialGradient id="rIf"><stop offset="0" stop-color="#eefbff"/><stop offset=".6" stop-color="#cbe8f7"/><stop offset="1" stop-color="#a9c8ee"/></radialGradient><rect width="240" height="240" fill="url(#rIf)"/><path d="M120 0L240 120L120 240L0 120zM0 0L240 240M240 0L0 240" fill="none" stroke="#fff" stroke-width="1.600" opacity=".7"/><rect x="5" y="5" width="230" height="230" fill="none" stroke="#7fa9dc" stroke-width="2"/><rect x="9" y="9" width="222" height="222" fill="none" stroke="#fff" stroke-width="1.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#fff" stroke-width="2.500"/><circle cx="120" cy="120" r="103" fill="none" stroke="#7fa9dc" stroke-width=".9"/><g transform="translate(120,120)">${crystal(96, '#6f9fd8', 5.500)}${crystal(96, '#f7fdff', 3, '#ffffff66')}</g>` };
 export const isOne = id => !!ONE[id]; // 絵は 768x768（ゆか ぜんたいに 広げるので、大きい まま）
 export const FLOOR_GLOW = { floor_26: open, floor_25: () => `<g opacity=".65" transform="translate(120,120)">${crystal(96, '#7ff5e6', 6.500)}${crystal(96, '#f0fffc', 2.200, '#c79bff50')}</g>` }; // よるに うっすら 光る もよう
 export const HOME = { wall: 'wall_00', floor: 'floor_00' }; // はじめから ついている もの（景品では ない）
@@ -124,7 +124,7 @@ export const hasPattern = id => !!(T[id] && M[T[id][0]]);
 const TILE = { floor_24: 150 }, TILE_H = { floor_24: 210 };
 export const hasOver = id => !!OVER[id];
 export const isScene = id => !!T[id] && T[id][0] === 'scene'; // けしきの かべがみ（絵は 横長 1440x495）
-const CARD_X = { wall_50: [2, -6], wall_48: [2, 2] }; // カードで 見せる 場所（ふつうは まん中。こどもべやは 左の らくがき、サファリは キリマンジャロ）
+const CARD_X = { wall_50: [2, -6], wall_48: [2, 2], wall_51: [-30, -62] }; // カードで 見せる 場所（ふつうは まん中。こどもべやは 左の らくがき、サファリは キリマンジャロ）
 // <pattern>。pid は 画面の 中で ほかと 重ならない 名前
 export function pattern(pid, id, art) {
   if (isScene(id)) { // へやでは 1まいで 2つの かべ。カードの 中では 小さく（gp = ガチャの カード）
