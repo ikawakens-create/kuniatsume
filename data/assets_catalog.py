@@ -288,7 +288,7 @@ OTHER = {
  'zw':('石の鳥の像','floor','1x1','SR','a carved soapstone Zimbabwe bird'),
  'bw':('ゾウの家族の置物','floor','1x1','R','a figurine of an elephant family'),
  'na':('砂丘の砂時計','floor','1x1','R','an hourglass filled with orange Namib sand'),
- 'ls':('バソト帽','wall','1x1','R','a woven conical Basotho hat'),
+ 'ls':('バソト帽','floor','1x1','R','a woven conical Basotho hat'),
  'sz':('エスワティニの盾','wall','1x1','R','a traditional cowhide shield'),
  'mg':('バオバブの並木の模型','garden','2x2','UR','a miniature of the Avenue of the Baobabs'),
  'mu':('ドードー鳥のぬいぐるみ','floor','1x1','UR','a plush dodo bird'),
