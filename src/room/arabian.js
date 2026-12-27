@@ -139,6 +139,6 @@ export function arabianUgoki(k, box, c) {
   if (k !== 'sy') { for (const g of G) { const b = g.getBBox(); g.style.transformOrigin = `${f(b.x + b.width / 2)}px ${f(b.y + b.height)}px`; once(g, 'arPyon', 600); } return 420; }
   // 魔人が わらって、両手から 星を まく
   const { d } = sora(c), R = ran(d), e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); let s = d === 4 ? '' : `<g class="arWarai">${im('g2', R.x, R.y, 864 * R.s)}</g>`;
-  for (let i = 0; i < 26; i++) { const m = i % 2, a = (m ? -.2 : Math.PI + .2) + (i / 26 - .5) * 2.6, l = 34 + i * 37 % 60; s += `<path class="arMaku" style="--x:${f(Math.cos(a) * l)}px;--y:${f(Math.sin(a) * l + 26)}px;animation-delay:${i * 28}ms" transform="translate(${f(R.x + (m ? 590 : 262) * R.s)} ${f(R.y + 150 * R.s)})" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="${['#ffe27a', '#fff6c8', '#ffc95a'][i % 3]}"/>`; }
-  e.setAttribute('pointer-events', 'none'); e.innerHTML = s; box.append(e); setTimeout(() => e.remove(), 2000); return 1500;
+  for (let i = 0; i < 26; i++) { const m = i % 2, a = (m ? -.2 : Math.PI + .2) + (i / 26 - .5) * 2.6, l = 44 + i * 37 % 76; s += `<path class="arMaku" style="--x:${f(Math.cos(a) * l)}px;--y:${f(Math.sin(a) * l + 26)}px;animation-delay:${i * 28}ms" transform="translate(${f(R.x + (m ? 590 : 262) * R.s)} ${f(R.y + 150 * R.s)})" d="M0-11L2.6-2.6L11 0L2.6 2.6L0 11L-2.6 2.6L-11 0L-2.6-2.6Z" fill="${['#ffe27a', '#fff6c8', '#ffc95a'][i % 3]}"/>`; }
+  once(G[0], 'arNobi', 1300); e.setAttribute('pointer-events', 'none'); e.innerHTML = s; box.append(e); setTimeout(() => e.remove(), 2000); return 1500;
 }
