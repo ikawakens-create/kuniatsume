@@ -401,6 +401,20 @@ COUNTRY_MORE = {
  'item_lu_2': ('置物','lu','王かんのライオンの気球','soto','1x1','R','a lion with a crown hot air balloon (Luxembourg)'),
  'item_ad_2': ('置物','ad','スキーの雪だるまの気球','soto','1x1','R','a skiing snowman hot air balloon (Andorra)'),
  'item_sm_2': ('置物','sm','3つの塔の気球','soto','1x1','R','a hot air balloon with three towers (San Marino)'),
+ # アラビアンナイトの さばく（庭の テーマ）。場所は きまって いる（src/room/arabian.js）
+ 'item_sy_2': ('置物','sy','ランプと星空の魔人','soto','1x1','RB','a big friendly genie made of starry purple clouds rising from a golden oil lamp (Syria)'),
+ 'item_ir_2': ('置物','ir','くにゃんの空とぶじゅうたん','soto','1x1','UR','a cream kitten with a green cape waving on a flying Persian carpet (Iran)'),
+ 'item_ae_4': ('置物','ae','のっぽのビルとハヤブサ','soto','1x1','UR','a very tall tower with a falcon flying around it (United Arab Emirates)'),
+ 'item_jo_2': ('置物','jo','ペトラの岩の神殿','soto','1x1','UR','the Treasury of Petra carved in pink rock (Jordan)'),
+ 'item_tr_4': ('置物','tr','きのこ岩の家','soto','1x1','SR','a fairy chimney house of Cappadocia (Turkey)'),
+ 'item_sa_4': ('置物','sa','ラクダの親子','soto','1x1','SR','a one-humped camel with a red woven saddle and its calf (Saudi Arabia)'),
+ 'item_om_2': ('置物','om','シンドバッドの船','soto','1x1','SR','an old wooden sailing ship with cream sails (Oman)'),
+ 'item_kw_2': ('置物','kw','クウェートタワー','soto','1x1','SR','the Kuwait Towers with blue mosaic spheres (Kuwait)'),
+ 'item_lb_2': ('置物','lb','大きなレバノン杉','soto','1x1','R','a big old cedar of Lebanon (Lebanon)'),
+ 'item_ye_2': ('置物','ye','土の摩天楼','soto','1x1','R','tall mud brick tower houses of Yemen (Yemen)'),
+ 'item_qa_2': ('置物','qa','白いオリックス','soto','1x1','R','a white Arabian oryx (Qatar)'),
+ 'item_bh_2': ('置物','bh','真珠の貝','soto','1x1','R','a shell with a big pearl among corals (Bahrain)'),
+ 'item_il_2': ('置物','il','かんむりの鳥ヤツガシラ','soto','1x1','R','a flying hoopoe with flowers (Israel)'),
  # タージ・マハルの えいがさつえい（インドの へや）
  'furn_in_2': ('家具','in','カレーの屋台','floor','2x1','R','a low wooden food counter with a big copper pot of curry and one large naan, the word CURRY on the front, no roof (India)'),
  'item_in_4': ('置物','in','ヨガをするトラ','floor','1x1','SR','a tiger cub standing on one leg in tree pose on a purple yoga mat (India)'),
@@ -668,13 +682,14 @@ EXTERIORS = [
  ('おかしの家','LG','a gingerbread candy house'),
  ('コンゴウインコのカーニバルの家','DM','a round yellow house with a green tiled roof and a scarlet macaw on top (Brazil)'),
  ('気球のお城','DM','a fairytale castle with blue roofs hanging from a big flower hot air balloon (France)'),
+ ('オアシスのお城','DM','an oasis palace with square wind towers and green tiles, no domes (Iraq)'),
 ]
 
 # 国の壁紙・床・外装（ここに ないものは 共通）
 COUNTRY_OF = {
  'wall_07':'jp', 'wall_08':'se', 'wall_09':'pt', 'wall_10':'ma', 'wall_11':'fr', 'wall_12':'cn', 'wall_21':'gb', 'wall_22':'ca', 'wall_23':'kr', 'wall_24':'us', 'wall_25':'de', 'wall_26':'ru', 'wall_27':'mx', 'wall_28':'in', 'wall_29':'br', 'wall_30':'id', 'wall_31':'es', 'wall_32':'it', 'wall_33':'tr', 'wall_34':'nl', 'wall_35':'gr', 'wall_36':'pe', 'wall_37':'no', 'wall_38':'jp', 'wall_39':'eg', 'wall_40':'ae', 'wall_50':'tz', 'wall_51':'in',
  'floor_02':'jp', 'floor_04':'ir', 'floor_11':'br', 'floor_12':'es', 'floor_13':'it', 'floor_14':'cn', 'floor_15':'ma', 'floor_16':'tr', 'floor_17':'fr', 'floor_18':'in', 'floor_19':'eg', 'floor_20':'sg',
- 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'br', 'house_22':'fr',
+ 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'br', 'house_22':'fr', 'house_23':'iq',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
 CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98', 'furn_108', 'furn_126', 'furn_in_2']
