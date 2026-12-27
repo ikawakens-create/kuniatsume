@@ -75,6 +75,19 @@
 .rHt{animation:rHt 7s infinite}@keyframes rHt{0%,100%{opacity:.25;transform:translate(0,4px);animation-timing-function:steps(28)}50%{opacity:1;transform:translate(5px,-5px);animation-timing-function:steps(28)}}
 .rMe{animation:rMe 5.100s step-end infinite;transform-box:fill-box;transform-origin:center}@keyframes rMe{0%,96%{transform:none}94%{transform:scale(1,.08)}}
 .rMizu path{stroke-dasharray:.012 .07 .05 .06 .02 .08 .035 .09 .008 2;stroke-dashoffset:.56;animation:rMz .72s linear 2 backwards}.rMizu .d1{stroke-dasharray:.04 .09 .01 .07 .055 .08 .015 2}.rMizu .d2{stroke-dasharray:.02 .06 .008 .1 .045 .07 .025 .08 .01 2}@keyframes rMz{0%{stroke-dashoffset:.56}100%{stroke-dashoffset:-1.05}}
+/* タージ・マハルの えいがさつえい：水・花・電球・ゆげ・おどり（1びょうに 8回だけ 描き直す）と、羽を とじる くじゃく */
+.rNg{animation:rNg 4s steps(32) infinite}@keyframes rNg{to{transform:translateY(86.25px)}}
+.rTk{animation:rTk 1.5s steps(12) infinite}@keyframes rTk{to{transform:translateY(52px)}}
+.rUk{animation:rUk 3s infinite}@keyframes rUk{0%,100%{transform:translate(-.8px,.4px) rotate(-3deg);animation-timing-function:steps(12)}50%{transform:translate(.8px,-.5px) rotate(3deg);animation-timing-function:steps(12)}}
+.rHm{animation:rHm 3s steps(24) infinite}@keyframes rHm{from{opacity:.75;transform:scale(.9)}to{opacity:0;transform:scale(1.2)}}
+.rDk{animation:rDk 1.5s step-end infinite}.rDk.b{animation-delay:-.75s}@keyframes rDk{0%{opacity:1}50%,100%{opacity:0}}
+.rYg{opacity:0;animation:rYg 3s steps(24) infinite}@keyframes rYg{0%{opacity:0;transform:translateY(4px)}45%{opacity:.4}100%{opacity:0;transform:translateY(-14px)}}
+.rOd{animation:rOd 2s infinite}@keyframes rOd{0%,100%{transform:rotate(-2.2deg);animation-timing-function:steps(8)}50%{transform:rotate(2.2deg);animation-timing-function:steps(8)}}
+.rKf{animation:rKf 8s linear infinite}@keyframes rKf{0%{opacity:0;transform:translate(6px,-40px)}15%,80%{opacity:.95}50%{transform:translate(-4px,5px)}100%{opacity:0;transform:translate(5px,50px)}}
+.kjB,.kjC{opacity:0}.rToj .kjA{animation:kjA 2.6s step-end}.rToj .kjB{animation:kjB 2.6s step-end}.rToj .kjC{animation:kjC 2.6s step-end}
+@keyframes kjA{0%{opacity:1}6%{opacity:0}66%,100%{opacity:1}}@keyframes kjB{0%{opacity:0}6%{opacity:1}14%{opacity:0}58%{opacity:1}66%,100%{opacity:0}}@keyframes kjC{0%{opacity:0}14%{opacity:1}58%,100%{opacity:0}}
+#room.edit .rOd,#rGhost .rOd{animation:none}
+@media (prefers-reduced-motion:reduce){.rNg,.rTk,.rUk,.rHm,.rDk,.rOd,.rKf{animation:none}.rDk.b{opacity:.35}.rYg{animation:none;opacity:.3}}
 @media (prefers-reduced-motion:reduce){.rMizu path{animation:none;stroke-dasharray:none}.rKoro .hN{opacity:0}.rKoro .hB{opacity:1}.rHt,.rMe,.panPon .rPan,.panPon .rHi,.rKoro .hN,.rKoro .hM,.rKoro .hT,.rKoro .hD,.rKoro .hB,.rKoro .hK,.rKoro .hS,.rSh,.rFl,.rAu,.rSn,.rKa,.rNi2{animation:none}.rpop,.rPopNow .rBoing,.rGo .rAhi,.rGo .rAhi>g,.rGo image,.rYura image{animation:none}.rTw{animation:none;opacity:.75;transform:scale(.7)}}
 @media (max-width:340px){.rhint{font-size:11.5px;padding-left:2px;padding-right:2px;white-space:nowrap}.rhint.rbig{white-space:normal}}
 .rc.sw{padding-top:4px}.rc.sw .ri{height:46px;padding:0 1px}.rc.sw em{position:absolute;top:7px;left:7px;right:auto;bottom:auto;padding:1px 6px;border-radius:9px;background:#0f8a53;color:#fff;font-size:10px;font-style:normal;line-height:1.5}

@@ -15,6 +15,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -35,6 +36,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -55,6 +57,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.4,
 "shape": ""
@@ -75,6 +78,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -95,6 +99,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -115,6 +120,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -135,6 +141,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -155,6 +162,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -175,6 +183,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.62,
 "shape": ""
@@ -195,6 +204,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -215,6 +225,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -235,6 +246,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -255,6 +267,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -275,6 +288,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -295,6 +309,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -315,6 +330,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -335,6 +351,7 @@
 "small": false,
 "rug": false,
 "noflip": true,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -355,6 +372,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -375,6 +393,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -395,6 +414,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -415,6 +435,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -435,6 +456,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -455,6 +477,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "box"
@@ -475,6 +498,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -495,6 +519,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -515,6 +540,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -535,6 +561,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -545,18 +572,19 @@
 "kind": "置物",
 "country": "インド",
 "name": "タージ・マハルの模型",
-"place": "庭",
-"size": "2x2",
+"place": "床",
+"size": "3x3",
 "rarity": "ダイヤモンド",
 "note": "",
-"prompt": "a miniature model of the Taj Mahal, white marble domes and minarets. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"prompt": "a miniature model of the Taj Mahal, white marble domes and minarets, a sky-blue crystal dome, no crescent, no lettering. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
 "a2": "in",
 "can": false,
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.3285,
 "shape": ""
 },
 {
@@ -572,11 +600,12 @@
 "prompt": "a decorated Indian elephant statue with colorful ornaments and a golden headpiece. cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
 "a2": "in",
 "can": false,
-"small": true,
+"small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.368,
 "shape": ""
 },
 {
@@ -595,8 +624,9 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.083,
 "shape": ""
 },
 {
@@ -615,6 +645,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -635,6 +666,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -655,6 +687,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -675,6 +708,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -695,6 +729,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -715,6 +750,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -735,6 +771,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -755,6 +792,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -775,6 +813,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -795,6 +834,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -815,6 +855,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -835,6 +876,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -855,6 +897,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -875,6 +918,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -895,6 +939,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -915,6 +960,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -935,6 +981,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -955,6 +1002,7 @@
 "small": false,
 "rug": true,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -975,6 +1023,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -995,6 +1044,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -1015,6 +1065,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1035,6 +1086,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1055,6 +1107,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1075,6 +1128,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1095,6 +1149,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1115,6 +1170,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.62,
 "shape": "kirin"
@@ -1135,6 +1191,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1155,6 +1212,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1175,6 +1233,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1195,6 +1254,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1215,6 +1275,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1235,6 +1296,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1255,6 +1317,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1275,6 +1338,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1295,6 +1359,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1315,6 +1380,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1335,6 +1401,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1355,6 +1422,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1375,6 +1443,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1395,6 +1464,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1415,6 +1485,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1435,6 +1506,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1455,6 +1527,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -1475,6 +1548,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1495,6 +1569,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -1515,6 +1590,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1535,6 +1611,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1555,6 +1632,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1575,6 +1653,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1595,6 +1674,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -1615,6 +1695,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1635,6 +1716,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1655,6 +1737,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -1675,6 +1758,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1695,6 +1779,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -1715,6 +1800,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1735,6 +1821,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1755,6 +1842,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1775,6 +1863,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1795,6 +1884,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -1815,6 +1905,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1835,6 +1926,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1855,6 +1947,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -1875,6 +1968,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1895,6 +1989,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1915,6 +2010,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1935,6 +2031,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1955,6 +2052,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1975,6 +2073,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -1995,6 +2094,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.7,
 "shape": "lion"
@@ -2015,6 +2115,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2035,6 +2136,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2055,6 +2157,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -2075,6 +2178,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2095,6 +2199,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2115,6 +2220,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2135,6 +2241,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2155,6 +2262,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2175,6 +2283,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2195,6 +2304,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2215,6 +2325,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2235,6 +2346,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2255,6 +2367,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2275,6 +2388,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2295,6 +2409,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2315,6 +2430,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -2335,6 +2451,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2355,6 +2472,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2375,6 +2493,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2395,6 +2514,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2415,6 +2535,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2435,6 +2556,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2455,6 +2577,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2475,6 +2598,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2495,6 +2619,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2515,6 +2640,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -2535,6 +2661,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2555,6 +2682,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2575,6 +2703,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2595,6 +2724,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2615,6 +2745,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2635,6 +2766,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2655,6 +2787,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2675,6 +2808,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -2695,6 +2829,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2715,6 +2850,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2735,6 +2871,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2755,6 +2892,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2775,6 +2913,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2795,6 +2934,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -2815,6 +2955,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2835,6 +2976,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2855,6 +2997,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2875,6 +3018,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2895,6 +3039,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2915,6 +3060,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2935,6 +3081,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -2955,6 +3102,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2975,6 +3123,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -2995,6 +3144,7 @@
 "small": false,
 "rug": true,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -3015,6 +3165,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3035,6 +3186,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3055,6 +3207,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3075,6 +3228,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3095,6 +3249,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3115,6 +3270,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3135,6 +3291,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3155,6 +3312,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3175,6 +3333,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3195,6 +3354,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3215,6 +3375,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3235,6 +3396,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3255,6 +3417,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3275,6 +3438,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3295,6 +3459,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3315,6 +3480,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3335,6 +3501,7 @@
 "small": false,
 "rug": true,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -3355,6 +3522,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3375,6 +3543,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3395,6 +3564,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3415,6 +3585,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3435,6 +3606,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3455,6 +3627,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3475,6 +3648,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3495,6 +3669,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3515,6 +3690,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3535,6 +3711,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3555,6 +3732,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3575,6 +3753,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3595,6 +3774,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3615,6 +3795,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3635,6 +3816,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3655,6 +3837,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3675,6 +3858,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3695,6 +3879,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3715,6 +3900,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -3735,6 +3921,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3755,6 +3942,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3775,6 +3963,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3795,6 +3984,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3815,6 +4005,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3835,6 +4026,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3855,6 +4047,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3875,6 +4068,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3895,6 +4089,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3915,6 +4110,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3935,6 +4131,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3955,6 +4152,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3975,6 +4173,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -3995,6 +4194,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4015,6 +4215,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4035,6 +4236,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4055,6 +4257,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4075,6 +4278,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4095,6 +4299,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4115,6 +4320,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4135,6 +4341,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4155,6 +4362,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4175,6 +4383,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4195,6 +4404,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4215,6 +4425,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4235,6 +4446,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4255,6 +4467,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4275,6 +4488,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4295,6 +4509,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4315,6 +4530,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4335,6 +4551,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4355,6 +4572,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4375,6 +4593,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4395,6 +4614,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4415,6 +4635,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4435,6 +4656,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4455,6 +4677,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4475,6 +4698,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4495,6 +4719,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4515,6 +4740,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -4535,6 +4761,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4555,6 +4782,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4575,6 +4803,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4595,6 +4824,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4615,6 +4845,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4635,6 +4866,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4655,6 +4887,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4675,6 +4908,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4695,6 +4929,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": ""
@@ -4715,6 +4950,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4735,6 +4971,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4755,6 +4992,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4775,6 +5013,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4795,6 +5034,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4815,6 +5055,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4835,6 +5076,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4855,6 +5097,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4875,6 +5118,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4895,6 +5139,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4915,6 +5160,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4935,6 +5181,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4955,6 +5202,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4975,6 +5223,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -4995,6 +5244,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5015,6 +5265,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5035,6 +5286,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5055,6 +5307,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5075,6 +5328,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5095,6 +5349,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5115,6 +5370,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5135,6 +5391,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5155,6 +5412,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5175,6 +5433,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5195,6 +5454,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5215,6 +5475,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5235,6 +5496,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5255,6 +5517,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -5275,6 +5538,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5295,6 +5559,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5315,6 +5580,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5335,6 +5601,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5355,6 +5622,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5375,6 +5643,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5395,6 +5664,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5415,6 +5685,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5435,6 +5706,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5455,6 +5727,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5475,6 +5748,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5495,6 +5769,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5515,6 +5790,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5535,6 +5811,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5555,6 +5832,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5575,6 +5853,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5595,6 +5874,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5615,6 +5895,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5635,6 +5916,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5655,6 +5937,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5675,6 +5958,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5695,6 +5979,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5715,6 +6000,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5735,6 +6021,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5755,6 +6042,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5775,6 +6063,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5795,6 +6084,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5815,6 +6105,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5835,6 +6126,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5855,6 +6147,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5875,6 +6168,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5895,6 +6189,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5915,6 +6210,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5935,6 +6231,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -5955,6 +6252,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -5975,6 +6273,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -5995,6 +6294,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.78,
 "shape": "chair"
@@ -6015,6 +6315,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -6035,6 +6336,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shelf"
@@ -6055,6 +6357,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "plant"
@@ -6075,6 +6378,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "lamp"
@@ -6095,6 +6399,7 @@
 "small": false,
 "rug": false,
 "noflip": true,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.7,
 "shape": "box"
@@ -6115,6 +6420,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -6135,6 +6441,7 @@
 "small": false,
 "rug": true,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6155,6 +6462,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -6175,6 +6483,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -6195,6 +6504,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6215,6 +6525,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "doghouse"
@@ -6235,6 +6546,7 @@
 "small": false,
 "rug": false,
 "noflip": true,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.85,
 "shape": "box"
@@ -6255,6 +6567,7 @@
 "small": false,
 "rug": false,
 "noflip": true,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6275,6 +6588,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6295,6 +6609,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6315,6 +6630,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "box"
@@ -6335,6 +6651,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6355,6 +6672,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -6375,6 +6693,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6395,6 +6714,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6415,6 +6735,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6435,6 +6756,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "fountain"
@@ -6455,6 +6777,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "flowers"
@@ -6475,6 +6798,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.75,
 "shape": "gbench"
@@ -6495,6 +6819,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "slide"
@@ -6515,6 +6840,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "swing"
@@ -6535,6 +6861,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.5,
 "shape": "tree"
@@ -6555,6 +6882,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -6575,6 +6903,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -6595,6 +6924,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shelf"
@@ -6615,6 +6945,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -6635,6 +6966,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -6655,6 +6987,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6675,6 +7008,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.15,
 "shape": "fridge"
@@ -6695,6 +7029,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "stove"
@@ -6715,6 +7050,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sink"
@@ -6735,6 +7071,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -6755,6 +7092,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -6775,6 +7113,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.7,
 "shape": ""
@@ -6795,6 +7134,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.2,
 "shape": "arcade"
@@ -6815,6 +7155,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "arcade"
@@ -6835,6 +7176,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.1,
 "shape": "arcade"
@@ -6855,6 +7197,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "hockey"
@@ -6875,6 +7218,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.2,
 "shape": "box"
@@ -6895,6 +7239,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.2,
 "shape": "bones"
@@ -6915,6 +7260,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -6935,6 +7281,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -6955,6 +7302,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.8,
 "shape": "box"
@@ -6975,6 +7323,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -6995,6 +7344,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "dance"
@@ -7015,6 +7365,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "taiko"
@@ -7035,6 +7386,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "mole"
@@ -7055,6 +7407,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "medal"
@@ -7075,6 +7428,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "photo"
@@ -7095,6 +7449,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.85,
 "shape": "volcano"
@@ -7115,6 +7470,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "fern"
@@ -7135,6 +7491,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "babyegg"
@@ -7155,6 +7512,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "stego"
@@ -7175,6 +7533,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.95,
 "shape": "counter"
@@ -7195,6 +7554,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.52,
 "shape": "stool"
@@ -7215,6 +7575,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.5,
 "shape": "shake"
@@ -7235,6 +7596,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.2,
 "shape": "car"
@@ -7255,6 +7617,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.2,
 "shape": "burger"
@@ -7275,6 +7638,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.15,
 "shape": "pump"
@@ -7295,6 +7659,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "ship"
@@ -7315,6 +7680,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shellbed"
@@ -7335,6 +7701,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.95,
 "shape": "sub"
@@ -7355,6 +7722,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.92,
 "shape": "octopus"
@@ -7375,6 +7743,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "jelly"
@@ -7395,6 +7764,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.92,
 "shape": "turtle"
@@ -7415,6 +7785,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "porthole"
@@ -7435,6 +7806,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.92,
 "shape": "coral"
@@ -7455,6 +7827,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.92,
 "shape": "kelp"
@@ -7475,6 +7848,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.22,
 "shape": "arch"
@@ -7495,6 +7869,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.84,
 "shape": "parkbench"
@@ -7515,6 +7890,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.86,
 "shape": "bicycle"
@@ -7535,6 +7911,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.94,
 "shape": "wagon"
@@ -7555,6 +7932,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.15,
 "shape": "street"
@@ -7575,6 +7953,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.66,
 "shape": "poodle"
@@ -7595,6 +7974,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.8,
 "shape": "easel"
@@ -7615,6 +7995,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "adtower"
@@ -7635,6 +8016,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.4,
 "shape": "rocket"
@@ -7655,6 +8037,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.88,
 "shape": "dome"
@@ -7675,6 +8058,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "rover"
@@ -7695,6 +8079,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.22,
 "shape": "ufo"
@@ -7715,6 +8100,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.93,
 "shape": "nekonaut"
@@ -7735,6 +8121,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.93,
 "shape": "alien"
@@ -7755,6 +8142,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.92,
 "shape": "antenna"
@@ -7775,6 +8163,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.95,
 "shape": "telescope"
@@ -7795,6 +8184,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.88,
 "shape": "flag"
@@ -7815,6 +8205,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.58,
 "shape": "shards"
@@ -7835,6 +8226,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.28,
 "shape": "icespiral"
@@ -7855,6 +8247,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.25,
 "shape": "icechandelier"
@@ -7875,6 +8268,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.12,
 "shape": "furbed"
@@ -7895,6 +8289,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.08,
 "shape": "icedesk"
@@ -7915,6 +8310,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.03,
 "shape": "aurorafire"
@@ -7935,6 +8331,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.12,
 "shape": "icedeer"
@@ -7955,6 +8352,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "juicetower"
@@ -7975,6 +8373,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.88,
 "shape": "hatstand"
@@ -7995,6 +8394,7 @@
 "small": false,
 "rug": true,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.74,
 "shape": "furrug"
@@ -8015,6 +8415,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.309,
 "shape": "karakuri"
@@ -8035,6 +8436,7 @@
 "small": false,
 "rug": false,
 "noflip": true,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "makimono"
@@ -8055,6 +8457,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.816,
 "shape": "gama"
@@ -8075,6 +8478,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 2.165,
 "shape": "nawabashigo"
@@ -8095,6 +8499,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.956,
 "shape": "dougu"
@@ -8115,6 +8520,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.78,
 "shape": "andon"
@@ -8135,6 +8541,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.32,
 "shape": "shurimato"
@@ -8155,6 +8562,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.85,
 "shape": "dango"
@@ -8175,6 +8583,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.79,
 "shape": "maruta"
@@ -8195,6 +8604,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.98,
 "shape": "katanakake"
@@ -8215,6 +8625,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.305,
 "shape": "tsumikishiro"
@@ -8235,6 +8646,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.9,
 "shape": "merry"
@@ -8255,6 +8667,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.97,
 "shape": "ehon"
@@ -8275,6 +8688,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bikkuri"
@@ -8295,6 +8709,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.12,
 "shape": "fukiyu"
@@ -8315,6 +8730,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.84,
 "shape": "ahiru"
@@ -8335,6 +8751,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.5,
 "shape": "enpitsu"
@@ -8355,6 +8772,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.52,
 "shape": "kamado"
@@ -8375,6 +8793,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.06,
 "shape": "kinoko"
@@ -8395,6 +8814,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "kuma"
@@ -8415,6 +8835,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.12,
 "shape": "hachi"
@@ -8435,6 +8856,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.64,
 "shape": "hari"
@@ -8455,6 +8877,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.12,
 "shape": "kirikabu"
@@ -8475,6 +8898,7 @@
 "small": true,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.12,
 "shape": "pankago"
@@ -8495,6 +8919,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.68,
 "shape": "hachimitsu"
@@ -8515,6 +8940,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -8535,6 +8961,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -8555,6 +8982,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -8575,6 +9003,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -8595,6 +9024,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -8615,6 +9045,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shelf"
@@ -8635,6 +9066,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "box"
@@ -8655,6 +9087,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -8675,6 +9108,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "box"
@@ -8695,6 +9129,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -8715,6 +9150,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -8735,6 +9171,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -8755,6 +9192,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -8775,6 +9213,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -8795,6 +9234,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -8815,6 +9255,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -8835,6 +9276,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -8855,6 +9297,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -8875,6 +9318,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -8895,6 +9339,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -8915,6 +9360,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -8935,6 +9381,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shelf"
@@ -8955,6 +9402,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -8975,6 +9423,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -8995,6 +9444,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -9015,6 +9465,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9035,6 +9486,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9055,6 +9507,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9075,6 +9528,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -9095,6 +9549,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9115,6 +9570,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -9135,6 +9591,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9155,6 +9612,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9175,6 +9633,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9195,6 +9654,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9215,6 +9675,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9235,6 +9696,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9255,6 +9717,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -9275,6 +9738,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bench"
@@ -9295,6 +9759,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "box"
@@ -9315,6 +9780,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "shelf"
@@ -9335,6 +9801,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "bed"
@@ -9355,6 +9822,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chest"
@@ -9375,6 +9843,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9395,6 +9864,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -9415,6 +9885,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "chair"
@@ -9435,6 +9906,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "lamp"
@@ -9455,6 +9927,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "table"
@@ -9475,6 +9948,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -9495,6 +9969,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "sofa"
@@ -9515,6 +9990,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9535,6 +10011,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9555,6 +10032,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9575,6 +10053,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9595,6 +10074,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9615,6 +10095,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9635,6 +10116,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9655,6 +10137,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9675,6 +10158,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9695,6 +10179,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9715,6 +10200,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9735,6 +10221,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9755,6 +10242,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9775,6 +10263,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9795,6 +10284,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9815,6 +10305,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9835,6 +10326,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9855,6 +10347,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9875,6 +10368,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9895,6 +10389,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9915,6 +10410,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9935,6 +10431,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9955,6 +10452,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9975,6 +10473,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -9995,6 +10494,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10015,6 +10515,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10035,6 +10536,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10055,6 +10557,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10075,6 +10578,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10095,6 +10599,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10115,6 +10620,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10135,6 +10641,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10155,6 +10662,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10175,6 +10683,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10195,6 +10704,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10215,6 +10725,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10235,6 +10746,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10255,6 +10767,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10275,6 +10788,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10295,6 +10809,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10315,6 +10830,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10335,6 +10851,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10355,6 +10872,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10375,6 +10893,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10395,6 +10914,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10415,6 +10935,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10435,6 +10956,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10455,6 +10977,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10475,6 +10998,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10495,6 +11019,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10515,6 +11040,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10535,6 +11061,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10555,6 +11082,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10575,6 +11103,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10595,6 +11124,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10615,6 +11145,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10635,6 +11166,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10655,6 +11187,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10675,6 +11208,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10695,6 +11229,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10715,6 +11250,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10735,6 +11271,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10755,6 +11292,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10775,6 +11313,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10795,6 +11334,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10815,6 +11355,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10835,6 +11376,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10855,6 +11397,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10875,6 +11418,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10895,6 +11439,28 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
+"lamp": false,
+"artsize": 1,
+"shape": ""
+},
+{
+"id": "wall_51",
+"file": "wall_51.png",
+"kind": "壁紙",
+"country": "インド",
+"name": "夕やけのダンスステージ",
+"place": "かべ全体",
+"size": "",
+"rarity": "げきレア",
+"note": "",
+"prompt": "a wide view of a pink and orange sunset sky with soft clouds, palm trees and dark red stage curtains at both ends (India). front view of a seamless repeating wall pattern tile, flat, evenly lit, cute illustration style, no objects, no text, square 1024x1024, no transparency.",
+"a2": "in",
+"can": false,
+"small": false,
+"rug": false,
+"noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10915,6 +11481,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10935,6 +11502,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10955,6 +11523,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10975,6 +11544,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -10995,6 +11565,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11015,6 +11586,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11035,6 +11607,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11055,6 +11628,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11075,6 +11649,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11095,6 +11670,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11115,6 +11691,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11135,6 +11712,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11155,6 +11733,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11175,6 +11754,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11195,6 +11775,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11215,6 +11796,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11235,6 +11817,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11255,6 +11838,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11275,6 +11859,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11295,6 +11880,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11315,6 +11901,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11335,6 +11922,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11355,6 +11943,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11375,6 +11964,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11395,6 +11985,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11415,6 +12006,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11435,6 +12027,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11455,6 +12048,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11475,6 +12069,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11495,6 +12090,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11515,6 +12111,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11535,6 +12132,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11555,6 +12153,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11575,6 +12174,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11595,6 +12195,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11615,6 +12216,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11635,6 +12237,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11655,6 +12258,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11675,6 +12279,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11695,6 +12300,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11715,6 +12321,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11735,6 +12342,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11755,6 +12363,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11775,6 +12384,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11795,6 +12405,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11815,6 +12426,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11835,6 +12447,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11855,6 +12468,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11875,6 +12489,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11895,6 +12510,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11915,6 +12531,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -11935,6 +12552,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1.24,
 "shape": "mizube"
@@ -11955,6 +12573,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 1,
 "shape": "safaricar"
@@ -11975,6 +12594,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": true,
 "artsize": 0.92,
 "shape": "beadlamp"
@@ -11995,6 +12615,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.86,
 "shape": "tsuru"
@@ -12015,6 +12636,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.15,
 "shape": "kaba"
@@ -12035,6 +12657,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": "iwa"
@@ -12055,6 +12678,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.7,
 "shape": "meerkat"
@@ -12075,6 +12699,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.69,
 "shape": "box"
@@ -12095,6 +12720,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.04,
 "shape": "box"
@@ -12115,6 +12741,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 0.93,
 "shape": "box"
@@ -12135,6 +12762,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.08,
 "shape": "box"
@@ -12155,6 +12783,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1.62,
 "shape": "box"
@@ -12175,6 +12804,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12195,6 +12825,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12215,6 +12846,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12235,6 +12867,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12255,6 +12888,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12275,6 +12909,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12295,6 +12930,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12315,6 +12951,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12335,6 +12972,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12355,6 +12993,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12375,6 +13014,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12395,6 +13035,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12415,6 +13056,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12435,6 +13077,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12455,6 +13098,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12475,6 +13119,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12495,6 +13140,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12515,6 +13161,7 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""
@@ -12535,6 +13182,91 @@
 "small": false,
 "rug": false,
 "noflip": false,
+"hitotsu": false,
+"lamp": false,
+"artsize": 1,
+"shape": ""
+},
+{
+"id": "furn_in_2",
+"file": "furn_in_2.png",
+"kind": "家具",
+"country": "インド",
+"name": "カレーの屋台",
+"place": "床",
+"size": "2x1",
+"rarity": "レア",
+"note": "",
+"prompt": "a low wooden food counter with a big copper pot of curry and one large naan, the word CURRY on the front, no roof (India). cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "in",
+"can": true,
+"small": false,
+"rug": false,
+"noflip": false,
+"hitotsu": true,
+"lamp": false,
+"artsize": 1.0985,
+"shape": "yatai"
+},
+{
+"id": "item_in_4",
+"file": "item_in_4.png",
+"kind": "置物",
+"country": "インド",
+"name": "ヨガをするトラ",
+"place": "床",
+"size": "1x1",
+"rarity": "スーパーレア",
+"note": "",
+"prompt": "a tiger cub standing on one leg in tree pose on a purple yoga mat (India). cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "in",
+"can": false,
+"small": false,
+"rug": false,
+"noflip": false,
+"hitotsu": false,
+"lamp": false,
+"artsize": 1.333,
+"shape": ""
+},
+{
+"id": "item_in_5",
+"file": "item_in_5.png",
+"kind": "置物",
+"country": "インド",
+"name": "踊るクジャク",
+"place": "床",
+"size": "1x1",
+"rarity": "スーパーレア",
+"note": "",
+"prompt": "a dancing peacock in a purple skirt with its tail feathers wide open (India). cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "in",
+"can": false,
+"small": false,
+"rug": false,
+"noflip": false,
+"hitotsu": false,
+"lamp": false,
+"artsize": 1.281,
+"shape": ""
+},
+{
+"id": "item_in_6",
+"file": "item_in_6.png",
+"kind": "置物",
+"country": "インド",
+"name": "映画のカメラとカチンコ",
+"place": "床",
+"size": "1x1",
+"rarity": "レア",
+"note": "",
+"prompt": "an old film camera with two reels on a golden tripod and a clapperboard, no text (India). cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "in",
+"can": false,
+"small": false,
+"rug": false,
+"noflip": false,
+"hitotsu": false,
 "lamp": false,
 "artsize": 1,
 "shape": ""

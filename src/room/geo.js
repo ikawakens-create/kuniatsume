@@ -27,7 +27,7 @@ export const has = (m, c) => m[3].includes(c);
 export const isSmall = m => has(m, 's') || has(m, 'l');
 // ゆかで つかう マスの かず
 export function foot(m, f) { return isSmall(m) ? [1, 1] : f ? [m[2], m[1]] : [m[1], m[2]]; }
-export const slotsOn = m => has(m, 't') ? m[1] * m[2] : 0;
+export const slotsOn = m => !has(m, 't') ? 0 : has(m, 'o') ? 1 : m[1] * m[2];
 
 // 絵の ある 家具では surface.csv の 場所、なければ 形の 上の 面
 export function surfacePoint(m, art, scale, k, f) {
