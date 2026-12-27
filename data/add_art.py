@@ -50,7 +50,7 @@ def kodomo_wall(im):
     out[-82:-76] *= np.linspace(1, .93, 6)[:, None, None]
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
-WEAK = {**{'furn_%d' % n: .12 for n in range(121, 129)}, **{i: .12 for i in 'furn_bw_1 furn_tz_1 furn_ke_2 item_ke_1 item_za_2 item_ug_2 item_zm_2 item_zw_2 item_na_2'.split()}}  # もりの パンやさんと サファリ：もとの 絵の 色を のこす（ふつうは .5）
+WEAK = {**{'furn_%d' % n: .12 for n in range(121, 129)}, **{i: .12 for i in 'furn_bw_1 furn_tz_1 furn_ke_2 item_ke_1 item_za_2 item_ug_2 item_zm_2 item_zw_2 item_na_2 item_bd_1 item_az_1 item_mt_1 item_pk_1 item_mw_1'.split()}}  # もりの パンやさん・サファリ・名所と名産：もとの 絵の 色を のこす（ふつうは .5）
 
 # みずべの 地面の 手前の ふち（1024x1024 の 絵の 中の 場所。左の はしから 右の はしへ）
 MIZUBE_FUCHI = [(60, 606), (98, 625), (130, 633), (150, 645), (163, 662), (172, 680), (190, 704), (212, 718), (238, 730), (262, 752), (308, 773), (340, 789), (372, 793), (408, 791), (440, 811), (470, 829), (512, 845), (560, 834), (602, 816), (647, 791), (688, 763), (762, 736), (803, 706), (858, 681), (870, 661), (912, 641), (965, 606)]
