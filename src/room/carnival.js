@@ -1,6 +1,7 @@
 // カーニバルの にわ「アマゾンの カーニバル」。島・家・インコは 本物の 絵（作り方は data/carnival_art.py）。動物10こ・頭の 羽・けしきも 本物（three.js の 見本から 作った。本物の 絵が 届いたら かえる）
 import { GARDEN_G } from './geo.js';
-import { KIKYU_SOTO, OSHIRO, kikyuShell, kikyuSoto, kikyuTap } from './kikyu.js';
+import { KIKYU_SOTO, OSHIRO, kikyuShell, kikyuSoto, kikyuTap, kuniNo } from './kikyu.js';
+import { ARABIAN_SOTO, PALACE, arabianShell, arabianSoto, arabianTap, arabianIro, arabianUgoki, arabianNo, HITOKOTO } from './arabian.js';
 const V = 1; // items/carnival/ の 絵を かえたら ふやす
 
 // あつめた 数で 少しずつ 豪華に: 4 旗と あかり・道の 色、7 頭の 羽と 島の 花、9 インコが つばさを 広げる・川の 花、ぜんぶ にじと 紙ふぶき・おどる
@@ -40,7 +41,9 @@ export const NIWA = [
   { id: 'niwa', name: 'しばふの にわ', G: GARDEN_G },
   { id: 'carnival', name: 'カーニバルの にわ', G: { ...GARDEN_G, view: [X, 28, W, 456] }, edit: [X + 14, 62, W - 28, 366], shell, hane, matsuri, page: n => n ? NIGHT : DAY, theme: 'carnival', soto: SOTO },
   // kimari = 物の 場所が きまって いる 庭（ほかの 家具は 置けない）。空・地図は shell、旗・気球・家は kimari が 描く。ie = 当てたら 自分で 出る 家
-  { id: 'kikyu', name: 'ききゅうまつりの にわ', G: { ...GARDEN_G, view: [X, 28, W, 456] }, shell: kikyuShell, kimari: kikyuSoto, tap: kikyuTap, matsuri: () => false, page: n => n ? ['#141440', '#16205c'] : ['#8fb4dc', '#27a3da'], theme: 'kikyu', soto: KIKYU_SOTO, ie: OSHIRO },
+  { id: 'kikyu', name: 'ききゅうまつりの にわ', G: { ...GARDEN_G, view: [X, 28, W, 456] }, shell: kikyuShell, kimari: kikyuSoto, tap: kikyuTap, matsuri: () => false, page: n => n ? ['#141440', '#16205c'] : ['#8fb4dc', '#27a3da'], theme: 'kikyu', soto: KIKYU_SOTO, ie: OSHIRO, no: kuniNo },
+  // iro = 空の 色を 自分で きめる 庭（時計で かわらない）。ugoki = おした ときの 動き。mado = 「にわを えらぶ」の 小さい 絵の はんい
+  { id: 'arabian', name: 'アラビアンナイトの にわ', G: { ...GARDEN_G, view: [0, 112, 360, 540] }, mado: [0, 150, 360, 386], shell: arabianShell, kimari: arabianSoto, tap: arabianTap, iro: arabianIro, ugoki: arabianUgoki, hitokoto: HITOKOTO, matsuri: () => false, page: () => ['#2b2a5c', '#c08a58'], theme: 'arabian', soto: ARABIAN_SOTO, ie: PALACE, no: arabianNo },
 ];
 export const niwaOf = id => NIWA.find(n => n.id === id) || NIWA[0];
 export const sotoNiwa = id => NIWA.find(n => (n.soto || []).some(s => s[0] === id)); // 外の 景品が 出る 庭
