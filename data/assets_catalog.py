@@ -386,6 +386,21 @@ COUNTRY_MORE = {
  'item_ve_2': ('置物','ve','ロープにぶらさがるナマケモノ','soto','1x1','UR','a sloth in a felt hat hanging from a rope with a maraca (Venezuela)'),
  'item_cl_4': ('置物','cl','フラミンゴの塩の湖','soto','1x1','SR','two flamingos in a small salt lake (Chile)'),
  'item_ec_2': ('置物','ec','アオアシカツオドリのダンス','soto','1x1','SR','a blue-footed booby dancing on a lava rock (Ecuador)'),
+ # ヨーロッパの ききゅうまつり（庭の テーマ）。場所は 国の 場所（src/room/kikyu.js）
+ 'item_it_4': ('置物','it','ゴンドラの気球','soto','1x1','RB','a hot air balloon whose basket is a Venetian gondola (Italy)'),
+ 'item_es_4': ('置物','es','闘牛のうしの気球','soto','1x1','UR','a smiling bull hot air balloon, no weapons (Spain)'),
+ 'item_nl_4': ('置物','nl','風車とチューリップの気球','soto','1x1','UR','a windmill hot air balloon with tulips (Netherlands)'),
+ 'item_ch_4': ('置物','ch','アルプスの山','soto','1x1','UR','snowy Alps mountains, scenery not a balloon (Switzerland)'),
+ 'item_mc_2': ('置物','mc','レーシングカーの気球','soto','1x1','UR','a racing car hot air balloon (Monaco)'),
+ 'item_gb_4': ('置物','gb','紅茶のポットの気球','soto','1x1','SR','a tea pot hot air balloon (United Kingdom)'),
+ 'item_be_4': ('置物','be','チョコレートの気球','soto','1x1','SR','a chocolate box hot air balloon (Belgium)'),
+ 'item_at_4': ('置物','at','バイオリンの気球','soto','1x1','SR','a violin hot air balloon (Austria)'),
+ 'item_pt_4': ('置物','pt','黄色い路面電車の気球','soto','1x1','SR','a yellow tram hot air balloon (Portugal)'),
+ 'item_ie_4': ('置物','ie','ひつじの気球','soto','1x1','R','a sheep hot air balloon (Ireland)'),
+ 'item_de_4': ('置物','de','ソーセージの気球','soto','1x1','R','a sausage hot air balloon (Germany)'),
+ 'item_lu_2': ('置物','lu','王かんのライオンの気球','soto','1x1','R','a lion with a crown hot air balloon (Luxembourg)'),
+ 'item_ad_2': ('置物','ad','スキーの雪だるまの気球','soto','1x1','R','a skiing snowman hot air balloon (Andorra)'),
+ 'item_sm_2': ('置物','sm','3つの塔の気球','soto','1x1','R','a hot air balloon with three towers (San Marino)'),
 }
 FURN_ITEMS = ['item_us_2', 'item_fr_2', 'item_se_2', 'item_fi_1', 'item_cl_2', 'item_cm_1', 'item_at_1', 'item_ag_1', 'item_cu_3', 'item_ca_2', 'item_tr_3', 'item_ir_1', 'item_nz_3']
 
@@ -646,13 +661,14 @@ EXTERIORS = [
  ('ツリーハウス','RB','a magical treehouse in a big tree'),
  ('おかしの家','LG','a gingerbread candy house'),
  ('コンゴウインコのカーニバルの家','DM','a round yellow house with a green tiled roof and a scarlet macaw on top (Brazil)'),
+ ('気球のお城','DM','a fairytale castle with blue roofs hanging from a big flower hot air balloon (France)'),
 ]
 
 # 国の壁紙・床・外装（ここに ないものは 共通）
 COUNTRY_OF = {
  'wall_07':'jp', 'wall_08':'se', 'wall_09':'pt', 'wall_10':'ma', 'wall_11':'fr', 'wall_12':'cn', 'wall_21':'gb', 'wall_22':'ca', 'wall_23':'kr', 'wall_24':'us', 'wall_25':'de', 'wall_26':'ru', 'wall_27':'mx', 'wall_28':'in', 'wall_29':'br', 'wall_30':'id', 'wall_31':'es', 'wall_32':'it', 'wall_33':'tr', 'wall_34':'nl', 'wall_35':'gr', 'wall_36':'pe', 'wall_37':'no', 'wall_38':'jp', 'wall_39':'eg', 'wall_40':'ae', 'wall_50':'tz',
  'floor_02':'jp', 'floor_04':'ir', 'floor_11':'br', 'floor_12':'es', 'floor_13':'it', 'floor_14':'cn', 'floor_15':'ma', 'floor_16':'tr', 'floor_17':'fr', 'floor_18':'in', 'floor_19':'eg', 'floor_20':'sg',
- 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'br',
+ 'house_02':'jp', 'house_03':'fr', 'house_04':'nl', 'house_05':'ch', 'house_06':'gr', 'house_07':'mn', 'house_08':'ma', 'house_09':'kr', 'house_10':'ca', 'house_11':'gb', 'house_12':'us', 'house_13':'ru', 'house_14':'mx', 'house_15':'th', 'house_16':'cn', 'house_17':'de', 'house_21':'br', 'house_22':'fr',
 }
 # 共通の家具と 国の置物のうち、小さい置物を のせられるもの
 CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'furn_62', 'furn_73', 'item_cl_2', 'item_fr_2', 'furn_98', 'furn_108', 'furn_126']
