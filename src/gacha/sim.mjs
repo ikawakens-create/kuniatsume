@@ -1,7 +1,7 @@
 // ガチャの たしかめ：npm run sim … 20万回 まわして、出現率と 演出の 割合を 書き出す
 import fs from 'fs';
 import { CFG, simulate, simulate10, mulberry, newState, newDay, decide, decideTen10 } from './engine.js';
-import { pick } from './pick.js';
+import { pick, deru } from './pick.js';
 import { PRICE, focusPick, canSwap } from './atsume.js';
 import { THEMES } from '../room/themes.js';
 import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
@@ -18,8 +18,9 @@ const T = simulate10(N, mulberry(1));
 console.log(`10連（1日3回）静か ${pc(T.quiet)} ガセ ${pc(T.gase)} にじいろ以上が入る ${pc(T.good)}\n${eff(T)}`);
 
 // 中身の 種類：ランダムな n か国を 買った ときに 100回で 何回 出るか
-const ITEMS = JSON.parse(fs.readFileSync(new URL('./prizes.json', import.meta.url))).map(([id, , a2, r, kind]) => ({ id, c: a2 || null, r, kind }));
-const ALL = [...new Set(ITEMS.map(i => i.c).filter(Boolean))];
+const EVERY = JSON.parse(fs.readFileSync(new URL('./prizes.json', import.meta.url))).map(([id, , a2, r, kind, art]) => ({ id, c: a2 || null, r, kind, art }));
+const ITEMS = deru(EVERY); // ガチャで 出る もの（本物の絵が ある 景品）
+const ALL = [...new Set(EVERY.map(i => i.c).filter(Boolean))];
 for (let r = 0; r < 7; r++) if (!ITEMS.some(i => i.r === r && i.c == null && i.kind !== 'item')) throw new Error('共通の景品が ない レア度: ' + r);
 for (const n of [1, 10, 50]) {
   const rnd = mulberry(7), c = { item: 0, furn: 0, wall: 0, floor: 0, house: 0 }, rar = Array(7).fill(0); let mine = 0;

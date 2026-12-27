@@ -2,6 +2,9 @@
 // 70% は 買った国の 置物、30% は おうちの景品（家具・壁紙・床・外装）
 export const PICK = { home: .3, kinds: { furn: 60, wall: 20, floor: 10, house: 10 }, own: .5 };
 
+// ガチャで 出すのは、本物の絵が ある 景品だけ（仮の絵の ものは、絵が できたら しぜんに 出る ように なる）
+export const deru = items => items.filter(i => i.art);
+
 // items: { r, kind, c }（c = 国の id、共通は null）。own: 買った国の Set
 export function pick(items, r, own, rnd = Math.random) {
   const at = a => a[Math.floor(rnd() * a.length)];

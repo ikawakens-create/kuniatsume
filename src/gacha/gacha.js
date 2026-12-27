@@ -1,6 +1,6 @@
 // くにあつめ ガチャ：画面と 演出（レア度と 演出は engine.js、景品の えらび方は pick.js。景品の一覧は prizes.json ← npm run build が作る）
 import { CFG, KAKUTEI_TYPES, newState, newDay, decide, decideTen10 } from './engine.js';
-import { pick } from './pick.js';
+import { pick, deru } from './pick.js';
 import { DAY_KAKERA, ownedCountries, focusPick } from './atsume.js';
 import { KANA } from './kana.js';
 import { QUIZ, loadQuiz, newQuizState, pickQuiz, markQuiz, tenQuiz } from './quiz.js';
@@ -30,6 +30,7 @@ export function initGacha(D) {
   const BYA2 = {}; for (const c of C.values()) BYA2[c.a2] = c.id;
   // c = 国の id（共通の景品は null）
   const ITEMS = PRIZES.map(([id, name, a2, r, kind, art]) => ({ id, name, c: a2 ? BYA2[a2] : null, a2, r, kind, art }));
+  const DERU = deru(ITEMS); // ガチャで 出る もの
   const Z = loadQuiz(QUIZ_DATA);
   const QT = { flag: 'こっき', cap: 'しゅと', fam: 'ゆうめいな もの', food: 'たべもの・しぜん', word: 'ことば', place: 'ばしょ', fact: 'まめちしき', map: 'ちず', gov: 'くにの しくみ', item: 'けいひん' };
   let fast = false, busy = false;
@@ -50,7 +51,7 @@ export function initGacha(D) {
   // あつめたい へや（保存は S.gacha.room。知らない しるしの ときは えらんで いない ことに する）
   const focus = () => THEMES.find(t => t.id === G().room);
   // レア度 r の 景品を えらぶ（あつめたい へやの ものは atsume.js、いつもの えらび方は pick.js）
-  const pickPrize = r => { const t = focus(), own = ownedSet(); return (t && focusPick(ITEMS, r, own, t.list, count)) || pick(ITEMS, r, own); };
+  const pickPrize = r => { const t = focus(), own = ownedSet(); return (t && focusPick(DERU, r, own, t.list, count)) || pick(DERU, r, own); };
   // もらった 景品を かぞえる。はじめて なら true
   function gain(item) { const it = G().items; it[item.id] = (it[item.id] || 0) + 1; return it[item.id] === 1; }
   const countNote = (item, isNew) => isNew ? '<b class="gnew">はじめて！</b>' + (focus() && focus().list.includes(item.id) ? '<b class="gnew gforroom">あつめたい へやの もの！</b>' : '') : `<b class="gcnt">×${G().items[item.id]}</b>`;

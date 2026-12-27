@@ -16,6 +16,8 @@ export function initBook(D, box, { items, count, pic }) {
   const pages = [];
   for (const c of D.C.values()) if (by.has(c.a2)) pages.push({ key: c.a2, name: c.name, reg: c.reg, terr: c.terr, list: by.get(c.a2) });
   if (by.has('')) pages.push({ key: '', name: 'どこでも つかえる', reg: 'any', list: by.get('') });
+  // 仮の絵の ものは ガチャで 出ないので、もっている とき だけ 見せる（とれない 空きを のこさない）
+  const mieru = i => i.art || count(i.id) > 0;
   const got = p => p.list.reduce((n, i) => n + (count(i.id) > 0), 0);
   let chip = 'all', io = null, tab = 'kuni', niwa = false; // niwa = テーマの「にわ」を 見て いる
 
@@ -56,8 +58,8 @@ export function initBook(D, box, { items, count, pic }) {
     open(id); box.querySelector('.bcard').insertAdjacentHTML('afterbegin', '<p class="kgot">こうかん したよ！</p>');
   }
   function page(p) {
-    const n = got(p), all = p.list.length;
-    return `<section class="bp"><h3>${p.key ? `<img src="${D.FLAGS[p.key]}" alt="">` : '<i>🏠</i>'}<span>${p.name}${p.terr ? '<small class="tbadge">地域</small>' : ''}</span><em class="${n === all ? 'full' : ''}">${n === all ? '👑 ' : ''}${n} / ${all}</em></h3><div class="bg">${p.list.map(cell).join('')}</div></section>`;
+    const list = p.list.filter(mieru), n = got(p), all = list.length;
+    return `<section class="bp"><h3>${p.key ? `<img src="${D.FLAGS[p.key]}" alt="">` : '<i>🏠</i>'}<span>${p.name}${p.terr ? '<small class="tbadge">地域</small>' : ''}</span><em class="${n === all ? 'full' : ''}">${n === all ? '👑 ' : ''}${n} / ${all}</em></h3><div class="bg">${list.map(cell).join('')}</div></section>`;
   }
   // 絵は、画面に 近づいた 枠だけ 入れる（数が 多いので）
   const fill = s => s.querySelectorAll('[data-pic]:empty').forEach(e => { e.innerHTML = pic(e.dataset.pic, 'bk'); });
@@ -78,7 +80,7 @@ export function initBook(D, box, { items, count, pic }) {
       el.innerHTML = mine().sort((a, b) => g(b) - g(a) || (b.id === focusId()) - (a.id === focusId())).map(theme).join(''); el.scrollTop = 0; fill(el);
       return;
     }
-    let ps = pages.filter(p => chip === 'all' || (chip === 'have' ? got(p) > 0 : p.reg === chip));
+    let ps = pages.filter(p => p.list.some(mieru) && (chip === 'all' || (chip === 'have' ? got(p) > 0 : p.reg === chip)));
     // あつめた 国を 上に（同じなら 国の 順の まま）
     ps = [...ps.filter(p => got(p) > 0), ...ps.filter(p => !got(p))];
     const el = box.querySelector('.blist');
@@ -93,7 +95,7 @@ export function initBook(D, box, { items, count, pic }) {
     if (io) io.disconnect();
     const n = [...items.keys()].filter(id => count(id) > 0).length;
     box.innerHTML = `<div class="btabs">${[['kuni', 'くに'], ['theme', 'テーマ']].map(([k, t]) => `<button type="button" data-btab="${k}" class="${k === tab ? 'on' : ''}">${t}${k === 'theme' && gift() ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>` +
-      (tab === 'kuni' ? `<div class="bchips">${CHIPS.map(([k, t]) => `<button type="button" data-chip="${k}" class="${k === chip ? 'on' : ''}">${t}</button>`).join('')}</div><div class="bsum"><span>あつめた けいひん</span><b>${n} / ${items.size}</b></div>` : `<div class="bchips two">${[['t-room', 'へや', false], ['t-garden', 'にわ', true]].map(([k, t, g]) => `<button type="button" data-chip="${k}" class="${g === niwa ? 'on' : ''}">${t}${gift(g) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div><div class="bsum"><span>ぜんぶ そろった テーマ</span><b>${fullText()}</b></div><div class="kinfo">${kinfo()}</div>`) + '<div class="blist"></div>';
+      (tab === 'kuni' ? `<div class="bchips">${CHIPS.map(([k, t]) => `<button type="button" data-chip="${k}" class="${k === chip ? 'on' : ''}">${t}</button>`).join('')}</div><div class="bsum"><span>あつめた けいひん</span><b>${n} / ${[...items.values()].filter(mieru).length}</b></div>` : `<div class="bchips two">${[['t-room', 'へや', false], ['t-garden', 'にわ', true]].map(([k, t, g]) => `<button type="button" data-chip="${k}" class="${g === niwa ? 'on' : ''}">${t}${gift(g) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div><div class="bsum"><span>ぜんぶ そろった テーマ</span><b>${fullText()}</b></div><div class="kinfo">${kinfo()}</div>`) + '<div class="blist"></div>';
     list();
   }
   function setTab(k) { if (k !== tab) { tab = k; show(true); } }
