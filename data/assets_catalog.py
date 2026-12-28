@@ -432,6 +432,10 @@ COUNTRY_MORE = {
  'item_tr_5': ('置物','tr','のびるアイス','floor','1x1','SR','a cone of stretchy dondurma ice cream in a copper stand (Turkey)'),
  'item_mx_4': ('置物','mx','タコス','floor','1x1','R','two tacos on a turquoise plate (Mexico)'),
  'item_eg_4': ('置物','eg','コシャリ','floor','1x1','R','a blue bowl of koshary with fried onions on top (Egypt)'),
+ 'item_jp_5': ('置物','jp','刺身の舟盛り','floor','2x1','UR','a wooden boat full of sashimi (Japan)'),
+ 'item_br_4': ('置物','br','シュラスコ','floor','1x1','UR','three giant churrasco skewers in a brick grill (Brazil)'),
+ 'item_gb_5': ('置物','gb','スターゲイジーパイ','floor','1x1','UR','a fish pie with fish heads looking out of the crust (United Kingdom)'),
+ 'item_fr_4': ('置物','fr','クロカンブッシュ','floor','1x1','UR','a tall tower of caramel cream puffs on a cake stand (France)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
@@ -714,7 +718,7 @@ CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'fu
 # 床に置く 1x1 の置物は「小さい置物」（机・たな・まどべ にも のせられる。下絵は S）。ここにあるものだけは大きいので床だけ（下絵は M）
 FLOOR_ONLY = ['item_' + x for x in (
     'us_3 id_3 ma_3 ng_2 th_2 gh_1 sc_1 '                       # クッション
-    'cn_2 gb_2 it_3 kr_3 za_2 dk_2 mt_1 hn_1 fm_1 co_1 gw_1 '   # 大きいもの・背の高いもの
+    'cn_2 gb_2 it_3 kr_3 br_4 gb_5 fr_4 za_2 dk_2 mt_1 hn_1 fm_1 co_1 gw_1 '   # 大きいもの・背の高いもの
     'kr_2 tt_1 cg_1 '                                           # 服のマネキン
     'mx_3 gr_3 my_3 lb_1 so_1 st_1 '                            # 木と鉢
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
