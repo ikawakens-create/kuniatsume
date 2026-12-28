@@ -3272,7 +3272,7 @@
 "noflip": false,
 "hitotsu": false,
 "lamp": false,
-"artsize": 1,
+"artsize": 1.35,
 "shape": ""
 },
 {
@@ -4365,7 +4365,7 @@
 "rug": false,
 "noflip": false,
 "hitotsu": false,
-"lamp": false,
+"lamp": true,
 "artsize": 1,
 "shape": ""
 },
