@@ -420,7 +420,15 @@ COUNTRY_MORE = {
  'item_in_4': ('置物','in','ヨガをするトラ','floor','1x1','SR','a tiger cub standing on one leg in tree pose on a purple yoga mat (India)'),
  'item_in_5': ('置物','in','踊るクジャク','floor','1x1','SR','a dancing peacock in a purple skirt with its tail feathers wide open (India)'),
  'item_in_6': ('置物','in','映画のカメラとカチンコ','floor','1x1','R','an old film camera with two reels on a golden tripod and a clapperboard, no text (India)'),
+ # 宗教・儀式の 物を 入れかえた 国の景品（下の KAWARI）
+ 'item_bt_2': ('置物','bt','ターキンの模型','garden','2x2','UR','a takin on a small grassy hill (Bhutan)'),
+ 'item_va_2': ('置物','va','衛兵さんの模型','garden','2x2','LG','a Swiss Guard toy doll in front of a small round sentry box (Vatican City)'),
+ 'item_lr_2': ('置物','lr','コビトカバのかざり','wall','1x1','R','a round carved wooden plaque with the face of a baby pygmy hippo (Liberia)'),
 }
+# 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
+# 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
+KAWARI = {'item_bt_1': 'item_bt_2', 'item_va_1': 'item_va_2', 'item_lr_1': 'item_lr_2'}
+
 FURN_ITEMS = ['item_us_2', 'item_fr_2', 'item_se_2', 'item_fi_1', 'item_cl_2', 'item_cm_1', 'item_at_1', 'item_ag_1', 'item_cu_3', 'item_ca_2', 'item_tr_3', 'item_ir_1', 'item_nz_3']
 
 FURNITURE = [

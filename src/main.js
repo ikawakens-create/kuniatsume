@@ -8,6 +8,7 @@ import FLAGS from './flags.json';
 import ISL from './islands.json';
 import { polygonHull } from 'd3-polygon';
 import { initPuzzle } from './puzzle.js';
+import { kawari } from './kawari.js';
 import { initGacha } from './gacha/gacha.js';
 import { initRoom } from './room/room.js';
 
@@ -88,7 +89,7 @@ function fresh() {
   return { v: 1, coins: 0, mode: 'name', sound: true, modes: { name: m(), cap: m(), flag: m() }, seenHelp: false };
 }
 let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
+try { S = kawari(JSON.parse(localStorage.getItem(KEY))) || fresh(); } catch (e) { S = fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const M = () => S.modes[S.mode];
 const dstr = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -672,7 +673,7 @@ document.addEventListener('click', e => {
     case 'sound': S.sound = !S.sound; save(); showSettings(); break;
     case 'export': { const t = $('#io'); t.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); t.select(); try { navigator.clipboard.writeText(t.value); toast('コピーしたよ'); } catch (e) {} break; }
     case 'import': {
-      try { const d = JSON.parse(decodeURIComponent(escape(atob($('#io').value.trim())))); if (!d.modes) throw 0; S = d; S.app = 'globe'; save(); closeSheet(); pick = null; render(); redraw(); toast('読み込んだよ'); }
+      try { const d = JSON.parse(decodeURIComponent(escape(atob($('#io').value.trim())))); if (!d.modes) throw 0; S = kawari(d); S.app = 'globe'; save(); closeSheet(); pick = null; render(); redraw(); toast('読み込んだよ'); }
       catch (e) { toast('読み込めなかったよ'); } break;
     }
     case 'reset': if (confirm('ぜんぶ消して さいしょからにする？')) { S = fresh(); save(); closeSheet(); pick = null; screen = 'shop'; render(); redraw(); } break;
