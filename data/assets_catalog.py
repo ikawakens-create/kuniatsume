@@ -436,6 +436,11 @@ COUNTRY_MORE = {
  'item_br_4': ('置物','br','シュラスコ','floor','1x1','UR','three giant churrasco skewers in a brick grill (Brazil)'),
  'item_gb_5': ('置物','gb','スターゲイジーパイ','floor','1x1','UR','a fish pie with fish heads looking out of the crust (United Kingdom)'),
  'item_fr_4': ('置物','fr','クロカンブッシュ','floor','1x1','UR','a tall tower of caramel cream puffs on a cake stand (France)'),
+ 'item_cn_4': ('置物','cn','満漢全席','floor','2x1','RB','a red and gold table overflowing with a Manchu-Han imperial feast (China)'),
+ 'item_cn_5': ('置物','cn','点心のせいろ','floor','1x1','R','a steaming bamboo basket of dim sum with its lid (China)'),
+ 'item_th_4': ('置物','th','マンゴーともち米','floor','1x1','R','a plate of mango sticky rice on a banana leaf (Thailand)'),
+ 'item_id_4': ('置物','id','ナシゴレン','floor','1x1','R','nasi goreng fried rice with a fried egg on a woven plate (Indonesia)'),
+ 'item_za_4': ('置物','za','バニーチャウ','floor','1x1','R','a bunny chow, curry in a hollowed loaf of bread (South Africa)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
