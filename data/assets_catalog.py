@@ -425,6 +425,7 @@ COUNTRY_MORE = {
  'item_va_2': ('置物','va','衛兵さんの模型','garden','2x2','LG','a Swiss Guard toy doll in front of a small round sentry box (Vatican City)'),
  'item_lr_2': ('置物','lr','コビトカバのかざり','wall','1x1','R','a round carved wooden plaque with the face of a baby pygmy hippo (Liberia)'),
  'item_dm_2': ('置物','dm','マッコウクジラの親子','floor','1x1','R','a mother sperm whale and her baby on a wave (Dominica)'),
+ 'item_dm_3': ('置物','dm','わきたつ湖の模型','floor','1x1','R','a small model of the Boiling Lake with steam (Dominica)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
