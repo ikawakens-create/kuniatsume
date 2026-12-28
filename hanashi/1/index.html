@@ -126,7 +126,7 @@ const tomeru=()=>{if(ima){const [s,g]=ima;ima=null;s.onended=null;g.gain.setTarg
 function yomu(t,w){const n=++ban;if(ac)tomeru();const f=KO[kagi(t)];if(!f||!ac||!oto)return;koeY(f).then(b=>{if(n!=ban||!oto)return;if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.connect(g);g.connect(ms);mu.gain.setTargetAtTime(.13,ac.currentTime,.12);s.onended=()=>{ima=null;mu.gain.setTargetAtTime(.34,ac.currentTime,.12)};s.start();ima=[s,g];(window.KIKI??=[]).push([f,b.duration])})}
 // ===== ゲーム本体との やりとり（src/hanashi.js）=====
 // ba = どこまで 見たか（1 インド、2 エジプト、3 日本、4 おにぎり）／owari = さいごまで 見た／tojiru = あとで つづき／tobasu = とばす
-const OYA=parent!==window?parent:null,oshiraseru=(t,x={})=>OYA?.postMessage({hanashi:1,t,...x},location.origin);
+let OYA=null;try{if(parent!==window&&parent.location.origin==location.origin)OYA=parent}catch(e){}const oshiraseru=(t,x={})=>OYA?.postMessage({hanashi:1,t,...x},location.origin);
 let mita=+(location.hash.match(/ba=(\d)/)||[])[1]||0;const ba=n=>{mita=n;oshiraseru('ba',{n})};
 if(OYA)$('#yame').classList.remove('kesu');
 $('#yame').onclick=()=>{if($('#yameru'))return;const d=el('<div id=yameru><div><p>おはなしを とじる？</p><button class="bt" data-k=modoru>つづきを みる</button><button class="bt ao" data-k=tojiru>あとで みる</button><button class="bt shiro" data-k=tobasu>おはなしを とばす</button></div></div>',App);
