@@ -441,6 +441,7 @@ COUNTRY_MORE = {
  'item_th_4': ('置物','th','マンゴーともち米','floor','1x1','R','a plate of mango sticky rice on a banana leaf (Thailand)'),
  'item_id_4': ('置物','id','ナシゴレン','floor','1x1','R','nasi goreng fried rice with a fried egg on a woven plate (Indonesia)'),
  'item_za_4': ('置物','za','バニーチャウ','floor','1x1','R','a bunny chow, curry in a hollowed loaf of bread (South Africa)'),
+ 'item_nz_4': ('置物','nz','ホーキーポーキーアイス','floor','1x1','R','a glass bowl of hokey pokey ice cream with golden sponge toffee (New Zealand)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する

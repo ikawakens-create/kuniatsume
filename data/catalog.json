@@ -13967,5 +13967,26 @@
 "lamp": false,
 "artsize": 1,
 "shape": ""
+},
+{
+"id": "item_nz_4",
+"file": "item_nz_4.png",
+"kind": "置物",
+"country": "ニュージーランド",
+"name": "ホーキーポーキーアイス",
+"place": "床",
+"size": "1x1",
+"rarity": "レア",
+"note": "",
+"prompt": "a glass bowl of hokey pokey ice cream with golden sponge toffee (New Zealand). cute miniature 3D figurine, isometric 3/4 view from above at about 30 degrees, facing front-left, soft studio light from the upper left, vivid but soft pastel colors, smooth vinyl toy and clay texture, rounded friendly shapes, the whole object visible and centered, fully transparent background (PNG with alpha), no ground shadow, no text, no border, square 1024x1024.",
+"a2": "nz",
+"can": false,
+"small": true,
+"rug": false,
+"noflip": false,
+"hitotsu": false,
+"lamp": false,
+"artsize": 1,
+"shape": ""
 }
 ]
