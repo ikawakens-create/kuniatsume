@@ -11,6 +11,7 @@ import { initPuzzle } from './puzzle.js';
 import { kawari } from './kawari.js';
 import { initGacha } from './gacha/gacha.js';
 import { initRoom } from './room/room.js';
+import { initHanashi } from './hanashi.js';
 
 // ---------- 国データ ----------
 const C = new Map(); // id -> {id,a2,name,cap,reg}
@@ -553,13 +554,13 @@ function render() {
     if (m.sel === TIERS.length - 1 && owned <= 100) startBtn = `<button class="big" disabled>100か国より多く買うと あそべるよ</button>`;
     else if (need > 0) startBtn = `<button class="big" disabled>あと${need}か国 えらぶと あそべるよ</button>`;
     else startBtn = `<button class="big green" data-act="start">ゲームスタート（${tierLabel(m.sel)}）▶</button>`;
-    bot.innerHTML = `${card}
+    bot.innerHTML = `${HN.button()}${card}
       <div class="panel">
         <div class="prow"><span class="owncount"><b>${ownedIds().filter(i => !C.get(i).terr).length}</b>/196か国${terrOwned()}</span><button class="pill sm" data-act="list">📋 国リスト</button><span class="zoom"><button class="pill sm" data-act="zout">－</button><button class="pill sm" data-act="zin">＋</button></span></div>
         <div class="chips">${chips}</div>
         ${startBtn}
       </div>`;
-    if (!S.seenHelp) showHelp();
+    if (!S.seenHelp && !HN.hajimete()) showHelp();
   } else if (screen === 'quiz') {
     const q = Q.order[Q.i], c = C.get(q);
     top.innerHTML = `
@@ -668,6 +669,7 @@ document.addEventListener('click', e => {
     case 'sclose': closeSheet(); break;
     case 'settings': showSettings(); break;
     case 'help': showHelp(); break;
+    case 'hanashi': HN.open(); break;
     case 'helpok': S.seenHelp = true; save(); closeSheet(); break;
     case 'kuniquiz': S.kuniQuiz = S.kuniQuiz === false; save(); showSettings(); break;
     case 'sound': S.sound = !S.sound; save(); showSettings(); break;
@@ -685,6 +687,7 @@ document.addEventListener('click', e => {
 const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
 const GC = initGacha({ C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
 const RM = initRoom({ C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs });
+const HN = initHanashi({ C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
 if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();

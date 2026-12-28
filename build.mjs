@@ -13,8 +13,18 @@ const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const html = fs.readFileSync('src/template.html', 'utf8').replace('/*BUNDLE*/', () => js);
 fs.writeFileSync('index.html', html);
 
+// お話（hanashi/1/）: 元は src/hanashi/1.html。地図の道具と 国の名前を 入れて 書き出す
+const lib = (await esbuild.build({ entryPoints: ['src/hanashi/lib.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019' })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const DIR = 'hanashi/1/';
+const files = [...fs.readdirSync(DIR), ...fs.readdirSync(DIR + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
+const story = fs.readFileSync('src/hanashi/1.html', 'utf8').replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify(files));
+fs.writeFileSync(DIR + 'index.html', story);
+const hh = crypto.createHash('sha1').update(story);
+for (const f of files) hh.update(fs.readFileSync(DIR + f));
+const hver = hh.digest('hex').slice(0, 10);
+
 // 中身が かわったら sw.js の キャッシュ名を かえる（スマホに あたらしい版が とどく）
 const hash = crypto.createHash('sha1').update(html).update(fs.readFileSync('manifest.webmanifest')).digest('hex').slice(0, 10);
-const sw = fs.readFileSync('sw.js', 'utf8').replace(/const VERSION = '[^']*';/, `const VERSION = '${hash}';`);
+const sw = fs.readFileSync('sw.js', 'utf8').replace(/const VERSION = '[^']*';/, `const VERSION = '${hash}';`).replace(/const HANASHI = '[^']*';/, `const HANASHI = 'kuniatsume-hanashi-${hver}';`);
 fs.writeFileSync('sw.js', sw);
 console.log('index.html', (html.length / 1024).toFixed(0) + 'KB', 'version', hash);
