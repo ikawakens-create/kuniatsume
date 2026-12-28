@@ -426,6 +426,12 @@ COUNTRY_MORE = {
  'item_lr_2': ('置物','lr','コビトカバのかざり','wall','1x1','R','a round carved wooden plaque with the face of a baby pygmy hippo (Liberia)'),
  'item_dm_2': ('置物','dm','マッコウクジラの親子','floor','1x1','R','a mother sperm whale and her baby on a wave (Dominica)'),
  'item_dm_3': ('置物','dm','わきたつ湖の模型','floor','1x1','R','a small model of the Boiling Lake with steam (Dominica)'),
+ # 世界の 料理と お菓子
+ 'item_jp_4': ('置物','jp','おすし','floor','1x1','SR','three pieces of nigiri sushi on a wooden board (Japan)'),
+ 'item_it_5': ('置物','it','ピザ','floor','1x1','SR','a pizza Margherita with stretching cheese on a round wooden board (Italy)'),
+ 'item_tr_5': ('置物','tr','のびるアイス','floor','1x1','SR','a cone of stretchy dondurma ice cream in a copper stand (Turkey)'),
+ 'item_mx_4': ('置物','mx','タコス','floor','1x1','R','two tacos on a turquoise plate (Mexico)'),
+ 'item_eg_4': ('置物','eg','コシャリ','floor','1x1','R','a blue bowl of koshary with fried onions on top (Egypt)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
