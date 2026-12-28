@@ -14,13 +14,18 @@ const html = fs.readFileSync('src/template.html', 'utf8').replace('/*BUNDLE*/', 
 fs.writeFileSync('index.html', html);
 
 // お話（hanashi/1/）: 元は src/hanashi/1.html。地図の道具と 国の名前を 入れて 書き出す
-const lib = (await esbuild.build({ entryPoints: ['src/hanashi/lib.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019' })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const mkLib = async f => (await esbuild.build({ entryPoints: [f], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019' })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const lib = await mkLib('src/hanashi/lib.js'), mlib = await mkLib('src/mondai/lib.js');
 const DIR = 'hanashi/1/';
 const files = [...fs.readdirSync(DIR), ...fs.readdirSync(DIR + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
 const story = fs.readFileSync('src/hanashi/1.html', 'utf8').replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify(files));
 fs.writeFileSync(DIR + 'index.html', story);
 const hh = crypto.createHash('sha1').update(story);
 for (const f of files) hh.update(fs.readFileSync(DIR + f));
+// はじめての 問題（hanashi/mondai/）: 元は src/mondai/mondai.html。絵と 声と 地図は お話の フォルダの ものを つかう
+const mondai = fs.readFileSync('src/mondai/mondai.html', 'utf8').replace('/*LIB*/', () => mlib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim());
+fs.writeFileSync('hanashi/mondai/index.html', mondai);
+hh.update(mondai).update(fs.readFileSync('hanashi/mondai/maru.woff2'));
 const hver = hh.digest('hex').slice(0, 10);
 
 // 中身が かわったら sw.js の キャッシュ名を かえる（スマホに あたらしい版が とどく）

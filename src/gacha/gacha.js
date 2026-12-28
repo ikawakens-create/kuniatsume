@@ -15,6 +15,7 @@ import { hasOver } from '../room/pattern.js';
 import { cardArt, cardTrain } from '../room/draw.js';
 import ROOM from '../room/room.json';
 import { THEMES, gotOf } from '../room/themes.js';
+import { PRESENT } from '../annai.js';
 
 const COST1 = 110, COST10 = 1000, GASE_KAKERA = 3;
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド'];
@@ -321,7 +322,7 @@ export function initGacha(D) {
     sfxFor(best); big(best >= 4 ? RN[best] + ' はいってる！' : (best >= 3 ? 'げきレア はいってる！' : 'でたよ！'), '#ffe14d');
     await sleep(600); await waitTap(); bigOff();
     // 1つずつ（クイズは スキップしても 出す）
-    const asks = tenQuiz(plan.items);
+    const asks = plan.present ? new Set() : tenQuiz(plan.items);
     $('#gSkip').textContent = 'まとめて みる ▶▶';
     for (let i = 0; i < 10; i++) {
       const r = plan.items[i];
@@ -368,6 +369,17 @@ export function initGacha(D) {
     }
   }
 
+  // はじめての 人への プレゼント：中身の きまった 10連（1回だけ。コインも 天井の かぞえも かわらない）
+  async function present() {
+    if (busy || D.AN.d() !== 3) return;
+    busy = true; fast = false;
+    const items = PRESENT.map(id => ITEMS.find(i => i.id === id)), news = items.map(gain), rs = items.map(i => i.r), n = t => rs.filter(r => r >= t).length;
+    D.AN.go(4); // 景品と いっしょに 保存する（とちゅうで 閉じても 2回は もらえない・なくならない）
+    reset(); update(); $('#gSkip').style.display = 'none';
+    try { await runTen({ items: rs, n3: n(3), n4: n(4), good: true, pre: null, slowspin: false, cutin: null, shake: [9], blackout: false, morelight: 0, late: true, twin: false, hug: -1, gase: false, present: true }, items, news); }
+    finally { busy = false; fast = false; reset(); update(); }
+  }
+
   // ---- あつめたい へや ----
   const mark = t => FLAGS[t.mark] ? `<img src="${FLAGS[t.mark]}" alt="">` : `<i>${t.mark}</i>`;
   // その へやの まだ ない もののうち、国を 買わないと 出ない ものの 国
@@ -404,6 +416,7 @@ export function initGacha(D) {
     $('#gTenjoTxt').innerHTML = `あと <b>${left}</b>かいで げきレア いじょう かくてい`;
     $('#gTenjoBar').style.width = 100 * g.st.sinceUltra / CFG.tenjo + '%';
     $('#gKakera').textContent = 'かけら ' + g.kakera;
+    const an = busy ? '' : D.AN.gacha(); $('#gAnnai').innerHTML = an; el.classList.toggle('annaichu', !!an || (busy && D.AN.d() > 0));
     if (!busy) roomCard(); // まわして いる あいだは かえない（あけるまえに 数が ふえると、中身が わかって しまう）
     $('#gInfo').innerHTML = n ? `かった <b>${n}</b>かこくと、おうちの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
     for (const [id, cost] of [['#gB1', COST1], ['#gB10', COST10]]) {
@@ -433,10 +446,11 @@ export function initGacha(D) {
         <div id="gFx"></div><div id="gCard"></div>
         <button id="gSkip" type="button">スキップ ▶▶</button>
       </div>
-      <div class="row"><button class="btn" id="gB1" type="button">1かい まわす<small class="cost"></small></button><button class="btn main" id="gB10" type="button">10れん まわす<small class="cost"></small><small class="sr">スーパーレア↑1こ かくてい</small><span class="otoku">1かいぶん おとく！</span></button></div>
+      <div id="gAnnai"></div><div class="row"><button class="btn" id="gB1" type="button">1かい まわす<small class="cost"></small></button><button class="btn main" id="gB10" type="button">10れん まわす<small class="cost"></small><small class="sr">スーパーレア↑1こ かくてい</small><span class="otoku">1かいぶん おとく！</span></button></div>
       <div id="gInfo"></div></div><div id="gQuiz"></div><div id="gSheet"></div>`;
     $('#gRoom').onclick = () => { if (!busy) roomSheet(); };
     $('#gSheet').onclick = sheetTap;
+    $('#gAnnai').onclick = e => { if (e.target.closest('[data-present]')) present(); };
     $('#gB1').onclick = () => go(false);
     $('#gB10').onclick = () => go(true);
     $('#gSkip').onclick = e => { e.stopPropagation(); fast = true; $('#gTapme').style.display = 'none'; $('#gCutin').classList.remove('go'); [...pend].forEach(f => f()); };

@@ -71,7 +71,7 @@ export function initHanashi(D) {
       const S = D.S();
       if (box) return true;
       if (S.seenHelp || S.hanashi || Object.values(S.modes).some(m => Object.keys(m.owned).length)) return false;
-      T(); D.save(); open(); return true;
+      T(); D.hajimeru(); D.save(); open(); return true;
     },
     button() {
       const t = (D.S().hanashi || {})[1] || {};

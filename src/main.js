@@ -12,6 +12,8 @@ import { kawari } from './kawari.js';
 import { initGacha } from './gacha/gacha.js';
 import { initRoom } from './room/room.js';
 import { initHanashi } from './hanashi.js';
+import { initAnnai } from './annai.js';
+import { initMondai } from './mondai.js';
 
 // ---------- 国データ ----------
 const C = new Map(); // id -> {id,a2,name,cap,reg}
@@ -404,11 +406,12 @@ function confirmAns() {
   const q = Q.order[Q.i], ok = Q.sel === q;
   Q.done.add(q);
   if (Q.i >= Q.n) { // ふくしゅう（コイン・おぼえ度・パーフェクト判定には入らない）
+    AN.kotae(ok);
     if (ok) { sfx('ok'); pop('○ ばっちり！'); next(); }
     else { Q.phase = 'wrong'; sfx('ng'); flyTo(q, MARK.has(q) ? 3 : 1); render(); redraw(); }
     return;
   }
-  record(q, ok);
+  record(q, ok); AN.kotae(ok);
   if (ok) {
     Q.streak++; Q.earned += REWARD; S.coins += REWARD; save();
     sfx('ok'); pop(`○ せいかい ＋${REWARD}`); next();
@@ -442,6 +445,7 @@ function finish() {
     if (Q.tier === m.unlocked && m.unlocked < TIERS.length - 1) { m.unlocked++; m.sel = m.unlocked; unlocked = true; }
   }
   Q.perfect = perfect; Q.unlocked = unlocked; Q.daily = daily();
+  if (AN.d() === 2) AN.go(3);
   save(); screen = 'result'; render(); redraw();
   if (perfect) celebrate('perfect'); else sfx('end');
 }
@@ -452,7 +456,7 @@ function buy(id) {
   if (m.free > 0) m.free--;
   else if (S.coins >= nextPrice()) S.coins -= nextPrice();
   else return;
-  m.owned[id] = { t: Date.now() };
+  m.owned[id] = { t: Date.now() }; AN.kounyuu(id);
   pick = null; save(); sfx('buy'); flash('ゲット！', 'get'); render(); redraw();
 }
 
@@ -474,7 +478,7 @@ function sfx(kind) {
 }
 
 // ---------- お祝いの演出（紙吹雪と大きな文字） ----------
-function celebrate(level) {
+function celebrate(level, txt) {
   const big = level === 'perfect';
   const fx = $('#fx'), c = fx.getContext('2d');
   const w = fx.width = innerWidth, h = fx.height = innerHeight;
@@ -490,7 +494,7 @@ function celebrate(level) {
     if (t - t0 < 2800) requestAnimationFrame(step); else c.clearRect(0, 0, w, h);
   })(t0);
   const b = $('#big'); b.className = big ? 'perfect' : 'clear';
-  b.innerHTML = big ? 'パーフェクト！！<small>おめでとう！</small>' : 'クリア！';
+  b.innerHTML = txt || (big ? 'パーフェクト！！<small>おめでとう！</small>' : 'クリア！');
   void b.offsetWidth; b.classList.add('on');
   sfx(big ? 'fanfare' : 'win');
 }
@@ -523,14 +527,15 @@ function flash(msg, cls = '') { const f = $('#flash'); f.className = cls; f.text
 function render() {
   const top = $('#top'), bot = $('#bottom'), qb = $('#qbar'), sh = $('#sheet');
   if (screen === 'shop') {
-    const m = M(), owned = ownedIds().length;
+    const an = AN.globe(pick), ad = AN.d(), m = M(), owned = ownedIds().length; // ad = はじめての 案内の だん（1〜4 の あいだは、まだ つかわない ものを かくす）
     top.innerHTML = `
       <div class="row">
         <button class="pill icon" data-act="settings">⚙</button>
         ${appTabs('globe')}
         <div class="pill">${streakNow() ? `<span class="fire">🔥${streakNow()}</span>` : ''}${coin(S.coins)}</div>
       </div>`;
-    qb.innerHTML = `<div class="qrow"><div class="tabs sm">${Object.entries(MODES).map(([k, v]) => `<button class="tab ${S.mode === k ? 'on' : ''}" data-act="mode" data-v="${k}">${v}</button>`).join('')}</div>` +
+    if (ad > 0 && ad < 5) qb.innerHTML = '';
+    else qb.innerHTML = `<div class="qrow"><div class="tabs sm">${Object.entries(MODES).map(([k, v]) => `<button class="tab ${S.mode === k ? 'on' : ''}" data-act="mode" data-v="${k}">${v}</button>`).join('')}</div>` +
       (m.free > 0 ? `<div class="hint">🎁 無料あと<b>${m.free}</b>か国</div>` : '') + `</div>`;
     let card = '';
     if (pick != null) {
@@ -553,12 +558,11 @@ function render() {
     let startBtn;
     if (m.sel === TIERS.length - 1 && owned <= 100) startBtn = `<button class="big" disabled>100か国より多く買うと あそべるよ</button>`;
     else if (need > 0) startBtn = `<button class="big" disabled>あと${need}か国 えらぶと あそべるよ</button>`;
-    else startBtn = `<button class="big green" data-act="start">ゲームスタート（${tierLabel(m.sel)}）▶</button>`;
-    bot.innerHTML = `${HN.button()}${card}
+    else startBtn = ad === 2 ? '<button class="big green aosu" data-act="start">もんだいに ちょうせん！ ▶</button>' : `<button class="big green" data-act="start">ゲームスタート（${tierLabel(m.sel)}）▶</button>`;
+    bot.innerHTML = `${an || HN.button()}${card}
       <div class="panel">
         <div class="prow"><span class="owncount"><b>${ownedIds().filter(i => !C.get(i).terr).length}</b>/196か国${terrOwned()}</span><button class="pill sm" data-act="list">📋 国リスト</button><span class="zoom"><button class="pill sm" data-act="zout">－</button><button class="pill sm" data-act="zin">＋</button></span></div>
-        <div class="chips">${chips}</div>
-        ${startBtn}
+        ${ad === 2 ? startBtn : ad > 0 && ad < 5 ? '' : `<div class="chips">${chips}</div>${startBtn}`}
       </div>`;
     if (!S.seenHelp && !HN.hajimete()) showHelp();
   } else if (screen === 'quiz') {
@@ -576,13 +580,13 @@ function render() {
     else ask = `${flag(q, 'q')}<span>この国旗の国はどこ？</span>`;
     qb.innerHTML = `<div class="ask ${Q.mode}">${ask}</div>`;
     if (Q.phase === 'wrong') {
-      bot.innerHTML = `<div class="card wrong">
+      bot.innerHTML = `${AN.quiz(Q)}<div class="card wrong">
         <div class="wtitle">ざんねん！ 正解はここ</div>
         ${Q.sel != null && C.has(Q.sel) ? `<div class="picked">きみが えらんだのは ${flag(Q.sel, 'sm')}<b>${esc(C.get(Q.sel).name)}</b></div>` : ''}
         <div class="cardtop">${flag(q, 'lg')}<div><div class="cname">${esc(c.name)}</div>${capLine(c)}</div></div>
         <button class="big green" data-act="next">つぎへ ▶</button></div>`;
     } else {
-      bot.innerHTML = `<div class="panel slim">
+      bot.innerHTML = `${AN.quiz(Q)}<div class="panel slim">
         <span class="zoom"><button class="pill sm" data-act="zout">－</button><button class="pill sm" data-act="zin">＋</button></span>
         <button class="big green" data-act="ok" ${Q.sel == null || Q.phase !== 'ask' ? 'disabled' : ''}>けってい</button></div>`;
     }
@@ -596,7 +600,7 @@ function render() {
       ${Q.unlocked ? `<div class="unlock">🔓 <b>${tierLabel(Q.tier + 1)}</b> がひらいた！</div>` : (!Q.perfect ? `<div class="rnote">全問正解で 次の問題数がひらくよ</div>` : '')}
       ${Q.wrong.length ? `<div class="wlist">${Q.wrong.map(id => `<span>${flag(id, 'sm')}${esc(C.get(id).name)}</span>`).join('')}</div><div class="rnote">まちがえた国は 次のクイズでも出やすくなるよ</div>` : ''}
       ${Q.daily ? `<div class="daily">🔥 ${streakNow()}日れんぞく！ 今日のボーナス ${coin(Q.daily)}</div>` : ''}
-      <div class="rbtns"><button class="big" data-act="home">地図にもどる</button><button class="big green" data-act="again">${Q.unlocked ? tierLabel(Q.tier + 1) + 'に挑戦' : 'もう一回'}</button></div>
+      ${AN.result(Q) || `<div class="rbtns"><button class="big" data-act="home">地図にもどる</button><button class="big green" data-act="again">${Q.unlocked ? tierLabel(Q.tier + 1) + 'に挑戦' : 'もう一回'}</button></div>`}
     </div>`;
   }
   if (screen !== 'shop' && sh.dataset.kind === 'help') closeSheet();
@@ -656,7 +660,7 @@ document.addEventListener('click', e => {
       if (i > m.unlocked) { toast(`${tierLabel(i - 1)}を全問正解すると ひらくよ`); break; }
       m.sel = i; save(); render(); break;
     }
-    case 'start': startQuiz(); break;
+    case 'start': if (AN.d() === 2) MD.open(startQuiz); else startQuiz(); break; // はじめての 問題。ひらけない ときは いつもの クイズ
     case 'ok': confirmAns(); break;
     case 'next': next(); break;
     case 'pause': showPause(); break;
@@ -670,6 +674,9 @@ document.addEventListener('click', e => {
     case 'settings': showSettings(); break;
     case 'help': showHelp(); break;
     case 'hanashi': HN.open(); break;
+    case 'osusume': { const id = AN.osusume(); if (id == null) { toast('すきな くにを えらんでね'); break; } pick = id; sfx('tap'); flyTo(id, 1.4); render(); redraw(); break; }
+    case 'hint': { sfx('tap'); flyTo(Q.order[Q.i], MARK.has(Q.order[Q.i]) ? 2 : 1); toast('この ちかくに あるよ'); break; }
+    case 'annaigacha': case 'annaiheya': Q = null; screen = 'shop'; openApp(a === 'annaigacha' ? 'gacha' : 'house'); break;
     case 'helpok': S.seenHelp = true; save(); closeSheet(); break;
     case 'kuniquiz': S.kuniQuiz = S.kuniQuiz === false; save(); showSettings(); break;
     case 'sound': S.sound = !S.sound; save(); showSettings(); break;
@@ -684,11 +691,19 @@ document.addEventListener('click', e => {
   }
 });
 
+const AN = initAnnai({ C, sfx, save, S: () => S, app: v => openApp(v), mise: id => MD.mise(id) });
 const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
-const GC = initGacha({ C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
-const RM = initRoom({ C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs });
-const HN = initHanashi({ C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
+const GC = initGacha({ AN, C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
+const RM = initRoom({ AN, celebrate, C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs });
+// はじめての 問題の おわり：おぼえ度と コインを のこして、コインの 数を かえす
+function mondaiOwari(k, n) {
+  S.mode = 'name'; for (const [id, ok] of k) record(id, ok);
+  const c = n * REWARD * (n === 10 ? 2 : 1); S.coins += c; const d = daily();
+  if (AN.d() === 2) AN.go(3); save(); return c + d;
+}
+const MD = initMondai({ C, CENTER, FLAGS, S: () => S, render: () => { render(); redraw(); }, owari: mondaiOwari, gacha: () => openApp('gacha') });
+const HN = initHanashi({ hajimeru: () => AN.start(), C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
 if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();
-window.__dbg = { GC, RM, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };
+window.__dbg = { AN, MD, GC, RM, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };
