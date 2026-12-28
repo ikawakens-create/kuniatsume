@@ -32,9 +32,10 @@ export async function makePrizes() {
   const cat = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8'));
   // 7つめは、さわると 回る とびらの 部品（data/add_pair.py）が ある ときだけ
   const parts = id => { const l = ['waku', 'naka', 'omote', 'ura'].map(k => `items/${id}_${k}.webp`); return l.every(f => fs.existsSync(f)) ? [crypto.createHash('sha1').update(Buffer.concat(l.map(f => fs.readFileSync(f)))).digest('hex').slice(0, 6)] : []; };
-  const out = []; let art = 0;
+  const out = [], kawari = {}; let art = 0;
   for (const x of cat) {
     const kind = KIND[x.kind];
+    if (x.kawari) { kawari[x.id] = x.kawari; continue; } // 入れかえた 前の 景品は 出さない
     if (!kind) continue; // 季節・特別は ガチャに 出さない（プレゼント用）
     if (!names[x.id] || R[x.rarity] == null) throw new Error('景品の なまえ か レア度が ない: ' + x.id);
     const row = [x.id, names[x.id], x.a2, R[x.rarity], kind];
@@ -62,6 +63,8 @@ export async function makePrizes() {
   for (const f of fs.readdirSync('items')) if (f.endsWith('.webp') && !ids.has(f.replace(/(_yoru|_waku|_naka|_omote|_ura|_kara|_uma|_hikari|_ha|_tsuchi|_eda|_maru|_suwaru|_hane|_inko0|_inko1|_hanbun|_tojita|_hantai|_mizu|_mizuf|_hana0|_hana1)?\.webp$/, ''))) console.warn('一覧に ない 絵:', f);
   for (const t of THEMES) for (const id of t.list) if (!out.some(r => r[0] === id)) throw new Error(`テーマ「${t.name}」の 景品が data/ に ない: ${id}`);
   fs.writeFileSync('src/gacha/prizes.json', '[\n' + out.map(r => JSON.stringify(r)).join(',\n') + '\n]\n');
+  for (const n of Object.values(kawari)) if (!ids.has(n)) throw new Error('入れかえた 先の 景品が ない: ' + n);
+  fs.writeFileSync('src/gacha/kawari.json', JSON.stringify(kawari) + '\n');
   fs.writeFileSync('src/room/room.json', '{\n' + Object.entries(room).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
   console.log(`景品 ${out.length}（絵あり ${art}）`);
 }

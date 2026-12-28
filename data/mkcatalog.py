@@ -56,9 +56,12 @@ for r in rows:
     r['hitotsu']=r['id'] in ONE_SPOT
     r['lamp']=r['id'] in LAMPS
     r['artsize']=ART_SIZE.get(r['id'],1)
+    if r['id'] in KAWARI: r['kawari']=KAWARI[r['id']]; r['note']='入れかえずみ → '+KAWARI[r['id']]
     r['shape']=SHAPE_OF.get(r['id'],'box') if r['kind']=='家具' and (not r['small'] or r['id'] in SHAPE_OF) else SHAPE_OF.get(r['id'],'')
 # checks
 assert len({r['id'] for r in rows})==len(rows)
+by={r['id']:r for r in rows}
+assert all(by[a][k]==by[b][k] for a,b in KAWARI.items() for k in ('a2','place','size'))  # 置いて ある 物が そのまま かわる
 assert all(SHAPE_OF.get(i) in ('table','chest','shelf','counter','turtle','icedesk','dougu','kirikabu','yatai') for i in can)  # 物をのせられる家具は、上が平らな形
 assert (set(COUNTRY_OF)|can|set(FURN_ITEMS)|set(FLOOR_ONLY)|set(SMALL_FURN)|set(RUGS)|set(NO_FLIP)|set(SHAPE_OF)|set(ART_SIZE)|set(LAMPS))<={r['id'] for r in rows}
 allc=set(names); covered=set(MAJOR)|{k for k,v in OTHER.items() if v}

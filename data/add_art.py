@@ -50,7 +50,7 @@ def kodomo_wall(im):
     out[-82:-76] *= np.linspace(1, .93, 6)[:, None, None]
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
-WEAK = {**{'furn_%d' % n: .12 for n in range(121, 129)}, **{i: .12 for i in 'furn_bw_1 furn_tz_1 furn_ke_2 item_ke_1 item_za_2 item_ug_2 item_zm_2 item_zw_2 item_na_2'.split()}}  # もりの パンやさんと サファリ：もとの 絵の 色を のこす（ふつうは .5）
+WEAK = {**{'furn_%d' % n: .12 for n in range(121, 129)}, **{i: .12 for i in 'furn_bw_1 furn_tz_1 furn_ke_2 item_ke_1 item_za_2 item_ug_2 item_zm_2 item_zw_2 item_na_2 item_bd_1 item_az_1 item_mt_1 item_pk_1 item_mw_1 item_ls_1 item_bi_1 item_kn_1 item_vc_1 item_sl_1 item_ba_1 item_by_1 item_am_1 item_sz_1 item_xk_1 item_dj_1 item_er_1 item_sr_1 item_gw_1 item_ss_1 item_bt_2 item_va_2 item_lr_2 item_cy_1 item_cn_2 item_kr_2 item_tw_1 item_th_1 item_sg_2 item_id_3 item_np_1 item_ma_2 item_et_3 item_gr_2 item_ca_3 item_au_2 item_mn_2 item_dm_2 item_dm_3 item_jp_4 item_it_5 item_tr_5 item_mx_4 item_eg_4 item_jp_5 item_br_4 item_gb_5 item_fr_4 item_cn_4 item_cn_5 item_th_4 item_id_4 item_za_4 item_nz_4 item_tr_6 item_no_4 item_lt_2 item_ch_5 item_ph_4'.split()}}  # もりの パンやさん・サファリ・名所と名産：もとの 絵の 色を のこす（ふつうは .5）
 
 # みずべの 地面の 手前の ふち（1024x1024 の 絵の 中の 場所。左の はしから 右の はしへ）
 MIZUBE_FUCHI = [(60, 606), (98, 625), (130, 633), (150, 645), (163, 662), (172, 680), (190, 704), (212, 718), (238, 730), (262, 752), (308, 773), (340, 789), (372, 793), (408, 791), (440, 811), (470, 829), (512, 845), (560, 834), (602, 816), (647, 791), (688, 763), (762, 736), (803, 706), (858, 681), (870, 661), (912, 641), (965, 606)]
