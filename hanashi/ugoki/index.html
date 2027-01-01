@@ -59,7 +59,7 @@ function koro(i){Ba.style.background='linear-gradient(#fdeecb,#f6d59a)';const w=
   const b=el(`<div class=a style="left:0;top:0;width:${r*2}px;z-index:5">${KE}</div>`);let x=w*.16,y=top+30,vx=0,vy=0,ro=0,fx=0,kiri=0,ow=0;const gy0=SN.gy;
   fuki(yubi?'ゆびで みぎ ひだりに うごかして、けいとを リャマに とどけて！':'スマホを みぎ ひだりに かたむけて、けいとを リャマに とどけて！');
   if(yubi)drag(Ba,(dx,dy,v)=>{fx=Math.max(-1,Math.min(1,(v.clientX-App.getBoundingClientRect().left-w/2)/(w*.3)))*.55},()=>fx=0);
-  const gx0=n%2?w-10-46:56;loop(dt=>{if(ow)return false;const ax=yubi?fx:Math.max(-.7,Math.min(.7,SN.gx*1.25)),N=4;for(let s=0;s<N;s++){const d=dt/N;vx+=ax*1900*d;vy+=1250*Math.max(.3,Math.min(1,SN.gy*1.15))*d;vx*=1-.5*d;x+=vx*d;y+=vy*d;if(x<r){x=r;if(vx<-90)S.kon();vx*=-.35}if(x>w-r){x=w-r;if(vx>90)S.kon();vx*=-.35}if(y>bot-r){y=bot-r;vy=0}
+  const gx0=n%2?w-10-46:56;loop(dt=>{if(ow)return false;const ax=yubi?fx:Math.max(-.7,Math.min(.7,SN.gx*1.25)),N=4;for(let s=0;s<N;s++){const d=dt/N;vx+=ax*1150*d;vy+=850*Math.max(.3,Math.min(1,SN.gy*1.15))*d;vx*=1-.9*d;x+=vx*d;y+=vy*d;if(x<r){x=r;if(vx<-90)S.kon();vx*=-.35}if(x>w-r){x=w-r;if(vx>90)S.kon();vx*=-.35}if(y>bot-r){y=bot-r;vy=0}
       for(const [bx,by,bw,bh] of B){const px=Math.max(bx,Math.min(bx+bw,x)),py=Math.max(by,Math.min(by+bh,y)),q=Math.hypot(x-px,y-py);if(q<r&&q>0){const nx=(x-px)/q,ny=(y-py)/q,vn=vx*nx+vy*ny;x=px+nx*r;y=py+ny*r;if(vn<0){if(vn<-240){S.don();buru(18)}vx-=vn*nx*1.15;vy-=vn*ny*1.15}}}}
     ro+=vx*dt/r;b.style.transform=`translate(${x-r}px,${y-r}px) rotate(${ro}rad)`;if(y>bot-r*2.4&&Math.abs(x-gx0)<62){ow=1;ry.classList.add('pyo');owari(i,'とどいた！')}})}
 // 2 さかさま
