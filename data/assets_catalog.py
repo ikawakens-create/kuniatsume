@@ -468,6 +468,25 @@ COUNTRY_MORE = {
  'item_br_5': ('置物','br','ポン・デ・ケイジョ','floor','1x1','R','a basket of round cheese bread balls (Brazil)'),
  'item_gr_4': ('置物','gr','ギロ','floor','1x1','R','a gyros wrap in a wooden holder (Greece)'),
  'item_nl_5': ('置物','nl','ストロープワッフル','floor','1x1','R','a stroopwafel on a tulip cup (Netherlands)'),
+ 'item_vn_4': ('置物','vn','アオザイ','floor','1x1','R','an ao dai with a cone hat on a dress stand (Vietnam)'),
+ 'item_ph_5': ('置物','ph','ちょうちょの そでの ドレス','floor','1x1','SR','a terno gown with butterfly sleeves on a dress stand (Philippines)'),
+ 'item_om_3': ('置物','om','ビロードの 服','floor','1x1','R','a green velvet Dhofari gown on a dress stand (Oman)'),
+ 'item_sa_5': ('置物','sa','金の ししゅうの 服','floor','1x1','SR','a purple thobe al-nashal with gold embroidery on a T stand (Saudi Arabia)'),
+ 'item_is_2': ('置物','is','白い つのぼうしの 服','floor','1x1','SR','an old festive costume with a curled white hat (Iceland)'),
+ 'item_gt_2': ('置物','gt','ぐるぐる リボンの 服','floor','1x1','SR','a Santiago Atitlan outfit with a ribbon disc headdress (Guatemala)'),
+ 'item_pa_2': ('置物','pa','ポジェラの ドレス','floor','1x1','SR','a white gala pollera on a dress stand (Panama)'),
+ 'item_na_3': ('置物','na','うしの つのの ぼうしの 服','floor','1x1','SR','a Herero dress with a horn-shaped cloth hat (Namibia)'),
+ 'item_br_6': ('置物','br','リオの カーニバルの いしょう','floor','1x1','UR','a Rio carnival costume with a giant feather fan (Brazil)'),
+ 'item_jp_6': ('置物','jp','十二単','floor','1x1','RB','a twelve-layer junihitoe robe on a wooden rack (Japan)'),
+ 'item_cn_6': ('置物','cn','銀の つのかざりの 服','floor','1x1','UR','a Miao festival costume with silver horns (China)'),
+ 'item_mn_4': ('置物','mn','つばさの かみかざりの 服','floor','1x1','UR','an old Khalkha noblewoman costume with wing-shaped hair (Mongolia)'),
+ 'item_de_6': ('置物','de','赤い ぼんぼん ぼうしの 服','floor','1x1','SR','a Black Forest costume with a Bollenhut (Germany)'),
+ 'item_fr_6': ('置物','fr','大きな リボンの 服','floor','1x1','SR','an Alsace costume with a giant black bow (France)'),
+ 'item_mx_5': ('置物','mx','ひろがる スカートの ドレス','floor','1x1','SR','a Jalisco folk dance dress with ribbon bands (Mexico)'),
+ 'item_es_5': ('置物','es','フラメンコの ドレス','floor','1x1','SR','a red polka dot flamenco dress (Spain)'),
+ 'item_gb_7': ('置物','gb','キルトと バグパイプ','floor','1x1','SR','a Scottish kilt outfit with bagpipes (United Kingdom)'),
+ 'item_bo_3': ('置物','bo','山高ぼうと ふんわり スカートの 服','floor','1x1','R','a cholita outfit with a small bowler hat (Bolivia)'),
+ 'item_gh_2': ('置物','gh','ケンテの 服','floor','1x1','R','a kente cloth robe (Ghana)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
@@ -751,7 +770,7 @@ CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'fu
 FLOOR_ONLY = ['item_' + x for x in (
     'us_3 id_3 ma_3 ng_2 th_2 gh_1 sc_1 '                       # クッション
     'cn_2 gb_2 it_3 kr_3 br_4 gb_5 fr_4 tr_6 no_4 lt_2 ch_5 de_5 za_2 dk_2 mt_1 hn_1 fm_1 co_1 gw_1 '   # 大きいもの・背の高いもの
-    'kr_2 tt_1 cg_1 '                                           # 服のマネキン
+    'kr_2 tt_1 cg_1 vn_4 ph_5 om_3 sa_5 is_2 gt_2 pa_2 na_3 br_6 jp_6 cn_6 mn_4 de_6 fr_6 mx_5 es_5 gb_7 bo_3 gh_2 '                                           # 服のマネキン
     'mx_3 gr_3 my_3 lb_1 so_1 st_1 '                            # 木と鉢
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
     'mw_1 pw_1 '
@@ -768,7 +787,7 @@ NO_FLIP = ['furn_15', 'furn_16', 'item_de_2', 'furn_08', 'furn_105']
 LAMPS = 'furn_bw_1 furn_tz_1 furn_ke_2 furn_07 furn_19 furn_47 furn_58 furn_66 furn_68 furn_72 furn_77 furn_81 furn_85 furn_86 furn_94 furn_95 furn_96 furn_99 furn_104 furn_105 furn_109 furn_115 furn_121 furn_122 furn_124 furn_cl_1 furn_ph_1 furn_ru_1 item_cn_3 item_ca_2 item_tr_2 item_sa_2 item_at_3 item_no_2 item_dk_3 item_pl_3 item_ma_1 item_vn_2 item_sg_3 item_ae_2 item_is_1 item_ly_1 item_az_1'.split()
 # 家具の「仮の絵」の形（書いていない家具は 箱の形）
 # 本物の絵を、ふつうより 小さく・大きく 出すもの（倍率）。ほかの物と ならべて 大きさが おかしいときに 使う
-ART_SIZE = {'item_ph_4': .8, 'item_gr_4': .72, 'item_pk_1': 1.35, 'item_am_1': 1.35, 'item_in_1': 1.3285, 'item_in_2': 1.368, 'item_in_3': 1.083, 'item_in_4': 1.333, 'item_in_5': 1.281, 'furn_in_2': 1.0985, 'furn_uy_1': .69, 'furn_pe_2': 1.04, 'furn_py_1': .93, 'furn_gy_1': 1.08, 'furn_ar_2': 1.62, 'furn_bw_1': 1.24, 'item_za_2': 1.62, 'furn_ke_2': .92, 'item_na_2': .7, 'item_zm_2': 1.15, 'item_ke_1': .7, 'item_ug_2': .86, 'furn_124': 1.12, 'furn_125': .64, 'furn_126': 1.12, 'furn_127': 1.12, 'furn_128': .68, 'furn_121': 1.52, 'furn_122': 1.06, 'furn_123': 1, 'furn_119': .84, 'furn_120': 1.5, 'furn_116': .97, 'furn_118': 1.12, 'furn_114': 1.305, 'furn_115': .9, 'furn_117': 1, 'furn_109': .78, 'furn_110': 1.32, 'furn_111': .85, 'furn_112': .79, 'furn_113': .98, 'furn_107': 2.165, 'furn_104': 1.309, 'furn_106': .816, 'furn_108': .956, 'furn_96': 1.25, 'furn_99': 1.03, 'furn_100': 1.12, 'furn_102': .88, 'furn_103': .74, 'furn_95': 1.28, 'furn_97': 1.12, 'furn_98': 1.08, 'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
+ART_SIZE = {'item_jp_6': 1.25, 'item_ph_4': .8, 'item_gr_4': .72, 'item_pk_1': 1.35, 'item_am_1': 1.35, 'item_in_1': 1.3285, 'item_in_2': 1.368, 'item_in_3': 1.083, 'item_in_4': 1.333, 'item_in_5': 1.281, 'furn_in_2': 1.0985, 'furn_uy_1': .69, 'furn_pe_2': 1.04, 'furn_py_1': .93, 'furn_gy_1': 1.08, 'furn_ar_2': 1.62, 'furn_bw_1': 1.24, 'item_za_2': 1.62, 'furn_ke_2': .92, 'item_na_2': .7, 'item_zm_2': 1.15, 'item_ke_1': .7, 'item_ug_2': .86, 'furn_124': 1.12, 'furn_125': .64, 'furn_126': 1.12, 'furn_127': 1.12, 'furn_128': .68, 'furn_121': 1.52, 'furn_122': 1.06, 'furn_123': 1, 'furn_119': .84, 'furn_120': 1.5, 'furn_116': .97, 'furn_118': 1.12, 'furn_114': 1.305, 'furn_115': .9, 'furn_117': 1, 'furn_109': .78, 'furn_110': 1.32, 'furn_111': .85, 'furn_112': .79, 'furn_113': .98, 'furn_107': 2.165, 'furn_104': 1.309, 'furn_106': .816, 'furn_108': .956, 'furn_96': 1.25, 'furn_99': 1.03, 'furn_100': 1.12, 'furn_102': .88, 'furn_103': .74, 'furn_95': 1.28, 'furn_97': 1.12, 'furn_98': 1.08, 'furn_27': .75, 'furn_30': 1.5, 'furn_03': .78, 'furn_08': .7, 'item_jp_3': 1.4, 'furn_15': .85, 'furn_37': 1.15, 'furn_42': .7, 'furn_43': 1.2, 'furn_45': 1.1, 'furn_47': 1.2, 'furn_48': 1.2, 'furn_51': 1.8, 'furn_58': .85, 'furn_62': .95, 'furn_63': .52, 'furn_64': .5, 'furn_65': 1.2, 'furn_66': 1.2, 'furn_67': 1.15, 'furn_70': .95, 'furn_71': .92, 'furn_73': .92, 'furn_75': .92, 'furn_76': .92, 'item_fr_3': .62, 'furn_77': 1.22, 'furn_78': .84, 'furn_80': .94, 'furn_79': .86, 'furn_81': 1.15, 'furn_82': .66, 'furn_83': .8, 'furn_85': 1.4, 'furn_86': .88, 'furn_88': 1.22, 'furn_89': .93, 'furn_90': .93, 'furn_91': .92, 'furn_92': .95, 'furn_93': .88, 'furn_94': .58}  # ベンチ（家のドアより高く見えた）、にわの木、きのいす（たんすと同じ高さに見えた）、ちきゅうぎ（ベッドくらい大きく見えた）、こいのぼり（縦長で小さく見えた）、かべの とけい（まどと同じくらい大きく見えた）、れいぞうこ（コンロと同じ高さに見えた）、トースター（カウンターの上で大きすぎた）、クレーンゲーム・ポップコーン・ネオンの かんばん（ゲームセンターの 主役なのに 小さく見えた）、ティラノの ほね（部屋の 主役なのに 小さく見えた）、プテラノドン（つばさが広くて 小さく見えた）、かざんの ランプ（ソファより 大きく見えた）、ダイナーの カウンター（2マスの 長さに 合わせた）、まるいすと ミルクシェイク（カウンターに 合わせた）、オープンカーの ソファと ハンバーガーの ネオン（主役と 目じるしなのに 小さく見えた）、ガソリンの きかい（車より 背が 高く 見えるように）
 SHAPES = {
     'chair': 'furn_03 item_fi_1 item_cm_1 furn_in_1 furn_mx_1 furn_ar_1 furn_za_1 furn_no_1 furn_dk_1 furn_ie_1 furn_eg_1 furn_ng_1 furn_pe_1',
     'sofa': 'item_us_2 item_se_2 furn_01 furn_31 furn_34 furn_50 furn_tr_1 furn_sa_1 furn_at_1 furn_th_1 furn_ae_1 furn_cu_1 furn_nz_1',
