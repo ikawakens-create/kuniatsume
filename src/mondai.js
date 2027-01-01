@@ -8,7 +8,7 @@ import { KANA } from './gacha/kana.js';
 const URL_ = 'hanashi/mondai/index.html';
 const OHANASHI = [356, 818, 392]; // お話で あった 国。はじめから「ふくしゅう」に 出る
 // 食べもの（ごほうびで ぱくっと 食べる）・生きもの・のりもの。ほかは「ジャーン」と 出る
-const TABE = 'jp_4 jp_5 us_4 fr_3 fr_4 cn_4 cn_5 ca_4 ru_4 in_3 br_4 au_4 kr_4 mx_4 id_4 sa_3 za_4 es_3 be_2 at_2 se_4 pl_2 eg_4 ma_2 et_4 th_4 vn_3 tw_1 it_5 ch_5 gb_5 gb_6 pt_5 de_5 tr_5 tr_6 nz_4 no_4 lt_2 ph_4 sn_2 jm_2 ar_4 fj_2'.split(' ');
+const TABE = 'jp_4 jp_5 us_4 fr_3 fr_4 cn_4 cn_5 ca_4 ru_4 in_3 br_4 au_4 kr_4 mx_4 id_4 sa_3 za_4 es_3 be_2 at_2 se_4 pl_2 eg_4 ma_2 et_4 th_4 vn_3 tw_1 it_5 ch_5 gb_5 gb_6 pt_5 de_5 tr_5 tr_6 nz_4 no_4 lt_2 ph_4 sn_2 jm_2 ar_4 fj_2 ae_5 ir_3 ma_4'.split(' ');
 const IKIMONO = 'cn_2 ca_3 au_2 ke_1 sa_4 za_2 vc_1 ug_2 zm_2 na_2 bo_2 co_4 ve_2 cl_4 ec_2 qa_2 il_2 bt_2 lr_2 dm_2 se_3'.split(' ');
 const NORIMONO = 'th_1 bd_1 kn_1'.split(' ');
 const TSUKAWANAI = 'in_6 eg_3 ru_1 br_1 ir_2 sy_2 am_1 sl_1'.split(' '); // 国と むすびつきにくい もの・しんこうの もの
