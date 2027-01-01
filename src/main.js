@@ -696,7 +696,7 @@ document.addEventListener('click', e => {
 
 const AN = initAnnai({ C, sfx, save, S: () => S, app: v => openApp(v), mise: id => MD.mise(id) });
 const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
-const GC = initGacha({ AN, C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
+const GC = initGacha({ AN, heya: () => openApp('house'), C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
 const RM = initRoom({ AN, celebrate, C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs });
 // はじめての 問題の おわり：おぼえ度と コインを のこして、コインの 数を かえす
 function mondaiOwari(k, n) {

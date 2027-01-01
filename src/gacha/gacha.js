@@ -16,6 +16,7 @@ import { cardArt, cardTrain } from '../room/draw.js';
 import ROOM from '../room/room.json';
 import { THEMES, gotOf } from '../room/themes.js';
 import { PRESENT } from '../annai.js';
+import { hajimete10 } from './hajimete10.js';
 
 const COST1 = 110, COST10 = 1000, GASE_KAKERA = 3;
 const RN = ['ノーマル', 'レア', 'スーパーレア', 'げきレア', 'にじいろ', 'ちょう×3レア', 'ダイヤモンド'];
@@ -322,7 +323,7 @@ export function initGacha(D) {
     sfxFor(best); big(best >= 4 ? RN[best] + ' はいってる！' : (best >= 3 ? 'げきレア はいってる！' : 'でたよ！'), '#ffe14d');
     await sleep(600); await waitTap(); bigOff();
     // 1つずつ（クイズは スキップしても 出す）
-    const asks = plan.present ? new Set() : tenQuiz(plan.items);
+    const asks = tenQuiz(plan.items);
     $('#gSkip').textContent = 'まとめて みる ▶▶';
     for (let i = 0; i < 10; i++) {
       const r = plan.items[i];
@@ -373,11 +374,13 @@ export function initGacha(D) {
   async function present() {
     if (busy || D.AN.d() !== 3) return;
     busy = true; fast = false;
-    const items = PRESENT.map(id => ITEMS.find(i => i.id === id)), news = items.map(gain), rs = items.map(i => i.r), n = t => rs.filter(r => r >= t).length;
-    D.AN.go(4); // 景品と いっしょに 保存する（とちゅうで 閉じても 2回は もらえない・なくならない）
+    const items = PRESENT.map(id => ITEMS.find(i => i.id === id));
+    items.forEach(gain); D.AN.go(4); // 景品と いっしょに 保存する（とちゅうで 閉じても 2回は もらえない・なくならない）
     reset(); update(); $('#gSkip').style.display = 'none';
-    try { await runTen({ items: rs, n3: n(3), n4: n(4), good: true, pre: null, slowspin: false, cutin: null, shake: [9], blackout: false, morelight: 0, late: true, twin: false, hug: -1, gase: false, present: true }, items, news); }
+    let ok = false;
+    try { await hajimete10(el, { items, prizeSVG, sound: D.S().sound }); ok = true; } catch (e) { console.warn(e); }
     finally { busy = false; fast = false; reset(); update(); }
+    if (ok && el.classList.contains('on')) D.heya();
   }
 
   // ---- あつめたい へや ----
