@@ -26,6 +26,8 @@ for (const f of files) hh.update(fs.readFileSync(DIR + f));
 const mondai = fs.readFileSync('src/mondai/mondai.html', 'utf8').replace('/*LIB*/', () => mlib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim());
 fs.writeFileSync('hanashi/mondai/index.html', mondai);
 hh.update(mondai).update(fs.readFileSync('hanashi/mondai/maru.woff2'));
+// ためす ページ（hanashi/ugoki/・hanashi/mihon3/）も、中身が かわったら スマホに とどく ように 名前に 入れる
+for (const d of ['hanashi/ugoki/', 'hanashi/mihon3/']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (fs.statSync(d + f).isFile()) hh.update(fs.readFileSync(d + f));
 const hver = hh.digest('hex').slice(0, 10);
 
 // 中身が かわったら sw.js の キャッシュ名を かえる（スマホに あたらしい版が とどく）
