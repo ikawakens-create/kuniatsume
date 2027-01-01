@@ -209,6 +209,7 @@ export function initRoom(D) {
     card();
     function card() { box.innerHTML = `<div class="kc"><img src="${D.FLAGS[t.kuni]}" alt=""><h3>${KANA[t.kuni] || c.name}</h3><p>${item(w.no(t.kuni)).name}</p>${w.hitokoto ? `<p class="hk">${w.hitokoto[t.kuni]}</p>` : ''}<button type="button" class="nx" data-do="nclose">とじる</button></div>`; box.classList.add('on'); }
   }
+  let annaiMate = false; // へやが できた おいわいの あいだ
   let matteru = 0; const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches; // matteru = 動きの あとで カードを 出す しるし
   // 新しく 当たった 物が 光って 出る（iro の 庭だけ）。見た 物は S.garden.mita = { 庭: [景品] } に のこす
   let deru = null;
@@ -412,7 +413,7 @@ export function initRoom(D) {
     el.classList.toggle('edit', edit); el.classList.toggle('book', view === 'book'); el.classList.toggle('kawa', inGarden() && !!jimen()); el.classList.toggle('kikyu', inGarden() && !edit && !!niwa().kimari); el.classList.toggle('sora', inGarden() && !!niwa().iro); el.classList.toggle('matsuri', inGarden() && !edit && !!jimen() && jimen().matsuri(...got())); if (view !== 'book') hani();
     head();
     $('#rFoot').innerHTML = edit ? '<div id="rTray"></div>' : any ? (view !== 'book' && store().back ? '<div class="rback"><button type="button" data-do="undress">↩ もとに もどす</button><button type="button" data-do="keep">✔ これで いい</button></div>' : '') + '<button type="button" class="rgo" data-do="edit">もようがえ</button>' : '<div class="rhint rbig">ガチャで あてた ものを かざれるよ</div><button type="button" class="rgo" data-act="app" data-v="gacha">ガチャへ いく</button>';
-    const an = view === 'room' ? D.AN.heya(edit) : ''; if (an) $('#rFoot').innerHTML = an;
+    const an = annaiMate ? '<div class="amachi"></div>' : view === 'room' ? D.AN.heya(edit, D.AN.d() === 4 ? annaiKado() : '') : ''; if (an) $('#rFoot').innerHTML = an;
     if (edit) pickLight = false;
     lightButton(); niwaButton();
     if (view === 'book') return stage();
@@ -448,16 +449,23 @@ export function initRoom(D) {
     delete r.off; // 外の ものは ぜんぶ 出す
     D.save(); setView(g ? 'garden' : 'room'); if (g) scene(); D.sfx('win'); update();
   }
-  // はじめての 案内：もらった 8こを、1つずつ ならべて 見せる。そろった ごほうびも いっしょに わたす
-  function annaiKazaru() {
-    if (D.AN.d() !== 4) return;
-    const S = D.S(), t = THEMES.find(x => x.id === HEYA), had = store().list.length > 0;
-    D.AN.go(5); dress(HEYA); if (!had) delete store().back;
-    if (!S.theme || typeof S.theme !== 'object' || Array.isArray(S.theme)) S.theme = {};
-    for (const [n, c] of t.prizes) if (reached(t, n, count) && !taken(S, HEYA).includes(n)) { S.theme[HEYA] = [...taken(S, HEYA), n]; S.coins += c; }
-    D.save(); update();
-    el.classList.add('annaidon'); [...$('#rObjs').children].forEach((g, i) => { g.style.animationDelay = .5 + i * .28 + 's'; setTimeout(() => D.sfx('tap'), 500 + i * 280); });
-    setTimeout(() => { el.classList.remove('annaidon'); if (el.classList.contains('on')) D.celebrate('perfect', 'できた！<small>きみの おへや</small>'); }, 900 + $('#rObjs').children.length * 280);
+  // はじめての 案内：もらった 8こを、さわった じゅんに 1つずつ おいて いく（おいた ものは すぐ 保存する）
+  const heyaNo = () => THEMES.find(x => x.id === HEYA), oita = id => { const r = D.S().room; return r.wall === id || r.floor === id || r.list.some(p => p.id === id); };
+  const annaiKado = () => `<div class="akado">${heyaNo().list.map(id => `<button type="button" data-do="annaioku" data-kado="${id}"${oita(id) ? ' disabled' : ''} aria-label="${item(id).name}">${oita(id) ? '<i>✓</i>' : pic(id, 'ak')}</button>`).join('')}</div>`;
+  function annaiOku(id) {
+    const S = D.S(), t = heyaNo(), r = S.room; if (D.AN.d() !== 4 || !t.list.includes(id) || oita(id) || count(id) < 1) return;
+    if (id === t.wall || id === t.floor) r[id === t.wall ? 'wall' : 'floor'] = id;
+    else {
+      const ato = new Set([...r.list.map(p => p.id), id]), l = arrange({ ...t, more: [] }, x => ato.has(x) ? free(false)(x) : 0, roomMeta, (p, m, l) => canPut(p, m, l, ROOM_G), (x, n, f, m, l) => spots(x, n, f, m, l, ROOM_G));
+      r.list = [...l, ...r.list.filter(p => !l.some(q => q.id === p.id))];
+    }
+    const nokori = t.list.filter(x => !oita(x)).length; if (!nokori) D.AN.go(5);
+    if (!nokori) {
+      if (!S.theme || typeof S.theme !== 'object' || Array.isArray(S.theme)) S.theme = {};
+      for (const [n, c] of t.prizes) if (reached(t, n, count) && !taken(S, HEYA).includes(n)) { S.theme[HEYA] = [...taken(S, HEYA), n]; S.coins += c; }
+      annaiMate = true; setTimeout(() => { if (el.classList.contains('on')) D.celebrate('perfect', 'できた！<small>きみの おへや</small>'); }, 700); setTimeout(() => { annaiMate = false; if (el.classList.contains('on')) update(); }, 2900);
+    }
+    D.save(); D.sfx(nokori ? 'get' + (9 - nokori) : 'win'); update(); const p = r.list.find(p => p.id === id); if (p) pop(p);
   }
   function undress() {
     const r = store(), b = r.back; delete r.back; for (const k of PARTS) delete r[k];
@@ -596,7 +604,7 @@ export function initRoom(D) {
       case 'keep': delete store().back; D.save(); D.sfx('ok'); update(); break;
       case 'edit': stopDoor(); edit = true; cur = null; D.sfx('tap'); update(); break;
       case 'done': edit = false; cur = null; D.sfx('win'); update(); if (D.AN.d() === 5) setTimeout(D.AN.owari, 900); break;
-      case 'annaikazaru': annaiKazaru(); break;
+      case 'annaioku': annaiOku(b.dataset.kado); break;
       case 'annaiowari': D.AN.owari(); break;
       case 'ok': D.sfx('tap'); choose(null); break;
       case 'put': putAway(); break;

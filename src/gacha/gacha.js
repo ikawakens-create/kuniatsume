@@ -416,7 +416,7 @@ export function initGacha(D) {
     $('#gTenjoTxt').innerHTML = `あと <b>${left}</b>かいで げきレア いじょう かくてい`;
     $('#gTenjoBar').style.width = 100 * g.st.sinceUltra / CFG.tenjo + '%';
     $('#gKakera').textContent = 'かけら ' + g.kakera;
-    const an = busy ? '' : D.AN.gacha(); $('#gAnnai').innerHTML = an; el.classList.toggle('annaichu', !!an || (busy && D.AN.d() > 0));
+    const an = D.AN.gacha(busy); $('#gAnnai').innerHTML = an; el.classList.toggle('annaichu', !!an);
     if (!busy) roomCard(); // まわして いる あいだは かえない（あけるまえに 数が ふえると、中身が わかって しまう）
     $('#gInfo').innerHTML = n ? `かった <b>${n}</b>かこくと、おうちの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
     for (const [id, cost] of [['#gB1', COST1], ['#gB10', COST10]]) {

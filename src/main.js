@@ -457,7 +457,7 @@ function buy(id) {
   else if (S.coins >= nextPrice()) S.coins -= nextPrice();
   else return;
   m.owned[id] = { t: Date.now() }; AN.kounyuu(id);
-  pick = null; save(); sfx('buy'); flash('ゲット！', 'get'); render(); redraw();
+  pick = null; save(); sfx(AN.d() === 1 ? 'get' + Math.min(9, ownedIds().length - 1) : 'buy'); flash('ゲット！', 'get'); render(); redraw();
 }
 
 // ---------- 音 ----------
@@ -466,7 +466,7 @@ function sfx(kind) {
   if (!S.sound) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const seq = { ding: [[988, .1], [784, .2]], buzz: [[150, .28]], fanfare: [[523, .12], [523, .12], [523, .12], [659, .32], [587, .12], [659, .12], [784, .55]], tap: [[660, .05]], ok: [[784, .09], [1047, .14]], ng: [[220, .18], [180, .2]], buy: [[880, .07], [1320, .1]], win: [[523, .1], [659, .1], [784, .1], [1047, .25]], end: [[523, .12], [440, .2]] }[kind];
+    const seq = { ding: [[988, .1], [784, .2]], buzz: [[150, .28]], fanfare: [[523, .12], [523, .12], [523, .12], [659, .32], [587, .12], [659, .12], [784, .55]], tap: [[660, .05]], ok: [[784, .09], [1047, .14]], ng: [[220, .18], [180, .2]], buy: [[880, .07], [1320, .1]], win: [[523, .1], [659, .1], [784, .1], [1047, .25]], end: [[523, .12], [440, .2]] }[kind] || [0, 1.25, 1.5].map(k => [[523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319][+kind.slice(3)] * (k || 1), .1]); // get0〜get9 = えらぶ たびに 高く なる
     let t = AC.currentTime;
     for (const [f, d] of seq) {
       const o = AC.createOscillator(), g = AC.createGain();
@@ -534,7 +534,7 @@ function render() {
         ${appTabs('globe')}
         <div class="pill">${streakNow() ? `<span class="fire">🔥${streakNow()}</span>` : ''}${coin(S.coins)}</div>
       </div>`;
-    if (ad > 0 && ad < 5) qb.innerHTML = '';
+    if (ad > 0 && ad < 9) qb.innerHTML = '';
     else qb.innerHTML = `<div class="qrow"><div class="tabs sm">${Object.entries(MODES).map(([k, v]) => `<button class="tab ${S.mode === k ? 'on' : ''}" data-act="mode" data-v="${k}">${v}</button>`).join('')}</div>` +
       (m.free > 0 ? `<div class="hint">🎁 無料あと<b>${m.free}</b>か国</div>` : '') + `</div>`;
     let card = '';
@@ -546,7 +546,8 @@ function render() {
       else if (m.free > 0) btn = `<button class="buy" data-act="buy">無料でえらぶ</button>`;
       else if (S.coins >= pr) btn = `<button class="buy" data-act="buy">${coin(pr)} 買う</button>`;
       else btn = `<button class="buy" disabled>${coin(pr)} たりない</button>`;
-      card = `<div class="card mini">
+      if (ad === 1) card = `<div class="card mini">${flag(pick, 'sm2')}<div class="cinfo"><div class="cname">${esc(AN.na(pick))}</div></div>${own ? '<div class="owned">✓</div>' : '<button class="buy" data-act="buy">えらぶ！</button>'}</div>`;
+      else card = `<div class="card mini">
         ${flag(pick, 'sm2')}<div class="cinfo"><div class="cname ${c.name.length > 8 ? 'long' : ''}">${c.terr ? '<span class="tbadge">地域</span>' : ''}${esc(c.name)}</div>${capLine(c)}</div>
         ${btn}</div>`;
     }
@@ -561,8 +562,8 @@ function render() {
     else startBtn = ad === 2 ? '<button class="big green aosu" data-act="start">もんだいに ちょうせん！ ▶</button>' : `<button class="big green" data-act="start">ゲームスタート（${tierLabel(m.sel)}）▶</button>`;
     bot.innerHTML = `${an || HN.button()}${card}
       <div class="panel">
-        <div class="prow"><span class="owncount"><b>${ownedIds().filter(i => !C.get(i).terr).length}</b>/196か国${terrOwned()}</span><button class="pill sm" data-act="list">📋 国リスト</button><span class="zoom"><button class="pill sm" data-act="zout">－</button><button class="pill sm" data-act="zin">＋</button></span></div>
-        ${ad === 2 ? startBtn : ad > 0 && ad < 5 ? '' : `<div class="chips">${chips}</div>${startBtn}`}
+        <div class="prow"><span class="owncount"><b>${ownedIds().filter(i => !C.get(i).terr).length}</b>/196${ad > 0 && ad < 9 ? 'かこく' : 'か国'}${terrOwned()}</span><button class="pill sm" data-act="list">📋 ${ad > 0 && ad < 9 ? 'くに' : '国'}リスト</button><span class="zoom"><button class="pill sm" data-act="zout">－</button><button class="pill sm" data-act="zin">＋</button></span></div>
+        ${ad === 2 ? startBtn : ad > 0 && ad < 9 ? '' : `<div class="chips">${chips}</div>${startBtn}`}
       </div>`;
     if (!S.seenHelp && !HN.hajimete()) showHelp();
   } else if (screen === 'quiz') {
@@ -676,6 +677,8 @@ document.addEventListener('click', e => {
     case 'hanashi': HN.open(); break;
     case 'osusume': { const id = AN.osusume(); if (id == null) { toast('すきな くにを えらんでね'); break; } pick = id; sfx('tap'); flyTo(id, 1.4); render(); redraw(); break; }
     case 'hint': { sfx('tap'); flyTo(Q.order[Q.i], MARK.has(Q.order[Q.i]) ? 2 : 1); toast('この ちかくに あるよ'); break; }
+    case 'annaiwakatta': AN.go(9); sfx('tap'); render(); break;
+    case 'annaiglobe': openApp('globe'); break;
     case 'annaigacha': case 'annaiheya': Q = null; screen = 'shop'; openApp(a === 'annaigacha' ? 'gacha' : 'house'); break;
     case 'helpok': S.seenHelp = true; save(); closeSheet(); break;
     case 'kuniquiz': S.kuniQuiz = S.kuniQuiz === false; save(); showSettings(); break;
