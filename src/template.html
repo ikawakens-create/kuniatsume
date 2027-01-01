@@ -74,7 +74,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .daily{background:#fff1e6;border-radius:12px;padding:8px 14px;font-weight:700;color:#c2410c}
 .fire{font-size:13px;color:#ea580c;margin-right:2px}
 .pill.prog.rev{color:#c2410c}
-#flash.get{color:#f59e0b;font-size:44px}
+#flash.get{color:#e8710a;font-size:44px}
 .stars{color:#f5a400;letter-spacing:1px}.stars em{color:#ddd;font-style:normal}
 .card.wrong .wtitle{font-weight:800;color:#dc2626;font-size:17px}
 .card.result{margin-bottom:12vh;text-align:center;align-items:center;padding:18px}
@@ -89,7 +89,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 @keyframes pp{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 #toast{z-index:20;position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
-#flash{position:fixed;left:0;right:0;top:42%;text-align:center;font-size:54px;font-weight:900;color:#16a34a;-webkit-text-stroke:2px #fff;text-shadow:0 4px 16px #0006;opacity:0;pointer-events:none}
+#flash{position:fixed;left:0;right:0;top:42%;text-align:center;font-size:54px;font-weight:900;color:#16a34a;-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:0 4px 16px #0006;opacity:0;pointer-events:none}
 #flash.on{animation:pop .75s ease-out}
 @keyframes pop{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 #sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:10}
@@ -104,6 +104,11 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .sset textarea{width:100%;height:70px;font-size:11px;border:1px solid #ddd;border-radius:10px;padding:6px}
 .help h3{margin:4px 0 6px;font-size:19px}.help p{margin:6px 0;font-size:15px;line-height:1.55}.help .small{font-size:12px;color:#666}
 .help .big{margin-top:8px}
+#hanashi,#mondai{position:fixed;inset:0;z-index:60;background:#3a2415;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#hanashi iframe,#mondai iframe{position:relative;display:block;width:100%;height:100%;border:0;background:#3a2415}
+.hmachi{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;font-weight:700}.hmachi img{width:120px}.hmachi p{margin:0}.hmachi .big{width:160px;padding:9px;font-size:15px}
+.hbtn{align-self:flex-start;display:grid;justify-items:center;padding:0;background:none}.hbtn img{width:58px;filter:drop-shadow(0 3px 5px #0006)}.hbtn span{margin-top:-3px;position:relative;background:#f57d1a;color:#fff;border:2px solid #fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 6px #0004}
+.hget{text-align:center}.hkuni{display:flex;justify-content:center;gap:14px;margin:14px 0}.hkuni>div{display:grid;justify-items:center;gap:6px;font-size:15px}
 #puz{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;background:#dff6fb radial-gradient(circle,#fff 5px,transparent 6px) 0 0/34px 34px;user-select:none;-webkit-user-select:none}
 #puz.on{display:flex}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 10px 6px;min-height:52px}
@@ -200,6 +205,30 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 .rtitle{font-family:'KuniRound',system-ui,sans-serif;font-weight:900}
 .pres{z-index:10}
 .ptitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle.long{font-size:15px}
+/* はじめての 案内（くにゃんと ふきだし） */
+.annai{display:flex;align-items:flex-end;gap:2px;pointer-events:none;width:100%}.annai>img{width:84px;flex:none;filter:drop-shadow(0 3px 5px #0006);animation:akun .35s cubic-bezier(.3,1.7,.5,1)}
+@keyframes akun{0%{transform:translateY(16px) scale(.9,1.06)}100%{transform:none}}
+.afuki{position:relative;flex:1;min-width:0;background:#fffdf6;border:3px solid #9a6a3c;border-radius:18px;padding:9px 12px;margin:0 0 10px 8px;color:#4a2f18;font-weight:800;font-size:15.5px;line-height:1.45;text-align:left;display:flex;flex-wrap:wrap;gap:7px;box-shadow:0 3px 10px #0004;pointer-events:auto}
+.afuki:before{content:'';position:absolute;left:-10px;bottom:20px;width:14px;height:14px;background:#fffdf6;border:solid #9a6a3c;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.afuki p{margin:0;width:100%;word-break:keep-all;overflow-wrap:anywhere}.afuki b{color:#e2580c;font-size:1.15em}
+.abtn{flex:1 1 auto;padding:9px 12px;border-radius:12px;background:linear-gradient(#ff9a3d,#f57d1a);color:#fff;font-weight:900;font-size:15px;box-shadow:0 3px 0 #b8540a;white-space:nowrap}.abtn.usui{background:#f1e4cf;color:#6b4420;box-shadow:0 3px 0 #d3bc97}.abtn:active{transform:translateY(2px)}
+.abtn.oo,.aosu{animation:aosu 1.1s infinite}.abtn.oo{width:100%;font-size:17px;padding:11px}@keyframes aosu{50%{transform:scale(1.035);filter:brightness(1.1)}}
+.amono{float:right;width:74px;margin:-4px -4px 0 6px;text-align:center;animation:adon2 .5s cubic-bezier(.3,1.8,.5,1)}.amono svg,.amono img{display:block;width:100%;max-height:64px;filter:drop-shadow(0 3px 3px #0003)}.amono small{display:block;font-size:10.5px;line-height:1.2;color:#8a5a33}@keyframes adon2{0%{transform:scale(.1) rotate(-20deg)}}
+.adots{display:flex;clear:both;gap:4px;padding-top:8px}.adots i{flex:1;max-width:17px;aspect-ratio:1;border-radius:50%;background:#eadbc2;box-shadow:inset 0 1px 2px #0002}.adots i.on{background:radial-gradient(circle at 35% 30%,#b9f0a0,#3fa62d)}
+.annai.qz>img{width:66px}.annai.qz .afuki{padding:6px 10px;font-size:14px;align-items:center;flex-wrap:nowrap;margin-bottom:6px}.annai.qz .abtn{flex:none;padding:6px 12px;font-size:13px}.annai.qz .afuki p{width:auto;flex:1}
+.card.result .annai{margin-top:4px}
+#gacha.annaichu .row,#gacha.annaichu #gInfo,#gacha.annaichu #gRoom{display:none}#gacha.annaichu #gStage{width:min(100%,calc((100dvh - 232px)*.83))}#gAnnai{width:100%}#gAnnai .annai{padding:2px 0 0}
+#rFoot .annai{padding:4px 10px}
+.akado{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 10px 4px}.akado button{height:62px;padding:3px;border-radius:13px;background:#fffdf6;border:3px solid #f5a04a;box-shadow:0 3px 0 #c96a1c;display:grid;place-items:center}.akado svg{width:100%;height:50px}.akado button:disabled{background:#e9f6dc;border-color:#a6d284;box-shadow:none}.akado i{font-style:normal;font-size:24px;font-weight:900;color:#3fa62d}.amachi{height:150px}
+.annai.mijikai>img{width:64px}.annai.mijikai .afuki{padding:6px 12px;margin-bottom:6px}
+.agot{display:block;color:#3b8f2a;font-size:1.12em}
+#gacha.annaichu .tenjo{display:none}
+#aowari{position:fixed;inset:0;z-index:40;background:linear-gradient(#8fd3f5,#dff4ff 58%,#a9d98a 58%,#7fbf63);overflow:hidden}
+.abutai{position:absolute;left:0;right:0;top:12%;height:46%;max-width:560px;margin:0 auto}.abutai img{position:absolute;bottom:0;height:min(100%,300px)}.akun{left:4%;height:min(84%,250px)!important}.awan{right:0;animation:akun .5s}
+.awan.hashiru{transform:scaleX(-1);animation:none;transition:right 1.1s ease-in;right:-420px}
+.aserifu{position:absolute;left:14px;right:14px;top:62%;background:#fffdf6;border:4px solid #9a6a3c;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:900;color:#4a2f18}.aserifu b{color:#2f6fa8;font-size:14px}.aserifu p{margin:2px 0 0;word-break:keep-all}
+.asaigo{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);background:#fffdf6;border:4px solid #9a6a3c;border-radius:20px;padding:14px 16px;color:#4a2f18;font-weight:700;line-height:1.6;opacity:0;transform:translateY(40px);pointer-events:none;transition:.4s .7s}.asaigo p{margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}.asaigo b{color:#e2580c;font-size:18px}.asaigo small{color:#8a6a48}
+#aowari.ato .asaigo{opacity:1;transform:none;pointer-events:auto}#aowari.ato .aserifu{opacity:0;transition:opacity .3s .6s}
 </style>
 </head>
 <body>
