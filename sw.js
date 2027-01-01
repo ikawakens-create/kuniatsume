@@ -2,7 +2,7 @@
 const VERSION = 'b4093aedbb';
 const CACHE = 'kuniatsume-' + VERSION;
 const ART = 'kuniatsume-art'; // 景品の絵。ゲームが 新しくなっても 消さない
-const HANASHI = 'kuniatsume-hanashi-ce7f2a47ba'; // お話の 絵と声。中身が かわると build が 名前を かえる
+const HANASHI = 'kuniatsume-hanashi-b91f11be99'; // お話の 絵と声。中身が かわると build が 名前を かえる
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
