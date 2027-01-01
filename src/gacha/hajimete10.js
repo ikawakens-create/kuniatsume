@@ -95,6 +95,9 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
   const osu = (e, f) => e.addEventListener('pointerdown', ev => { ev.preventDefault(); f(ev); });
   const key = (e, f) => e.addEventListener('click', ev => { if (ev.detail === 0) f(ev); }); // キーボードや 読み上げの そうさ
 
+  // ms まつ。すこし たったら、どこを さわっても さきへ すすめる
+  const okuri = (ms, min = 450) => new Promise(r => { const t0 = performance.now(), f = () => { if (performance.now() - t0 < min) return; clearTimeout(t); box.removeEventListener('pointerdown', f); r(); }, t = setTimeout(() => { box.removeEventListener('pointerdown', f); r(); }, ms); box.addEventListener('pointerdown', f); });
+
   try {
     // ---- 1 ハンドルを まわす ----
     const MH = Math.min(shita - 24, H * .74, W * 1.02), ms = { h: MH, w: MH * 300 / 352 }; $('.hjtana').classList.add('mada');
@@ -131,9 +134,9 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
     capsE.classList.add('mate'); hanasu('te', 'どれから あける？<br>すきな カプセルを <b>タップ！</b>'); yubi(C[4].x, C[4].y);
 
     // ---- 3 すきな じゅんに あける ----
-    let machi = [], okosu = null, auto = false; const tap = c => { if (!c.aku && !machi.includes(c)) { machi.push(c); okosu && okosu(); } };
+    let machi = [], okosu = null, auto = false, nigeru = null; const tap = c => { if (!c.aku && (!nigeru || nigeru === c) && !machi.includes(c)) { machi.push(c); okosu && okosu(); } };
     for (const c of C) { osu(c.e, () => tap(c)); key(c.e, () => tap(c)); }
-    const tsugi = async () => { if (auto) return C.find(c => !c.aku); while (!machi.length && !auto) await new Promise(r => { okosu = r; }); return machi.shift() || C.find(c => !c.aku); };
+    const tsugi = async () => { for (;;) { if (auto) return C.find(c => !c.aku); const c = machi.shift(); if (c && !c.aku) return c; if (!c) await new Promise(r => { okosu = r; }); } };
     const miru = t => auto ? wait(Math.min(t, 260)) : Promise.race([wait(t), new Promise(r => { okosu = r; if (machi.length) r(); })]);
     const skip = $('.hjskip'); skip.onclick = () => { auto = true; skip.classList.remove('on'); okosu && okosu(); };
     let kazu = 0, heyaN = 0;
@@ -157,10 +160,10 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
     for (let i = 0; i < jun.length;) {
       const c = await tsugi(); yubiOff(); const item = jun[i];
       if (i === 2 && !auto) { // にげる カプセル
-        oto.niga(); moji('つるんっ！', { y: top + 30, ms: 800 }); hanasu('kangaeru', 'あっ、にげた！ <b>つかまえて！</b>'); c.e.classList.add('nige'); const [a] = at(c.e), q = a < CX ? W - ch * .6 : ch * .6;
-        ugo(c.e, [{ transform: 'none' }, { transform: `translate(${(q - a) * .5}px,-34px) rotate(200deg)`, offset: .4 }, { transform: `translate(${q - a}px,0) rotate(420deg)`, offset: .75 }, { transform: `translate(${(CX - a)}px,0) rotate(300deg)` }], { duration: 900, fill: 'forwards' }); await wait(500); machi = []; await wait(400);
-        await tsugi(); if (!auto) moji('つかまえた！', { y: top + 30, ms: 700 });
-        c.e.getAnimations().forEach(x => x.cancel());
+        oto.niga(); moji('つるんっ！', { y: shita - 14, ms: 900 }); nigeru = c; capsE.classList.add('nigechu'); hanasu('kangaeru', 'あっ、にげた！ <b>つかまえて！</b>'); c.e.classList.add('nige'); const [a] = at(c.e), q = a < CX ? W - ch * .6 : ch * .6;
+        ugo(c.e, [{ transform: 'none' }, { transform: `translate(${(q - a) * .5}px,-34px) rotate(200deg)`, offset: .4 }, { transform: `translate(${q - a}px,0) rotate(420deg)`, offset: .75 }, { transform: `translate(${(CX - a)}px,0) rotate(300deg)` }], { duration: 900, fill: 'forwards' }); await wait(320); machi = []; setTimeout(() => { if (nigeru === c) yubi(CX, at(c.e)[1]); }, 2200);
+        await tsugi(); moji('つかまえた！', { y: shita - 14, ms: 700 }); const [p, r] = at(c.e); c.e.getAnimations().forEach(x => x.cancel()); c.e.style.left = p - ch / 2 + 'px'; c.e.style.top = r - ch / 2 + 'px'; // いまの 場所から つづける
+        nigeru = null; yubiOff(); capsE.classList.remove('nigechu');
       }
       if (toku.includes(item)) { // ゴゴゴ… ピラミッド
         c.aku = true; capsE.classList.add('tome'); $('.hjkurai').classList.add('on'); uta(.03, .1); c.e.classList.add('aku', 'mae'); const [a, b] = at(c.e);
@@ -168,7 +171,7 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
         moji('ゴゴゴゴ…', { y: top + 26, ms: 1300, cls: 'aka' }); oto.dodo(1.3); buru([40, 40, 60, 40, 90]); c.e.innerHTML = cap(RC[3]); for (let k = 0; k < 4; k++) { yure(3 + k * 2.5, 300); maku(CX, CY + 40, 10, ['#f6d27a', '#e0a93c'], { v: 4 + k, up: 1, l: 36, s: 6, kata: 'suna' }); await wait(320); }
         waruKara(c.e); setTimeout(() => c.e.remove(), 400); pika('#ffe9a8'); yure(10); oto.don(); oto.aku(7); oto.kira(); $('.hjray2').innerHTML = hikari(['#ffd34d', '#ff7a5a']); $('.hjray2').classList.add('on'); maku(CX, CY, 90, ['#f6d27a', '#ffe14d', '#ff7a5a', '#fff'], { v: 11, l: 80 });
         const d = daru(item, CX, CY - 8, S1 * 1.25, 'dai'); d.insertAdjacentHTML('afterbegin', `<em style="background:#f0434f">げきレア</em>`); ugo(d, [{ transform: 'translateY(60%) scale(.3,.1)' }, { transform: 'scale(1.1,1.2)', offset: .6 }, { transform: 'none' }], { duration: 620 }); kazu++; hanasu('banzai', item.a2 === 'eg' ? '<b>エジプト</b>だ！ おもいだした！' : 'すごいのが でた！'); setTimeout(() => koe('k3_4'), 250);
-        machi = []; await miru(2600); $('.hjray2').classList.remove('on'); $('.hjkurai').classList.remove('on'); uta(.2); await shimau(d, item); capsE.classList.remove('tome'); i++; if (!auto) skip.classList.add('on'); hanasu('te', 'まだ まだ あるよ！ つぎは どれ？'); continue;
+        machi = []; await okuri(2600, 800); $('.hjray2').classList.remove('on'); $('.hjkurai').classList.remove('on'); uta(.2); await shimau(d, item); capsE.classList.remove('tome'); i++; if (!auto) skip.classList.add('on'); hanasu('te', 'まだ まだ あるよ！ つぎは どれ？'); continue;
       }
       if (i === 6 && !auto) { // 2こ いっぺん
         const c2 = machi.shift() || C.find(k => !k.aku && k !== c); const item2 = jun[7], s = Math.min(W * .42, S1 * .86); moji('2こ いっぺん！', { y: top + 26, ms: 1000 }); c2.aku = true;
@@ -177,15 +180,15 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
       const d = await akeru(c, item, CX, CY - 6, S1); if (HOME[i]) hanasu(i % 2 ? 'ouen' : 'banzai', HOME[i]); await miru(i === jun.length - 1 ? 900 : 1000); await shimau(d, item); i++;
     }
     // おへやが そろった
-    skip.classList.remove('on'); $('.hjtana').classList.add('sorotta'); hanasu('banzai', '<b>おへやセット</b>が そろったよ！'); moji('そろった！！', { y: CY, ms: 1700, cls: 'kin' }); oto.fan(); pika('#ffe14d', .45); box.querySelectorAll('.hjh .hjs').forEach((s, i) => ugo(s, [{ transform: 'none' }, { transform: 'translateY(-12px) scale(1.16)' }, { transform: 'none' }], { duration: 380, delay: i * 80 })); for (let k = 0; k < 3; k++) { maku(W * (.2 + k * .3), CY - 30, 46, [...IRO, '#ffe14d'], { v: 10, l: 85 }); await wait(260); } await wait(1300);
+    skip.classList.remove('on'); $('.hjtana').classList.add('sorotta'); hanasu('banzai', '<b>おへやセット</b>が そろったよ！'); moji('そろった！！', { y: CY, ms: 1700, cls: 'kin' }); oto.fan(); pika('#ffe14d', .45); box.querySelectorAll('.hjh .hjs').forEach((s, i) => ugo(s, [{ transform: 'none' }, { transform: 'translateY(-12px) scale(1.16)' }, { transform: 'none' }], { duration: 380, delay: i * 80 })); for (let k = 0; k < 3; k++) { maku(W * (.2 + k * .3), CY - 30, 46, [...IRO, '#ffe14d'], { v: 10, l: 85 }); await wait(260); } await okuri(auto ? 500 : 1100, 300);
 
     // ---- 4 さいごの 1こは わんぽが もって いた ----
-    hanasu('kangaeru', 'あれ？ 10れん なのに、<b>9こ</b>しか ないよ…？'); uta(.08); await wait(auto ? 500 : 1100);
+    hanasu('kangaeru', 'あれ？ 10れん なのに、<b>9こ</b>しか ないよ…？'); uta(.08); await okuri(auto ? 700 : 1100);
     const wn = $('.hjwan'), wh = Math.min(H * .42, 300); wn.innerHTML = `<div class="sen"><img src="${E}w_karada.webp" alt="わんぽ"></div><div class="tamago">${cap(RC[0])}</div>`; wn.style.cssText = `height:${wh}px;width:${wh * .66}px;top:${shita - wh + 14}px;left:${W - wh * .3}px`;
-    ugo(wn, [{ transform: 'translateX(60%)' }, { transform: 'translateX(-8%)', offset: .7 }, { transform: 'none' }], { duration: 500, fill: 'backwards' }); oto.pon(); await wait(500); hanasu('kangaeru', 'だれか いるよ！ <b>さわって みて！</b>'); yubi(W - wh * .16, shita - wh * .62);
+    ugo(wn, [{ transform: 'translateX(60%)' }, { transform: 'translateX(-8%)', offset: .7 }, { transform: 'none' }], { duration: 420, fill: 'backwards' }); oto.pon(); await wait(260); hanasu('kangaeru', 'だれか いるよ！ <b>さわって みて！</b>'); yubi(W - wh * .16, shita - wh * .62);
     await new Promise(r => { wn.setAttribute('role', 'button'); wn.tabIndex = 0; wn.setAttribute('aria-label', 'わんぽを さわる'); osu(wn, r); key(wn, r); wn.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') r(); }; });
-    yubiOff(); wn.querySelector('img').src = E + 'w_wan.webp'; koe('w5_1'); oto.pon(); hanasu('w_wan', 'あっ… ば、ばれたワン！', { wan: true }); wn.style.transition = 'left .45s cubic-bezier(.3,1.4,.6,1)'; wn.style.left = CX - wh * .33 + 'px'; await wait(1900);
-    wn.querySelector('img').src = E + 'w_niko.webp'; hanasu('w_niko', 'ころがって きたから、ひろって おいたワン。 はい、どうぞ！', { wan: true }); await wait(1500);
+    yubiOff(); wn.querySelector('img').src = E + 'w_wan.webp'; koe('w5_1'); oto.pon(); hanasu('w_wan', 'あっ… ば、ばれたワン！', { wan: true }); wn.style.transition = 'left .45s cubic-bezier(.3,1.4,.6,1)'; wn.style.left = CX - wh * .33 + 'px'; await okuri(auto ? 1000 : 1900, 600);
+    wn.querySelector('img').src = E + 'w_niko.webp'; hanasu('w_niko', 'ころがって きたから、ひろって おいたワン。 はい、どうぞ！', { wan: true }); await okuri(auto ? 900 : 1700, 500);
     const cs = Math.min(W * .56, (shita - top) * .72), big = document.createElement('button'); big.type = 'button'; big.className = 'hjbig'; big.setAttribute('aria-label', 'さいごの カプセルを タップ'); big.style.cssText = `width:${cs}px;height:${cs}px;left:${CX - cs / 2}px;top:${CY - cs / 2}px`; big.innerHTML = cap(RC[0]);
     const [gx, gy] = at(wn.querySelector('.tamago')); wn.querySelector('.tamago').remove(); dai.appendChild(big); wn.querySelector('img').src = E + 'w_tobi.webp'; ugo(big, [{ transform: `translate(${gx - CX}px,${gy - CY}px) scale(.3)` }, { transform: `translate(0,-${CY * .5}px) scale(.8) rotate(200deg)`, offset: .5 }, { transform: 'scale(1.1,.9) rotate(360deg)', offset: .85 }, { transform: 'rotate(360deg)' }], { duration: 760 }); ugo(wn, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(30%)' }], { duration: 500, fill: 'forwards' });
     $('.hjkurai').classList.add('on'); await wait(660); oto.don(); yure(9); buru(40); await wait(300);
@@ -195,7 +198,7 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
     for (let r = 1; r <= last.r; r++) {
       await hit(); yubiOff(); wareru = Math.min(4, Math.ceil(r * 4 / last.r)); big.innerHTML = cap(RC[r], wareru); oto.don(); oto.aku(r + 2); buru(25 + r * 8); yure(4 + r * 2); wa(CX, CY, RS[r], cs * (1.3 + r * .14)); maku(CX, CY, 14 + r * 7, r === 4 ? NIJI : [RS[r], '#fff'], { v: 7 + r, l: 50 });
       ugo(big, [{ transform: 'scale(.84) rotate(-6deg)' }, { transform: `scale(${1.1 + r * .02}) rotate(5deg)`, offset: .5 }, { transform: 'none' }], { duration: 300 }); moji(r === last.r ? RN[r] + '！！' : RN[r] + '！', { y: top + 26, ms: 0, cls: 'r' + r });
-      $('.hjray2').innerHTML = hikari(r === 4 ? NIJI : [RS[r], '#ffffff'], .12 + r * .06); $('.hjray2').classList.add('on'); if (r === 2) hanasu('ouen', 'いろが かわった！ もっと！'); if (r === 4) hanasu('banzai', '<b>にじいろ</b>だ！！ まだ いける！'); await wait(340);
+      $('.hjray2').innerHTML = hikari(r === 4 ? NIJI : [RS[r], '#ffffff'], .12 + r * .06); $('.hjray2').classList.add('on'); if (r === 2) hanasu('ouen', 'いろが かわった！ もっと！'); if (r === 3) hanasu('banzai', '<b>げきレア</b>！ すごい すごい！'); if (r === 4) hanasu('banzai', '<b>にじいろ</b>だ！！'); if (r === 5) hanasu('ouen', 'えっ、まだ あがるの！？'); if (r === 6) hanasu('banzai', '<b>ダイヤモンド</b>だ〜！！'); await wait(340);
     }
     // しーん … パカッ
     ji.style.opacity = 0; $('.hjray2').classList.remove('on'); uta(0, .05); big.classList.add('doki'); box.classList.add('shin'); hanasu('ouen', 'いくよ…！ <b>パカッと あけて！</b>'); oto.don(); await wait(500); yubi(CX + cs * .2, CY + cs * .15);
@@ -210,7 +213,7 @@ export async function hajimete10(root, { items, prizeSVG, sound }) {
     async function shimauMatsu(d) { const b = document.createElement('button'); b.type = 'button'; b.className = 'abtn oo hjtsugi'; b.textContent = 'やった〜！'; w.appendChild(b); await new Promise(r => { b.onclick = r; }); b.remove(); futari.remove(); $('.hjray2').classList.remove('on'); $('.hjkurai').classList.remove('on'); await shimau(d, last); }
 
     // ---- 5 ぜんぶ ならぶ ----
-    oto.fan(); box.classList.add('zenbu'); $('.hjtana').classList.add('mada'); const g = document.createElement('div'); g.className = 'hjz'; g.innerHTML = `<h2>10こ ぜんぶ ゲット！</h2><div>${[last, ...toku, ...[...heya].reverse()].map((i, n) => `<span class="${n < 1 + toku.length ? 'oki' : ''} ${i.kind}" style="--i:${n}">${prizeSVG(i)}</span>`).join('')}</div>`; w.appendChild(g);
+    oto.fan(); box.classList.add('zenbu'); $('.hjtana').classList.add('mada'); const g = document.createElement('div'); g.className = 'hjz'; g.innerHTML = `<h2>10こ ぜんぶ ゲット！</h2><div>${[last, ...toku, ...[...heya].reverse()].map((i, n) => `<span class="${n < 1 + toku.length ? 'oki' : ''} ${i.kind === 'wall' || i.kind === 'floor' ? 'hari' : ''}" style="--i:${n}">${prizeSVG(i)}</span>`).join('')}</div>`; w.appendChild(g);
     maku(W * .2, H * .2, 50, [...IRO], { v: 9, l: 100 }); maku(W * .8, H * .2, 50, [...IRO], { v: 9, l: 100 }); hanasu('banzai', 'これで、きみの おへやが つくれるよ！', { btn: '<button type="button" class="abtn oo hjowari">おへやを かざる ▶</button>' });
     await new Promise(r => { $('.hjowari').onclick = r; });
   } finally { owari = true; clearTimeout(kt); clearTimeout(jt); if (ac) ac.close().catch(() => {}); box.remove(); }
