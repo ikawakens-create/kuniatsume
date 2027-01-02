@@ -1,5 +1,5 @@
 // くにあつめ の サービスワーカー：一度ひらけば 電波がなくても あそべるように する
-const VERSION = '711940f000';
+const VERSION = '87c97b425c';
 const CACHE = 'kuniatsume-' + VERSION;
 const ART = 'kuniatsume-art'; // 景品の絵。ゲームが 新しくなっても 消さない
 const HANASHI = 'kuniatsume-hanashi-c0f999ed76'; // お話の 絵と声。中身が かわると build が 名前を かえる

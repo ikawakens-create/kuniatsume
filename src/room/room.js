@@ -18,6 +18,7 @@ import { sotoSvg, inSoto, NIWA_CORE } from './carnival.js';
 import { NIWA, niwaOf, inkoOpen } from './carnival.js';
 import { tooiKuni } from './kikyu.js';
 import { KANA } from '../gacha/kana.js';
+import * as SH from './show.js';
 import { HEYA } from '../annai.js';
 import { HOT, beamBar, DEFS, shell, alwaysNight, isOpen, garden, figure, madoSvg, artScale, icon, glow } from './draw.js';
 const DOOR = 'furn_104'; // さわると 回る からくりとびら
@@ -32,14 +33,14 @@ const NEON_COLOR = { item_in_1: [], furn_bw_1: [], furn_tz_1: [], furn_ke_2: [],
 const GLOW_AT = { furn_115: .66, furn_95: .5, furn_96: .3, furn_99: .68, furn_85: .84, furn_86: .6, furn_94: .5, furn_58: .12, furn_68: .8, furn_72: .3, furn_77: .68, furn_81: .21 }; // 光る 所が ふつう（上から。ゆか .35、天井 .75）と ちがう もの
 const GLOW_X = { furn_99: .455, furn_68: .36, furn_77: .36 }; // 左から どこが 光るか（ふつうは まん中 .5。かいぞくせんは 宝箱、がいせんもんは 門の 中）
 // よるの 光の しん（ほのお 1つずつ）[左から, 上から, 大きさ, 色]
-const CORE = { item_in_1: [[.5, .703, 30, 'rGl'], [.305, .714, 20, 'rGl'], [.692, .714, 20, 'rGl'], [.5, .283, 46, 'rNc']], furn_in_2: [[.351, .33, 24, 'rGa']], furn_bw_1: [[.43, .7, 72, 'rNc'], [.13, .58, 28, 'rNc'], [.6, .84, 28, 'rNc']], furn_ke_2: [[.5, .55, 44, 'rGl']], furn_tz_1: [[.75, .74, 13, 'rGl'], [.924, .656, 13, 'rGl']], furn_121: [[.44, .7, 56, 'rGa'], [0.585, 0.225, 17, 'rNc'], [0.797, 0.319, 17, 'rNc'], [0.351, 0.371, 17, 'rNc'], [0.572, 0.492, 17, 'rNc'], [0.206, 0.525, 17, 'rNc'], [0.806, 0.577, 17, 'rNc']], furn_122: [[.42, .66, 56, 'rGa'], [0.324, 0.425, 13, 'rGa'], [0.047, 0.441, 13, 'rGa'], [0.958, 0.445, 13, 'rGa'], [0.408, 0.463, 13, 'rGa'], [0.114, 0.466, 13, 'rGa'], [0.502, 0.478, 13, 'rGa'], [0.902, 0.489, 13, 'rGa'], [0.732, 0.516, 13, 'rGa'], [0.823, 0.517, 13, 'rGa']], furn_124: [[.31, .66, 40, 'rGa']], furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.5, .27, 13, 'rGa'], [.67, .43, 13, 'rGa'], [.66, .22, 10, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
-const EACH = { wall_51: 'rNq', wall_46: 'rNi', wall_49: 'rNk' }; // よるに 物を 1つずつ 暗く する かべがみ（LIT の 物は ちがう 色に できる）
-const LIT = { item_in_1: 'rNu', furn_122: 'rNy', furn_123: 'rNy', furn_124: 'rNy', furn_125: 'rNy', furn_127: 'rNy', furn_128: 'rNy', furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
+const CORE = { [SH.CLOSET]: [[.453, .68, 48, 'rGl'], [.53, .2, 44, 'rNc']], [SH.RUNWAY]: [[.74, .78, 34, 'rGl'], [.36, .36, 36, 'rGl']], [SH.LIGHT]: [[.16, .9, 21, 'rGl'], [.5, .9, 21, 'rGl'], [.84, .9, 21, 'rGl']], item_in_1: [[.5, .703, 30, 'rGl'], [.305, .714, 20, 'rGl'], [.692, .714, 20, 'rGl'], [.5, .283, 46, 'rNc']], furn_in_2: [[.351, .33, 24, 'rGa']], furn_bw_1: [[.43, .7, 72, 'rNc'], [.13, .58, 28, 'rNc'], [.6, .84, 28, 'rNc']], furn_ke_2: [[.5, .55, 44, 'rGl']], furn_tz_1: [[.75, .74, 13, 'rGl'], [.924, .656, 13, 'rGl']], furn_121: [[.44, .7, 56, 'rGa'], [0.585, 0.225, 17, 'rNc'], [0.797, 0.319, 17, 'rNc'], [0.351, 0.371, 17, 'rNc'], [0.572, 0.492, 17, 'rNc'], [0.206, 0.525, 17, 'rNc'], [0.806, 0.577, 17, 'rNc']], furn_122: [[.42, .66, 56, 'rGa'], [0.324, 0.425, 13, 'rGa'], [0.047, 0.441, 13, 'rGa'], [0.958, 0.445, 13, 'rGa'], [0.408, 0.463, 13, 'rGa'], [0.114, 0.466, 13, 'rGa'], [0.502, 0.478, 13, 'rGa'], [0.902, 0.489, 13, 'rGa'], [0.732, 0.516, 13, 'rGa'], [0.823, 0.517, 13, 'rGa']], furn_124: [[.31, .66, 40, 'rGa']], furn_114: [[.29, .77, 30, 'rGa'], [.05, .51, 13, 'rGa'], [.155, .65, 13, 'rGa'], [.465, .78, 14, 'rGa'], [.6, .72, 18, 'rGa'], [.715, .775, 13, 'rGa'], [.93, .605, 13, 'rGa'], [.494, .09, 24, 'rGm']], furn_116: [[.5, .27, 13, 'rGa'], [.67, .43, 13, 'rGa'], [.66, .22, 10, 'rGa']], furn_118: [[.5, .72, 26, 'rGa']], furn_104: [[.5, .65, 80, 'rGa']], furn_105: [[.5, .36, 40, 'rGa']], furn_109: [[.5, .5, 74, 'rGa']], furn_95: [[.66, .48, 13, 'rGm']], furn_96: [[.073, .04], [.923, .04], [.073, .4], [.923, .4], [.5, .56]].map(([u, v]) => [u, v, 11, 'rGg']), furn_99: [[-.1, 1.04, 52, 'rGm'], [.24, .9, 20, 'rGp'], [.44, .69, 24, 'rGf']] };
+const EACH = { wall_51: 'rNq', wall_52: 'rNq', wall_46: 'rNi', wall_49: 'rNk' }; // よるに 物を 1つずつ 暗く する かべがみ（LIT の 物は ちがう 色に できる）
+const LIT = { item_in_1: 'rNu', [SH.CLOSET]: 'rNy', [SH.RUNWAY]: '', [SH.LIGHT]: '', furn_122: 'rNy', furn_123: 'rNy', furn_124: 'rNy', furn_125: 'rNy', furn_127: 'rNy', furn_128: 'rNy', furn_96: '', item_se_1: 'rNj', furn_101: 'rNh' }; // こおりの ホテルの よる: シャンデリアは 暗く しない、赤い ウマと ジュースは 赤を のこす（ほかは rNi）
 const GLOW_COLOR = { furn_95: 'rGm', furn_99: 'rGm', furn_85: 'rGg', furn_86: 'rGg', furn_94: 'rGg', furn_58: 'rGo', furn_68: 'rGg', furn_77: 'rGg', furn_72: 'rGj' }, GLOW_SIZE = { furn_115: 52, furn_95: 52, furn_96: 60, furn_99: 40, furn_85: 58, furn_86: 46, furn_94: 40, furn_68: 74, furn_77: 78 };
 
 // よるに キラッと 光る 場所 [左から, 上から, 大きさ]（絵を 1と して）
 const SKY = { wall_51: indiaNight, wall_49: moriNight, wall_45: shooting, wall_46: aurora, wall_47: kage, wall_48: moonlight }; // よるの けしきで 動く もの
-const KIRA = { item_in_1: [[.39, .2, .6], [.6, .21, .5], [.62, .3, .7], [.4, .33, .45]], furn_bw_1: [[.13, .5, .8], [.09, .59, .5], [.6, .78, .8], [.65, .85, .5]], furn_114: [[.49, .04, .8], [.54, .12, .6], [.45, .13, .5], [.5, .17, .45]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
+const KIRA = { [SH.CLOSET]: [[.4, .17, .6], [.55, .1, .5], [.66, .27, .7], [.53, .02, .4]], item_in_1: [[.39, .2, .6], [.6, .21, .5], [.62, .3, .7], [.4, .33, .45]], furn_bw_1: [[.13, .5, .8], [.09, .59, .5], [.6, .78, .8], [.65, .85, .5]], furn_114: [[.49, .04, .8], [.54, .12, .6], [.45, .13, .5], [.5, .17, .45]], furn_105: [[.1, .02, .6], [.93, .12, .7], [.5, .2, .5], [.02, .5, .55], [.86, .56, .6], [.4, .62, .45], [.72, .95, .5]], furn_96: [[.15, .73, .45], [.85, .73, .5], [.5, .91, .65], [.33, .3, .5], [.7, .32, .45]], furn_95: [[.5, .42, .9], [.73, .05, .7], [.13, .63, .6], [.9, .69, .8], [.8, .89, .7], [.86, .47, .5]], furn_85: [[.5, .03, .6], [.62, .37, .9], [.3, .29, .7], [.72, .47, .6], [.57, .53, 1], [.36, .68, .6], [.7, .3, .5], [.62, .63, .6]], furn_77: [[.3, .06, .8], [.62, .2, 1], [.95, .27, .9], [.45, .13, .55], [.66, .4, .6], [.12, .33, .7], [.58, .74, .75], [.9, .5, .55], [.2, .62, .5]] };
 const RC = ['#b9c2cc', '#3b86e0', '#9b51f0', '#f0434f', 'rainbow', '#e9a400', '#25c3cf']; // レア度の色（ガチャと同じ）
 const VIEWS = [['room', 'へや'], ['garden', 'にわ'], ['book', 'ずかん']];
 const CATS = {
@@ -115,7 +116,7 @@ export function initRoom(D) {
     const r = figure(item(p.id), meta(p.id), flagOf(item(p.id)), { flip: p.at === 'w' ? p.s === 'L' : p.f }), k = G().k; if (inGarden()) r.s = haneOn(r.s, p.id);
     return k === 1 ? r : { s: `<g transform="scale(${k.toFixed(4)})">${r.s}</g>`, bx: r.bx.map(v => v * k) };
   }
-  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : p.id === AHIRU ? ` data-ahiru="${p.n}"` : p.id === HARI ? ` data-hari="${p.n}"` : p.id === KUJAKU ? ` data-kuja="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${p.id === AHIRU ? `<g class="rAhi"><g>${fig(p).s}</g></g>` : fig(p).s}${p.id === TAJ && p.at === 'f' && !p.i && !p.j && !inGarden() && skin('floor') === MIZUMICHI ? tajTaki() : ''}</g>`; }
+  function sprite(p, cls = '') { const a = at(p); return `<g class="${cls}${turned.has(p.n) ? ' rTurn' : ''}"${p.id === DOOR ? ` data-door="${p.n}"` : p.id === JACK ? ` data-jack="${p.n}"` : p.id === AHIRU ? ` data-ahiru="${p.n}"` : p.id === HARI ? ` data-hari="${p.n}"` : p.id === KUJAKU ? ` data-kuja="${p.n}"` : p.id === SH.RUNWAY ? ` data-dai="${p.n}"` : ''}${p.id in LIT ? ` data-lit="${LIT[p.id]}"` : ''} transform="translate(${a[0].toFixed(1)},${a[1].toFixed(1)})">${p.id === AHIRU ? `<g class="rAhi"><g>${fig(p).s}</g></g>` : fig(p).s}${p.id === TAJ && p.at === 'f' && !p.i && !p.j && !inGarden() && skin('floor') === MIZUMICHI ? tajTaki() : ''}${p.id === SH.RUNWAY && !edit && !inGarden() && p === dai() ? showSvg(p) : ''}</g>`; }
   // 上に のっている ものは 家具の すぐ あとに 描く
   function drawList() {
     const l = L(), on = b => l.filter(p => p.at === 't' && p.on === b.n).sort((a, b) => at(a)[1] - at(b)[1]);
@@ -238,6 +239,7 @@ export function initRoom(D) {
     if (p && p.id === AHIRU) return walk(p);
     if (p && p.id === HARI) return roll(p);
     if (p && p.id === KUJAKU) return tojiru(p);
+    if (p && (p.id === SH.CLOSET || p.id === SH.RUNWAY)) return tsugi(true);
     if (p && p.id === MIZU) { if (!$('.rMizu')) { const a = at(p), { bx } = fig(p), u = p.f ? 1 - HANA[0] : HANA[0]; D.sfx('win'); $('#rAir').insertAdjacentHTML('beforeend', mizuSvg(a[0] + bx[0] + (bx[2] - bx[0]) * u, a[1] + bx[1] + (bx[3] - bx[1]) * HANA[1])); const g = $('.rMizu'); setTimeout(() => g.remove(), 1800); } return; }
     if (p && p.id === PAN) { if (!el.classList.contains('panPon')) { D.sfx('win'); el.classList.add('panPon'); setTimeout(() => el.classList.remove('panPon'), 1300); } return; }
     if (p && p.id === CASTLE) { D.sfx('ok'); return kisha.whistle(); }
@@ -261,6 +263,33 @@ export function initRoom(D) {
   }
   // くじゃく：羽を とじて、また ひらく（よるは うしろの 光る 物の 上にも 同じ 絵が あるので、ぜんぶ いっしょに）
   function tojiru(p) { const all = el.querySelectorAll(`[data-kuja="${p.n}"]`); if (!all.length || all[0].classList.contains('rToj')) return; D.sfx('ok'); all.forEach(e => e.classList.add('rToj')); setTimeout(() => all.forEach(e => e.classList.remove('rToj')), 2600); }
+  // ---- ファッションショー ---- 床に かざって いない いしょうが 1まいずつ 出る（ぜんぶ かざって いれば、もって いる ぜんぶ）。見えて いない ときと もようがえの あいだは とまる
+  let show1 = null, showT = 0; // show1 = いま 出て いる いしょう { id, t0 }
+  const dai = () => L().find(p => p.id === SH.RUNWAY && p.at === 'f');
+  const deban = () => { const l = SH.FUKU.filter(id => count(id) > 0), q = l.filter(id => left(id) > 0); return q.length ? q : l; };
+  const mieru = () => el.classList.contains('on') && view === 'room' && !edit && !document.hidden && !!dai();
+  const showSvg = p => show1 ? SH.aruku(figure(item(show1.id), meta(show1.id), flagOf(item(show1.id))).s, fig(p), p.f, performance.now() - show1.t0) : '';
+  const tsuita = () => !!show1 && (calm() || performance.now() - show1.t0 >= SH.T * SH.TSUKU);
+  function showLight(pon) {
+    const on = mieru() && tsuita(), b = $('#rKuni'), p = dai(); el.querySelectorAll('.rMapa,.rSpot').forEach(e => e.remove());
+    if (p && !edit && !inGarden() && isNight(light())) { const c = L().find(q => q.id === SH.LIGHT && q.at === 'c'); if (c) { const a = at(c), r = fig(c), o = at(p), d = SH.daiAt(fig(p), p.f)[1]; $('#rAir').insertAdjacentHTML('beforeend', `<g class="rSpot">${SH.spot([a[0], a[1] + r.bx[3] - 3], [o[0] + d[0], o[1] + d[1]])}</g>`); } }
+    b.classList.toggle('on', on); if (!on) return;
+    const i = item(show1.id); if (skin('wall') === SH.WALL) $('#rBeam').insertAdjacentHTML('beforeend', `<g class="rMapa">${SH.hikaruKuni(i.a2)}</g>`);
+    b.innerHTML = `<img src="${D.FLAGS[i.a2]}" alt=""><span><b>${KANA[i.a2] || [...D.C.values()].find(c => c.a2 === i.a2).name}</b><small>${i.name}</small></span>`;
+    if (pon && !calm()) { const o = at(p), d = SH.daiAt(fig(p), p.f)[1]; $('#rAir').insertAdjacentHTML('beforeend', `<g class="rFbs">${SH.fubuki(o[0] + d[0], o[1] + d[1])}</g>`); setTimeout(() => { const e = $('.rFbs'); if (e) e.remove(); }, 2600); }
+  }
+  function tsugi(sawatta) {
+    clearTimeout(showT); showT = 0; const l = deban();
+    if (!mieru() || !l.length) { const was = show1; show1 = null; if (was) { el.querySelectorAll('.rShow').forEach(e => e.remove()); showLight(); } if (sawatta) { D.sfx('tap'); D.toast(!dai() ? 'ランウェイを おくと はじまるよ' : 'せかいの ふくを あててね'); } return; }
+    show1 = { id: l[show1 ? (l.indexOf(show1.id) + 1) % l.length : 0], t0: performance.now() }; if (sawatta) D.sfx('ok');
+    const p = dai(); el.querySelectorAll('.rShow').forEach(e => e.remove()); const g = el.querySelector(`#rObjs [data-dai="${p.n}"]`); if (g) g.insertAdjacentHTML('beforeend', showSvg(p));
+    showLight(); susumu();
+  }
+  // つぎに する こと：先に ついたら 光らせる → 時間が 来たら つぎの いしょう
+  function susumu() { clearTimeout(showT); const s = show1, t = performance.now() - s.t0, go = SH.T * SH.TSUKU; showT = t < go && !calm() ? setTimeout(() => { if (show1 !== s) return; if (!mieru()) return tsugi(); showLight(true); susumu(); }, go - t) : setTimeout(() => tsugi(), Math.max(0, SH.T - t)); }
+  // へやを 描いた あと：まだ はじまって いなければ はじめる
+  function showtime() { if (!mieru()) { if (show1 || showT) tsugi(); } else if (!showT || !show1) tsugi(); }
+  document.addEventListener('visibilitychange', () => { if (el.firstChild) showtime(); });
   // 花火：1びょうに 8回 描きかえる。見えて いない ときと もようがえの あいだは とまる
   let fire = 0;
   function uchiage() {
@@ -271,7 +300,7 @@ export function initRoom(D) {
   // 同じ 絵が 2まい 重なって いても ずれない ように、おどりの はじまりを そろえる
   function sorou() { if (el.getAnimations) for (const a of el.querySelectorAll('.rOd')) for (const m of a.getAnimations()) if (m.animationName === 'rOd') m.startTime = 0; }
   function stopDoor() { cancelAnimationFrame(spin); spin = 0; turned.clear(); }
-  const dark = () => skin('wall') === INDIA ? 'rNq' : skin('wall') === 'wall_46' ? 'rNi' : ['wall_48', 'wall_49'].includes(skin('wall')) ? 'rNk' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
+  const dark = () => skin('wall') === INDIA || skin('wall') === SH.WALL ? 'rNq' : skin('wall') === 'wall_46' ? 'rNi' : ['wall_48', 'wall_49'].includes(skin('wall')) ? 'rNk' : 'rNt'; // こおりの ホテルは、光る ものが 目立つ ように もっと 暗く
   function shine() {
     const k = light(), was = lit; lit = k; el.dataset.light = k;
     for (const [n, c] of Object.entries(pageColors(k, inGarden() && jimen() && jimen().page))) el.style.setProperty('--' + n, c);
@@ -293,7 +322,7 @@ export function initRoom(D) {
     if (!inGarden() && isNight(k) && FLOOR_GLOW[skin('floor')]) $('#rBeam').innerHTML += floorGlow(FLOOR_GLOW[skin('floor')]());
     $('#rLight').innerHTML = lightLayer(k, inGarden(), k === 'yoru' ? lamps() : [], k === 'yoru' ? neon() : [], night || plain || !!iro) + (night && skin('wall') === 'wall_46' ? flame() : '') + (!inGarden() && TINT[k] && skin('floor') === MIZUMICHI ? awaKage(...TINT[k]) : '');
     $('#rAir').innerHTML = (isNight(k) && !inGarden() && skin('wall') === 'wall_46' ? icetint() + snowfall() : isNight(k) && !inGarden() && skin('wall') === 'wall_49' ? hotaru() : !edit && !inGarden() && skin('wall') === INDIA ? kamifubuki() : '') + (isNight(k) ? twinkle(sparkles()) : edit || inGarden() ? '' : twinkle(gleam())); // うごく 光と 雪は べつの まい。へやを 描き直さないので 軽い
-    uchiage(); sorou();
+    uchiage(); sorou(); showLight();
   }
   function lightButton() {
     const now = isLight(D.S().light) ? D.S().light : 'auto', l = LIGHTS.find(x => x[0] === light());
@@ -345,7 +374,7 @@ export function initRoom(D) {
     $('#rObjs').innerHTML = l.map((p, i) => (i === c1 ? beamBar(skin('wall')) : '') + sprite(p, sel && kids(p) ? 'rsel' : '')).join('');
     // 庭の 外の きまった 場所の 景品
     const j = inGarden() && jimen(), g = D.S().gacha; $('#rSoto').innerHTML = !j ? '' : j.kimari ? j.kimari(kimari()) : j.soto.map(s => { const a = item(s[0]).art; return !a ? '' : count(s[0]) ? (hidden(s[0]) ? '' : haneOn(sotoSvg(s, a), s[0])) : g && g.room === j.theme ? sotoSvg(s, a, true) : ''; }).join('');
-    shine(); paintSpots(); stage();
+    shine(); paintSpots(); stage(); showtime();
   }
   // きしゃと メリーゴーランドを うごかす（もようがえの あいだは とめる）。上に のって いる ものも、いっしょに 手前に ある ものとして わたす
   function stage() {
@@ -613,7 +642,7 @@ export function initRoom(D) {
     }
   }
   function build() {
-    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rSoto"></g><g id="rHouse"></g><g id="rBeam"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rMae" pointer-events="none"></g><g id="rLight" pointer-events="none"></g><g id="rTop"></g><g id="rGhost"></g></svg><canvas id="rCar" aria-hidden="true"></canvas><svg id="rAir" viewBox="0 0 1 1" aria-hidden="true"></svg><div id="rLamp"></div><div id="rNiwa"></div></div><div id="rFoot"></div><div id="rBook"></div><div id="rErabu"></div>`;
+    el.innerHTML = `<div class="phead" id="rHead"></div><div id="rSeg"></div><div id="rStage"><svg id="rSvg" viewBox="0 0 1 1">${DEFS}<defs id="rPat"></defs><g id="rShell"></g><g id="rSoto"></g><g id="rHouse"></g><g id="rBeam"></g><g id="rFloor"></g><g id="rObjs"></g><g id="rMae" pointer-events="none"></g><g id="rLight" pointer-events="none"></g><g id="rTop"></g><g id="rGhost"></g></svg><canvas id="rCar" aria-hidden="true"></canvas><svg id="rAir" viewBox="0 0 1 1" aria-hidden="true"></svg><div id="rKuni"></div><div id="rLamp"></div><div id="rNiwa"></div></div><div id="rFoot"></div><div id="rBook"></div><div id="rErabu"></div>`;
     kisha = initKisha($('#rCar'), () => stage());
     book = initBook(D, $('#rBook'), { items: ITEMS, count, pic });
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
@@ -628,7 +657,7 @@ export function initRoom(D) {
     load(); view = 'room'; book.clear(); edit = false; pickLight = false; broken.clear(); scene();
     el.classList.add('on'); update();
   }
-  function close() { erabu(false); if (drag) endDrag(); stopDoor(); if (kisha) kisha.show(null); el.classList.remove('on'); }
+  function close() { erabu(false); if (drag) endDrag(); stopDoor(); if (kisha) kisha.show(null); el.classList.remove('on'); if (el.firstChild) showtime(); }
   // 時計が すすんだら 光も かわる
   setInterval(() => { if (el.classList.contains('on') && view !== 'book' && !edit && light() !== lit) { stopDoor(); paint(); lightButton(); } }, 30000);
   return { show, close, isOpen: () => el.classList.contains('on') };
