@@ -108,6 +108,14 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 #hanashi iframe,#mondai iframe{position:relative;display:block;width:100%;height:100%;border:0;background:#3a2415}
 .hmachi{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;font-weight:700}.hmachi img{width:120px}.hmachi p{margin:0}.hmachi .big{width:160px;padding:9px;font-size:15px}
 .hbtn{align-self:flex-start;display:grid;justify-items:center;padding:0;background:none}.hbtn img{width:58px;filter:drop-shadow(0 3px 5px #0006)}.hbtn span{margin-top:-3px;position:relative;background:#f57d1a;color:#fff;border:2px solid #fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 6px #0004}
+@keyframes hpyon{0%,70%,100%{transform:none}80%{transform:translateY(-9px)}90%{transform:translateY(0) scale(1.04,.96)}}
+.hbtn.kita img{animation:hpyon 1.8s infinite}.hbtn.kita span{background:#e5383b;white-space:nowrap}.hbtn.kita{justify-items:start}
+.hlist{display:grid;gap:8px;overflow:auto;min-height:0;padding-bottom:4px}.hgyou{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:16px;background:#fff6e6;text-align:left;font-size:16px;font-weight:800;color:#5b3413}
+.hgyou img{width:58px;height:58px;object-fit:contain;flex:none}.hgyou span{flex:1;line-height:1.3}.hgyou small{display:block;margin-top:2px;font-size:13px;color:#b56a1c}
+.hgyou.ima{background:#f5821a;color:#fff;box-shadow:0 4px 0 #b9560a}.hgyou.ima small{color:#fff}.hgyou .kage{filter:brightness(0) opacity(.6)}
+.hgyou.mada{background:#f1f1f4;color:#9a9aa5}.hgyou.mada img{filter:brightness(0) opacity(.25)}
+.hmatsu{text-align:center;margin:2px 0 10px;padding:10px;border-radius:14px;background:#e3f4ff;font-size:15px;line-height:1.5}.hnaka{display:block;height:120px;max-width:70%;object-fit:contain;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.hbtn.kita img{animation:none}}
 .hget{text-align:center}.hkuni{display:flex;justify-content:center;gap:14px;margin:14px 0}.hkuni>div{display:grid;justify-items:center;gap:6px;font-size:15px}
 #puz{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;background:#dff6fb radial-gradient(circle,#fff 5px,transparent 6px) 0 0/34px 34px;user-select:none;-webkit-user-select:none}
 #puz.on{display:flex}

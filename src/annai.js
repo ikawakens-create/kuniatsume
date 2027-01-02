@@ -91,7 +91,7 @@ export function initAnnai(D) {
       box = document.createElement('div'); box.id = 'aowari';
       box.innerHTML = `<div class="abutai"><img class="awan" src="${E}w_tobi.webp" alt="わんぽ"><img class="akun" src="${E}te.webp" alt="くにゃん"></div>
         <div class="aserifu"><b>わんぽ</b><p>${J}</p></div>
-        <div class="asaigo"><p><b>きみの ぼうけんが はじまるよ！</b><br>コインで くにを ふやして、せかいちずを いっしょに うめよう！<br><small>つぎの おはなしは、いま つくって いるよ。</small></p><button type="button" class="big green">ちきゅうぎへ ▶</button></div>`;
+        <div class="asaigo"><p><b>きみの ぼうけんが はじまるよ！</b><br>コインで くにを ふやして、せかいちずを いっしょに うめよう！<br><small>…あれ？ だれか きたみたい。<br>ひだりしたの くにゃんを さわって みて！</small></p><button type="button" class="big green">ちきゅうぎへ ▶</button></div>`;
       document.body.append(box);
       const me = box, wan = box.querySelector('.awan');
       if (D.S().sound) new Audio(E + 'koe/' + J_KOE).play().catch(() => {});
