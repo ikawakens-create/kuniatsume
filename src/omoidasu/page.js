@@ -40,6 +40,9 @@ const $ = s => document.querySelector(s), App = $('#app'), cv = $('#map'), cx = 
 const el = (h, p = App) => { const t = document.createElement('template'); t.innerHTML = h.trim(); const e = t.content.firstChild; p.append(e); return e; };
 // 長い 国の 名前を、きりの よい 所で 2だんに する しるし
 const wakeru = n => n.length < 7 ? n : n.replace(/・/g, '・<wbr>').replace(/(.)(きょうわこく|みんしゅ|しゅちょう|れんぽう|しょとう|スタン$|バイジャン|ビンセント|クリスト|レオネ|ギニア$|アフリカ$|マケドニア|ティモール|スーダン$|ランド$|ボワール|ブルク$|シュタイン|ファソ$|ラビア$|ラデシュ|ニカ$|ロバキア)/g, '$1<wbr>$2');
+// 国の 名前と こっき。ふつうの 文の 中の 名前は src/hata.js が つける
+const hataI = id => { try { const u = parent !== window && parent.KUNI_HATA && parent.KUNI_HATA[NA[id]]; return u ? `<hata-k style="background-image:url(${u})"></hata-k>` : ''; } catch (e) { return ''; } };
+const nafu = id => NA[id].length < 7 ? `<span class=hn>${hataI(id)}${NA[id]}</span>` : `<span data-nohata>${hataI(id)}${wakeru(NA[id])}</span>`;
 const mats = ms => new Promise(r => setTimeout(r, ms));
 const okuru = (t, d = {}) => parent !== window && parent.postMessage({ omoidasu: 1, t, ...d }, location.origin);
 
@@ -144,7 +147,7 @@ const kami = (n = 40) => { for (let i = 0; i < n; i++) { const d = el(`<i class=
 const deta = (id, nm = 1) => {
   const p = pos(id), k = eKuni(id); if (!p) return;
   if (k) { const d = el(`<div class=pop style="left:${p[0]}px;top:${p[1]}px${nm ? '' : ';scale:.65'}">${k}</div>`); d.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15) translateY(-14px)', offset: .3 }, { transform: 'scale(1) translateY(0)', offset: .45 }, { transform: 'scale(1)', offset: .8 }, { transform: 'scale(.3)', opacity: 0 }], { duration: 1500 }).onfinish = () => d.remove(); }
-  if (nm) { const n = el(`<div class=na style="top:${p[1] + 30}px">${NA[id]}</div>`), h = n.offsetWidth / 2 + 6; n.style.left = Math.max(h, Math.min(W - h, p[0])) + 'px'; n.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0', offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0, translate: '0 -12px' }], { duration: 1600 }).onfinish = () => n.remove(); }
+  if (nm) { const n = el(`<div class=na style="top:${p[1] + 30}px">${nafu(id)}</div>`), h = n.offsetWidth / 2 + 6; n.style.left = Math.max(h, Math.min(W - h, p[0])) + 'px'; n.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0', offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0, translate: '0 -12px' }], { duration: 1600 }).onfinish = () => n.remove(); }
 };
 // 下の ふきだしの 上に、ちきゅうが ぜんぶ 見える 大きさ
 const mannaka = (l, b, ms = 700, zm = 1) => { const st = H - $('#shita').offsetHeight, u = 62; return ugoku({ l, b, z: Math.min(zm, (st - u - 12) / 2 / RR), cy: (st + u) / 2 }, ms); };
@@ -186,10 +189,10 @@ async function puzzle(R, motteru, atarashii) {
     const j = juku.shift(); h.innerHTML = ''; h.className = 'hako' + (j ? '' : ' kara'); h.onpointerdown = null; h.k = null; delete h.dataset.id; if (!j) return;
     const [id, at] = j, kt = at && katachiOK(id), nw = at && !hatsu ? '<i>NEW</i>' : ''; h.dataset.id = id;
     if (kt) {
-      h.innerHTML = `${nw}<div class=e></div><span${NA[id].length > 9 ? ' style="font-size:12px"' : ''}>${wakeru(NA[id])}</span>`; const t = h.lastChild.offsetHeight + 8, e = h.querySelector('.e'), k = katachi(id), s = Math.min(1, (h.clientWidth - 10) / k.w, (h.clientHeight - t - 6) / k.h);
+      h.innerHTML = `${nw}<div class=e></div><span${NA[id].length > 9 ? ' style="font-size:12px"' : ''}>${nafu(id)}</span>`; const t = h.lastChild.offsetHeight + 8, e = h.querySelector('.e'), k = katachi(id), s = Math.min(1, (h.clientWidth - 10) / k.w, (h.clientHeight - t - 6) / k.h);
       e.style.bottom = t + 'px'; k.c.style.transform = `scale(${s})`; k.c.style.margin = `${-(k.h - k.h * s) / 2}px ${-(k.w - k.w * s) / 2}px`; e.append(k.c); h.k = k;
     } else {
-      h.innerHTML = `${nw}<div class=e style="inset:0 0 12px"><div class=fuda>${wakeru(NA[id])}</div></div>`; const f = h.querySelector('.fuda');
+      h.innerHTML = `${nw}<div class=e style="inset:0 0 12px"><div class=fuda>${nafu(id)}</div></div>`; const f = h.querySelector('.fuda');
       if (f.offsetWidth > h.clientWidth - 2) { f.style.maxWidth = h.clientWidth - 2 + 'px'; if (f.querySelector('wbr')) f.style.whiteSpace = 'normal'; }
       for (let z = 15; z > 9 && f.scrollWidth > f.clientWidth; z -= .5) f.style.fontSize = z + 'px';
     }
@@ -280,7 +283,7 @@ async function sekai(L, L0) {
     let ms = 0, t0 = Date.now(), hn = 0; toi('ouen', 'どこへ いくのかな？'); await tobu(id); chizu.ana = new Set([id]); egaku(); tobiN(koko);
     const p = pos(id), wa = el(`<i class=wa style="left:${p[0]}px;top:${p[1]}px"></i>`), kieta = new Set();
     const E3 = shuffle([id, ...ERABI.filter(i => i !== id).sort((a, b) => geoDistance(naka(a), naka(id)) - geoDistance(naka(b), naka(id))).slice(0, 2)]);
-    const mon = (k, t) => { $('#shita').innerHTML = `<div class="panel koko"><div class=ue3><img src="../1/${k}.webp" alt="くにゃん"><p><small>${n + 1} / ${MON}</small>${t}</p></div><div class=g3>${E3.map(i => `<button class="bt shiro" data-i=${i} ${kieta.has(i) ? 'disabled' : ''}>${wakeru(NA[i])}</button>`).join('')}</div></div>`; };
+    const mon = (k, t) => { $('#shita').innerHTML = `<div class="panel koko"><div class=ue3><img src="../1/${k}.webp" alt="くにゃん"><p><small>${n + 1} / ${MON}</small>${t}</p></div><div class=g3>${E3.map(i => `<button class="bt shiro" data-i=${i} ${kieta.has(i) ? 'disabled' : ''}>${nafu(i)}</button>`).join('')}</div></div>`; };
     mon('kangaeru', '<b>ここ</b>は どこの くに？'); ue(''); t0 = Date.now();
     const HK = [YUU[id] && [YUU[id], 1], [moji(id, E3)]].filter(Boolean), tk = setInterval(() => { if (Date.now() - t0 < MATSU || hn >= HK.length) return; t0 = Date.now(); const [t, e] = HK[hn++]; S.pon(); mon('te', `<small>ヒント！</small>${e ? ePic(id) : ''}<b>${t}</b>だよ！`); }, 400);
     await new Promise(ok => { $('#shita').onclick = e => { const b = e.target.closest('[data-i]'); if (!b || b.disabled) return; const i = +b.dataset.i; if (i === id) { $('#shita').onclick = null; return ok(); } S.bu(); ms++; kieta.add(i); mon('kangaeru', `${NA[i]}では ないみたい…<br><b>もういちど！</b>`); t0 = Date.now(); }; });
@@ -301,7 +304,7 @@ async function sekai(L, L0) {
         if (Date.now() - t0 < MATSU || hn > HS.length) return; t0 = Date.now(); S.pon();
         if (hn < HS.length) {
           const [t, e] = HS[hn++], r = e ? null : tonari(id);
-          if (r != null) { if (na) na.remove(); na = el(`<div class=na style="font-size:20px" hidden>${NA[r]}</div>`); na.r = r; const z = Math.max(1.25, Math.min(3.2, .5 / geoDistance(naka(r), naka(id)))), p = pos(r); if (z > 1.3 || !p || Math.hypot(p[0] - W / 2, p[1] - CY) > W * .42) ugoku({ l: naka(r)[0], b: naka(r)[1], z }, 800).then(draw); else draw(); }
+          if (r != null) { if (na) na.remove(); na = el(`<div class=na style="font-size:20px" hidden>${nafu(r)}</div>`); na.r = r; const z = Math.max(1.25, Math.min(3.2, .5 / geoDistance(naka(r), naka(id)))), p = pos(r); if (z > 1.3 || !p || Math.hypot(p[0] - W / 2, p[1] - CY) > W * .42) ugoku({ l: naka(r)[0], b: naka(r)[1], z }, 800).then(draw); else draw(); }
           $('#shita').innerHTML = `<div class="panel toi"><img class=k src="../1/te.webp" alt="くにゃん"><p><small>ヒント！</small>${e ? ePic(id) : ''}<b>${t}</b>だよ！<small>${NA[id]}は どこ？</small></p></div>`;
         } else { hn++; toi('te', `<b>こっちだよ！</b><br>ひかってる ところが ${NA[id]}！`); if (!hi) hi = el('<i class=wa hidden></i>'); await ugoku({ l: naka(id)[0], b: naka(id)[1] * .9 }, 900); draw(); }
       }, 400);
@@ -376,7 +379,7 @@ async function hajime() {
   // おわり：きろくと コインを のこしてから、ごほうびへ
   HO.kai++; owatta = true; const coin = await new Promise(r => { koin = r; okuru('owari', { shu: e, kekka, n, omo: HO }); setTimeout(() => r(0), 1500); });
   ue(''); chizu.chiiki = null; chizu.nuri = new Set(ERABI);
-  shita(kun('banzai', `そうだった！ きみが いると、おもいだせるよ！<br>${kk}${coin ? `<br><span class=koin>コイン ＋${coin}</span>` : ''}`) + (DL.length ? `<div class="panel kinou">${DL.map(i => `<span>${eKuni(i)}<small>${wakeru(NA[i])}</small></span>`).join('')}</div>` : '') + bt('x', g ? 'ごほうびの 10れんへ ▶' : 'ちきゅうぎに もどる ▶'));
+  shita(kun('banzai', `そうだった！ きみが いると、おもいだせるよ！<br>${kk}${coin ? `<br><span class=koin>コイン ＋${coin}</span>` : ''}`) + (DL.length ? `<div class="panel kinou">${DL.map(i => `<span>${eKuni(i)}<small>${nafu(i)}</small></span>`).join('')}</div>` : '') + bt('x', g ? 'ごほうびの 10れんへ ▶' : 'ちきゅうぎに もどる ▶'));
   koe('soudatta'); mannaka(cam.l, cam.b * .5, 900); await erabu(); okuru(g ? 'gacha' : 'yameru');
 }
 let koin = null, owatta = false;

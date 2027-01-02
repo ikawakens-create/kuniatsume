@@ -16,26 +16,32 @@ fs.writeFileSync('index.html', html);
 // お話（hanashi/1/）: 元は src/hanashi/1.html。地図の道具と 国の名前を 入れて 書き出す
 const mkLib = async f => (await esbuild.build({ entryPoints: [f], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019' })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const lib = await mkLib('src/hanashi/lib.js'), mlib = await mkLib('src/mondai/lib.js');
+// 国の 名前に こっきを つける（src/hata.js）。1字ずつ 出る せりふは、ぜんぶの 文も わたす
+const hataJs = await mkLib('src/hata_page.js');
+const hata = (h, moji = false) => { const k = 's.textContent=t.slice(0,i)'; if (moji && !h.includes(k)) throw new Error('せりふの 書き方が かわった: hata'); return h.split(k).join('(s._zen=t,' + k + ')').replace('<body', () => `<script>${hataJs}</script>\n<body`); };
+const KIPPU = "textContent='グアイ';"; // m4 の きっぷ（ウル＋グアイ）は 名前が 2つに わかれて いるので、はまったら ここで つける
 const DIR = 'hanashi/1/';
 const files = [...fs.readdirSync(DIR), ...fs.readdirSync(DIR + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
-const story = fs.readFileSync('src/hanashi/1.html', 'utf8').replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify(files));
+const story = hata(fs.readFileSync('src/hanashi/1.html', 'utf8'), true).replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify(files));
 fs.writeFileSync(DIR + 'index.html', story);
 const hh = crypto.createHash('sha1').update(story);
 for (const f of files) hh.update(fs.readFileSync(DIR + f));
 // はじめての 問題（hanashi/mondai/）: 元は src/mondai/mondai.html。絵と 声と 地図は お話の フォルダの ものを つかう
-const mondai = fs.readFileSync('src/mondai/mondai.html', 'utf8').replace('/*LIB*/', () => mlib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim());
+const mondai = hata(fs.readFileSync('src/mondai/mondai.html', 'utf8')).replace('/*LIB*/', () => mlib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim());
 fs.writeFileSync('hanashi/mondai/index.html', mondai);
 hh.update(mondai).update(fs.readFileSync('hanashi/mondai/maru.woff2'));
 // まいごの 4つ（hanashi/m1〜m4/）と 2つ目の お話（hanashi/2/）: 元は src/hanashi/◯.html。音楽・地図・ボタンの 字は hanashi/1/ の ものを つかう
 for (const id of ['m1', 'm2', 'm3', 'm4', '2']) {
   const d = `hanashi/${id}/`, fl = [...fs.readdirSync(d), ...fs.readdirSync(d + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
-  const h = fs.readFileSync(`src/hanashi/${id}.html`, 'utf8').replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify([...fl, '../1/map.json', '../1/uta_heya.mp3', '../1/uta_tabi.mp3', '../1/ju.woff2']));
+  let h = hata(fs.readFileSync(`src/hanashi/${id}.html`, 'utf8'), true).replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify([...fl, '../1/map.json', '../1/uta_heya.mp3', '../1/uta_tabi.mp3', '../1/ju.woff2']));
+  if (id === 'm4' && h.split(KIPPU).length !== 2) throw new Error('きっぷの 書き方が かわった: hata');
+  h = h.replace(KIPPU, KIPPU + "window.hataK&&q.prepend(hataK(q.dataset.a=='uy'?'ウルグアイ':'パラグアイ'));");
   fs.writeFileSync(d + 'index.html', h);
   hh.update(h); for (const f of fl) hh.update(fs.readFileSync(d + f));
 }
 // くにゃんと おもいだす（hanashi/omoidasu/）: 元は src/omoidasu/。絵・声・地図は お話の フォルダの ものも つかう
 const ojs = (await esbuild.build({ entryPoints: ['src/omoidasu/page.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', loader: { '.json': 'json', '.txt': 'text' } })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-const omoidasu = fs.readFileSync('src/omoidasu/omoidasu.html', 'utf8').replace('/*JS*/', () => ojs);
+const omoidasu = hata(fs.readFileSync('src/omoidasu/omoidasu.html', 'utf8')).replace('/*JS*/', () => ojs);
 fs.writeFileSync('hanashi/omoidasu/index.html', omoidasu);
 hh.update(omoidasu); for (const f of ['mono.webp', 'maru.woff2']) hh.update(fs.readFileSync('hanashi/omoidasu/' + f));
 // うごきを ためす ページ（hanashi/ugoki/）も、中身が かわったら スマホに とどく ように 名前に 入れる
