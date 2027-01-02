@@ -209,9 +209,9 @@ export function initPuzzle(D) {
     let slotSvg = '';
     for (const id of R.ids) {
       const s = slots[id];
-      slotSvg += `<g class="slot" data-cid="${id}" transform="translate(${s.x},${s.y})"><rect width="${LW}" height="${LH}" rx="6" fill="${colors[id]}"/><text x="${LW / 2}" y="${LH / 2 + 5}"></text><g class="mark" transform="translate(3,3)"></g></g>`;
+      slotSvg += `<g class="slot" data-cid="${id}" transform="translate(${s.x},${s.y})"><rect width="${LW}" height="${LH}" rx="6" fill="${colors[id]}"/><text x="${LW / 2}" y="${LH / 2 + 5}"></text><g class="sf"></g><g class="mark" transform="translate(3,3)"></g></g>`;
     }
-    const tiles = shuffle(R.ids.slice()).map(id => `<button class="tile ${C.get(id).name.length > 7 ? 'vlong' : C.get(id).name.length > 5 ? 'long' : ''}" data-cid="${id}">${esc(C.get(id).name)}</button>`).join('');
+    const tiles = shuffle(R.ids.slice()).map(id => `<button class="tile ${C.get(id).name.length > 7 ? 'vlong' : C.get(id).name.length > 5 ? 'long' : ''}" data-cid="${id}">${D.flag(id, 'tl')}<span>${esc(C.get(id).name)}</span></button>`).join('');
     const anch = {}; R.ids.forEach(id => anch[id] = A(id));
     P = { n, at: {}, lock: new Set(), hint: new Set(), checks: 0, miss: 0, perfect: false, slots, LW, LH, W, mapH, top0, bot0, anch, busy: false, study: false, rev: [], ri: 0, z: { k: 1, x: 0, y: 0 }, G, colors, zone };
     el.classList.remove('study');
@@ -280,14 +280,16 @@ export function initPuzzle(D) {
     g.classList.toggle('filled', c != null);
     const cur = P.study && P.rev[P.ri] === id;
     g.classList.toggle('cur', cur);
-    setName(t, c != null ? C.get(c).name : cur ? C.get(id).name : '');
+    const no = c != null ? c : cur ? id : null, f = g.querySelector('.sf'); // 名前と いっしょに こっき
+    f.innerHTML = no == null ? '' : `<rect class="sfw" x="3" y="${P.LH / 2 - 5.75}" width="15" height="11.5" rx="1.5"/><image href="${D.flagOf(no)}" x="3.5" y="${P.LH / 2 - 5.25}" width="14" height="10.5" preserveAspectRatio="xMidYMid slice"/>`;
+    setName(t, no != null ? C.get(no).name : '');
   }
   // 空欄の中の国名。長い名前は2行にして、それでも長ければ幅に収める
   function setName(t, name) {
-    const mid = P.LW / 2, max = P.LW - 10;
+    const mid = name ? (P.LW + 16) / 2 : P.LW / 2, max = P.LW - 22; t.setAttribute('x', mid);
     t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); t.style.fontSize = '';
     t.textContent = name; t.setAttribute('y', P.LH / 2 + 5);
-    if (!name || t.getComputedTextLength() <= max) return;
+    for (const z of ['', '12px', '11px', '10.5px']) { t.style.fontSize = z; if (!name || t.getComputedTextLength() <= max) return; } // すこし 小さく すれば 1行に 入るか
     let cut = name.indexOf('・'); const two = cut > 0 ? [name.slice(0, cut + 1), name.slice(cut + 1)] : [name.slice(0, Math.ceil(name.length / 2)), name.slice(Math.ceil(name.length / 2))];
     t.textContent = ''; t.style.fontSize = '10.5px'; t.setAttribute('y', P.LH / 2 - 1.5);
     two.forEach((line, i) => {
@@ -308,16 +310,16 @@ export function initPuzzle(D) {
     el.insertAdjacentHTML('beforeend', `<div class="psum" style="top:${tray.offsetTop + 6}px">
       <div class="rsum">${P.sum}</div>
       <div class="rnow">こたえ ${P.ri + 1}/${P.rev.length}</div>
-      <div class="rname2">${esc(name)}</div>
+      <div class="rname2${name.length > 8 ? ' nagai' : ''}">${D.flag(id, 'md')}${esc(name)}</div>
       <div class="rbtn2"><button class="big" data-pz="prev" ${P.ri ? '' : 'disabled'}>◀ まえ</button>${last ? '<button class="big green" data-pz="memo">おぼえた！再挑戦 ▶</button>' : '<button class="big green" data-pz="next">つぎ ▶</button>'}</div></div>`);
   }
   function revLabel() {
     const id = P.rev[P.ri];
-    const L = el.querySelector('.alabels'), a = scr(id), name = C.get(id).name, w = name.length * 13 + 18, H = 24;
+    const L = el.querySelector('.alabels'), a = scr(id), name = C.get(id).name, w = name.length * 13 + 40, H = 24;
     let x = Math.max(4, Math.min(P.W - w - 4, a[0] - w / 2)), y = a[1] - 22 - H;
     if (y < P.top0 - 6) y = a[1] + 22; // 上に入らないときは下に
     L.innerHTML = `<circle class="pulse" cx="${a[0]}" cy="${a[1]}" r="16"/>
-      <g class="alab"><line x1="${a[0]}" y1="${a[1] + (y > a[1] ? 16 : -16)}" x2="${a[0]}" y2="${y > a[1] ? y : y + H}"/><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="7"/><text x="${x + w / 2}" y="${y + 17}">${esc(name)}</text></g>`;
+      <g class="alab"><line x1="${a[0]}" y1="${a[1] + (y > a[1] ? 16 : -16)}" x2="${a[0]}" y2="${y > a[1] ? y : y + H}"/><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="7"/><image href="${D.flagOf(id)}" x="${x + 6}" y="${y + 5}" width="19" height="14" preserveAspectRatio="xMidYMid slice"/><text x="${x + w / 2 + 11}" y="${y + 17}">${esc(name)}</text></g>`;
   }
   // 「おぼえた！再挑戦」：〇はそのまま、ほかの空欄を空にもどす
   function memorized() {
@@ -496,7 +498,7 @@ export function initPuzzle(D) {
     if (!dragS.moved && Math.hypot(e.clientX - dragS.x, e.clientY - dragS.y) < 8) return;
     if (!dragS.moved) {
       dragS.moved = true;
-      const g = document.createElement('div'); g.className = 'tile ghost'; g.textContent = C.get(dragS.cid).name; document.body.appendChild(g); dragS.ghost = g;
+      const g = document.createElement('div'); g.className = 'tile ghost'; g.innerHTML = `${D.flag(dragS.cid, 'tl')}<span>${esc(C.get(dragS.cid).name)}</span>`; document.body.appendChild(g); dragS.ghost = g;
       dragS.t.classList.add('lift');
     }
     dragS.ghost.style.left = e.clientX + 'px'; dragS.ghost.style.top = (e.clientY - 28) + 'px';

@@ -15,6 +15,9 @@ import { initOmoidasu } from './omoidasu.js';
 import { initHanashi } from './hanashi.js';
 import { initAnnai } from './annai.js';
 import { initMondai } from './mondai.js';
+import { mukeru } from './hata.js';
+import { KANA } from './gacha/kana.js';
+import NAMAE from './hanashi/namae.json';
 
 // ---------- 国データ ----------
 const C = new Map(); // id -> {id,a2,name,cap,reg}
@@ -578,7 +581,7 @@ function render() {
         <button class="pill icon" data-act="pause">❚❚</button>
       </div>`;
     let ask;
-    if (Q.mode === 'name') ask = `<b>${esc(c.name)}</b> はどこ？`;
+    if (Q.mode === 'name') ask = `${flag(q, 'md')}<b${c.name.length > 7 ? ' class="nagai"' : ''}>${esc(c.name)}</b><span>はどこ？</span>`;
     else if (Q.mode === 'cap') ask = `${c.capL}が <b>${esc(c.cap)}</b> の${c.terr ? 'ところ' : '国'}はどこ？`;
     else ask = `${flag(q, 'q')}<span>この国旗の国はどこ？</span>`;
     qb.innerHTML = `<div class="ask ${Q.mode}">${ask}</div>`;
@@ -699,7 +702,11 @@ document.addEventListener('click', e => {
 });
 
 const AN = initAnnai({ C, sfx, save, S: () => S, app: v => openApp(v), mise: id => MD.mise(id) });
-const PZ = initPuzzle({ gohou: () => HN.ren() ? REN.botan() : '', celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
+// 国の 名前 → こっき（お話・問題の ページも ここから もらう）
+const HATA = window.KUNI_HATA = {};
+for (const c of C.values()) for (const n of [c.name, KANA[c.a2], NAMAE[c.id], { eh: 'にしサハラ', gf: 'フランスりょう ギアナ', fk: 'フォークランドしょとう' }[c.a2]]) if (n && FLAGS[c.a2]) HATA[n] = FLAGS[c.a2];
+Object.assign(HATA, { ドミニカ: FLAGS.dm, ミクロネシア: FLAGS.fm });
+const PZ = initPuzzle({ flagOf: id => FLAGS[C.get(id).a2], flag, gohou: () => HN.ren() ? REN.botan() : '', celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
 const REN = { // お話の あとの ごほうびの 10れん
   n: () => HN.ren(), tsukau: () => HN.renTsukau(), owari: () => HN.daretaKita(),
   html: () => HN.ren() ? '<div class="annai"><img src="hanashi/1/banzai.webp" alt="くにゃん"><div class="afuki"><p>ごほうびだよ！<br><b>むりょう</b>で 10れん！</p><button type="button" class="abtn oo" data-gohou="1">10れん まわす！</button></div></div>' : '',
@@ -728,5 +735,6 @@ const OM = initOmoidasu({
 const HN = initHanashi({ app: v => openApp(v), gacha: () => openApp('gacha'), hajimeru: () => AN.start(), C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
+mukeru(window, HATA, document.body, '#gQuiz,.annai,#toast');
 if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();
 window.__dbg = { AN, MD, GC, RM, FM, FH, geoPath, draw, setZoom: z => { zoom = z; }, S: () => S, Q: () => Q, C, startQuiz, buy, confirmAns, setSel: id => { Q.sel = id; }, flyTo, CENTER, MARK, proj: () => proj, render, redraw };

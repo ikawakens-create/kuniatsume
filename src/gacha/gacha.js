@@ -183,6 +183,7 @@ export function initGacha(D) {
     skip.style.display = 'none';
     const ch = [Q.a, ...Q.w].map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const pic = Q.t === 'flag' ? `<img class="qflag" src="${FLAGS[Q.a2]}" alt="">` : Q.map ? `<div class="qmap">${drawMap(Z.maps[Q.a2])}</div>` : '';
+    /こっき|国旗/.test(Q.q) ? q.dataset.nohata = 1 : delete q.dataset.nohata; // こっきの 問題では、こたえるまで 名前に こっきを つけない
     q.innerHTML = `<div class="qk">${QT[Q.t]} クイズ　せいかいで かけら +${reward}${first ? `<br>きょう はじめての せいかいは もっと +${DAY_KAKERA}` : ''}</div><div class="q">${Q.q}</div>${pic}${ch.map(c => `<button type="button">${c}</button>`).join('')}`;
     q.style.top = $('.tenjo').getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 + 'px';
     q.className = 'on'; fitMap(); addEventListener('resize', fitMap);
@@ -193,7 +194,7 @@ export function initGacha(D) {
       for (const b of bs) b.onclick = () => {
         // カプセルを つづけて タップした 指で、まちがって 答えないように
         if (answered || performance.now() - t0 < 400) return;
-        answered = true;
+        answered = true; delete q.dataset.nohata;
         const right = b.textContent === Q.a, g = G();
         markQuiz(g.quiz, Q, right); if (right) { g.kakera += reward + (first ? DAY_KAKERA : 0); g.quizDay = D.today(); }
         D.save(); D.sfx(right ? 'ok' : 'ng');
