@@ -1,8 +1,8 @@
 // くにあつめ の サービスワーカー：一度ひらけば 電波がなくても あそべるように する
-const VERSION = '8ddf5e9fd1';
+const VERSION = '8b0a641df2';
 const CACHE = 'kuniatsume-' + VERSION;
 const ART = 'kuniatsume-art'; // 景品の絵。ゲームが 新しくなっても 消さない
-const HANASHI = 'kuniatsume-hanashi-014d1c1920'; // お話の 絵と声。中身が かわると build が 名前を かえる
+const HANASHI = 'kuniatsume-hanashi-237b6efa4f'; // お話の 絵と声。中身が かわると build が 名前を かえる
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

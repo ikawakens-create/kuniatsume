@@ -18,7 +18,7 @@ const mkLib = async f => (await esbuild.build({ entryPoints: [f], bundle: true, 
 const lib = await mkLib('src/hanashi/lib.js'), mlib = await mkLib('src/mondai/lib.js');
 // 国の 名前に こっきを つける（src/hata.js）。1字ずつ 出る せりふは、ぜんぶの 文も わたす
 const hataJs = await mkLib('src/hata_page.js');
-const hata = (h, moji = false) => { const k = 's.textContent=t.slice(0,i)'; if (moji && !h.includes(k)) throw new Error('せりふの 書き方が かわった: hata'); return h.split(k).join('(s._zen=t,' + k + ')').replace('<body', () => `<script>${hataJs}</script>\n<body`); };
+const hata = (h, moji = false) => { const k = 's.textContent=t.slice(0,i)'; if (moji && !h.includes(k)) throw new Error('せりふの 書き方が かわった: hata'); return h.split(k).join('(s._zen!==t&&(s._zen=t,window.hataN&&hataN(s,t)),' + k + ')').replace('<body', () => `<script>${hataJs}</script>\n<body`); };
 const KIPPU = "textContent='グアイ';"; // m4 の きっぷ（ウル＋グアイ）は 名前が 2つに わかれて いるので、はまったら ここで つける
 const DIR = 'hanashi/1/';
 const files = [...fs.readdirSync(DIR), ...fs.readdirSync(DIR + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
