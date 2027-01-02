@@ -33,6 +33,11 @@ for (const id of ['m1', 'm2', 'm3', 'm4', '2']) {
   fs.writeFileSync(d + 'index.html', h);
   hh.update(h); for (const f of fl) hh.update(fs.readFileSync(d + f));
 }
+// くにゃんと おもいだす（hanashi/omoidasu/）: 元は src/omoidasu/。絵・声・地図は お話の フォルダの ものも つかう
+const ojs = (await esbuild.build({ entryPoints: ['src/omoidasu/page.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', loader: { '.json': 'json', '.txt': 'text' } })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const omoidasu = fs.readFileSync('src/omoidasu/omoidasu.html', 'utf8').replace('/*JS*/', () => ojs);
+fs.writeFileSync('hanashi/omoidasu/index.html', omoidasu);
+hh.update(omoidasu); for (const f of ['mono.webp', 'maru.woff2']) hh.update(fs.readFileSync('hanashi/omoidasu/' + f));
 // うごきを ためす ページ（hanashi/ugoki/）も、中身が かわったら スマホに とどく ように 名前に 入れる
 for (const d of ['hanashi/ugoki/']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (fs.statSync(d + f).isFile()) hh.update(fs.readFileSync(d + f));
 const hver = hh.digest('hex').slice(0, 10);
