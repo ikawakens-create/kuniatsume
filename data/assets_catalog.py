@@ -488,6 +488,9 @@ COUNTRY_MORE = {
  'item_bo_3': ('置物','bo','山高ぼうと ふんわり スカートの 服','floor','1x1','R','a cholita outfit with a small bowler hat (Bolivia)'),
  'item_gh_2': ('置物','gh','ケンテの 服','floor','1x1','R','a kente cloth robe (Ghana)'),
  'item_no_5': ('置物','no','ブーナッド','floor','1x1','R','a Hardanger bunad with a white lace apron and silver brooch (Norway)'),
+ 'item_no_6': ('置物','no','サーモンとサバ','floor','1x1','R','a figurine of a happy salmon and a mackerel jumping over a wave (Norway)'),
+ 'item_se_5': ('置物','se','ヘラジカのパン屋さん','floor','1x1','SR','a moose baker in a blue and yellow apron holding a tray of cinnamon rolls (Sweden)'),
+ 'item_fi_4': ('置物','fi','サンタさん','floor','1x1','UR','Santa Claus popping out of soft snow with both hands up (Finland)'),
 }
 # 入れかえた 景品: 前の id → 新しい id。前の id は 消さずに のこすが、ガチャと ずかんには 出さない（mkprizes.mjs）。
 # 持っていた 人の 分は、ゲームを 開いた ときに 新しい 物に かわる（src/kawari.js）。置き場所と 大きさは 同じに する
@@ -778,7 +781,7 @@ CAN_PUT = ['furn_02', 'furn_05', 'furn_09', 'furn_21', 'furn_33', 'furn_40', 'fu
 FLOOR_ONLY = ['item_' + x for x in (
     'us_3 id_3 ma_3 ng_2 th_2 gh_1 sc_1 '                       # クッション
     'cn_2 gb_2 it_3 kr_3 br_4 gb_5 fr_4 tr_6 no_4 lt_2 ch_5 de_5 za_2 dk_2 mt_1 hn_1 fm_1 co_1 gw_1 '   # 大きいもの・背の高いもの
-    'kr_2 tt_1 cg_1 vn_4 ph_5 om_3 sa_5 is_2 gt_2 pa_2 na_3 br_6 jp_6 cn_6 mn_4 de_6 fr_6 mx_5 es_5 gb_7 bo_3 gh_2 no_5 '                                           # 服のマネキン
+    'kr_2 tt_1 cg_1 vn_4 ph_5 om_3 sa_5 is_2 gt_2 pa_2 na_3 br_6 jp_6 cn_6 mn_4 de_6 fr_6 mx_5 es_5 gb_7 bo_3 gh_2 no_5 se_5 fi_4 '                                           # 服のマネキン
     'mx_3 gr_3 my_3 lb_1 so_1 st_1 '                            # 木と鉢
     'ie_2 jm_1 bi_1 gm_1 vu_1 '                                 # 楽器
     'mw_1 pw_1 '
