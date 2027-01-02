@@ -347,14 +347,16 @@ export function initGacha(D) {
   }
 
   // ---- まわす ----
-  async function go(ten) {
-    const cost = ten ? COST10 : COST1, S = D.S(), g = G();
+  // gohou = お話の あとの ごほうび（むりょうの 10れん）。中身の きまりと 演出は、いつもの 10れんと 同じ
+  async function go(ten, gohou) {
+    if (gohou && !D.REN.n()) return;
+    const cost = gohou ? 0 : ten ? COST10 : COST1, S = D.S(), g = G();
     if (busy || S.coins < cost || !ownedSet().size) return;
     busy = true; fast = false;
     const first = g.st.pulls === 0; // いちばん さいしょの 1回は スキップなし
     newDay(g.st, D.today());
     // 結果は 演出の前に ぜんぶ 保存する（とちゅうで 閉じても 景品は のこる）
-    S.coins -= cost;
+    S.coins -= cost; if (gohou) D.REN.tsukau();
     const plan = ten ? decideTen10(g.st, Math.random) : decide(g.st, Math.random);
     // 1つ えらぶ たびに かぞえる（10連で、あつめたい へやの 同じ ものを 2回 先に 出さない ように）
     const items = [], news = [];
@@ -368,6 +370,7 @@ export function initGacha(D) {
     } finally {
       busy = false; fast = false; reset(); update(); $('#gSkip').style.display = 'none';
     }
+    if (gohou && el.classList.contains('on')) D.REN.owari();
   }
 
   // はじめての 人への プレゼント：中身の きまった 10連（1回だけ。コインも 天井の かぞえも かわらない）
@@ -419,7 +422,7 @@ export function initGacha(D) {
     $('#gTenjoTxt').innerHTML = `あと <b>${left}</b>かいで げきレア いじょう かくてい`;
     $('#gTenjoBar').style.width = 100 * g.st.sinceUltra / CFG.tenjo + '%';
     $('#gKakera').textContent = 'かけら ' + g.kakera;
-    const an = D.AN.gacha(busy); $('#gAnnai').innerHTML = an; el.classList.toggle('annaichu', !!an);
+    const an = D.AN.gacha(busy) || (!busy && n ? D.REN.html() : ''); $('#gAnnai').innerHTML = an; el.classList.toggle('annaichu', !!an);
     if (!busy) roomCard(); // まわして いる あいだは かえない（あけるまえに 数が ふえると、中身が わかって しまう）
     $('#gInfo').innerHTML = n ? `かった <b>${n}</b>かこくと、おうちの けいひんが でるよ` : 'さきに ちきゅうぎで くにを えらんでね';
     for (const [id, cost] of [['#gB1', COST1], ['#gB10', COST10]]) {
@@ -453,7 +456,7 @@ export function initGacha(D) {
       <div id="gInfo"></div></div><div id="gQuiz"></div><div id="gSheet"></div>`;
     $('#gRoom').onclick = () => { if (!busy) roomSheet(); };
     $('#gSheet').onclick = sheetTap;
-    $('#gAnnai').onclick = e => { if (e.target.closest('[data-present]')) present(); };
+    $('#gAnnai').onclick = e => { if (e.target.closest('[data-present]')) present(); else if (e.target.closest('[data-gohou]')) go(true, true); };
     $('#gB1').onclick = () => go(false);
     $('#gB10').onclick = () => go(true);
     $('#gSkip').onclick = e => { e.stopPropagation(); fast = true; $('#gTapme').style.display = 'none'; $('#gCutin').classList.remove('go'); [...pend].forEach(f => f()); };

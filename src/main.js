@@ -11,6 +11,7 @@ import { initPuzzle } from './puzzle.js';
 import { kawari } from './kawari.js';
 import { initGacha } from './gacha/gacha.js';
 import { initRoom } from './room/room.js';
+import { initOmoidasu } from './omoidasu.js';
 import { initHanashi } from './hanashi.js';
 import { initAnnai } from './annai.js';
 import { initMondai } from './mondai.js';
@@ -602,7 +603,7 @@ function render() {
       ${Q.unlocked ? `<div class="unlock">🔓 <b>${tierLabel(Q.tier + 1)}</b> がひらいた！</div>` : (!Q.perfect ? `<div class="rnote">全問正解で 次の問題数がひらくよ</div>` : '')}
       ${Q.wrong.length ? `<div class="wlist">${Q.wrong.map(id => `<span>${flag(id, 'sm')}${esc(C.get(id).name)}</span>`).join('')}</div><div class="rnote">まちがえた国は 次のクイズでも出やすくなるよ</div>` : ''}
       ${Q.daily ? `<div class="daily">🔥 ${streakNow()}日れんぞく！ 今日のボーナス ${coin(Q.daily)}</div>` : ''}
-      ${AN.result(Q) || `<div class="rbtns"><button class="big" data-act="home">地図にもどる</button><button class="big green" data-act="again">${Q.unlocked ? tierLabel(Q.tier + 1) + 'に挑戦' : 'もう一回'}</button></div>`}
+      ${AN.result(Q) || `${REN.botan()}<div class="rbtns"><button class="big" data-act="home">地図にもどる</button><button class="big green" data-act="again">${Q.unlocked ? tierLabel(Q.tier + 1) + 'に挑戦' : 'もう一回'}</button></div>`}
     </div>`;
   }
   if (screen !== 'shop' && sh.dataset.kind === 'help') closeSheet();
@@ -676,6 +677,8 @@ document.addEventListener('click', e => {
     case 'settings': showSettings(); break;
     case 'help': showHelp(); break;
     case 'hanashi': if (v) { closeSheet(); HN.open(v); } else HN.osu(); break;
+    case 'omoidasu': closeSheet(); OM.open(); break;
+    case 'gohou': Q = null; screen = 'shop'; openApp('gacha'); break;
     case 'osusume': { const id = AN.osusume(); if (id == null) { toast('すきな くにを えらんでね'); break; } pick = id; sfx('tap'); flyTo(id, 1.4); render(); redraw(); break; }
     case 'hint': { sfx('tap'); flyTo(Q.order[Q.i], MARK.has(Q.order[Q.i]) ? 2 : 1); toast('この ちかくに あるよ'); break; }
     case 'annaiwakatta': AN.go(9); sfx('tap'); render(); break;
@@ -696,8 +699,13 @@ document.addEventListener('click', e => {
 });
 
 const AN = initAnnai({ C, sfx, save, S: () => S, app: v => openApp(v), mise: id => MD.mise(id) });
-const PZ = initPuzzle({ celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
-const GC = initGacha({ AN, heya: () => openApp('house'), C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
+const PZ = initPuzzle({ gohou: () => HN.ren() ? REN.botan() : '', celebrate, C, FH, FM, ISL, CENTER, esc, coin, sfx, toast, save, daily, today, S: () => S, tabs: appTabs });
+const REN = { // お話の あとの ごほうびの 10れん
+  n: () => HN.ren(), tsukau: () => HN.renTsukau(), owari: () => HN.daretaKita(),
+  html: () => HN.ren() ? '<div class="annai"><img src="hanashi/1/banzai.webp" alt="くにゃん"><div class="afuki"><p>ごほうびだよ！<br><b>むりょう</b>で 10れん！</p><button type="button" class="abtn oo" data-gohou="1">10れん まわす！</button></div></div>' : '',
+  botan: () => HN.ren() ? '<button class="big green gohou" data-act="gohou">🎁 ごほうびの 10れんへ ▶</button>' : '', // 問題・パズルの おわりに 出す
+};
+const GC = initGacha({ AN, REN, heya: () => openApp('house'), C, FLAGS, coin, sfx, save, today, S: () => S, tabs: appTabs });
 const RM = initRoom({ AN, celebrate, C, FLAGS, coin, sfx, toast, save, S: () => S, tabs: appTabs });
 // はじめての 問題の おわり：おぼえ度と コインを のこして、コインの 数を かえす
 function mondaiOwari(k, n) {
@@ -705,8 +713,19 @@ function mondaiOwari(k, n) {
   const c = n * REWARD * (n === 10 ? 2 : 1); S.coins += c; const d = daily();
   if (AN.d() === 2) AN.go(3); save(); return c + d;
 }
+// くにゃんと おもいだす の おわり：国ごとの おぼえ度（世界地図の 問題だけ）と コイン
+function omoidasuOwari(k, n) {
+  const mo = S.mode; S.mode = 'name'; for (const [id, ok] of k) record(id, ok); S.mode = mo;
+  const c = n * REWARD * (k.length === 10 && n === 10 ? 2 : 1); S.coins += c; const d = daily(); save(); return c + d;
+}
 const MD = initMondai({ C, CENTER, FLAGS, S: () => S, render: () => { render(); redraw(); }, owari: mondaiOwari, gacha: () => openApp('gacha') });
-const HN = initHanashi({ hajimeru: () => AN.start(), C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
+const OM = initOmoidasu({
+  C, FLAGS, S: () => S, save, render: () => { render(); redraw(); }, ohanashi: () => HN.ohanashi(), gohou: () => HN.machi() || HN.ren() > 0, owari: omoidasuOwari, gacha: () => { Q = null; screen = 'shop'; openApp('gacha'); },
+  // 無料で えらべる 国を、おもいだす ページの 中で えらぶ
+  erabu: id => { const m = S.modes.name; if (!C.has(id) || m.owned[id] || !(m.free > 0)) return; m.free--; m.owned[id] = { t: Date.now() }; save(); },
+  dame: () => openSheet('dame', `<div class="help hget"><img class="hnaka" src="hanashi/kao.webp" alt=""><h3>でんぱの ある ところで あそべるよ</h3><p>${HN.machi() ? 'いつもの <b>もんだいか パズル</b>を 1かい あそんでも、ごほうびの 10れんが もらえるよ！' : 'いつもの もんだいと パズルは、いまも あそべるよ！'}</p><button class="big green" data-act="sclose">わかった</button></div>`),
+});
+const HN = initHanashi({ app: v => openApp(v), gacha: () => openApp('gacha'), hajimeru: () => AN.start(), C, flag, sfx, toast, save, S: () => S, render: () => { render(); redraw(); }, sheet: openSheet });
 addEventListener('resize', () => { resize(); placeQbar(); });
 resize(); render(); requestAnimationFrame(frame);
 if (S.app === 'puzzle') PZ.showList(); else if (S.app === 'gacha') GC.show(); else if (S.app === 'house') RM.show();

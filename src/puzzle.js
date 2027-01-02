@@ -436,7 +436,7 @@ export function initPuzzle(D) {
       ${pay ? `<div class="rcoin">${coin(pay)} ゲット${perfect ? '　<b class="x2">コイン2倍！</b>' : ''}</div>` : `<div class="rnote">この地域のコインは 今日はもうもらったよ</div>`}
       ${!perfect ? `<div class="rnote">全部うめて1回の答えあわせで全部〇なら パーフェクト！</div>` : ''}
       ${bonus ? `<div class="daily">🔥 今日のボーナス ${coin(bonus)}</div>` : ''}
-      <div class="rbtns"><button class="big" data-pz="list">地域えらび</button><button class="big green" data-pz="open" data-v="${R.id}">もう一回</button></div></div>`;
+      ${D.gohou()}<div class="rbtns"><button class="big" data-pz="list">地域えらび</button><button class="big green" data-pz="open" data-v="${R.id}">もう一回</button></div></div>`;
     el.appendChild(ov);
   }
   // ドラッグ中、入りそうな空欄と国を光らせる
