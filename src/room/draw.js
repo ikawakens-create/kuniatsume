@@ -7,6 +7,7 @@ import { CASTLE, MERRY, parked } from './kisha.js';
 import { leafEdge, branch, soil, kawa } from './mori.js';
 import { KARI, acaciaBeam } from './savanna.js';
 import * as IN from './india.js';
+import { CLOSET, RUNWAY, mameDen } from './show.js';
 
 const f1 = v => Math.round(v * 10) / 10;
 const pg = (ps, fill, x = '') => `<polygon points="${ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" fill="${fill}" ${x}/>`;
@@ -54,7 +55,8 @@ const undersea = (w, h) => {
     `<path d="M0 ${h - 9}Q${f1(w * .3)} ${h - 16} ${f1(w * .55)} ${h - 8}T${f1(w)} ${h - 11}V${h}H0z" fill="#f0dba8"/>` + weed(7, 1, '#3f9a78') + weed(14, .7, '#58b58a') + weed(w - 8, 1.1, '#3f9a78') + weed(w * .62, .6, '#58b58a') +
     fish(20, 20, .95, '#ff9a6b', '#ff7a5a') + fish(w - 18, 34, .8, '#ffd95a', '#f5b93a') + fish(w * .3, 46, .6, '#d9a0f0', '#b87adc') + `<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"><circle cx="${f1(w * .7)}" cy="12" r="3"/><circle cx="${f1(w * .78)}" cy="20" r="1.8"/><circle cx="8" cy="36" r="2.2"/></g>`;
 };
-const WALL_SKIN = { wall_51: { open: true, sill: '#e2a24a', shelf: '#e2a24a', top: ['#d13d84', '#bd3376'], side: ['#c23679', '#a92a66'], beam: ['#ffe08a', '#f1bd4c', '#b9782a', '#d99a35', '#c98a2a'], denkyuu: true },
+const WALL_SKIN = { wall_52: { open: true, sill: '#e6c07a', shelf: '#e6c07a', top: ['#f6d58c', '#efc874'], side: ['#dcae5c', '#cf9f4e'], beam: ['#ffe9ae', '#f0c766', '#b9812f', '#dcae5c', '#cf9f4e'] },
+   wall_51: { open: true, sill: '#e2a24a', shelf: '#e2a24a', top: ['#d13d84', '#bd3376'], side: ['#c23679', '#a92a66'], beam: ['#ffe08a', '#f1bd4c', '#b9782a', '#d99a35', '#c98a2a'], denkyuu: true },
    wall_50: { open: true, sill: '#b98552', shelf: '#b98552', top: ['#d79a5c', '#cb8d50'], side: ['#c9894f', '#b87c46'], savanna: true },
    wall_49: { open: true, sill: '#a87346', shelf: '#a87346', top: ['#6db95c', '#5fae58'], side: ['#8a6847', '#74553a'], leaves: true },
    wall_48: { open: true, sill: '#ffffff', shelf: '#ffffff', top: ['#ffffff', '#f4f7fa'], side: ['#dfe8ee', '#c9d6df'], pencil: true },
@@ -66,7 +68,7 @@ const WALL_SKIN = { wall_51: { open: true, sill: '#e2a24a', shelf: '#e2a24a', to
    wall_24: { base: ['#c9484a', '#de5a58'], frame: '#c3ccd4', sill: '#d5dde3', shelf: '#d5dde3', top: ['#e3e9ed', '#d3dbe1'], side: ['#c3ccd4', '#aeb9c2'], view: roadside },
    wall_43: { base: ['#7d9f5c', '#8fb368'], frame: '#a98f74', sill: '#b7a78f', shelf: '#b7a78f', top: ['#c9b799', '#bfac8d'], side: ['#a8957a', '#97846b'], rock: true, grass: ['#5f9450', '#74a85c'], view: volcano },
   wall_42: { base: ['#e85fa8', '#ff7cc0'], frame: '#ff7cc0', sill: '#5a4a9c', shelf: '#4fc3d0', top: ['#6a59b4', '#5d4da6'], side: ['#4a3f86', '#3d3373'], night: true } };
-const FLOOR_SKIN = { floor_18: { mizu: true }, floor_29: { savanna: true }, floor_28: { soil: true }, floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
+const FLOOR_SKIN = { floor_30: { edge: ['#eeb0a6', '#dd968f'], mame: true }, floor_18: { mizu: true }, floor_29: { savanna: true }, floor_28: { soil: true }, floor_27: { edge: ['#f6e6c4', '#e3cfa6'], line: ['#b4dcca', '#98c7b3'] }, floor_26: { edge: ['#7a4c2c', '#5f3820'], line: ['#a8703f', '#8a5a33'] }, floor_25: { ice: '#b4dcf1' }, floor_24: { moon: ['#c3c7d6', '#a7acc2'] }, floor_23: { stone: '#d5cab9' }, floor_09: { layers: ['#f3e2bd', '#e8cf9f', '#d8b887'], sea: true }, floor_03: { edge: ['#d3dbe1', '#b3bec7'], line: ['#d9534f', '#b9403f'] }, floor_21: { edge: ['#4a3f86', '#372e68'] }, floor_22: { layers: ['#d9b98a', '#b98a5e', '#8c6446'] } };
 const PLAIN = { base: ['#f1ece6', '#fff'], frame: '#fff', sill: '#ffffff', shelf: '#d9a679', top: ['#fff', '#f5f5f5'], side: ['#ddd6cf', '#cbc3bb'], edge: ['#e8c497', '#d2a46d'] };
 export const alwaysNight = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].night);
 export const isOpen = wall => !!(WALL_SKIN[wall] && WALL_SKIN[wall].open); // 外の けしき（まどの 日ざしも なし）
@@ -128,6 +130,7 @@ export function shell(wall, floor) {
   const a = P(0, N), b = P(N, N), c = P(N, 0), dn = p => [p[0], p[1] + 18], t = 7, W = N * 40;
   let s = k.mizu ? IN.ishiFuchi(a, b, mat, shade) : FLOOR_SKIN[floor] && FLOOR_SKIN[floor].savanna ? soil(a, b, mat, 'floor_29') : k.soil ? soil(a, b, mat) : k.ice ? iceEdge(a, b, k.ice) : k.moon ? moonRock(a, b, k.moon) : k.layers ? strata(a, b, k.layers, k.sea) : k.stone ? cobbles(a, b, k.stone) : pg([a, b, dn(b), dn(a)], k.edge[0]) + pg([c, b, dn(b), dn(c)], k.edge[1]) + (k.line ? [a, c].map((q, i) => pg([[q[0], q[1] + 5], [b[0], b[1] + 5], [b[0], b[1] + 13], [q[0], q[1] + 13]], k.line[i])).join('') : '');
   s += `<rect width="${W}" height="${W}" fill="url(#rFl)" transform="${mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])}"/>`;
+  if (k.mame) s += mameDen(a, b, c);
   if (k.mizu) s += IN.nagare(mat(P(0, 0), [HW / 40, HH / 40], [-HW / 40, HH / 40])) + IN.ukabuHana() + IN.maeTaki();
   if (k.leaves || k.denkyuu) { const [x, y] = P(0, 0, H); s += (k.leaves ? ['rDay" stroke="#c9d9a8', 'rNight" stroke="#3a6b8e'] : ['rDay" stroke="#f08c78', 'rNight" stroke="#3a2560']).map(c => `<path class="${c}" d="M${f1(x)} ${f1(y)}v${H}" stroke-width="1.5"/>`).join(''); } // 角の つぎ目から うしろの 色が 見えない ように
   s += `<g transform="${mat(P(0, N, H), [HW / 40, -HH / 40], [0, 1])}"><rect width="${W}" height="${H}" fill="url(#rWp)"/><rect width="${W}" height="${H}" fill="url(#rWl)"/>${k.open ? '' : `<rect y="${H - 8}" width="${W}" height="8" fill="${k.base[0]}"/>`}</g>`;
@@ -306,8 +309,8 @@ const glowSvg = (l, W, h, down) => `<g class="rNight">${l.map(([u, t, rx, ry, o 
 const FLOAT = { furn_88: 54 };
 const floatBeam = (W, y) => `<ellipse cy="2" rx="${f1(W * .36)}" ry="${f1(W * .16)}" fill="#1c1640" opacity=".22"/><g class="rNight"><path d="M${f1(-W * .1)} ${f1(y)}L${f1(-W * .42)} 3Q0 ${f1(3 + W * .24)} ${f1(W * .42)} 3L${f1(W * .1)} ${f1(y)}z" fill="#ffe98a" opacity=".45"/><ellipse cy="3" rx="${f1(W * .42)}" ry="${f1(W * .13)}" fill="#fff3b0" opacity=".6"/></g>`;
 // 立つ 所が 絵の まん中では ない もの（左から）と、その かげの 大きさ。はたは ポールの 台で 合わせる
-const STAND = { furn_in_2: [.599, 0], item_in_2: [.56, 24], item_in_4: [.5, 0], item_in_5: [.485, 14], item_in_6: [.51, 14], furn_123: [.42, 15, 1], furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
-const LIFT = { item_in_1: -7.9, item_in_2: 3, item_in_4: 4, furn_bw_1: -4, furn_116: 3, furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
+const STAND = { [RUNWAY]: [.417, 0], furn_in_2: [.599, 0], item_in_2: [.56, 24], item_in_4: [.5, 0], item_in_5: [.485, 14], item_in_6: [.51, 14], furn_123: [.42, 15, 1], furn_114: [.476, 0], furn_115: [.466, 0], furn_117: [.45, 21], furn_113: [.43, 20, 4], furn_112: [.7, 15, -9.300], furn_105: [.5, 17], furn_107: [.4735, 0], furn_104: [.379, 0], furn_99: [.5, 21], furn_102: [.49, 13], furn_93: [.197, 9] };
+const LIFT = { [CLOSET]: -9.6, [RUNWAY]: -4.6, item_in_1: -7.9, item_in_2: 3, item_in_4: 4, furn_bw_1: -4, furn_116: 3, furn_114: -5, furn_115: 5, furn_95: 8, furn_104: 6.7, furn_106: 7.7, furn_112: -4, furn_113: -8 }; // 台が 広い もの。ゆかの はしから 出ない ように 少し おくへ
 const PAN = 'furn_121'; // 葉は 広いが 根もとは せまいので、かげを 小さく
 const ROUND = [PAN, 'furn_115', 'furn_85', 'furn_86', 'furn_95']; // 台が まるい 2x2 の もの（かげも まるく）
 // はりから 2本の ひもで つるす もの [上の はしの 高さ, ひもの 左右, ひもの 下]。DAY_ONLY = よるは ひるの 絵を かくす もの（形が 大きく かわる）

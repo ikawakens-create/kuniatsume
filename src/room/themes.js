@@ -30,6 +30,9 @@ export const THEMES = [
     { prize: [[11, 500]] }],
   ['india', 'タージ・マハルの えいがさつえい', 'in', 'wall_51', 'floor_18', [['item_in_1', { f: [0, 0] }], ['furn_in_2', { f: [0, 4, 1] }], ['item_in_3', { t: ['furn_in_2', 0] }], ['item_in_6', { f: [5, 0] }], ['item_in_5', { f: [4, 1] }], ['item_in_2', { f: [5, 3] }], ['item_in_4', { f: [3, 5] }]],
     { prize: [[9, 500]] }],
+  // o の いしょうは 床に 置かず、クローゼットから ランウェイに 出て くる（show.js）
+  ['show', 'せかいの ファッションショー', '👗', 'wall_52', 'floor_30', [['furn_129', { f: [0, 1, 1] }], ['furn_130', { f: [2, 2] }], ['furn_131', { f: [3, 5] }], ['furn_132', { c: 1 }], ['item_jp_6', { f: [0, 4] }], ['item_gb_7', { f: [3, 0] }], ['item_mn_4', { f: [4, 0] }], ['item_br_6', { o: 0 }], ['item_es_5', { o: 1 }], ['item_vn_4', { o: 2 }], ['item_sa_5', { o: 3 }], ['item_na_3', { o: 4 }]],
+    { prize: [[14, 500]] }],
   // ---- にわ ----
   ['niwa', 'はじめての にわ', '🌳', '', '', [['furn_25', { f: [0, 4] }], ['furn_26', { f: [4, 3] }], ['furn_27', { f: [2, 7] }], ['furn_28', { f: [5, 0] }], ['furn_29', { f: [4, 6] }], ['furn_30', { f: [7, 0] }], ['furn_14', { f: [7, 3] }]], { garden: 'house_01' }],
   ['carnival', 'アマゾンの カーニバル', '🦜', '', '', [['furn_py_1', { f: [0, 5] }], ['furn_gy_1', { f: [4, 0] }], ['furn_pe_2', { f: [7, 1] }], ['furn_ar_2', { f: [4, 7] }], ['furn_uy_1', { f: [6, 4] }], ['item_bo_2', { o: 0 }], ['item_co_4', { o: 1 }], ['item_ve_2', { o: 2 }], ['item_cl_4', { o: 3 }], ['item_ec_2', { o: 4 }]], { garden: 'house_21', niwa: 'carnival', prize: [[11, 500]] }],
@@ -51,7 +54,7 @@ export function arrange(t, have, meta, canPut, spots) {
     const again = out.filter(q => q.id === id).length;
     if (have(id) <= again) continue;
     const n = out.length + 1, [at, v] = Object.entries(o)[0], p = { n, id, at };
-    if (at === 'o') continue; // 外の ものは じめんに ついて いる
+    if (at === 'o') continue; // 外の ものは じめんに ついて いる。ショーの いしょうは ランウェイに 出る
     if (at === 'f') { [p.i, p.j] = v; if (v[2]) p.f = 1; }
     else if (at === 'w') [p.s, p.r, p.c] = v;
     else if (at === 't') { const b = out.find(q => q.id === v[0]); p.on = b ? b.n : 0; p.k = v[1]; }
