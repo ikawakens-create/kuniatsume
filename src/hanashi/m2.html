@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>ねむたい コアラ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:block;src:url(maru.woff2) format("woff2")}
+:root{color-scheme:light;--br:#8a5a35}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#3a2415;color:#4a2f1d;font:800 19px/1.45 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#app{container-type:size;--K:min(100cqw,430px);position:relative;height:100dvh;max-width:480px;margin:auto;overflow:hidden;background:#f3e3c4;touch-action:none}
+img{display:block;-webkit-user-drag:none;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.a{position:absolute}.kesu{opacity:0!important;pointer-events:none!important}
+.bt{border:4px solid #8a4a14;border-radius:28px;color:#fff;background:linear-gradient(#ffc04d,#f57d1a);font-size:24px;padding:8px 26px;min-height:64px;box-shadow:0 6px 0 #8a4a14,0 12px 18px #0004,inset 0 4px 0 #fff7;text-shadow:0 2px 0 #8a4a14,0 0 4px #8a4a14}
+.bt:active{transform:translateY(4px);box-shadow:0 2px 0 #8a4a14}
+.bt.ao{border-color:#23507a;background:linear-gradient(#7cc4f5,#3b82c4);box-shadow:0 6px 0 #23507a,0 12px 18px #0004,inset 0 4px 0 #fff7;text-shadow:0 2px 0 #23507a,0 0 4px #23507a}
+/* へや */
+#heya{position:absolute;inset:0;transition:transform .9s cubic-bezier(.4,0,.2,1);transform-origin:50% 45%}
+#kabe{position:absolute;left:-10%;right:-10%;top:0;height:54%;background:url(wall_07.webp) 50% 100%/250px;filter:saturate(.9)}
+#kabe::after{content:"";position:absolute;inset:0;background:linear-gradient(#5a331322,#ffe9b800 45%,#5a331338)}
+#yuka{position:absolute;left:-60%;right:-60%;top:54%;height:70%;background:url(floor_02.webp) 50% 0/330px;transform-origin:50% 0;transform:perspective(520px) rotateX(48deg)}
+#fuchi{position:absolute;left:0;right:0;top:calc(54% - 7px);height:13px;background:linear-gradient(#d9a36a,#9a673a);box-shadow:0 5px 12px #0004}
+#hizashi{position:absolute;inset:0;background:linear-gradient(112deg,#fff0 30%,#fff6cf66 31% 44%,#fff0 45% 51%,#fff6cf55 52% 63%,#fff0 64%);animation:hiza 7s infinite alternate ease-in-out;pointer-events:none;z-index:6}@keyframes hiza{to{transform:translateX(14px);opacity:.7}}
+#kota{position:absolute;left:50%;top:calc(54% - var(--K)*.02);width:var(--K);transform:translateX(-50%);z-index:4;filter:drop-shadow(0 14px 10px #4a2a1155)}
+.ch{position:absolute;z-index:3;transition:left .6s cubic-bezier(.3,.9,.4,1),top .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.ch::before{content:"";position:absolute;left:14%;right:16%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(#3a2a1466,#3a2a1400 70%)}.ch .in{position:relative;transform-origin:50% 100%;animation:iki 2.6s infinite alternate ease-in-out}@keyframes iki{to{transform:scale(1.012,.985)}}
+.ch img{width:100%}
+#kn::before{bottom:-1%}#kn{width:50%;left:1%;top:calc(54% - var(--K)*.5)}
+#wn{width:45%;left:53%;top:calc(54% - var(--K)*.5)}
+.wan{position:relative}.wan img{width:100%}
+.wan .sp{position:absolute;inset:0;transform-origin:63.5% 81.3%;transition:transform .5s}
+.wan[data-s=futsu] .sp{animation:fu 1.1s infinite alternate ease-in-out}@keyframes fu{0%{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+.wan[data-s=bun] .sp{animation:bun .13s infinite alternate ease-in-out}@keyframes bun{0%{transform:rotate(-24deg)}to{transform:rotate(20deg)}}
+.wan[data-s=shun] .sp{transform:rotate(52deg)}
+.wan .kr{position:relative}.wan .po{display:none;position:absolute;bottom:0;left:-18.97%;width:137.93%;max-width:none}.wan[data-po] .po{display:block}.wan[data-po] .kr,.wan[data-po] .sp{visibility:hidden}.wan.migi .po{transform:scaleX(-1)}
+#kun{position:absolute;z-index:30;width:50%;right:12%;bottom:-3%;animation:kunin 1.7s both cubic-bezier(.3,1.2,.5,1)}@keyframes kunin{0%{transform:translateY(110%)}22%{transform:none}40%{transform:translate(-5px,-9px) rotate(-3deg)}54%{transform:none}68%{transform:translate(-7px,-12px) rotate(-4deg)}80%{transform:none}to{transform:translateY(115%)}}
+.pyo{animation:pyo .42s cubic-bezier(.3,1.6,.5,1)!important}@keyframes pyo{0%{transform:none}35%{transform:translateY(-34px) scale(.96,1.06)}80%{transform:scale(1.06,.93)}}
+.buru{animation:buru .09s 9 alternate!important}@keyframes buru{0%{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.kata{animation:kata .16s 6 alternate}@keyframes kata{0%{transform:translateX(-50%) rotate(-2deg)}to{transform:translateX(-50%) rotate(2deg)}}
+#oshi{position:absolute;z-index:3;border:0;background:none;padding:22px 26px 22px 0;width:31%;left:72%;top:calc(54% + var(--K)*.13);transition:left .5s}
+#oshi img{width:100%;transform-origin:4% 88%;animation:fu 1s infinite alternate ease-in-out}#oshi.bun img{animation:bun .1s infinite alternate}
+#koi{position:absolute;left:4%;top:3%;width:27%;filter:drop-shadow(5px 8px 4px #0003);transform-origin:50% 0;animation:fu2 3s infinite alternate ease-in-out}@keyframes fu2{0%{transform:rotate(-2deg)}to{transform:rotate(2deg)}}@media (max-height:720px){#koi{display:none}}
+/* おにぎり */
+#oni{position:absolute;z-index:7;width:150px;height:140px;left:50%;top:calc(54% + var(--K)*.41 - 122px);margin-left:-75px;cursor:pointer;touch-action:none}
+#oni img{position:absolute;left:4px;top:0;height:100%;width:auto;pointer-events:none;-webkit-user-drag:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s;filter:drop-shadow(0 6px 4px #0004)}
+#oni2{pointer-events:none;position:absolute;z-index:7;width:150px;height:140px;left:41%;top:calc(54% + var(--K)*.41 - 122px);margin-left:-75px;filter:drop-shadow(0 6px 4px #0004)}#oni2 img{position:absolute;left:4px;height:100%;width:auto}
+#oni .onR{left:auto;right:4px}
+.hikaru{animation:hikaru .8s infinite alternate}@keyframes hikaru{to{filter:drop-shadow(0 0 12px #fff) brightness(1.06)}}
+#futari{inset:0;z-index:12;animation:iri .5s both}@keyframes iri{0%{opacity:0}}#futari i{position:absolute;left:-20%;right:-20%;top:12%;height:62%;background:radial-gradient(closest-side,#fff6d0f0,#ffe9a800)}#futari img{position:absolute;left:3%;width:94%;top:calc(54% - var(--K)*.46);transform-origin:50% 100%;filter:drop-shadow(0 12px 8px #4a2a1144)}
+/* せりふ */
+#hako{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;background:#fffdf6;border:4px solid var(--c,#8a5a35);border-radius:24px;padding:16px 18px 14px;min-height:98px;box-shadow:0 6px 0 #0003,0 12px 22px #0003;font-size:21px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;transition:opacity .2s}
+#hako.p{animation:hp .25s cubic-bezier(.3,1.6,.5,1)}@keyframes hp{0%{transform:scale(.94) translateY(8px)}}
+#hako b{z-index:2;position:absolute;left:18px;top:-19px;background:var(--c);color:#fff;border-radius:99px;padding:1px 16px;font-size:16px}
+#hako.kao{padding-left:98px}#hako .f{position:absolute;left:2px;bottom:-4px;width:92px;height:112px;overflow:hidden;border-radius:0 0 0 20px}#hako .f img{width:128px;margin-left:-14px}#hako .f .kr2{width:118px;margin-left:-4px}
+#tsugi{position:absolute;right:14px;bottom:6px;color:var(--c);font-size:18px;animation:tg .5s infinite alternate}@keyframes tg{to{transform:translateY(5px)}}
+#hako.yubi{text-align:center;--c:#f5821a;color:#c4560a;min-height:78px;display:grid;place-items:center}
+#oto,#yame{position:absolute;right:10px;top:10px;z-index:60;width:48px;height:48px;border-radius:50%;border:3px solid var(--br);background:#fffdf6;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 #6b4326}
+#yame{right:64px;width:68px;border-radius:18px;font:inherit;font-size:14px;line-height:1.2;color:#8a4a14;white-space:nowrap}#yame.kesu{display:none}#ten{right:142px!important}@container (max-width:400px){#app #ten div{font-size:13px;padding:4px 8px}#app #ten span{font-size:17px;letter-spacing:0}}@container (max-width:350px){#app #ten{gap:4px;left:6px}#app #ten div{font-size:11px;padding:4px 6px}#app #ten span{font-size:13px}}
+#yameru{position:absolute;inset:0;z-index:70;background:#2a1608b0;display:grid;place-items:center}#yameru>div{width:min(320px,88%);background:#fffdf6;border:4px solid var(--br);border-radius:26px;padding:18px 16px;display:grid;gap:12px;text-align:center}#yameru p{margin:0;font-size:21px}#yameru small{display:block;font-size:14px;line-height:1.1}#yameru .bt{font-size:20px;width:100%;min-height:56px;padding:6px}
+.bt.shiro{border-color:var(--br);background:#fffdf6;color:#8a4a14;text-shadow:none;box-shadow:0 5px 0 var(--br)}
+/* くらく する */
+#kura{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 66% 38%,#0000 26%,#1a1240cc 78%);opacity:0;transition:opacity .9s;pointer-events:none}
+.gan{position:absolute;z-index:12;font-size:58px;color:#5a4bc4;-webkit-text-stroke:10px #fff;paint-order:stroke fill;animation:don .4s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
+@keyframes don{0%{transform:scale(.1)}}
+.on{position:absolute;z-index:12;font-size:34px;color:#ff7d1f;-webkit-text-stroke:8px #fff;paint-order:stroke fill;animation:on 1s forwards cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap}@keyframes on{0%{transform:scale(.2);opacity:0}25%{transform:none;opacity:1}75%{opacity:1}to{transform:translateY(-30px);opacity:0}}
+/* VS */
+#vs{background:#fff;position:absolute;inset:0;z-index:50;overflow:hidden}
+#vs .l,#vs .r{position:absolute;inset:0;overflow:hidden}
+#vs .l{background:radial-gradient(circle at 26% 30%,#ffe58a,#ff9a2e 60%,#e4601a);clip-path:polygon(0 0,100% 0,100% 36%,0 62%);animation:vl .45s cubic-bezier(.2,1.2,.4,1)}
+#vs .r{background:radial-gradient(circle at 74% 72%,#a7e2ff,#3f8fdc 60%,#2a56a8);clip-path:polygon(100% 100%,0 100%,0 62.7%,100% 36.7%);animation:vr .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes vl{0%{transform:translateX(-105%)}}@keyframes vr{0%{transform:translateX(105%)}}
+#vs i{position:absolute;inset:-40%;background:repeating-conic-gradient(#fff3 0 5deg,#fff0 5deg 12deg);animation:mawa 24s linear infinite}@keyframes mawa{to{transform:rotate(1turn)}}
+#vs h2{position:absolute;margin:0;left:0;right:0;top:43%;text-align:center;font-size:84px;line-height:1;color:#fff;-webkit-text-stroke:14px #6b2b10;paint-order:stroke fill;animation:vv .5s .4s both cubic-bezier(.3,1.8,.5,1);font-style:italic}@keyframes vv{0%{transform:scale(5);opacity:0}}
+#vs p{position:absolute;margin:0;font-size:25px;line-height:1.25;color:#fff;-webkit-text-stroke:7px #0005;paint-order:stroke fill}
+/* ちきゅう */
+#ba{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#6b8df0,#27327f 70%,#161c52);z-index:20}
+#ba canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#ten{position:absolute;left:10px;top:10px;right:68px;display:flex;gap:8px;z-index:24}
+#ten div{flex:1;border-radius:99px;border:3px solid #fff;color:#fff;font-size:15px;padding:4px 10px;display:flex;justify-content:space-between;align-items:center;height:46px;white-space:nowrap;background:#f5821a}#ten div+div{background:#3b82c4}
+#ten span{font-size:22px;letter-spacing:1px}
+#nioi{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:23;display:flex;align-items:center;gap:8px;background:#fffdf6;border:4px solid var(--br);border-radius:20px;padding:4px 16px 4px 8px;box-shadow:0 5px 0 #0004;white-space:nowrap;font-size:18px}#nioi img,#nioi svg{width:62px;height:54px;object-fit:contain}
+.pin{position:absolute;left:0;top:0;z-index:22;width:92px;pointer-events:none}.pin .wan{width:84px;margin:auto}.pin b{display:block;background:#3b82c4;color:#fff;border:3px solid #fff;border-radius:99px;text-align:center;font-size:14px;margin-bottom:-4px;position:relative;z-index:2;white-space:nowrap}
+.na{position:absolute;left:0;right:0;top:59%;z-index:46;text-align:center;font-size:62px;line-height:1.1;color:#ff7d1f;-webkit-text-stroke:12px #fff;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0004);animation:don .5s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
+.kami{position:absolute;top:-20px;width:11px;height:16px;z-index:48;animation:kami 2.6s linear forwards;pointer-events:none}@keyframes kami{to{transform:translateY(110vh) rotate(720deg)}}
+#te{position:absolute;z-index:58;width:62px;margin:-8px 0 0 -20px;pointer-events:none;filter:drop-shadow(0 4px 3px #0005);animation:te .55s infinite alternate ease-in-out}@keyframes te{to{transform:translate(5px,12px)}}#te.yoko{animation:yoko 1s infinite ease-in-out}@keyframes yoko{0%{transform:translate(-44px,0)}to{transform:translate(44px,0)}}#te.naname{animation:naname 1.2s infinite ease-in-out}@keyframes naname{0%{transform:translate(56px,60px)}80%,to{transform:translate(-56px,-46px)}}#te.tate{animation:tate 1s infinite ease-in}@keyframes tate{0%{transform:translateY(-62px)}80%,to{transform:translateY(54px)}}
+.hasi{animation:hasi .16s infinite alternate ease-in-out!important}@keyframes hasi{0%{transform:rotate(-7deg)}to{transform:translateY(-15px) rotate(6deg)}}
+.samui{animation:buru .07s infinite alternate linear}
+#ondo{position:absolute;left:14px;top:26%;bottom:28%;width:22px;z-index:24;border:4px solid #fff;border-radius:99px;background:linear-gradient(#ff6a3d,#ffd84a 50%,#7fd3ff 75%,#3f7bdc)}#ondo i{position:absolute;left:-13px;right:-13px;height:12px;border-radius:9px;background:#fff;border:3px solid var(--br);transition:top .15s}
+#namae{position:absolute;left:12px;right:12px;bottom:118px;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#namae .bt{font-size:19px;padding:4px}
+.na.chu{font-size:50px;top:57%}.sha.tochu{right:4%;top:20%;width:136px;rotate:4deg;font-size:14px;padding:6px 2px;white-space:nowrap}.pin{transition:translate .35s}.tochu img{height:92px;margin:auto;display:block;max-width:100%;object-fit:contain}
+/* しゃしん */
+.sha{position:absolute;background:#fffdf6;border-radius:8px;padding:10px 10px 6px;box-shadow:0 10px 24px #0006;z-index:47;text-align:center;font-size:20px}
+.sha .e{position:relative;overflow:hidden;border-radius:4px;background:var(--b)}
+.sha .e img,.sha .e svg{position:absolute}
+.sha .o{position:absolute;border:0;background:none;padding:0;z-index:0}.sha .o img{position:static!important;width:100%}
+.sha .maru{position:absolute;inset:-9px;border:6px solid #ff3d3d;border-radius:50%;animation:don .3s cubic-bezier(.3,1.8,.5,1)}
+.deru{animation:deru .5s cubic-bezier(.3,1.5,.5,1)}@keyframes deru{0%{transform:translateY(40px) rotate(-14deg) scale(.4);opacity:0}}
+@media (max-height:600px){#hako{min-height:84px;font-size:19px;padding-top:14px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* まいごの リャマ：ゲームと おなじ へやを、カメラで うごかす */
+#app{background:#fff6ea}
+#hya{position:absolute;inset:0;overflow:hidden;background:#fff6ea}
+#st{position:absolute;left:50%;top:44%;width:360px;height:380px;transition:transform .8s cubic-bezier(.4,0,.2,1);transform-origin:0 0;will-change:transform}
+#st>img,#st>button,#st>div{position:absolute}#st .ba{left:0;top:0;width:360px;height:380px}
+#st button{border:0;background:none;padding:0}#st button img{width:100%}
+#st .kg::before{content:"";position:absolute;left:12%;right:8%;bottom:4%;height:16%;border-radius:50%;background:radial-gradient(#3a2a1455,#3a2a1400 70%)}
+#st .kg img{position:relative}#st .yure{animation:yure .12s infinite alternate}@keyframes yure{0%{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+#rl{width:62px;transition:left .01s;z-index:1}#rl img{width:100%;transform-origin:50% 100%;animation:iki 1.4s infinite alternate ease-in-out}
+#rl.furu img{animation:buru .08s infinite alternate}
+.boke{filter:blur(2.5px) saturate(.95)}
+.big{position:absolute;z-index:8;transform-origin:50% 100%}.big::before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:8%;border-radius:50%;background:radial-gradient(#3a2a1466,#3a2a1400 70%)}
+.big .in{position:relative;transform-origin:50% 100%;animation:iki 2.4s infinite alternate ease-in-out}.big img{width:100%}
+.big.hidari .in>img{transform:scaleX(-1)}
+.furu{animation:buru .1s infinite alternate}
+#bk{width:49%;left:0}#br{width:45%;right:3%}
+.namida{position:absolute;width:9%;filter:drop-shadow(0 1px 1px #2b6ea466);animation:nami 1s infinite alternate ease-in-out}@keyframes nami{to{transform:translateY(9%) scale(1.08)}}
+#hako .f.ry img{width:150px;margin:6px 0 0 -4px}
+#hako .f.mm img{width:150px;margin:6px 0 0 -52px;transform:scaleX(-1)}
+/* ヒント */
+#hi{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 22%,#fff6d6,#ffdf9a 46%,#ffc46a);overflow:hidden}
+#hi>.hk{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 40%,#fff3 0 6deg,#fff0 6deg 14deg);animation:mawa 60s linear infinite}
+#cds{position:absolute;left:12px;right:12px;bottom:calc(140px + 2cqh);display:grid;gap:8px}
+.cd{position:relative;min-height:62px;background:#fffdf6;border:4px solid #c98b4e;border-radius:18px;padding:5px 10px 5px 78px;font-size:18px;line-height:1.32;display:flex;align-items:center;word-break:keep-all;box-shadow:0 4px 0 #c98b4e}
+.cd i{position:absolute;left:8px;top:50%;translate:0 -50%;width:60px;height:50px;border-radius:12px;overflow:hidden;background:#ffe3ad;display:grid;place-items:center;font-style:normal;font-size:26px;color:#b9772f}.cd i img,.cd i svg,.cd i canvas{width:100%;height:100%;object-fit:cover}
+.cd.no{opacity:.62;border-style:dashed;box-shadow:none;background:#fff8e6}
+#bts{position:absolute;left:12px;right:12px;bottom:max(20px,env(safe-area-inset-bottom));z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:10px}#bts .bt{padding:6px 2px;font-size:min(21px,5.6cqw);white-space:nowrap}
+#bts.sm .bt{font-size:20px}
+/* くもを こする */
+#km{position:absolute;inset:0;z-index:30;overflow:hidden}#km canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.ks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+#kat{position:absolute;inset:0;z-index:30;background:repeating-linear-gradient(#0000 0 34px,#c9a46a44 34px 36px),linear-gradient(90deg,#8a5a35 0 16px,#e0b878 16px 20px,#fdf3d9 20px)}#kat canvas{position:absolute;inset:0;width:100%;height:100%}
+/* ちきゅう */
+.pin .rp{width:66px;margin:auto}.pin .rp img{width:100%}.pin.ochi .rp{animation:ochi .7s cubic-bezier(.3,.9,.5,1)}@keyframes ochi{0%{transform:translateY(-60vh) rotate(-16deg)}70%{transform:translateY(0) rotate(4deg)}85%{transform:scale(1.14,.84)}}
+.pin{translate:0 -8px}
+#nioi.hb{padding:4px 12px 4px 6px;cursor:pointer;max-width:calc(100% - 24px)}#nioi.hb i{width:44px;height:38px;border-radius:9px;overflow:hidden;background:#ffe3ad;display:grid;place-items:center;font-style:normal;color:#b9772f}#nioi.hb i>*{width:100%;height:100%;object-fit:cover}#nioi.hb i.q{opacity:.6}
+#hp{position:absolute;inset:0;z-index:52;background:#0d1444b0;display:grid;place-items:center}#hp>div{width:min(94%,400px);display:grid;gap:10px}
+/* スカーフ */
+.sk{position:absolute;z-index:3}#maki{position:absolute;z-index:46;width:150px;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 5px #0004)}
+#kdm{position:absolute;z-index:46;left:50%;top:13%;width:170px;margin-left:-85px;filter:drop-shadow(0 8px 6px #0004)}
+/* なかまの ちず */
+#nk{position:absolute;inset:0;z-index:30;pointer-events:none}#nk button{pointer-events:auto}#nk .cz{position:absolute;left:12px;right:12px;top:66px;background:#fff8e4;border:5px solid #9a673a;border-radius:22px;padding:10px 8px 12px;box-shadow:0 8px 0 #0003;text-align:center}
+#nk h2{margin:0 0 6px;font-size:25px;color:#8a4a14}#nk .cz canvas{width:100%;display:block;border-radius:12px}#nk .rw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}#nk .rw div{aspect-ratio:1;border-radius:50%;border:3px solid #c98b4e;background:#ffe9be;overflow:hidden;position:relative}#nk .rw div.no{border-style:dashed;background:#efe3c6}#nk .rw img{position:absolute}#nk .rw .kg2{filter:brightness(0) opacity(.45)}
+.rw .ok{border-color:#2f8f5b!important;background:#d8f2d4!important}
+@media (max-height:600px){.cd{min-height:54px;font-size:16px}#cds{gap:6px}}
+#st button{pointer-events:none}#st{touch-action:none}
+#kat #arl{transition:none}.pin .sk{top:47%}
+.na{white-space:nowrap}
+.rw .no .no{border:0}#nk .rw div div{border:0;background:none;aspect-ratio:auto;border-radius:0}
+.nade2{animation:nade2 .3s 2 alternate ease-in-out!important}@keyframes nade2{to{transform:rotate(-4deg) scale(1.03,.98)}}
+/* ねむたい コアラ */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:28%}@property --y{syntax:'<percentage>';inherits:true;initial-value:62%}
+#ya{position:absolute;inset:0;z-index:32;touch-action:none;cursor:grab;transition:opacity .7s;background:radial-gradient(circle at var(--x) var(--y),#fff3b022 0,#ffe98a33 72px,#10153dd9 128px,#0c1034f0 210px)}
+.koe2{position:absolute;z-index:36;background:#fffdf6;border:3px solid #7c8fd6;border-radius:16px;padding:3px 12px;font-size:17px;white-space:nowrap;animation:don .3s cubic-bezier(.3,1.8,.5,1)}
+.zz{position:absolute;z-index:6;font-style:normal;font-size:28px;color:#6f86e0;-webkit-text-stroke:6px #fff;paint-order:stroke fill;animation:zz 2s forwards linear;pointer-events:none}@keyframes zz{0%{transform:scale(.3);opacity:0}25%{opacity:1}to{transform:translate(34px,-54px) scale(1.2) rotate(14deg);opacity:0}}
+#st .zz{font-size:15px;-webkit-text-stroke-width:4px}
+#te.yukkuri{animation-duration:2.6s;animation-direction:alternate}
+#mez{position:absolute;left:14%;right:14%;top:78px;height:34px;z-index:20;background:#fffdf6;border:4px solid #7c8fd6;border-radius:99px;overflow:hidden}#mez i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(#ffe28a,#ffb84d)}#mez b{position:relative;display:block;text-align:center;font-size:16px;line-height:26px;color:#5a4bc4}
+#yumeb{position:absolute;z-index:12;right:4%;top:9%;width:46%}
+#hi.yume{background:radial-gradient(circle at 50% 20%,#8f9cf0,#4a4fa8 55%,#2a2c70)}#hi.yume>.hk{opacity:.25}.hoshi2{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c0;animation:kira 1.6s infinite alternate}@keyframes kira{to{opacity:.2}}
+#ym{position:absolute;left:12px;right:12px;top:66px;bottom:calc(150px + 1cqh);z-index:21}#ym .maru{position:absolute;inset:0;border-radius:42px;background:radial-gradient(circle at 50% 30%,#fffdf0,#d9ecff 60%,#b9cbf7);border:6px solid #fff;box-shadow:0 0 30px #fff9}#ym.hosi .maru{background:radial-gradient(circle at 50% 30%,#4f63c8,#232a72 70%)}.deru2{animation:de2 .5s cubic-bezier(.3,1.5,.5,1)}@keyframes de2{0%{transform:scale(.1);opacity:0}}
+.hpa{position:absolute;z-index:12;width:96px;padding:8px;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 3px #0003)}.hpa svg{display:block}
+.kan{position:absolute;z-index:9;width:58%;touch-action:none}.kan svg{display:block;width:100%}.poko{animation:iki .4s infinite alternate}
+.cd i svg{object-fit:contain;padding:4px}
+#mori{position:absolute;inset:0;z-index:1;transition:transform .5s;transform:scale(1.14);transform-origin:50% 60%}#miki{position:absolute;inset:0;z-index:3;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}.maki::before{display:none}
+#hako .f.ry img{width:124px;margin:-6px 0 0 -30px}#hako .f.mm img{width:150px;margin:-8px 0 0 -27px;transform:none}
+.pin .rp{width:74px}.pin .sk{left:25%!important;top:54%!important;width:50%!important}.big .sk,#rl .sk{left:25%!important;top:54%!important;width:50%!important}#nk .no .sippo{filter:brightness(0) opacity(.45);transform-origin:63.5% 81.3%;animation:bun .16s infinite alternate}
+#namae .bt{font-size:26px}
+#yobu{position:absolute;left:50%;translate:-50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:46;font-size:min(30px,7.4cqw);min-width:250px;min-height:78px;white-space:nowrap}
+#moji{position:absolute;left:12px;right:12px;bottom:max(26px,env(safe-area-inset-bottom));z-index:46;display:grid;gap:10px}#moji .bt{font-size:38px;padding:2px;min-height:84px}
+#ana{position:absolute;left:8px;right:8px;top:19%;z-index:45;text-align:center;font-size:min(46px,11cqw);line-height:1.3;white-space:nowrap;color:#fff;-webkit-text-stroke:10px #2b3f9a;paint-order:stroke fill}#ana i{display:inline-block;width:1.25em;margin:0 .08em;font-style:normal;background:#fffdf6;color:#e4601a;-webkit-text-stroke:0;border:4px dashed #ffb84d;border-radius:16px}#ana i.iru{border-style:solid;background:#ffe28a}
+.pin{width:122px!important}.pin b{font-size:14px}
+#yoruiro{position:absolute;inset:-400px;z-index:60;mix-blend-mode:multiply;pointer-events:none;background:radial-gradient(circle at 708px 590px,#fff3cf 30px,#c9b8e6 130px,#8a90dc 300px)}
+#ym .maru{overflow:hidden}.yke{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}.oka{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+#st.yoru{box-shadow:0 0 0 420px #fef7ec;background:#fef7ec}
+/* 本物の絵 */
+.ki1{position:absolute;left:30%;translate:-50% 0;top:-210%;height:330%;width:3.96cqw;background:linear-gradient(90deg,#d3bfa6,#e9dac4 45%,#cdb698);border:solid #5a4032;border-width:0 1.6px}
+.kan img{display:block;width:100%}.kage{filter:brightness(0) invert(.25) sepia(1) saturate(3) hue-rotate(210deg)}.cd i img{object-fit:contain!important;padding:3px;height:100%!important;width:100%!important}.hpa{width:74px!important}.hb i img{width:100%;height:100%;object-fit:contain}
+#nk #pan b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:#8a7a5a}
+.yke{opacity:.95!important;object-position:50% 90%}
+.cd i img{position:absolute;inset:0;margin:0!important}.hb i{position:relative}
+</style></head><body><div id="app">
+<div id="heya" class="kesu"></div>
+<div id="e"></div><div id="hako" class="kesu" aria-live="polite"></div>
+<button id="oto" aria-label="おとの オン オフ"><svg width="26" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="#8a5a35"/><path id="nami" d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="#8a5a35" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<button id="yame" class="kesu" aria-label="とばす・やめる"><span>とばす<br>やめる</span></button>
+</div>
+<script>/*LIB*/</script>
+<script>
+let GEN=0;const $=s=>document.querySelector(s),App=$('#app'),He=$('#heya'),E=$('#e'),mats=ms=>new Promise(r=>{const g=GEN;setTimeout(()=>g==GEN&&r(),ms)}),NA=/*NA*/,FILES=/*FILES*/;
+const el=(h,p=E)=>{const t=document.createElement('template');t.innerHTML=h.trim();const x=t.content.firstChild;p.append(x);return x};
+// ===== おと =====
+let ac,oto=true,ms,mu,un='',ug,ut;const ub={},NAGA={uta_heya:32*60/76,uta_tabi:64*60/114};
+function ake(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();ms=ac.createGain();ms.gain.value=oto?1:0;ms.connect(ac.destination);mu=ac.createGain();mu.gain.value=.34;mu.connect(ms)}if(ac.state=='suspended')ac.resume();if(!koe.z){koe.z=1;setTimeout(()=>Object.values(KO).forEach(koeY),50)}}
+function ne(f,t=0,len=.5,ty='triangle',v=.2){if(!ac||!oto)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g);g.connect(ms);o.start(s);o.stop(s+len+.02);return o}
+const sube=(a,b,l=.2,ty='sine',v=.25,t=0)=>{const o=ne(a,t,l,ty,v);if(o)o.frequency.exponentialRampToValueAtTime(b,ac.currentTime+t+l*.8)};
+const S={pon:()=>ne(660,0,.12),pin:()=>[784,1047,1319].forEach((f,i)=>ne(f,i*.09,.45)),bu:()=>{ne(220,0,.18);ne(175,.14,.3)},don:()=>sube(130,45,.3,'sine',.7),pyon:()=>sube(300,900,.22),wan:()=>{sube(520,330,.12,'sawtooth',.12);sube(560,340,.13,'sawtooth',.12,.17)},shun:()=>sube(420,150,.9,'triangle',.2),gan:()=>[110,117,165].forEach(f=>ne(f,0,1.4,'sawtooth',.09)),waru:()=>{sube(900,1700,.07,'triangle',.2);ne(1500,.07,.12,'triangle',.12)},fan:()=>[523,523,659,784,659,784,1047].forEach((f,i)=>{ne(f,i*.12,.4);ne(f/2,i*.12,.4,'sine',.14)}),kira:()=>[1319,1568,2093,2637].forEach((f,i)=>ne(f,i*.06,.5,'sine',.1)),kun:()=>[0,.16,.32].forEach(t=>sube(700,900,.07,'triangle',.08,t))};
+async function uta(n){un=n;clearTimeout(ut);if(ug&&ac){const g=ug;g.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>g.disconnect(),1800);ug=null}if(!n||!ac)return;
+  try{const b=ub[n]||(ub[n]=await ac.decodeAudioData(await (await fetch('../1/'+n+'.mp3')).arrayBuffer()));if(un!=n)return;const g=ug=ac.createGain();g.connect(mu);let t=ac.currentTime+.1;(function f(){if(ug!=g)return;const s=ac.createBufferSource();s.buffer=b;s.connect(g);s.start(t);t+=NAGA[n];ut=setTimeout(f,(t-ac.currentTime-1.5)*1000)})()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
+$('#oto').onclick=()=>{ake();oto=!oto;ms.gain.value=oto?1:0;$('#nami').style.display=oto?'':'none'};if(/oto=0/.test(location.hash)){oto=false;$('#nami').style.display='none'}
+// 本物の声。koe/koe.json の「せりふ → 音」に ある文だけ 声が 出る。あんないは 文字だけ（本人の決定）
+const kagi=t=>t.replace(/[\s…、。！？!?〜「」]/g,''),koe={};let KO={},KMA={},ima=null;fetch('koe/ma.json').then(r=>r.json()).then(j=>KMA=j).catch(()=>{});fetch('koe/koe.json').then(r=>r.json()).then(j=>{for(const k in j)KO[kagi(k)]=j[k]}).catch(()=>{});
+const koeY=f=>koe[f]??=fetch('koe/'+f).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null);
+const tomeru=()=>{if(ima){const [s,g]=ima;ima=null;s.onended=null;g.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>s.stop(),150);mu.gain.setTargetAtTime(.34,ac.currentTime,.12)}};let ban=0;
+function yomu(t,w){const n=++ban;if(ac)tomeru();const f=KO[kagi(t)];if(!f||!ac||!oto)return;koeY(f).then(b=>{if(n!=ban||!oto)return;if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.connect(g);g.connect(ms);mu.gain.setTargetAtTime(.13,ac.currentTime,.12);s.onended=()=>{ima=null;mu.gain.setTargetAtTime(.34,ac.currentTime,.12)};s.start();ima=[s,g];(window.KIKI??=[]).push([f,b.duration])})}
+// ===== ゲーム本体との やりとり（src/hanashi.js）=====
+// ba = どこまで 見たか（1 インド、2 エジプト、3 日本、4 おにぎり）／owari = さいごまで 見た／tojiru = あとで つづき／tobasu = ぜんぶ とばす
+// bame = いま 見ている 場面（0 はじまり、1〜4 は ba と 同じ、5 しゃしん）。「つぎの ばめんへ」は、#ba=◯&tobu=1 で ひらきなおして そこから はじめる（うごいている 遊びを のこさないため）
+let OYA=null;try{if(parent!==window&&parent.location.origin==location.origin)OYA=parent}catch(e){}const oshiraseru=(t,x={})=>OYA?.postMessage({hanashi:1,t,...x},location.origin);
+let mita=+(location.hash.match(/ba=(\d+)/)||[])[1]||0;const MO=/mo=1/.test(location.hash);const ba=n=>{mita=n;oshiraseru('ba',{n})};
+if(OYA)$('#yame').classList.remove('kesu');
+// ===== せりふ：さわると つぎへ =====
+const HK=$('#hako'),DARE={k:['くにゃん','#e8791c'],w:['わんぽ','#3b82c4'],r:['コアラ','#5f7fa8'],q:['？？？','#7a5aa8'],m:['ママ','#a63fb0']};let battle=true;
+const shizuka=()=>{HK.className='kesu'};
+function kakera(w,t,yb){$('#te')?.remove();annai=null;App.querySelectorAll('.kami').forEach(k=>k.remove());HK.className='';void HK.offsetWidth;HK.className='p'+(yb?' yubi':'')+(w&&w!='q'?' kao':'');HK.style.setProperty('--c',w?DARE[w][1]:'#f5821a');HK.innerHTML=(w?`<b>${DARE[w][0]}</b>`:'')+(w=='q'?'':w?`<div class="f ${w=='r'?'ry':w=='m'?'mm':''}"><img src="${w=='r'?rk:w=='m'?mk:kk}.webp" alt=""></div>`:'')+'<span></span>';return HK.querySelector('span')}
+// きまった 時間 見せる 場面も、さわれば はやく すすむ
+const matsu=ms=>new Promise(r=>{const t0=performance.now(),f=e=>{if(e&&(performance.now()-t0<600||e.target.closest?.('#oto,#yame,#yameru')))return;clearTimeout(n);App.removeEventListener('pointerdown',f);r()},n=setTimeout(f,ms);App.addEventListener('pointerdown',f)});
+async function iu(w,t){const g=GEN;const s=kakera(w,t);yomu(t,w);let i=0,sk=false,go;const p=new Promise(r=>go=r),t0=performance.now();
+  // どこを さわっても すすむ。ちきゅうの 上では、回した（ひっぱった）ときに すすまないよう、はなした 所で きめる
+  let q=null;const su=()=>{ake();if(i<t.length){sk=true;return}if(performance.now()-t0<300)return;App.removeEventListener('pointerdown',f);App.removeEventListener('pointerup',f);go()},
+  f=e=>{if(g!=GEN){App.removeEventListener('pointerdown',f);App.removeEventListener('pointerup',f);return}if(e.target.closest?.('#oto,#yame,#yameru'))return;if(e.type=='pointerdown'){if(battle&&!e.target.closest?.('#hako'))q=[e.clientX,e.clientY];else su()}else if(q){const d=Math.hypot(e.clientX-q[0],e.clientY-q[1]);q=null;if(d<14)su()}};App.addEventListener('pointerdown',f);App.addEventListener('pointerup',f);
+  const kf=KO[kagi(t)],kt=kf&&ac&&oto&&KMA[kf];if(kt){await Promise.race([koeY(kf),mats(900)]);const ji=t.length,T=[],ku=t.match(/[^…、。！？!?]+[…、。！？!?」\s]*/g)||[t],hd=ji-ku.join('').length,toki=(S,n)=>{const all=S.reduce((a,[p,q])=>a+q-p,0);for(let i=0;i<n;i++){let v=i/n*all,o=S[S.length-1][1];for(const [p,q] of S){if(v<=q-p){o=p+v;break}v-=q-p}T.push(o*1000)}};for(let i=0;i<hd;i++)T.push(0);if(ku.length==kt.length)ku.forEach((x,i)=>toki(kt[i],x.length));else{console.warn('句の数',t);toki(kt.flat(),ji-hd)}const ts=performance.now();while(i<ji&&!sk){const e=performance.now()-ts;let c=i;while(c<ji&&T[c]<=e)c++;if(c!=i){i=c;s.textContent=t.slice(0,i)}await mats(25)}}
+  while(i<t.length){if(sk)i=t.length;else i++;s.textContent=t.slice(0,i);if(i%3==1&&!sk&&!KO[kagi(t)])ne(w=='r'?480:w=='m'?300:w=='q'?420:560,0,.04,'sine',.03);await mats(t[i-1]=='…'?90:30)}
+  HK.insertAdjacentHTML('beforeend','<i id=tsugi>▼</i>');const yt=setInterval(()=>{if(g!=GEN)return clearInterval(yt);if(performance.now()-Math.max(sawatta,t0)>4500&&!$('#te'))sasu($('#tsugi'))},500);await p;clearInterval(yt);$('#te')?.remove();S.pon();HK.querySelector('#tsugi')?.remove()}
+// あそびの あんない。なにも しないで いると、7びょうで 文字の わくが はずみ、12びょうで ゆびや ひかりで おしえる
+let sawatta=0,annai=null;App.addEventListener('pointerdown',()=>{sawatta=performance.now();$('#te')?.remove();if(annai)annai.k=0},true);
+const TE='<svg viewBox="0 0 52 60"><path d="M19 4c4 0 6 3 6 6v16l3-1c3-1 5 0 6 2 3-1 6 0 7 3 4-1 7 1 7 5v9c0 9-6 14-15 14h-4c-6 0-9-2-12-7L6 38c-2-3-1-6 2-7 2-1 4 0 6 2V10c0-3 2-6 5-6z" fill="#fff" stroke="#8a4a14" stroke-width="4" stroke-linejoin="round"/></svg>';
+const sasu=(e,c='')=>{$('#te')?.remove();if(!e)return;const r=e.getBoundingClientRect(),a=App.getBoundingClientRect();el(`<div id=te class="${c}" style="left:${r.left-a.left+r.width/2}px;top:${Math.min(a.height-74,r.top-a.top+r.height*.55)}px">${TE}</div>`,App)};
+const yubi=(t,h)=>{kakera('',t,1).textContent=t;yomu('');sawatta=performance.now();annai={t,h,k:0}};
+setInterval(()=>{if(!annai||!HK.classList.contains('yubi')||HK.classList.contains('kesu'))return;const d=performance.now()-sawatta;if(d>7000&&annai.k<1){annai.k=1;HK.classList.remove('p');void HK.offsetWidth;HK.classList.add('p')}if(d>12000&&annai.k<2){annai.k=2;annai.h?.()}if(d>22000){sawatta=performance.now()-5000;annai.k=0}},400);
+// ===== くにゃんと わんぽ =====
+const K_W={futsu:'w_karada',wan:'w_wan',tobi:'w_wan',oni:'w_shon',hashi:'w_shon',wara:'w_wara',niko:'w_niko',shon:'w_shon',toji:'w_toji'};
+for(const n of ['te','mabataki','kangaeru','banzai','ouen','ko','ko_niko','ko_toji','ko_han','mama','mama_ko','da','da_toji','da_toji_ranpu','happa','happa_taba','kan_ko','kan_pyon','heya','ke_mori'])new Image().src=n+'.webp';
+const PO={tobi:'w_tobi',oni:'w_oni',hashi:'w_hashi'};
+const wanH=(k='futsu',s='futsu')=>`<div class=wan data-s=${s}><img class=sp src=w_shippo.webp alt=""><img class=kr src=${K_W[k]}.webp alt="わんぽ"><img class=po alt=""></div>`;
+let kk='te',wk='futsu',Kn,Wn;
+const kun=(p,ug)=>{kk=p;if(!Kn)return;Kn.querySelector('img').src=p+'.webp';if(ug)ugoki(Kn,ug)};
+const wan=(k,s,ug)=>{wk=k;for(const w of App.querySelectorAll('#wn .wan,.pin .wan')){if(PO[k]){w.querySelector('.po').src=PO[k]+'.webp';w.dataset.po=1}else{delete w.dataset.po;w.classList.remove('migi');w.querySelector('.kr').src=K_W[k]+'.webp'}if(s)w.dataset.s=s}if(ug&&Wn)ugoki(Wn,ug)};
+const ugoki=(c,n)=>{const i=c.querySelector('.in')||c;i.classList.remove('pyo','buru');void i.offsetWidth;i.classList.add(n);setTimeout(()=>i.classList.remove(n),900)};
+setInterval(()=>{for(const i of App.querySelectorAll('#wn .kr,.pin .kr'))if(/w_karada/.test(i.src)){i.src='w_toji.webp';setTimeout(()=>{if(/w_toji/.test(i.src)&&wk=='futsu')i.src='w_karada.webp'},130)}},2900);
+setInterval(()=>{const i=Kn?.querySelector('img');if(i&&/\/te\.webp/.test(i.src)){i.src='mabataki.webp';setTimeout(()=>{if(/mabataki/.test(i.src))i.src='te.webp'},140)}},3700);
+const oto_moji=(t,x,y,c)=>{const d=el(`<div class=on style="left:${x}%;top:${y}%;${c?'color:'+c:''}">${t}</div>`,App);setTimeout(()=>d.remove(),1000)};
+const kamifubuki=(n=40)=>{for(let i=0;i<n;i++){const d=el(`<i class=kami style="left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 62%);animation-delay:${Math.random()*.9}s"></i>`,App);setTimeout(()=>d.remove(),3700)}};
+const oniS=(k='on0',st='')=>`<img class=${k} src=${k}.webp alt="おにぎり" style="${st}">`,HL='onL',HR='onR';
+// 絵（コードで かいた けしき・けいと・スカーフ・なみだ）
+// けしきは 本物の 絵（keshiki.webp）。まちが せりふの 箱に かくれない ように、よこはばに 合わせて 下を そろえる
+const keshiki=()=>'<img class=ks src=keshiki.webp alt="くもの うえの 石の まち">',MACHI=()=>'<img src=keshiki.webp alt="石の まち" style="object-fit:cover;object-position:50% 62%;transform:scale(1.7)">';
+const NAMI_='<svg class=namida viewBox="0 0 20 28"><path d="M10 1q9 13 9 18a9 8 0 0 1-18 0q0-5 9-18z" fill="#9edcff" stroke="#4a9fd0" stroke-width="1.8"/><ellipse cx="7" cy="18" rx="2.4" ry="4" fill="#fff"/></svg>';
+const KEITO='<img src=keito.webp alt="けいと" style="display:block;width:100%">';
+// みどりの スカーフ（たんけんたいの しるし）。まいた 形と、ひろげた 形
+const SUKA=`<svg class=sk viewBox="0 0 220 150" style="left:7%;top:47%;width:59%"><path d="M14 30Q104 92 196 20Q214 42 200 62Q110 124 14 66Q2 48 14 30z" fill="#3fa27f" stroke="#1f5f4a" stroke-width="5" stroke-linejoin="round"/><path d="M24 44Q106 98 196 38" stroke="#7fd0ad" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M62 82L40 138Q66 146 84 128L98 92zM96 92L106 142Q132 140 142 120L122 88z" fill="#359272" stroke="#1f5f4a" stroke-width="5" stroke-linejoin="round"/><path d="M74 70q22-10 40 6 6 22-14 30-24 2-30-14z" fill="#4fb790" stroke="#1f5f4a" stroke-width="5"/></svg>`;
+const SUKA0=`<svg viewBox="0 0 220 120"><path d="M8 34Q60 6 112 30T212 26Q206 62 212 88Q160 112 108 88T8 94Q18 64 8 34z" fill="#3fa27f" stroke="#1f5f4a" stroke-width="5" stroke-linejoin="round"/><path d="M26 44Q66 24 112 46T196 42M26 80Q66 62 112 78T196 76" stroke="#7fd0ad" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#ffe08a" stroke="#1f5f4a" stroke-width="2.5"><circle cx="112" cy="61" r="13"/></g><path d="M105 61l5 6 9-11" stroke="#1f5f4a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+const KOA=`<svg viewBox="0 0 120 100"><g fill="#4a3a52"><circle cx="24" cy="38" r="20"/><circle cx="96" cy="38" r="20"/><ellipse cx="60" cy="50" rx="36" ry="32"/><ellipse cx="62" cy="84" rx="44" ry="18"/></g><path d="M40 52q7 7 14 0M68 52q7 7 14 0" stroke="#cbb8d8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+// ===== まいご たんけんたい：1ぴきめ リャマ =====
+const RI=36,MINA=[134,-22];Object.assign(NA,{840:'アメリカ',784:'アラブしゅちょうこくれんぽう',626:'ひがしティモール',90:'ソロモンしょとう',583:'ミクロネシア',584:'マーシャルしょとう',180:'コンゴみんしゅきょうわこく',178:'コンゴきょうわこく',226:'せきどうギニア',214:'ドミニカきょうわこく',212:'ドミニカこく',184:'クックしょとう',732:'にしサハラ'});let hints=0,bame=-1,stage=null,cv,cx,F,geo=[],proj,cam={l:25,b:12,z:1},hi=null,seikai=new Set,tooru=new Set,michi=null,pin=null,anim=null;
+const naka=id=>id==36?[134,-25]:geo.find(f=>+f.id==id).c;
+const iro=['#ffe1a8','#ffd0b5','#d8eda6','#f6e58f','#c9e8c0','#ffd9d0'];
+function chikyuu(){E.innerHTML='<div id=ba><canvas aria-label="ちきゅう"></canvas></div>';cv=$('#ba canvas');cx=cv.getContext('2d');proj=d3.geoOrthographic().clipAngle(90).precision(.4);const pa=d3.geoPath(proj,cx);let v=[0,0],s=null,ug=0,mae=0,katsu=0;hi=null;seikai=new Set;tooru=new Set;michi=null;cam.z=1;pin=null;
+  const oki=()=>{const w=App.clientWidth,h=App.clientHeight,d=Math.min(2.5,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);proj.translate([w/2,h*.5]).scale(cv.r0=Math.min(w*.56,h*.345)).clipExtent([[-10,-10],[w+10,h+10]])};oki();addEventListener('resize',oki);
+  cv.onpointerdown=e=>{ake();cv.setPointerCapture(e.pointerId);s=[e.clientX,e.clientY];ug=0;v=[0,0]};
+  cv.onpointermove=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1];ug+=Math.hypot(x,y);if(ug<7)return;anim=null;const k=70/proj.scale();cam.l-=x*k;cam.b=Math.max(-65,Math.min(75,cam.b+y*k));v=[-x*k,y*k];s=[e.clientX,e.clientY]};
+  cv.onpointerup=e=>{if(!s)return;s=null;if(ug<9){const r=cv.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];v=[0,0];if(Math.hypot(p[0]-r.width/2,p[1]-r.height*.5)>proj.scale())return;const q=proj.invert(p);let f=geo.find(f=>d3.geoContains(f,q));
+     if(!f)f=geo.map(f=>[f,d3.geoDistance(f.c,q)]).sort((a,b)=>a[1]-b[1]).find(a=>a[1]<.045)?.[0];f?cv.sawaru?.(+f.id,p):cv.sawaru&&cv.umi?.(p)}};
+  cv.onpointercancel=()=>s=null;
+  (function f(t){if(!cv.isConnected)return removeEventListener('resize',oki);requestAnimationFrame(f);const dt=Math.min(50,t-mae);mae=t;if(anim)anim(t);else if(!s&&Math.hypot(...v)>.02){cam.l+=v[0];cam.b=Math.max(-65,Math.min(75,cam.b+v[1]));v=v.map(q=>q*Math.pow(.94,dt/16))}
+    const w=App.clientWidth,h=App.clientHeight,r=cv.r0*cam.z,y=h*.5;proj.scale(r).rotate([-cam.l,-cam.b]);cx.clearRect(0,0,w,h);
+    let g=cx.createRadialGradient(w/2,y,r*.95,w/2,y,r*1.16);g.addColorStop(0,'#bfe9ffcc');g.addColorStop(1,'#bfe9ff00');cx.fillStyle=g;cx.beginPath();cx.arc(w/2,y,r*1.16,0,7);cx.fill();
+    g=cx.createRadialGradient(w/2-r*.35,y-r*.4,r*.1,w/2,y,r);g.addColorStop(0,'#aee7ff');g.addColorStop(.55,'#5fc0f0');g.addColorStop(1,'#2b86c9');cx.fillStyle=g;cx.beginPath();cx.arc(w/2,y,r,0,7);cx.fill();cx.lineJoin='round';
+    for(const f of geo){if(d3.geoDistance(f.c,[cam.l,cam.b])>1.58+f.r)continue;cx.beginPath();pa(f);const i=+f.id;cx.fillStyle=seikai.has(i)?'#ff9d2e':i===hi?(Math.sin(t/180)>0?'#fff04a':'#ffc52e'):tooru.has(i)?'#ffb95a':i===hi?(Math.sin(t/180)>0?'#fff04a':'#ffc52e'):iro[f.k];cx.fill();cx.strokeStyle='#7d5c3aaa';cx.lineWidth=.9;cx.stroke()}
+    for(const f of geo)if(seikai.has(+f.id)||tooru.has(+f.id)||+f.id===hi){cx.beginPath();pa(f);cx.strokeStyle='#fff';cx.lineWidth=5;cx.stroke();cx.strokeStyle='#e4601a';cx.lineWidth=2.4;cx.stroke()}
+    g=cx.createRadialGradient(w/2-r*.3,y-r*.35,r*.3,w/2,y,r);g.addColorStop(0,'#ffffff3a');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#14326e66');cx.fillStyle=g;cx.beginPath();cx.arc(w/2,y,r,0,7);cx.fill();
+    if(hi&&pin&&$('#ondo')){const c=[cam.l,cam.b],to=naka(hi),ln=d3.geoDistance(c,to),f=d3.geoInterpolate(c,to);if(ln>.12){cx.beginPath();pa({type:'LineString',coordinates:d3.range(0,21).map(i=>f(i/20*.94))});cx.setLineDash([2,15]);cx.lineDashOffset=-t/40;cx.lineCap='round';cx.strokeStyle='#8a3d12';cx.lineWidth=11;cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=7;cx.stroke();cx.setLineDash([]);const P=proj(to);cx.beginPath();cx.arc(P[0],P[1],16+10*Math.abs(Math.sin(t/300)),0,7);cx.strokeStyle='#fff';cx.lineWidth=5;cx.stroke()}}
+    if(michi&&!michi.yasumi)michi.pt.forEach(([k,c,a],i)=>{if(k>michi.made)return;const q=proj(c),n=proj(michi.pt[Math.min(i+1,michi.pt.length-1)][1]),m=proj(michi.pt[Math.max(0,i-1)][1]),sm=k<=michi.u;cx.save();cx.translate(q[0],q[1]);cx.rotate(Math.atan2(n[1]-m[1],n[0]-m[0])+Math.PI/2);cx.translate(i%2?6:-6,0);cx.scale(1.25,1.25);
+      for(const [f,o] of [['#fff',2.2],[sm?'#ff8a1f':'#8a5a35',0]]){cx.fillStyle=f;cx.globalAlpha=sm||(t/110+michi.pt.length-i)%michi.pt.length<3.5?1:.86;cx.beginPath();cx.ellipse(0,2.6,4.6+o,3.7+o,0,0,7);cx.fill();for(const [x,y] of [[-5,-2.4],[-1.8,-5],[1.8,-5],[5,-2.4]]){cx.beginPath();cx.arc(x,y,1.75+o,0,7);cx.fill()}}cx.restore()});
+    if(michi)for(const [id,n] of michi.fuda){const q=proj(naka(id));cx.font='800 17px "M PLUS Rounded 1c",sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#fff';cx.strokeText(n,q[0],q[1]+24);cx.fillStyle='#c4560a';cx.fillText(n,q[0],q[1]+24)}
+    if(pin){const q=proj(pin.at),m=d3.geoDistance(pin.at,[cam.l,cam.b])<1.5;pin.e.style.visibility=m?'':'hidden';pin.e.style.transform=`translate(${q[0]-46}px,${q[1]-142}px)`}})(performance.now())}
+const tobu=(l,b,ms=1100,z=1)=>new Promise(r=>{const a={...cam},t0=performance.now();let dl=((l-a.l+540)%360+360)%360-180;let ok;const f=anim=t=>{const u=Math.max(0,Math.min(1,(t-t0)/ms)),k=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;cam.l=a.l+dl*k;cam.b=a.b+(b-a.b)*k;cam.z=a.z+(z-a.z)*k;if(u>=1){if(anim==f)anim=null;ok||(ok=1,r())}};setTimeout(()=>ok||(ok=1,r()),ms+400)});
+// まちがえた 国から 見て、ペルーは どっち？
+const muki=id=>{const a=naka(id),b=naka(RI),x=b[0]-a[0],y=b[1]-a[1];if(d3.geoDistance(a,b)>.75)return 'オーストラリアは、もっと みなみだよ！';return Math.abs(x)>Math.abs(y)?`オーストラリアは、もっと ${x<0?'ひだり':'みぎ'}！`:`オーストラリアは、もっと ${y<0?'した':'うえ'}！`};
+const umi=p=>{S.don();sube(600,180,.25,'sine',.15,.05);const a=App.getBoundingClientRect();oto_moji('ぽちゃん！ うみだよ',p[0]/a.width*100-26,p[1]/a.height*100-4,'#2f6fb5')};
+// なぞった 形が、地球の ペルーに ぱちっと はまる
+const hameru=()=>{const g=GEN;if(!cv?.isConnected)return;const f=geo.find(f=>+f.id==RI),[[x0,y0],[x1,y1]]=d3.geoPath(proj).bounds(f),w=(x1-x0)/.84,h=(y1-y0)/.84,c=el(`<canvas style="position:absolute;inset:auto;cursor:auto;pointer-events:none;z-index:21;left:${(x0+x1)/2-w/2}px;top:${(y0+y1)/2-h/2}px;width:${w}px;height:${h}px"></canvas>`,$('#ba'));katachi(c,3);c.animate([{transform:'translateY(-40px) scale(3.4) rotate(-14deg)',opacity:0},{transform:'translateY(-30px) scale(3) rotate(-8deg)',opacity:1,offset:.35},{transform:'scale(.94)',offset:.85},{transform:'none'}],{duration:800,easing:'ease-in-out'});setTimeout(()=>{if(g!=GEN)return;ne(1900,0,.07,'square',.06);S.pin();oto_moji('ぱちっ！',46,Math.min(70,y1/App.clientHeight*100),'#e4601a');setTimeout(()=>c.remove(),900)},690)};
+// --- へや（ゲームの はじめての おへやと おなじ 絵と 場所） ---
+const KG={isu:['furn_03',168.7,146.6,75.9],hon:['furn_05',49,136.8,121.9,1],sofa:['furn_01',231.3,177.3,93.3],tsukue:['furn_02',159.4,184.7,97.3],ki:['furn_06',-7.5,184.7,97.3],ranpu:['furn_07',271.4,184.7,97.3]};
+function heyaE(){stage=el(`<div id=hya><div id=st><img class=ba src=heya.webp alt=""></div></div>`).firstChild;let z=2;for(const k in KG){const [f,x,y,w,m]=KG[k];const b=el(`<button class=kg data-k=${k} aria-label="かぐ" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;z-index:${z+=2}"><div><img src=${f}.webp alt="" style="${m?'transform:scaleX(-1)':''}"></div></button>`,stage)}kame(180,190,1);return stage}
+// カメラ：へやの (x,y) を まん中に、k ばいで
+const kame=(x,y,k)=>{const s=Math.min(App.clientWidth,430)/360*k;stage.style.transform=`scale(${s}) translate(${-x}px,${-y}px)`};
+const DK={sofa:[240,163,4,.95],hon:[84,112,3,1],ki:[16,168,11,1]}; // リャマが かくれる 所：x,y,z,大きさ
+const rl=(e,k,f='ry')=>{const [x,y,z,s]=DK[k];e.style.cssText=`left:${x}px;top:${y}px;z-index:${z};transform:scale(${s})`;e.querySelector('img').src=f+'.webp'};
+const tobe=(e,k)=>{const a=[parseFloat(e.style.left),parseFloat(e.style.top)],b=DK[k],t0=performance.now();e.style.zIndex=30;S.pyon();return new Promise(r=>{const g=GEN;(function f(){if(g!=GEN)return;const u=Math.min(1,(performance.now()-t0)/850);e.style.left=a[0]+(b[0]-a[0])*u+'px';e.style.top=a[1]+(b[1]-a[1])*u-Math.sin(u*Math.PI)*95+'px';e.style.rotate=Math.sin(u*Math.PI*2)*14+'deg';u<1?requestAnimationFrame(f):(e.style.zIndex=b[2],e.style.rotate='',S.don(),r())})()})};
+const kon=()=>[0,.2].forEach(t=>{ne(190,t,.12,'sine',.5);ne(95,t,.16,'triangle',.4)}),gasa=()=>{for(let i=0;i<4;i++)ne(1800+i*300,i*.05,.05,'sawtooth',.025)},mee=(k=1)=>{sube(430*k,350*k,.34,'sawtooth',.06);sube(645*k,525*k,.34,'triangle',.09)};
+const bigK=(p='te',st='')=>{const e=el(`<div class=big id=bk style="${st}"><div class=in><img src=${p}.webp alt="くにゃん"></div></div>`);return e},bigR=(p='ko',st='',n='コアラ')=>el(`<div class=big style="${st}"><div class=in><img src=${p}.webp alt="${n}"></div></div>`);
+const kao=(e,p)=>{e.querySelector('.in>img').src=p+'.webp'},hane=(e,n='pyo')=>{const i=e.querySelector('.in');i.classList.remove('pyo','buru');void i.offsetWidth;i.classList.add(n);setTimeout(()=>i.classList.remove(n),900)};
+const YK=()=>`calc(${App.clientHeight<600?118:132}px + 2cqh)`; // 足もとの 高さ
+let rk='ko',mk='mama';const r=(t,k)=>{rk=k||'ko';return iu('r',t)},k=(t,p)=>{kk=p||'te';return iu('k',t)},m=(t,p)=>{mk=p||'mama';return iu('m',t)};
+const go=n=>{GEN++;$('#te')?.remove();App.querySelectorAll('.on,.na,.kami,#yameru').forEach(e=>e.remove());shizuka();E.innerHTML='';annai=null;hi=null;pin=null;michi=null;anim=null;bame=n;if(n>0&&!MO)ba(n);tomeru();$('#yame').classList.toggle('kesu',n<1&&!OYA);SC[n]()};
+const osu=(h,p=E)=>new Promise(r=>{const g=GEN,b=el(h,p);b.onclick=()=>{ake();S.pon();if(g==GEN)r(b)}});
+
+const FH=()=>App.clientHeight,FW=()=>App.clientWidth,hikui=()=>FH()<600;
+const zone=(st='inset:0')=>el(`<div class=a style="${st};z-index:12;touch-action:none;cursor:grab"></div>`);
+// ===== まいご たんけんたい：2ひきめ コアラ（ヘッダーは build.py が リャマの m.js から とる） =====
+Object.assign(NA,{36:'オーストラリア',40:'オーストリア',554:'ニュージーランド',598:'パプアニューギニア'});
+const KU='オーストラリア';
+const guu=(v=.1)=>{sube(150,95,.7,'sine',v);sube(300,190,.7,'triangle',v*.3)},kuu=()=>{sube(420,520,.22,'triangle',.12);sube(520,400,.3,'triangle',.1,.2)};
+const zzz=(e,x=60,y=2)=>{const g=GEN,iv=setInterval(()=>{if(g!=GEN||!e.isConnected)return clearInterval(iv);if(e.dataset.oki)return;const z=el(`<i class=zz style="left:${x}%;top:${y}%">Z</i>`,e.querySelector('.in')||e);setTimeout(()=>z.remove(),2000);guu(.05)},1500)};
+const HAPPA='<img src=happa.webp alt="ユーカリの はっぱ" style="display:block;width:100%">',TABA='<img src=happa_taba.webp alt="ユーカリの はなたば" style="display:block;width:100%">';
+const KANG=(ko=0)=>`<img src=kan_ko.webp alt="" class="${ko?'':'kage'}">`;
+// しずかな 手ざわり：はやさ（px/ms）を しらべる
+const IC=()=>[()=>HAPPA,()=>'<img src=kan_ko.webp alt="カンガルー">',()=>'<canvas></canvas>'];
+
+const yoru=st=>{st.classList.add('yoru');el(`<svg viewBox="0 0 1260 1330" style="position:absolute;left:0;top:0;width:360px;height:380px;z-index:1"><path d="M931 263l86 39v248l-86-41zM1026 306l87 42v250l-87-42z" fill="#3f4fae"/><path d="M1072 400a26 26 0 1 0 26 40 30 30 0 0 1-26-40z" fill="#ffe98a"/><g fill="#fff3b8"><circle cx="956" cy="330" r="5"/><circle cx="992" cy="382" r="4"/><circle cx="962" cy="440" r="4"/><circle cx="1000" cy="480" r="5"/><circle cx="1050" cy="500" r="4"/><circle cx="1096" cy="530" r="5"/></g></svg>`,st);return el('<div id=yoruiro></div>',st)};
+const OKA=`<svg class=oka viewBox="0 0 360 200" preserveAspectRatio="none"><path d="M0 70Q90 20 190 62T360 40V200H0z" fill="#f0c98a"/><path d="M0 110Q130 70 360 104V200H0z" fill="#e2a865"/><g stroke="#8fae62" stroke-width="5" stroke-linecap="round"><path d="M40 128l-7-18M40 128l0-22M40 128l8-17M300 140l-7-18M300 140l0-22M300 140l8-17M180 168l-7-18M180 168l0-22M180 168l8-17"/></g></svg>`;
+const SC=[
+// 0 はじめの 画面（よる）
+async()=>{heyaE().parentNode.classList.add('boke');kame(190,210,1.5);uta('');hints=0;
+  const o=el(`<div class=a style="inset:0;z-index:30;background:linear-gradient(#141a4ee0,#2b2f7a99 50%,#141a4ee0)"><h1 class=a style="left:0;right:0;top:9%;margin:0;text-align:center;font-size:clamp(34px,11cqw,50px);line-height:1.2;color:#fff;-webkit-text-stroke:12px #3a3f93;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0004)">ねむたい<br>まいご</h1><i class=a style="right:13%;top:33%;width:62px;height:62px;border-radius:50%;box-shadow:inset -17px -7px 0 0 #ffe79a;rotate:25deg"></i>
+   <img src=kangaeru.webp alt="くにゃん" class=a style="width:44%;left:3%;bottom:19%"><div class="big hitori" style="width:42%;right:4%;bottom:19%"><div class=in><img src=ko_toji.webp alt="だれかの かげ" style="filter:brightness(0) opacity(.75)"></div></div></div>`);zzz(o.querySelector('.hitori'),62,12);
+  if(mita)el('<button class="bt shiro a" style="left:50%;translate:-50%;bottom:4%;width:200px;min-height:48px;font-size:18px;padding:4px;z-index:42">さいしょから</button>',o).onclick=()=>{ba(0);o.querySelector('.bt:not(.shiro)').click()};await osu(`<button class="bt a" style="left:50%;translate:-50%;bottom:${mita?14:6}%;width:250px;z-index:2">${mita?'つづきから':'はじめる'}</button>`,o);hints=mita>3?3:0;go(mita||1)},
+// 1 よるの へやを ライトで さがす
+async()=>{const st=heyaE();uta('uta_heya');kame(180,190,1.08);const e=el('<div id=rl class=kg><img src=da_toji_ranpu.webp alt="コアラ" style="animation:none"></div>',st);e.style.cssText='left:309.500px;top:207px;z-index:16;width:53px';
+  const ya=el('<div id=ya style="--x:28%;--y:62%"></div>'),g=GEN;let lx=.28,ly=.62;const iti=()=>{ya.style.setProperty('--x',lx*100+'%');ya.style.setProperty('--y',ly*100+'%')};iti();
+  // ねいきは、ライトが ちかいほど 大きく きこえる
+  const kyori=()=>{const q=e.getBoundingClientRect(),a=App.getBoundingClientRect();return Math.hypot(q.left-a.left+q.width*.55-lx*a.width,q.top-a.top+q.height*.5-ly*a.height)/Math.min(a.width,430)};
+  const iv=setInterval(()=>{if(g!=GEN||!ya.isConnected)return clearInterval(iv);if(ya.dataset.y||!HK.classList.contains('yubi'))return;const u=Math.max(0,1-kyori()/.8);guu(.03+u*.16);const q=e.getBoundingClientRect(),a=App.getBoundingClientRect(),d=el(`<div class=on style="z-index:35;left:${Math.min(64,(q.left-a.left)/a.width*100-4)}%;top:${(q.top-a.top)/a.height*100-7}%;font-size:${15+u*24}px;color:#8fb4ff;-webkit-text-stroke:5px #1b2058">すぅ…</div>`,App);setTimeout(()=>d.remove(),1000)},1500);
+  await mats(700);await k('…ねえ、なにか きこえない？','kangaeru');
+  yubi('すぅ… すぅ… ライトを うごかして、さがして みて！',()=>sasu(ya,'naname'));sasu(el('<i class=a style="left:24%;top:58%;width:20px;height:20px"></i>',ya),'naname');
+  await new Promise(ok=>{let on=0,t0=0,mae='';const P=v=>{const a=App.getBoundingClientRect();lx=Math.max(0,Math.min(1,(v.clientX-a.left)/a.width));ly=Math.max(0,Math.min(1,(v.clientY-a.top)/a.height));iti()};ya.onpointerdown=v=>{ake();on=1;ya.setPointerCapture(v.pointerId);P(v)};ya.onpointermove=v=>on&&P(v);ya.onpointerup=ya.onpointercancel=()=>{on=0;
+      if(kyori()>.26){const rc=st.getBoundingClientRect(),a=App.getBoundingClientRect(),s=rc.width/360,x=(lx*a.width+a.left-rc.left)/s,y=(ly*a.height+a.top-rc.top)/s,n={isu:'いすの うえ',hon:'ほんだな',sofa:'ソファ',tsukue:'つくえ',ki:'うえきばち'},z=Object.keys(n).sort((p,q)=>{const d=z=>Math.hypot(x-KG[z][1]-KG[z][3]/2,y-KG[z][2]-KG[z][3]/2);return d(p)-d(q)})[0];if(Math.hypot(x-KG[z][1]-KG[z][3]/2,y-KG[z][2]-KG[z][3]/2)<62&&mae!=z){mae=z;S.bu();const d=el(`<div class=koe2 style="left:${Math.max(4,Math.min(56,lx*100-16))}%;top:${ly*100-15}%">${n[z]}… いないね</div>`);setTimeout(()=>d.remove(),1300)}}};
+    const lo=setInterval(()=>{if(g!=GEN)return clearInterval(lo);if(kyori()<.2){if(!t0)t0=performance.now();if(performance.now()-t0>420){clearInterval(lo);ok()}}else t0=0},90)});
+  ya.dataset.y=1;ya.onpointerdown=ya.onpointermove=ya.onpointerup=ya.onpointercancel=null;$('#te')?.remove();lx=.5;ly=.44;ya.style.transition='--x .6s,--y .6s';kame(316,222,2);iti();document.querySelectorAll('.koe2').forEach(e=>e.remove());yoru(st);S.pin();S.kira();shizuka();await mats(900);ya.style.opacity=0;const d=el('<div class=na style="top:14%;font-size:50px">みーつけた！</div>',App);kamifubuki(24);await mats(1400);d.remove();
+  await k('…ねてる。 ランプに だっこして ねてる…！','kangaeru');go(2)},
+// 2 そーっと おこす
+async()=>{const st=heyaE();st.parentNode.classList.add('boke');yoru(st);kame(290,240,2.2);uta('uta_heya');const y=YK(),b=bigR('ko_toji',`width:58%;right:3%;bottom:${y}`,'コアラ'),a=bigK('kangaeru',`bottom:${y};width:38%;left:0`);zzz(b,58,10);await mats(400);
+  const me=el('<div id=mez><i></i><b>おきる</b></div>');yubi('そーっと、ゆっくり なでて、おこして あげて。',()=>sasu(b,'yoko yukkuri'));sasu(b,'yoko yukkuri');
+  const z=zone(`left:30%;right:0;top:26%;bottom:20%`);await new Promise(ok=>{const g=GEN;let u=0,l=null,v=0,bi=0,f='ko_toji',n=0;z.onpointerdown=e=>{ake();z.setPointerCapture(e.pointerId);l=[e.clientX,e.clientY,performance.now()];v=0};z.onpointerup=z.onpointercancel=()=>l=null;
+    z.onpointermove=e=>{if(!l||g!=GEN)return;const t=performance.now(),dt=t-l[2];if(dt<24)return;const d=Math.hypot(e.clientX-l[0],e.clientY-l[1]);l=[e.clientX,e.clientY,t];v=v*.75+d/dt*.25;
+      if(v>1.25){if(t-bi<1500)return;bi=t;u=Math.max(0,u-6);f='ko_toji';kao(b,f);S.bu();hane(b,'buru');oto_moji('びくっ！ はやいよ〜',3,24,'#5a4bc4');yubi('はやいと、また ねちゃう。 ゆーっくりね。',()=>sasu(b,'yoko yukkuri'))}
+      else if(t-bi>500){u=Math.min(100,u+Math.min(d,14)*.2);if(Math.floor(u/12)>n){n=Math.floor(u/12);ne(330+n*42,0,.5,'sine',.09);const q=App.getBoundingClientRect();oto_moji('♪',(e.clientX-q.left)/q.width*100-3,(e.clientY-q.top)/q.height*100-9,'#6a9be0')}const w=u>55?'ko_han':'ko_toji';if(w!=f){f=w;kao(b,f);if(w=='ko_han')oto_moji('ふぁ…',54,26,'#6a9be0')}}
+      me.firstChild.style.width=u+'%';if(u>=100){z.onpointermove=null;ok()}}});
+  z.remove();me.remove();b.dataset.oki=1;kao(b,'ko');hane(b);S.kira();kuu();shizuka();await mats(500);await r('ふぁ〜… おはよう…？ ここ、どこ…？','ko_han');kao(a,'te');await k('ぼくたち、まいご たんけんたい！ おうちは どこの くに？');
+  await r('ぼくの くにはね… オース… トラ…','ko_han');kao(b,'ko_han');await mats(300);kao(b,'ko_toji');delete b.dataset.oki;guu(.2);await r('……ぐぅ。','ko_toji');kao(a,'banzai');hane(a);await k('また ねちゃった！！','kangaeru');
+  const yu=el(`<div id=yumeb class=deru><svg viewBox="0 0 120 100"><g fill="#fffdf6" stroke="#7c8fd6" stroke-width="4"><path d="M24 62q-18-4-14-20 4-14 20-12 8-20 32-18 20 0 26 16 22-2 24 16 0 18-20 20-12 12-30 6-20 8-38-8z"/><circle cx="24" cy="78" r="7"/><circle cx="12" cy="92" r="4"/></g><text x="61" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#5a6fc4">ゆめ</text></svg></div>`);S.pin();await k('あっ、ゆめを みてる！ のぞいたら、ヒントが あるかも！','ouen');go(3)},
+// 3 ゆめの ヒント
+async()=>{uta('uta_heya');const h=el('<div id=hi class=yume><i class=hk></i></div>'),hh=FH();for(let i=0;i<22;i++)el(`<i class=hoshi2 style="left:${Math.random()*98}%;top:${Math.random()*60}%;animation-delay:-${Math.random()*2}s"></i>`,h);
+  const b=el(`<div class=big style="width:min(44%,${Math.round(hh*.24)}px);left:50%;translate:-50%;top:${hh<600?56:66}px"><div class=in><img src=ko_toji.webp alt="ねている コアラ"></div></div>`,h),c=el('<div id=cds></div>',h);zzz(b,62,8);
+  const I=IC(),kaku=n=>{c.innerHTML='';for(let i=0;i<3;i++){const d=el(i<n?`<div class=cd><i>${I[i]()}</i><span>${TX[i]}</span></div>`:`<div class="cd no"><i>？</i>？？？</div>`,c);if(i==2&&i<n)katachi(d.querySelector('canvas'),2)}if(n){const d=c.children[n-1];d.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.06)'},{transform:'none'}],{duration:420,easing:'ease-out'})}},Y=[yume1,yume2,yume3];kaku(hints);
+  const ta=async()=>{c.style.visibility='hidden';b.style.visibility='hidden';await Y[hints]();c.style.visibility=b.style.visibility='';kaku(++hints);S.pin();await mats(700)};
+  if(hints<1){await osu('<button class=bt id=yobu>ゆめを のぞく</button>',h);$('#yobu')?.remove();await ta()}
+  for(;;){shizuka();const z=await new Promise(ok=>{const s=el(`<div id=bts>${hints<3?'<button class="bt shiro" data-k=h>つぎの ゆめ</button>':''}<button class=bt data-k=w style="${hints>2?'grid-column:1/3':''}">わかった！</button></div>`,h);s.onclick=e=>{const q=e.target.dataset.k;if(q){ake();S.pon();s.remove();ok(q)}}});
+    if(z=='w'){await k(hints==1?'えっ、もう わかったの！？ めいたんてい！':hints==2?'さすが、たんけんたい！':'よーし、ねてる まに つれて いこう！',hints<3?'banzai':'ouen');return go(4)}await ta()}},
+// 4 ちきゅうで おくる
+async()=>{seikai=new Set;tooru=new Set;cam={l:70,b:18,z:1};chikyuu();cv.umi=umi;uta('uta_tabi');const I=IC();
+  const hb=el('<button id=nioi class="hb deru"></button>',$('#ba')),he=()=>{hb.innerHTML=[0,1,2].map(i=>i<hints?`<i>${I[i]()}</i>`:'<i class=q>？</i>').join('')+'ヒント';const c=hb.querySelector('canvas');c&&katachi(c,2)};he();
+  hb.onclick=()=>{ake();S.pon();if($('#hp'))return;if(hints<3)hints++;he();const d=el(`<div id=hp><div>${TX.map((t,i)=>i<hints?`<div class=cd><i>${I[i]()}</i><span>${t}</span></div>`:'<div class="cd no"><i>？</i>もういちど ヒントを さわると わかるよ</div>').join('')}<button class=bt>とじる</button></div></div>`,App);const c=d.querySelector('canvas');c&&katachi(c,2);S.pin();d.onclick=e=>{if(e.target==d||e.target.matches('.bt')){S.pon();d.remove()}}};
+  const Q='おこさない ように… コアラの くにを さわってね！';let mi=0;const hint=()=>{if(Math.hypot(cam.l-MINA[0],cam.b-MINA[1])>45)sasu(cv,'naname');else if(mi>2){const q=proj(naka(RI)),g=el(`<i class=a style="left:${q[0]-20}px;top:${q[1]-14}px;width:40px;height:40px"></i>`,App);sasu(g);g.remove()}else sasu(hb)};yubi(Q,hint);sasu(cv,'naname');
+  const oriru=id=>{pin?.e.remove();const e=el(`<div class="pin ochi"><b>${NA[id]||'？'}</b><div class=rp><img src=ko_toji.webp alt="コアラ"></div></div>`,$('#ba'));pin={e,at:naka(id)};S.pyon();setTimeout(S.don,430)};
+  await new Promise(ok=>{const g=GEN;cv.sawaru=async id=>{if(g!=GEN||$('#hp'))return;const sw=cv.sawaru;cv.sawaru=null;oriru(id);shizuka();await mats(800);if(id==RI)return ok();mi++;S.bu();tooru.clear();tooru.add(id);pin.e.querySelector('img').src='ko_han.webp';
+    await r(MACHIGAI[id]||(NA[id]?`ふぁ… ${NA[id]}？ …ここじゃ ないよ… ぐぅ。`:'ふぁ… ここじゃ ないよ… ぐぅ。'),'ko_han');tooru.clear();pin?.e.remove();pin=null;
+    if(mi==2)await Promise.all([tobu(...MINA,1000,1.2),k('ずっと したの ほう。 うみの まんなかかも！','kangaeru')]);if(mi>2){hi=RI;await tobu(...MINA,800,1.3);await k('ひかってる ところ、あやしいぞ！','ouen')}yubi(Q,hint);cv.sawaru=sw}});
+  hi=null;seikai.add(RI);shizuka();S.fan();kamifubuki(60);pin.e.querySelector('img').src='ko.webp';const d=el(`<div class=na style="font-size:min(50px,12cqw)">${KU}！</div>`,App);pin.e.querySelector('.rp').classList.add('hasi');kuu();tobu(naka(RI)[0],naka(RI)[1]+8,600,1.35).then(hameru);await mats(1900);pin.e.querySelector('.rp').classList.remove('hasi');d.remove();await r('くんくん… はっぱの におい… ここだ！','ko');
+  if(!mi&&hints<3)await k('すごーい！ めいたんていだ！','banzai');go(5)},
+// 5 木のぼりで ママの ところへ
+async()=>{uta('uta_heya');const s=el('<div id=mori><img class=ks src=ke_mori.webp alt="ユーカリの もり"></div>');
+  const t=el(`<div id=miki>${KI}</div>`),mm=el(`<div class="big maki" style="width:70%;left:30%;top:-82%"><div class=in><img src=mama.webp alt="コアラの ママ"></div></div>`,t),b=el(`<div class="big maki" style="width:44%;left:21.300%;bottom:${hikui()?29:27}%;z-index:12"><div class=in><img src=da.webp alt="コアラ"></div></div>`);await mats(300);const d=el('<div class=na style="top:11%;color:#fff;-webkit-text-stroke-color:#2f8f5b;font-size:54px">ただいま！</div>',App);S.kira();await mats(1400);d.remove();
+  await r('ママは… この きの うえだよ。','ko');yubi('ゆびで うえに シュッ！ きのぼりを てつだって！',()=>sasu(b,'tate'));sasu(b,'tate');const z=zone(),N=5;let n=0,nemu=0;
+  await new Promise(ok=>{const g=GEN;let l=null,d=0,tm=0;const noboru=()=>{if(nemu){nemu=0;yubi('おきた！ もう すこし！ うえに シュッ！',()=>sasu(b,'tate'));kao(b,'da');delete b.dataset.oki}n++;S.pyon();hane(b);oto_moji(['よいしょ！','よいしょ！','うんしょ！','もう すこし！','とうちゃく！'][n-1],5,26,'#2f8f5b');ne(330+n*70,0,.3,'triangle',.2);t.style.transform=`translateY(${n/N*100}%)`;s.style.transform=`translateY(${n*1.5}%) scale(1.14)`;if(n==N){z.onpointermove=null;return setTimeout(ok,700)}
+      if(n==3){nemu=1;l=null;setTimeout(()=>{if(g!=GEN)return;kao(b,'da_toji');guu(.2);oto_moji('ぐぅ…',62,48,'#5a4bc4');yubi('あっ、ねちゃった！ もういちど シュッ！',()=>sasu(b,'tate'))},380)}};
+    z.onpointerdown=e=>{ake();l=e.clientY;d=0;z.setPointerCapture(e.pointerId)};z.onpointermove=e=>{if(l==null||g!=GEN)return;const t=performance.now();d+=l-e.clientY;l=e.clientY;if(d>FH()*.09&&t-tm>360){tm=t;d=0;noboru()}};z.onpointerup=z.onpointercancel=()=>l=null});
+  z.remove();shizuka();t.style.transform='translateY(100%)';kuu();await m('あらあら！ また ねながら おさんぽ したの？');kao(b,'da');hane(b);S.pyon();await mats(260);b.animate([{transform:'none',opacity:1},{transform:`translate(${FW()*.3}px,${-FH()*.2}px) scale(.55)`,opacity:.9}],{duration:420,easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'});await mats(400);b.style.display='none';kao(mm,'mama_ko');hane(mm);S.kira();for(let i=0;i<7;i++){const g=GEN;setTimeout(()=>g==GEN&&oto_moji('♥',24+Math.random()*44,26+Math.random()*16,'#ff6f91'),i*210);ne(520+i*60,i*.2,.3,'sine',.1)}await mats(1500);
+  yubi('ゆーら ゆーら… ゆっくり ゆらして、ねかせて あげて。',()=>sasu(mm,'yoko yukkuri'));sasu(mm,'yoko yukkuri');const z2=zone();await new Promise(ok=>{const g=GEN;let l=null,x=0,d=0,n=0;mm.style.transformOrigin='0% 82%';z2.onpointerdown=e=>{ake();l=e.clientX;z2.setPointerCapture(e.pointerId)};z2.onpointerup=z2.onpointercancel=()=>l=null;z2.onpointermove=e=>{if(l==null||g!=GEN)return;const v=e.clientX-l;l=e.clientX;x=Math.max(-60,Math.min(60,x+v));d+=Math.min(12,Math.abs(v));s.style.rotate=x*.018+'deg';mm.style.rotate=x*.06+'deg';if(d>90*(n+1)){n++;ne([659,587,523,587,659,659,659][n-1],0,.6,'sine',.14);oto_moji('♪',26+Math.random()*44,24+Math.random()*14,'#6a9be0');if(n==7){z2.onpointermove=null;ok()}}}});z2.remove();shizuka();guu(.15);
+  await m('すやすや… みつけて くれて ありがとう、たんけんたいさん。','mama_ko');go(6)},
+// 6 なかまに なった！
+async()=>{uta('uta_heya');el('<div id=mori><img class=ks src=ke_mori.webp alt=""></div>');const y=YK(),a=bigK('te',`bottom:${y};width:42%`),b=bigR('ko_han',`width:50%;right:0;bottom:${y}`,'コアラ');await mats(400);await r('ふぁ… これ… あげる…','ko_han');
+  const kd=el(`<div id=kdm class=deru>${TABA}</div>`);S.pin();await r('いい においの はっぱ。 おへやに おくと… いいこと あるよ…','ko_han');kao(a,'banzai');hane(a);S.kira();oto_moji('くんくん♪',18,38,'#2f8f5b');shizuka();await mats(1000);kd.animate([{transform:'none'},{transform:'translate(-90px,260px) scale(.1)'}],{duration:500,easing:'ease-in',fill:'forwards'}).onfinish=()=>{kd.remove();S.pon()};kao(a,'te');kao(b,'ko_toji');zzz(b,58,10);
+  await k('たんけんたいの しるしも あげるね。 …また ねてる！','ouen');
+  const mk=el(`<div id=maki class=deru style="left:${FW()*.5-75}px;top:15%">${SUKA0}</div>`);yubi('おこさない ように、そっと まいて あげて。',()=>sasu(mk));
+  await new Promise(ok=>{const g=GEN;let s,x=0,yy=0;mk.onpointerdown=e=>{ake();s=[e.clientX-x,e.clientY-yy];mk.setPointerCapture(e.pointerId)};mk.onpointermove=e=>{if(!s)return;x=e.clientX-s[0];yy=e.clientY-s[1];mk.style.transform=`translate(${x}px,${yy}px)`};mk.onpointerup=mk.onpointercancel=()=>{if(!s||g!=GEN)return;s=null;const p=mk.getBoundingClientRect(),q=b.getBoundingClientRect(),cx=p.left+p.width/2,cy=p.top+p.height/2;if(Math.hypot(x,yy)<8||cx>q.left-20&&cy>q.top+10)ok();else{x=yy=0;mk.style.transform='';S.bu()}}});
+  mk.remove();el(SUKA,b.querySelector('.in'));b.dataset.oki=1;kao(b,'ko_niko');hane(b);hane(a);kao(a,'banzai');shizuka();S.fan();kamifubuki(60);const d=el('<div class=na style="top:12%;font-size:min(44px,11cqw);white-space:nowrap">なかまに なった！</div>',App);await mats(2100);d.remove();await r('えへへ… なかま… うれしい… ぐぅ。','ko_niko');go(7)},
+// 7 オーストリア？ オーストラリア？
+async()=>{seikai=new Set;tooru=new Set;cam={l:70,b:18,z:1};chikyuu();cv.umi=umi;uta('uta_tabi');await mats(500);
+  await k('コアラの くに… えっと… オーストリア！','banzai');await r('……むにゃ。 ちがうよぉ…','ko_toji');const ana=el('<div id=ana>オースト<i>？</i>リア</div>'),jb=el('<div id=moji style="grid-template-columns:repeat(3,1fr)"></div>',App);yubi('',0);shizuka();
+  const tx=el('<div class=a style="left:10px;right:10px;top:calc(19% + 74px);z-index:45;text-align:center;font-size:20px;color:#fff;-webkit-text-stroke:6px #2b3f9a;paint-order:stroke fill">まんなかに 1もじ はいるよ！</div>');sasu($('#moji'));$('#te')?.remove();
+  await new Promise(ok=>{const g=GEN;let mi=0;for(const n of ['コ','ラ','ペ']){const x=el(`<button class=bt data-k=${n}>${n}</button>`,jb);x.onclick=async()=>{ake();if(g!=GEN||jb.dataset.y)return;const i=ana.querySelector('i');i.textContent=n;i.className='iru';if(n=='ラ'){jb.dataset.y=1;return ok()}S.bu();x.style.visibility='hidden';oto_moji({コ:'オースト コ リア！？',ペ:'オースト ペ リア！？'}[n],8,44,'#5a4bc4');ana.animate([0,-9,9,-6,6,0].map(x=>({transform:`translateX(${x}px)`})),{duration:380});setTimeout(()=>{if(g==GEN&&!jb.dataset.y){i.textContent='？';i.className=''}},1100);if(++mi>1)sasu($('#moji [data-k=ラ]'))}}});
+  jb.remove();tx.remove();S.pin();S.kira();S.fan();ana.animate([{transform:'none'},{transform:'scale(1.15)'},{transform:'none'}],{duration:450});await mats(1500);ana.remove();const Q='そう、オースト「ラ」リア！ ちきゅうの どこに あった？';let mk=0,tm=0;const hint=()=>{if(Math.hypot(cam.l-MINA[0],cam.b-MINA[1])>45)sasu(cv,'naname');else{hi=RI}};yubi(Q,hint);
+  await new Promise(ok=>{const g=GEN;cv.sawaru=async id=>{if(g!=GEN)return;if(id==RI){cv.sawaru=null;return ok()}clearTimeout(tm);S.bu();mk++;tooru.clear();tooru.add(id);kk='kangaeru';const t=id==40?'そこが オーストリア！ ヨーロッパの くにだよ。':(NA[id]?`そこは ${NA[id]}だよ。`:'そこじゃ ないよ。')+(mk>1?' '+muki(id):'');kakera('k').textContent=t;if(mk>1)tobu(...MINA,900,1.2);if(mk>2)hi=RI;tm=setTimeout(()=>{if(g==GEN&&cv.sawaru){tooru.clear();yubi(Q,hint)}},mk>1?3600:2600)}});
+  tooru.clear();hi=null;seikai.add(RI);shizuka();S.fan();kamifubuki(50);const e=el(`<div class="pin ochi"><b>${KU}</b><div class=rp><img src=ko_niko.webp alt="コアラ">${SUKA}</div></div>`,$('#ba'));e.querySelector('.rp').style.position='relative';pin={e,at:naka(RI)};tobu(naka(RI)[0],naka(RI)[1]+8,700,1.3);const d=el('<div class=na>せいかい！</div>',App);await mats(1700);d.remove();
+  // ほんものの オーストリアも 見て、ちがいを おぼえる
+  await tobu(naka(40)[0],naka(40)[1]-5,1100,2.6);tooru.add(40);michi={pt:[],made:0,u:0,fuda:[[40,'オーストリア']]};S.pon();await k('こっちが オーストリア。 なまえは にてるけど、ずーっと とおいね！','kangaeru');go(8)},
+// 8 はっぱを おくと、コアラが ねに くる → なかまの ちず
+async()=>{uta('uta_heya');const st=heyaE();kame(180,200,1.15);await mats(300);
+  const hp=el(`<div id=maki class=deru style="left:${FW()*.5-60}px;top:${hikui()?66:84}px;width:96px">${TABA}</div>`);yubi('はっぱを、おへやの すきな ところに おいて みて！',()=>sasu(hp,'tate'));sasu(hp,'tate');
+  // どこに おいても いい。ちかい 家具の うえか、ゆかに ねる
+  const BA={sofa:[256,176,9,'ソファで'],hon:[72,96,5,'ほんだなの うえで'],tsukue:[186,168,13,'つくえの うえで'],isu:[182,140,7,'いすで'],ki:[36,192,15,'うえきばちの よこで'],yuka:[120,222,15,'ゆかで']};
+  const ba_=await new Promise(ok=>{const g=GEN;let s,x=0,y=0;hp.onpointerdown=e=>{ake();s=[e.clientX,e.clientY];hp.setPointerCapture(e.pointerId)};hp.onpointermove=e=>{if(!s)return;x=e.clientX-s[0];y=e.clientY-s[1];hp.style.transform=`translate(${x}px,${y}px)`};hp.onpointerup=hp.onpointercancel=()=>{if(!s||g!=GEN)return;s=null;const q=hp.getBoundingClientRect(),rc=st.getBoundingClientRect(),k=rc.width/360,X=(q.left+q.width/2-rc.left)/k,Y=(q.top+q.height/2-rc.top)/k;if(Math.hypot(x,y)<14)return ok('sofa');if(Y<70){x=y=0;hp.style.transform='';S.bu();return}ok(Object.keys(BA).sort((p,q)=>Math.hypot(X-BA[p][0]-33,Y-BA[p][1]-38)-Math.hypot(X-BA[q][0]-33,Y-BA[q][1]-38))[0])}});
+  const [x,yy,zi,na_]=BA[ba_];hp.remove();S.pon();const ha=el(`<div style="left:${x+10}px;top:${yy+36}px;width:34px;z-index:${zi}">${TABA}</div>`,st);shizuka();await mats(600);oto_moji('くんくん…',30,26,'#2f8f5b');kuu();await mats(1000);ha.remove();
+  const e=el(`<div id=rl class=kg style="left:${x}px;top:${yy+12}px;z-index:${zi};width:66px"><img src=ko_toji.webp alt="コアラ">${SUKA}</div>`,st);e.animate([{transform:'translateY(-120px)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.3,1.3,.5,1)'});S.pyon();await mats(700);S.don();zzz(e,60,0);kame(x+33,yy+70,1.7);
+  await k(`コアラが、${na_} ねてる！`,'banzai');shizuka();kame(180,190-FH()*.235,1);
+  const MIL=[[604,'ry_niko','リャマ'],[RI,'ko_niko','コアラ']],o=el(`<div id=nk><div class=cz><h2>なかまの ちず</h2><canvas></canvas><div class=rw><div class=ok><img src=ry_niko.webp alt="リャマ" style="width:106%;left:6%;top:0"></div><div class=no></div><div class=no id=pan><b>？</b></div><div class=no><img class=kg2 src=furn_uy_1.webp alt="" style="width:84%;left:8%;top:10%"></div><div class=no><img class=kg2 src=moku.webp alt="" style="width:84%;left:8%;top:18%"></div></div></div></div>`);
+  const c=o.querySelector('canvas'),w=c.clientWidth,hh=Math.round(w*(FH()<660?.44:.52)),q=c.getContext('2d');c.width=w*2;c.height=hh*2;c.style.height=hh+'px';q.scale(2,2);q.fillStyle='#8fd0ea';q.fillRect(0,0,w,hh);const X=(l,b)=>[(l+180)/360*w,(84-b)/142*hh];
+  for(const f of geo){const P=f.geometry.type=='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;q.beginPath();for(const p of P)for(const rr of p){let pl=null;rr.forEach(([l,b],i)=>{const z=X(l,b);if(i&&Math.abs(l-pl)<180)q.lineTo(...z);else q.moveTo(...z);pl=l})}q.fillStyle=+f.id==RI||+f.id==604?'#ff9d2e':'#cfe3a4';q.fill();q.strokeStyle='#8a7a4a66';q.lineWidth=.6;q.stroke()}
+  const cz=o.querySelector('.cz'),fuda=([id,f,n])=>{const p=X(...naka(id));return el(`<div class=a style="left:${c.offsetLeft+p[0]-25}px;top:${c.offsetTop+p[1]-58}px;width:50px"><div style="width:50px;height:50px;border-radius:50%;border:4px solid #2f8f5b;background:#d8f2d4;overflow:hidden;position:relative"><img src=${f}.webp alt="${n}" style="position:absolute;width:${f=='ko_niko'?60:56}px;left:${f=='ko_niko'?-9:3}px;top:${f=='ko_niko'?-1:0}px"></div><i style="display:block;margin:-3px auto 0;width:0;border:8px solid transparent;border-top:12px solid #2f8f5b"></i></div>`,cz)};fuda(MIL[0]);await mats(600);
+  fuda(MIL[1]).animate([{transform:'translateY(-180px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.3,1.5,.5,1)'});S.don();await mats(600);const d0=o.querySelectorAll('.rw div')[1];d0.className='ok';d0.innerHTML='<img src=ko_niko.webp alt="コアラ" style="width:100%;left:0;top:6%">';S.pin();S.kira();await k('オーストラリアの コアラが、なかまに なったよ！','banzai');shizuka();
+  const n=$('#pan');n.insertAdjacentHTML('beforeend','<img class="kg2 sippo" src=w_shippo.webp alt="" style="width:150%;left:-52%;top:-88%">');n.animate([{transform:'scale(1)'},{transform:'scale(1.22)'}],{duration:500,iterations:1e9,direction:'alternate'});[0,.3,.6].forEach(t=>sube(700,900,.07,'triangle',.08,t));await mats(700);
+  const g=el(`<div class=a style="left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom));z-index:46;display:grid;gap:10px;text-align:center"><div style="background:#fffdf6;border:4px solid var(--br);border-radius:20px;padding:8px 2px;font-size:min(18px,4.9cqw);white-space:nowrap">つぎは だれ？ しっぽが ぶんぶん…</div><button class=bt>${OYA?(MO?'おわり':'くにを もらう ▶'):'もういちど'}</button></div>`);oshiraseru('owari',{f:FILES});g.querySelector('button').onclick=()=>{S.pon();OYA?oshiraseru('tojiru'):go(0)}}];
+const TX=['ユーカリの はっぱが だいすき','カンガルーが ぴょんぴょん はねてる','うみに かこまれた、おおきな くに'];
+const MACHIGAI={40:'オーストリア… なまえは にてる… でも ちがうよ… ぐぅ。',554:'ニュージーランド… おしい… おとなりだよ… ぐぅ。',598:'パプアニューギニア… おしい… もう すこし した… ぐぅ。',360:'インドネシア… しまが いっぱい… でも もっと した… ぐぅ。',156:'ちゅうごく… パンダさんの くに… ぐぅ。',392:'にほん… おにぎりの くに… ぐぅ。',604:'ペルー… リャマさんの くに… ぐぅ。',710:'みなみアフリカ… キリンさんが いる… ぐぅ。',840:'アメリカ… ひろーい… でも ちがう… ぐぅ。'};
+const KI='<div class=ki1></div>';
+// --- ゆめ ---
+const yumeE=(t)=>el(`<div id=ym class=deru2><div class=maru></div></div>`,$('#hi'));
+// ゆめ1：ねている コアラの くちに、はっぱを はこぶ
+async function yume1(){const g=GEN,o=yumeE(),b=(el('<img class=yke src=ke_mori.webp alt="">',o.querySelector('.maru')),0)||el('<div class=big style="width:62%;left:19%;top:47%"><div class=in><img src=ko_toji.webp alt="コアラ"></div></div>',o);S.kira();yubi('「おなか すいた…」 はっぱを くちに はこんで あげて。',()=>sasu(o.querySelector('.hpa')));
+  for(let i=0;i<3;i++){const h=el(`<div class="hpa deru" style="left:${[6,66,34][i]}%;top:${[14,12,76][i]}%">${HAPPA}</div>`,o);if(!i)sasu(h);await new Promise(ok=>{let s,x=0,y=0;h.onpointerdown=e=>{ake();s=[e.clientX-x,e.clientY-y];h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(!s||g!=GEN)return;x=e.clientX-s[0];y=e.clientY-s[1];h.style.transform=`translate(${x}px,${y}px)`;const q=h.getBoundingClientRect(),r=b.getBoundingClientRect();if(Math.hypot(q.left+q.width/2-r.left-r.width*.5,q.top+q.height/2-r.top-r.height*.5)<r.width*.28){s=null;h.onpointermove=null;ok()}};h.onpointerup=h.onpointercancel=()=>{if(s&&Math.hypot(x,y)<8){s=null;return ok()}s=null}});h.remove();kao(b,'ko_niko');hane(b,'nade2');[0,.16,.32].forEach(t=>ne(240+i*40,t,.08,'square',.07));oto_moji(['もぐもぐ','もぐもぐ♪','しあわせ〜'][i],36,24,'#2f8f5b');await mats(700);if(i<2)kao(b,'ko_toji')}
+  shizuka();S.fan();await r('ユーカリ… だいすき… むにゃ。','ko_toji');shizuka();o.remove()}
+// ゆめ2：はねる かげを さわる
+async function yume2(){const g=GEN,o=yumeE();el('<img class=yke src=ke_mori.webp alt="">',o.querySelector('.maru'));const e=el(`<div class=kan style="left:2%;top:44%">${KANG()}</div>`,o);let x=4,n=0;const P=[[40,26],[0,34],[24,40]],tobu_=(a,b)=>{const q=e.getBoundingClientRect();e.style.left=a+'%';e.style.top=b+'%';const r=e.getBoundingClientRect();const im=e.firstChild;im.src='kan_pyon.webp';im.style.transform=a<x?'scaleX(-1)':'';x=a;S.pyon();return e.animate([{transform:`translate(${q.left-r.left}px,${q.top-r.top}px)`},{transform:`translate(${(q.left-r.left)/2}px,${(q.top-r.top)/2-90}px)`,offset:.5},{transform:'none'}],{duration:600,easing:'ease-in-out'}).finished};
+  yubi('ぴょん ぴょん… この かげ、だれかな？ さわって みて！',()=>sasu(e));for(const p of P){await sawaru(e);n++;oto_moji('ぴょーん！',30,20,'#5a4bc4');await tobu_(...p);S.don();e.firstChild.src='kan_ko.webp';e.firstChild.style.transform=e.firstChild.style.transform?'':'scaleX(-1)';if(g!=GEN)return;await mats(150)}
+  await sawaru(e);{const t=e.firstChild.style.transform;e.firstChild.outerHTML=KANG(1);e.firstChild.style.transform=t};S.pin();S.kira();hane2(e);oto_moji('ポケットに あかちゃん！',14,20,'#e4601a');shizuka();await mats(1200);await r('カンガルーさん… ぴょんぴょん… むにゃ。','ko_toji');shizuka();o.remove()}
+const hane2=e=>e.animate([{transform:'none'},{transform:'translateY(-26px) scale(1.06)'},{transform:'none'}],{duration:420}),sawaru=e=>new Promise(r=>{const g=GEN;e.style.cursor='pointer';e.onpointerdown=v=>{ake();v.stopPropagation();sawatta=performance.now();$('#te')?.remove();if(g!=GEN)return;e.onpointerdown=null;r()}});
+// ゆめ3：ほしを つないで、くにの 形
+async function yume3(){const g=GEN,o=yumeE();o.classList.add('hosi');const c=el('<canvas></canvas>',o),w=o.clientWidth,h=o.clientHeight;c.width=w*2;c.height=h*2;c.style.cssText='position:absolute;inset:0;width:100%;height:100%';const q=c.getContext('2d');q.scale(2,2);
+  const H=[[142.5,-10.8],[153.3,-27.5],[146.5,-38.8],[135.5,-34.6],[115.3,-34],[114,-22.5],[130,-12]],f=geo.find(f=>+f.id==RI),R=f.geometry.coordinates.map(p=>p[0]).sort((a,b)=>b.length-a.length)[0],k0=Math.cos(25*Math.PI/180),s=Math.min(w*.74/(40*k0),h*.6/29),X=([l,b])=>[(l-133.5)*k0*s+w/2,(-25-b)*s+h*.47],P=window.HOSI=H.map(X);let n=0;
+  const kaku=(u=0,pt)=>{q.clearRect(0,0,w,h);if(u){q.globalAlpha=u;q.beginPath();R.forEach((p,i)=>i?q.lineTo(...X(p)):q.moveTo(...X(p)));q.closePath();q.fillStyle='#ff9d2e';q.fill();q.strokeStyle='#fff';q.lineWidth=5;q.lineJoin='round';q.stroke();q.globalAlpha=1-u}q.strokeStyle='#ffe98a';q.lineWidth=5;q.lineCap=q.lineJoin='round';q.beginPath();for(let i=0;i<Math.min(n,H.length);i++)i?q.lineTo(...P[i]):q.moveTo(...P[i]);if(n>H.length)q.closePath();else if(pt&&n)q.lineTo(...pt);q.stroke();P.forEach(([x,y],i)=>{const ima=i==n%H.length&&n<=H.length,r=ima?17:12;q.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,z=j%2?r*.45:r;q.lineTo(x+Math.cos(a)*z,y+Math.sin(a)*z)}q.closePath();q.fillStyle=ima?'#fff27a':i<n?'#ffd24a':'#c9d2ff';q.fill();q.font='800 15px "M PLUS Rounded 1c"';q.textAlign='center';q.fillStyle='#fff';q.fillText(i+1,x+(x<w/2?-20:20),y+5)});q.globalAlpha=1};kaku();
+  const te=()=>{const r=o.getBoundingClientRect(),a=App.getBoundingClientRect(),[x,y]=P[n%H.length],i=el(`<i class=a style="left:${r.left-a.left+x-10}px;top:${r.top-a.top+y-10}px;width:20px;height:20px"></i>`,App);sasu(i);i.remove()};yubi('ほしを 1から じゅんばんに つなごう！ なにに なるかな？',te);te();
+  await new Promise(ok=>{let on=0;const f=e=>{if(!on||g!=GEN)return;const r=o.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(;;){const t=P[n%H.length];if(Math.hypot(t[0]-x,t[1]-y)>34)break;n++;ne([523,587,659,698,784,880,988,1047][n-1],0,.5,'sine',.18);if(n>H.length){on=0;o.onpointermove=null;kaku();return ok()}}kaku(0,[x,y])};o.style.touchAction='none';o.onpointerdown=e=>{ake();on=1;o.setPointerCapture(e.pointerId);f(e)};o.onpointermove=f;o.onpointerup=o.onpointercancel=()=>{on=0;if(n<=H.length)kaku()}});
+  shizuka();S.fan();const t0=performance.now();await new Promise(r=>{(function a(){if(g!=GEN)return;const u=Math.min(1,(performance.now()-t0)/700);kaku(u);u<1?requestAnimationFrame(a):r()})()});kamifubuki(24);await mats(700);await r('ぼくの くにの かたち… うみが ぐるっと… むにゃ。','ko_toji');shizuka();o.remove()}
+let KREV=false;
+function katachi(c,d,u=1,u0=0,ten=0){const f=geo.find(f=>+f.id==RI),w=c.clientWidth||60,h=c.clientHeight||50;c.width=w*d;c.height=h*d;const q=c.getContext('2d');q.scale(d,d);const R=f.geometry.type=='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates.map(p=>p[0]).sort((a,b)=>b.length-a.length)[0],k=Math.cos(25*Math.PI/180),xs=R.map(p=>p[0]*k),ys=R.map(p=>-p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),ue=u0?64:0,sh=u0?170:0,s=Math.min(w/(x1-x0),(h-ue-sh)/(y1-y0))*(u0?.9:.84),P=R.map((p,i)=>[(xs[i]-(x0+x1)/2)*s+w/2,(ys[i]-(y0+y1)/2)*s+ue+(h-ue-sh)/2]);if(KREV)P.reverse();
+  if(ten){q.beginPath();P.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.fillStyle='#ffe2a8';q.fill();q.setLineDash([3,11]);q.lineCap='round';q.strokeStyle='#a8743c';q.lineWidth=5;q.stroke();q.setLineDash([])}const n=Math.max(2,Math.ceil(P.length*u));q.beginPath();P.slice(0,n).forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));if(u>=1&&!ten){q.closePath();q.fillStyle='#ff9d2e';q.fill()}q.lineJoin=q.lineCap='round';q.strokeStyle='#fff';q.lineWidth=Math.max(3,w/40);q.stroke();q.strokeStyle='#b8541a';q.lineWidth=Math.max(1.4,w/90);q.stroke();return P}
+$('#yame').onclick=()=>{if($('#yameru')||bame<1&&!OYA)return;const g=GEN,d=el('<div id=yameru><div><p>どうする？</p><button class="bt" data-k=modoru>つづきを みる</button>'+(bame>0&&bame<8?'<button class="bt ao" data-k=tsugi>つぎの ばめんへ</button>':'')+'<button class="bt shiro" data-k='+(OYA?'tojiru>やめる<small>'+(MO?'ちきゅうぎに もどる':'つづきは また こんど')+'</small></button>'+(MO?'':'<button class="bt shiro" data-k=tobasu>ぜんぶ とばす</button>'):'yameru>やめる<small>はじめの がめんへ</small></button>')+'</div></div>',App);d.onpointerdown=e=>e.stopPropagation();d.onclick=e=>{const q=e.target.closest('button')?.dataset.k;if(!q)return;ake();d.remove();if(q=='tojiru'||q=='tobasu')return oshiraseru(q);if(g!=GEN)return;if(q=='tsugi'){if(bame==3)hints=3;go(bame+1)}if(q=='yameru')go(0)}};
+fetch('../1/map.json').then(r=>r.json()).then(t=>{F=topojson.feature(t,t.objects.countries).features;geo=F.map((f,i)=>{f.c=d3.geoCentroid(f);const b=d3.geoBounds(f);f.r=Math.min(1.2,d3.geoDistance(f.c,b[1]),1.2);f.k=(+f.id*7+i)%6;return f});go(+(location.hash.match(/b=(\d+)/)||[])[1]||0)});
+
+</script></body></html>

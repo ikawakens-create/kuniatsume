@@ -26,8 +26,15 @@ for (const f of files) hh.update(fs.readFileSync(DIR + f));
 const mondai = fs.readFileSync('src/mondai/mondai.html', 'utf8').replace('/*LIB*/', () => mlib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim());
 fs.writeFileSync('hanashi/mondai/index.html', mondai);
 hh.update(mondai).update(fs.readFileSync('hanashi/mondai/maru.woff2'));
-// ためす ページ（hanashi/ugoki/・hanashi/mihon3/・hanashi/mihon4/）も、中身が かわったら スマホに とどく ように 名前に 入れる
-for (const d of ['hanashi/ugoki/', 'hanashi/mihon3/', 'hanashi/mihon4/']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (fs.statSync(d + f).isFile()) hh.update(fs.readFileSync(d + f));
+// まいごの 4つ（hanashi/m1〜m4/）と 2つ目の お話（hanashi/2/）: 元は src/hanashi/◯.html。音楽・地図・ボタンの 字は hanashi/1/ の ものを つかう
+for (const id of ['m1', 'm2', 'm3', 'm4', '2']) {
+  const d = `hanashi/${id}/`, fl = [...fs.readdirSync(d), ...fs.readdirSync(d + 'koe').map(f => 'koe/' + f)].filter(f => /\.(webp|mp3|json|woff2)$/.test(f)).sort();
+  const h = fs.readFileSync(`src/hanashi/${id}.html`, 'utf8').replace('/*LIB*/', () => lib).replace('/*NA*/', () => fs.readFileSync('src/hanashi/namae.json', 'utf8').trim()).replace('/*FILES*/', () => JSON.stringify([...fl, '../1/map.json', '../1/uta_heya.mp3', '../1/uta_tabi.mp3', '../1/ju.woff2']));
+  fs.writeFileSync(d + 'index.html', h);
+  hh.update(h); for (const f of fl) hh.update(fs.readFileSync(d + f));
+}
+// うごきを ためす ページ（hanashi/ugoki/）も、中身が かわったら スマホに とどく ように 名前に 入れる
+for (const d of ['hanashi/ugoki/']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (fs.statSync(d + f).isFile()) hh.update(fs.readFileSync(d + f));
 const hver = hh.digest('hex').slice(0, 10);
 
 // 中身が かわったら sw.js の キャッシュ名を かえる（スマホに あたらしい版が とどく）

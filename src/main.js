@@ -86,7 +86,7 @@ const MODES = { name: '国名', cap: '首都', flag: '国旗' };
 const REWARD = 15, FREE = 10;
 // 何か国目に買うかで値段が上がる
 function priceAt(n) { return n <= 15 ? 100 : n <= 30 ? 150 : n <= 50 ? 250 : n <= 100 ? 400 : 500; }
-const nextPrice = () => priceAt(ownedIds().length + 1);
+const nextPrice = () => priceAt(ownedIds().filter(id => !M().owned[id].o).length + 1); // まいごの お話で もらった 国（o）は 数えない（もらって 高く ならない ように）
 function fresh() {
   const m = () => ({ owned: {}, prog: {}, unlocked: 0, sel: 0, free: FREE });
   return { v: 1, coins: 0, mode: 'name', sound: true, modes: { name: m(), cap: m(), flag: m() }, seenHelp: false };
@@ -101,7 +101,8 @@ const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); retu
 const DAILY = 50;
 // 連続日数（今日か昨日に遊んでいれば続いている）
 const streakNow = () => { const st = S.streak; return st && (st.last === today() || st.last === yesterday()) ? st.n : 0; };
-function daily() {
+function daily() { // 問題・パズルを さいごまで あそんだ とき
+  HN.asonda();
   const st = S.streak || (S.streak = { last: '', n: 0 });
   if (st.last === today()) return 0;
   st.n = st.last === yesterday() ? st.n + 1 : 1; st.last = today();
@@ -674,7 +675,7 @@ document.addEventListener('click', e => {
     case 'sclose': closeSheet(); break;
     case 'settings': showSettings(); break;
     case 'help': showHelp(); break;
-    case 'hanashi': HN.open(); break;
+    case 'hanashi': if (v) { closeSheet(); HN.open(v); } else HN.osu(); break;
     case 'osusume': { const id = AN.osusume(); if (id == null) { toast('すきな くにを えらんでね'); break; } pick = id; sfx('tap'); flyTo(id, 1.4); render(); redraw(); break; }
     case 'hint': { sfx('tap'); flyTo(Q.order[Q.i], MARK.has(Q.order[Q.i]) ? 2 : 1); toast('この ちかくに あるよ'); break; }
     case 'annaiwakatta': AN.go(9); sfx('tap'); render(); break;
